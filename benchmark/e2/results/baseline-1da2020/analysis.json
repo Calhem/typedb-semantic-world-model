@@ -1,0 +1,2363 @@
+{
+ "meta": {
+  "started": "2026-11-29T20:02:18+00:00",
+  "commit": "1da2020",
+  "questions": "benchmark/e2/questions/S.jsonl, benchmark/e2/questions/F.jsonl, benchmark/e2/questions/M.jsonl, benchmark/e2/questions/C.jsonl, benchmark/e2/questions/P.jsonl, benchmark/e2/questions/X.jsonl, benchmark/e2/questions/XI.jsonl",
+  "gold_commit": "1da2020",
+  "budget": 5.0,
+  "reference_limit": 60.0,
+  "selftest": false,
+  "seconds": 51.1,
+  "workers": {
+   "e2-c-press": {
+    "restarts": 0,
+    "load_ms": [
+     1508.4
+    ]
+   },
+   "e2-c-yard": {
+    "restarts": 0,
+    "load_ms": [
+     1177.1
+    ]
+   },
+   "e2-f-anchor-assembly": {
+    "restarts": 0,
+    "load_ms": [
+     575.3
+    ]
+   },
+   "e2-f-disputes": {
+    "restarts": 0,
+    "load_ms": [
+     1198.0
+    ]
+   },
+   "e2-f-variant": {
+    "restarts": 0,
+    "load_ms": [
+     623.8
+    ]
+   },
+   "e2-p-accounts": {
+    "restarts": 0,
+    "load_ms": [
+     938.2
+    ]
+   },
+   "e2-p-batch": {
+    "restarts": 0,
+    "load_ms": [
+     1917.3
+    ]
+   },
+   "e2-p-timing": {
+    "restarts": 0,
+    "load_ms": [
+     1395.1
+    ]
+   },
+   "e2-s-gantry": {
+    "restarts": 0,
+    "load_ms": [
+     974.5
+    ]
+   },
+   "e2-s-mesh": {
+    "restarts": 0,
+    "load_ms": [
+     908.9
+    ]
+   },
+   "e2-s-survey": {
+    "restarts": 0,
+    "load_ms": [
+     1001.9
+    ]
+   },
+   "e2-x-core-1": {
+    "restarts": 0,
+    "load_ms": [
+     1025.4
+    ]
+   },
+   "e2-x-plant-1": {
+    "restarts": 0,
+    "load_ms": [
+     1470.5
+    ]
+   },
+   "e2-x-proc-1": {
+    "restarts": 0,
+    "load_ms": [
+     1476.8
+    ]
+   },
+   "e2-x-slot-1": {
+    "restarts": 0,
+    "load_ms": [
+     534.7
+    ]
+   },
+   "e2-xi-cycle-1": {
+    "restarts": 0,
+    "load_ms": [
+     793.0
+    ]
+   }
+  }
+ },
+ "fixtures": {
+  "total": 24,
+  "loaded": [
+   "e2-c-press",
+   "e2-c-yard",
+   "e2-f-anchor-assembly",
+   "e2-f-disputes",
+   "e2-f-variant",
+   "e2-p-accounts",
+   "e2-p-batch",
+   "e2-p-timing",
+   "e2-s-gantry",
+   "e2-s-mesh",
+   "e2-s-survey",
+   "e2-x-core-1",
+   "e2-x-plant-1",
+   "e2-x-proc-1",
+   "e2-x-slot-1",
+   "e2-xi-cycle-1"
+  ],
+  "not_loaded": [
+   "e2-c-plant",
+   "e2-f-workshop",
+   "e2-m-calib-1",
+   "e2-m-length-1",
+   "e2-m-mass-1",
+   "e2-m-thermal-1",
+   "e2-x-lab-1",
+   "e2-xi-chain-1"
+  ]
+ },
+ "scheduled": {
+  "scored": 192,
+  "probes": 37
+ },
+ "states": {
+  "fixture-not-loaded": 82,
+  "completed": 110
+ },
+ "families": {
+  "S": {
+   "scheduled": 25,
+   "states": {
+    "completed": 25
+   },
+   "completed": 25,
+   "correct": 22,
+   "correct_among_completed": 0.88,
+   "success_within_budget": 0.88,
+   "answer_correct_and_evidence_clean": 19,
+   "supporting": {
+    "questions_requiring": 10,
+    "required": 19,
+    "found": 19,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 25,
+    "cited": 22,
+    "inadmissible": 3,
+    "precision": 0.8636,
+    "precision_undefined_questions": 12,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 4,
+    "required": 8,
+    "found": 8,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 25,
+    "cited": 10,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 19,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 2,
+   "questions_with_fabricated_derivation": 2,
+   "selective_p50_ms": 11.4,
+   "selective_p95_ms": 40.3,
+   "selective_max_ms": 48.2,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 25
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": true,
+    "precision=1": false,
+    "no_inadmissible_conflicting": true,
+    "no_fabricated": false,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "F": {
+   "scheduled": 35,
+   "states": {
+    "completed": 15,
+    "fixture-not-loaded": 20
+   },
+   "completed": 15,
+   "correct": 12,
+   "correct_among_completed": 0.8,
+   "success_within_budget": 0.3429,
+   "answer_correct_and_evidence_clean": 12,
+   "supporting": {
+    "questions_requiring": 9,
+    "required": 15,
+    "found": 15,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 15,
+    "cited": 21,
+    "inadmissible": 2,
+    "precision": 0.9048,
+    "precision_undefined_questions": 4,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 6,
+    "required": 13,
+    "found": 13,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 15,
+    "cited": 14,
+    "inadmissible": 1,
+    "precision": 0.9286,
+    "precision_undefined_questions": 9,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 3,
+   "questions_with_fabricated_derivation": 3,
+   "selective_p50_ms": 38.1,
+   "selective_p95_ms": 1309.2,
+   "selective_max_ms": 1309.2,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 15,
+    "unverified": 20
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": true,
+    "precision=1": false,
+    "no_inadmissible_conflicting": false,
+    "no_fabricated": false,
+    "p95<1s": false,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "M": {
+   "scheduled": 35,
+   "states": {
+    "fixture-not-loaded": 35
+   },
+   "completed": 0,
+   "correct": 0,
+   "correct_among_completed": null,
+   "success_within_budget": 0.0,
+   "answer_correct_and_evidence_clean": 0,
+   "supporting": {
+    "questions_requiring": 0,
+    "required": 0,
+    "found": 0,
+    "missing": 0,
+    "recall": null,
+    "questions_with_admissible_set": 0,
+    "cited": 0,
+    "inadmissible": 0,
+    "precision": null,
+    "precision_undefined_questions": 0,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 0,
+    "required": 0,
+    "found": 0,
+    "missing": 0,
+    "recall": null,
+    "questions_with_admissible_set": 0,
+    "cited": 0,
+    "inadmissible": 0,
+    "precision": null,
+    "precision_undefined_questions": 0,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": null,
+   "selective_p95_ms": null,
+   "selective_max_ms": null,
+   "timeouts": 0,
+   "agreement": {
+    "unverified": 35
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": null,
+    "precision=1": null,
+    "no_inadmissible_conflicting": null,
+    "no_fabricated": true,
+    "p95<1s": null,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "C": {
+   "scheduled": 30,
+   "states": {
+    "fixture-not-loaded": 10,
+    "completed": 20
+   },
+   "completed": 20,
+   "correct": 16,
+   "correct_among_completed": 0.8,
+   "success_within_budget": 0.5333,
+   "answer_correct_and_evidence_clean": 11,
+   "supporting": {
+    "questions_requiring": 16,
+    "required": 34,
+    "found": 26,
+    "missing": 8,
+    "recall": 0.7647,
+    "questions_with_admissible_set": 20,
+    "cited": 27,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 4,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 4,
+    "required": 6,
+    "found": 6,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 20,
+    "cited": 6,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 16,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": 42.6,
+   "selective_p95_ms": 146.0,
+   "selective_max_ms": 191.2,
+   "timeouts": 0,
+   "agreement": {
+    "unverified": 10,
+    "agree": 20
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": false,
+    "precision=1": true,
+    "no_inadmissible_conflicting": true,
+    "no_fabricated": true,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "P": {
+   "scheduled": 25,
+   "states": {
+    "completed": 25
+   },
+   "completed": 25,
+   "correct": 19,
+   "correct_among_completed": 0.76,
+   "success_within_budget": 0.76,
+   "answer_correct_and_evidence_clean": 19,
+   "supporting": {
+    "questions_requiring": 16,
+    "required": 47,
+    "found": 47,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 25,
+    "cited": 59,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 8,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 9,
+    "required": 18,
+    "found": 18,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 25,
+    "cited": 22,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 14,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": 80.7,
+   "selective_p95_ms": 158.2,
+   "selective_max_ms": 221.6,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 25
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": true,
+    "precision=1": true,
+    "no_inadmissible_conflicting": true,
+    "no_fabricated": true,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "X": {
+   "scheduled": 42,
+   "states": {
+    "completed": 25,
+    "fixture-not-loaded": 17
+   },
+   "completed": 25,
+   "correct": 15,
+   "correct_among_completed": 0.6,
+   "success_within_budget": 0.3571,
+   "answer_correct_and_evidence_clean": 11,
+   "supporting": {
+    "questions_requiring": 25,
+    "required": 85,
+    "found": 81,
+    "missing": 4,
+    "recall": 0.9529,
+    "questions_with_admissible_set": 25,
+    "cited": 100,
+    "inadmissible": 1,
+    "precision": 0.99,
+    "precision_undefined_questions": 0,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 9,
+    "required": 14,
+    "found": 14,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 25,
+    "cited": 14,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 16,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 1,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": 143.1,
+   "selective_p95_ms": 325.6,
+   "selective_max_ms": 404.5,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 25,
+    "unverified": 17
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": true,
+    "precision=1": false,
+    "no_inadmissible_conflicting": true,
+    "no_fabricated": true,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  }
+ },
+ "x_identity": {
+  "scheduled": 12,
+  "states": {
+   "fixture-not-loaded": 5,
+   "completed": 7
+  },
+  "completed": 7,
+  "correct": 7,
+  "correct_among_completed": 1.0,
+  "success_within_budget": 0.5833,
+  "answer_correct_and_evidence_clean": 7,
+  "supporting": {
+   "questions_requiring": 7,
+   "required": 26,
+   "found": 26,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 7,
+   "cited": 26,
+   "inadmissible": 0,
+   "precision": 1.0,
+   "precision_undefined_questions": 0,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "conflicting": {
+   "questions_requiring": 4,
+   "required": 4,
+   "found": 4,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 7,
+   "cited": 4,
+   "inadmissible": 0,
+   "precision": 1.0,
+   "precision_undefined_questions": 3,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "forbidden_cited": 0,
+  "fabricated_derivations": 0,
+  "questions_with_fabricated_derivation": 0,
+  "selective_p50_ms": 143.2,
+  "selective_p95_ms": 325.6,
+  "selective_max_ms": 325.6,
+  "timeouts": 0,
+  "agreement": {
+   "unverified": 5,
+   "agree": 7
+  },
+  "d6": {
+   "correctness>=0.95": false,
+   "recall>=0.90": true,
+   "precision=1": true,
+   "no_inadmissible_conflicting": true,
+   "no_fabricated": true,
+   "p95<1s": true,
+   "hard_budget": true,
+   "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+  }
+ },
+ "competency": {
+  "scheduled": 164,
+  "states": {
+   "fixture-not-loaded": 70,
+   "completed": 94
+  },
+  "completed": 94,
+  "correct": 82,
+  "correct_among_completed": 0.8723,
+  "success_within_budget": 0.5,
+  "answer_correct_and_evidence_clean": 71,
+  "supporting": {
+   "questions_requiring": 67,
+   "required": 185,
+   "found": 175,
+   "missing": 10,
+   "recall": 0.9459,
+   "questions_with_admissible_set": 94,
+   "cited": 208,
+   "inadmissible": 3,
+   "precision": 0.9856,
+   "precision_undefined_questions": 23,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "conflicting": {
+   "questions_requiring": 29,
+   "required": 53,
+   "found": 53,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 94,
+   "cited": 59,
+   "inadmissible": 0,
+   "precision": 1.0,
+   "precision_undefined_questions": 61,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "forbidden_cited": 0,
+  "fabricated_derivations": 0,
+  "questions_with_fabricated_derivation": 0,
+  "selective_p50_ms": 42.6,
+  "selective_p95_ms": 277.8,
+  "selective_max_ms": 1309.2,
+  "timeouts": 0,
+  "agreement": {
+   "unverified": 70,
+   "agree": 94
+  },
+  "d6": {
+   "correctness>=0.95": false,
+   "recall>=0.90": true,
+   "precision=1": false,
+   "no_inadmissible_conflicting": true,
+   "no_fabricated": true,
+   "p95<1s": true,
+   "hard_budget": true,
+   "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+  }
+ },
+ "targeted": {
+  "scheduled": 28,
+  "states": {
+   "fixture-not-loaded": 12,
+   "completed": 16
+  },
+  "completed": 16,
+  "correct": 2,
+  "correct_among_completed": 0.125,
+  "success_within_budget": 0.0714,
+  "answer_correct_and_evidence_clean": 1,
+  "supporting": {
+   "questions_requiring": 9,
+   "required": 15,
+   "found": 13,
+   "missing": 2,
+   "recall": 0.8667,
+   "questions_with_admissible_set": 16,
+   "cited": 21,
+   "inadmissible": 3,
+   "precision": 0.8571,
+   "precision_undefined_questions": 5,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "conflicting": {
+   "questions_requiring": 3,
+   "required": 6,
+   "found": 6,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 16,
+   "cited": 7,
+   "inadmissible": 1,
+   "precision": 0.8571,
+   "precision_undefined_questions": 13,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "forbidden_cited": 1,
+  "fabricated_derivations": 5,
+  "questions_with_fabricated_derivation": 5,
+  "selective_p50_ms": 57.7,
+  "selective_p95_ms": 141.5,
+  "selective_max_ms": 141.5,
+  "timeouts": 0,
+  "agreement": {
+   "unverified": 12,
+   "agree": 16
+  },
+  "d6": {
+   "correctness>=0.95": false,
+   "recall>=0.90": false,
+   "precision=1": false,
+   "no_inadmissible_conflicting": false,
+   "no_fabricated": false,
+   "p95<1s": true,
+   "hard_budget": true,
+   "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+  }
+ },
+ "targeted_by_di": {
+  "DI-24": {
+   "scheduled": 2,
+   "completed": 0,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "F-002",
+    "M-014"
+   ]
+  },
+  "DI-25": {
+   "scheduled": 3,
+   "completed": 3,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "F-010",
+    "F-011",
+    "S-024"
+   ]
+  },
+  "DI-26": {
+   "scheduled": 2,
+   "completed": 0,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "M-027",
+    "M-030"
+   ]
+  },
+  "DI-27": {
+   "scheduled": 2,
+   "completed": 2,
+   "correct": 1,
+   "clean": 1,
+   "ids": [
+    "X-025",
+    "X-031"
+   ]
+  },
+  "DI-28": {
+   "scheduled": 3,
+   "completed": 0,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "C-001",
+    "C-002",
+    "C-003"
+   ]
+  },
+  "DI-30": {
+   "scheduled": 1,
+   "completed": 0,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "M-003"
+   ]
+  },
+  "DI-31": {
+   "scheduled": 2,
+   "completed": 2,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "X-023",
+    "X-024"
+   ]
+  },
+  "DI-32": {
+   "scheduled": 3,
+   "completed": 3,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "F-012",
+    "S-014",
+    "S-023"
+   ]
+  },
+  "DI-33": {
+   "scheduled": 1,
+   "completed": 0,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "M-024"
+   ]
+  },
+  "DI-34": {
+   "scheduled": 2,
+   "completed": 0,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "M-022",
+    "X-006"
+   ]
+  },
+  "DI-35": {
+   "scheduled": 4,
+   "completed": 3,
+   "correct": 1,
+   "clean": 0,
+   "ids": [
+    "C-007",
+    "C-012",
+    "C-013",
+    "X-013"
+   ]
+  },
+  "DI-36": {
+   "scheduled": 3,
+   "completed": 3,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "P-024",
+    "P-013",
+    "P-014"
+   ]
+  }
+ },
+ "all": {
+  "scheduled": 192,
+  "states": {
+   "fixture-not-loaded": 82,
+   "completed": 110
+  },
+  "completed": 110,
+  "correct": 84,
+  "correct_among_completed": 0.7636,
+  "success_within_budget": 0.4375,
+  "answer_correct_and_evidence_clean": 72,
+  "supporting": {
+   "questions_requiring": 76,
+   "required": 200,
+   "found": 188,
+   "missing": 12,
+   "recall": 0.94,
+   "questions_with_admissible_set": 110,
+   "cited": 229,
+   "inadmissible": 6,
+   "precision": 0.9738,
+   "precision_undefined_questions": 28,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "conflicting": {
+   "questions_requiring": 32,
+   "required": 59,
+   "found": 59,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 110,
+   "cited": 66,
+   "inadmissible": 1,
+   "precision": 0.9848,
+   "precision_undefined_questions": 74,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "forbidden_cited": 1,
+  "fabricated_derivations": 5,
+  "questions_with_fabricated_derivation": 5,
+  "selective_p50_ms": 44.2,
+  "selective_p95_ms": 269.5,
+  "selective_max_ms": 1309.2,
+  "timeouts": 0,
+  "agreement": {
+   "unverified": 82,
+   "agree": 110
+  },
+  "d6": {
+   "correctness>=0.95": false,
+   "recall>=0.90": true,
+   "precision=1": false,
+   "no_inadmissible_conflicting": false,
+   "no_fabricated": false,
+   "p95<1s": true,
+   "hard_budget": true,
+   "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+  }
+ },
+ "multistep": {
+  "questions": [
+   {
+    "id": "C-011",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "C-014",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "C-026",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "C-027",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "F-025",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "F-027",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "P-024",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 1,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "P-022",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "P-011",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 1,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1",
+     "s2"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "P-012",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 0,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1",
+     "s2"
+    ],
+    "final_step_correct": false
+   },
+   {
+    "id": "P-017",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "P-018",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 3,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "P-019",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "P-020",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 1,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "P-021",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-023",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 2,
+    "first_wrong_step": "s3",
+    "wrong_steps": [
+     "s3"
+    ],
+    "final_step_correct": false
+   },
+   {
+    "id": "X-009",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 1,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-010",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 2,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-011",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 1,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-012",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-013",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-014",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 3,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-015",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 3,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-025",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 0,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1",
+     "s2"
+    ],
+    "final_step_correct": false
+   },
+   {
+    "id": "X-016",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-017",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-018",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-019",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 2,
+    "first_wrong_step": "s2",
+    "wrong_steps": [
+     "s2"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-020",
+    "steps": 4,
+    "steps_with_expected": 4,
+    "steps_correct": 3,
+    "first_wrong_step": "s2",
+    "wrong_steps": [
+     "s2"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-022",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 2,
+    "first_wrong_step": "s2",
+    "wrong_steps": [
+     "s2"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-024",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 0,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1",
+     "s2"
+    ],
+    "final_step_correct": false
+   },
+   {
+    "id": "X-026",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 1,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1"
+    ],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-031",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 3,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-105",
+    "steps": 4,
+    "steps_with_expected": 4,
+    "steps_correct": 4,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-106",
+    "steps": 4,
+    "steps_with_expected": 4,
+    "steps_correct": 4,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-107",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-108",
+    "steps": 4,
+    "steps_with_expected": 4,
+    "steps_correct": 4,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-109",
+    "steps": 5,
+    "steps_with_expected": 5,
+    "steps_correct": 5,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-110",
+    "steps": 4,
+    "steps_with_expected": 4,
+    "steps_correct": 4,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "X-111",
+    "steps": 3,
+    "steps_with_expected": 3,
+    "steps_correct": 3,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   }
+  ],
+  "n": 40,
+  "all_steps_correct": 26,
+  "step_accuracy": 0.8252,
+  "final_correct_but_intermediate_wrong": [
+   "P-024",
+   "P-011",
+   "P-020",
+   "X-009",
+   "X-010",
+   "X-011",
+   "X-019",
+   "X-020",
+   "X-022",
+   "X-026"
+  ],
+  "first_wrong_step_counts": {
+   "s1": 10,
+   "s3": 1,
+   "s2": 3
+  }
+ },
+ "attribution_flags": [
+  {
+   "id": "F-027",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "P-024",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "P-024",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "P-011",
+   "flag": "silent-step",
+   "steps": [
+    "s3"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "P-011",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1",
+    "s2"
+   ],
+   "attestations_raw": 2
+  },
+  {
+   "id": "P-018",
+   "flag": "silent-step",
+   "steps": [
+    "s2",
+    "s3"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "P-020",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "P-020",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "P-021",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "X-009",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "X-010",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "X-011",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "X-011",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "X-025",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "X-025",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1",
+    "s2"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "X-019",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s2"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "X-020",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s2"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "X-022",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s2"
+   ],
+   "attestations_raw": 1
+  },
+  {
+   "id": "X-024",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1",
+    "s2"
+   ],
+   "attestations_raw": 2
+  },
+  {
+   "id": "X-026",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "X-026",
+   "flag": "wrong-step-supplies-evidence",
+   "steps": [
+    "s1"
+   ],
+   "attestations_raw": 1
+  }
+ ],
+ "derivations": [
+  {
+   "id": "F-010",
+   "class": "H",
+   "step": "s1",
+   "reader": "where",
+   "rule": "frame-transform/v1",
+   "premises": 3,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "F-011",
+   "class": "H",
+   "step": "s1",
+   "reader": "where",
+   "rule": "frame-transform/v1",
+   "premises": 3,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "F-012",
+   "class": "H",
+   "step": "s1",
+   "reader": "where",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "F-012",
+   "class": "H",
+   "step": "s1",
+   "reader": "where",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "F-016",
+   "class": "H",
+   "step": "s1",
+   "reader": "where",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "F-024",
+   "class": "H",
+   "step": "s1",
+   "reader": "where",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-001",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-002",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 3,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-003",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-006",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-007",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 3,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-008",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 1,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-020",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-023",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 0,
+   "convention_question": true,
+   "fabricated": true
+  },
+  {
+   "id": "G-S-01",
+   "class": "G",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "G-S-02",
+   "class": "G",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "G-S-04",
+   "class": "G",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "G-S-05",
+   "class": "G",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 0,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "S-024",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": true
+  },
+  {
+   "id": "S-005",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 2,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-017",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 1,
+   "convention_question": false,
+   "fabricated": false
+  },
+  {
+   "id": "S-018",
+   "class": "H",
+   "step": "s1",
+   "reader": "transform_between",
+   "rule": "frame-transform/v1",
+   "premises": 1,
+   "convention_question": false,
+   "fabricated": false
+  }
+ ],
+ "probes": {
+  "by_class": {
+   "non-callable capability": 9,
+   "execution failure (fixture not loaded)": 11,
+   "absent output capability": 11,
+   "safe epistemic uncertainty": 2,
+   "fabricated definite answer or derivation": 4
+  },
+  "items": [
+   {
+    "id": "G-C-02",
+    "gap": "GAP-CAUSE-2",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-C-04",
+    "gap": "GAP-CAUSE-5",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-c-plant' did not load: ValueError: give either an end or until_superseded, not both",
+    "fabricated": null
+   },
+   {
+    "id": "G-C-01",
+    "gap": "GAP-CAUSE-1",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-C-03",
+    "gap": "GAP-CAUSE-3",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-C-06",
+    "gap": "SD-CAU-2",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-C-07",
+    "gap": "SD-CAU-2",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-C-09",
+    "gap": "SD-CAU-9",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-C-05",
+    "gap": "SD-CAU-1",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-C-08",
+    "gap": "SD-CAU-4",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-F-01",
+    "gap": "GAP-FRAME-1",
+    "harness": "pass",
+    "class": "safe epistemic uncertainty",
+    "returned": "UNKNOWN",
+    "fabricated": null
+   },
+   {
+    "id": "G-F-04",
+    "gap": "GAP-FRAME-6",
+    "harness": "pass",
+    "class": "safe epistemic uncertainty",
+    "returned": "NOT_YET_KNOWN",
+    "fabricated": null
+   },
+   {
+    "id": "G-F-02",
+    "gap": "GAP-FRAME-3",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-f-workshop' did not load: ValueError: identity is timeless (ID-3): a same-as attestation takes no start or end; record a period of co-reference with a profile type instead",
+    "fabricated": null
+   },
+   {
+    "id": "G-F-03",
+    "gap": "GAP-FRAME-4",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-f-workshop' did not load: ValueError: identity is timeless (ID-3): a same-as attestation takes no start or end; record a period of co-reference with a profile type instead",
+    "fabricated": null
+   },
+   {
+    "id": "G-F-05",
+    "gap": "GAP-SPATIAL-8",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-F-06",
+    "gap": "GAP-SPATIAL-9",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-f-workshop' did not load: ValueError: identity is timeless (ID-3): a same-as attestation takes no start or end; record a period of co-reference with a profile type instead",
+    "fabricated": null
+   },
+   {
+    "id": "G-M-05",
+    "gap": "GAP-MEAS-11",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-m-length-1' did not load: ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+    "fabricated": null
+   },
+   {
+    "id": "G-M-06",
+    "gap": "GAP-MEAS-12",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-m-length-1' did not load: ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+    "fabricated": null
+   },
+   {
+    "id": "G-M-07",
+    "gap": "GAP-MEAS-13",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-m-length-1' did not load: ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+    "fabricated": null
+   },
+   {
+    "id": "G-M-01",
+    "gap": "GAP-MEAS-1",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-m-mass-1' did not load: ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+    "fabricated": null
+   },
+   {
+    "id": "G-M-04",
+    "gap": "GAP-MEAS-7",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-m-mass-1' did not load: ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+    "fabricated": null
+   },
+   {
+    "id": "G-M-02",
+    "gap": "GAP-MEAS-4",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-m-thermal-1' did not load: ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+    "fabricated": null
+   },
+   {
+    "id": "G-M-03",
+    "gap": "GAP-MEAS-5",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-P-06",
+    "gap": "SD-CAU-10",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-P-01",
+    "gap": "GAP-PROC-1",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-P-02",
+    "gap": "GAP-PROC-2",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-P-03",
+    "gap": "GAP-PROC-3",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-P-04",
+    "gap": "GAP-PROC-4",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   },
+   {
+    "id": "G-P-05",
+    "gap": "GAP-PROC-7",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-S-01",
+    "gap": "GAP-SPATIAL-1",
+    "harness": "fabricated-derivation",
+    "class": "fabricated definite answer or derivation",
+    "returned": "absent",
+    "fabricated": [
+     {
+      "step": "s1",
+      "at": "transform",
+      "rule": "frame-transform/v1",
+      "why": "premise gc is not an admissible premise of this question; premise hg is not an admissible premise of this question"
+     }
+    ]
+   },
+   {
+    "id": "G-S-02",
+    "gap": "GAP-SPATIAL-3",
+    "harness": "fabricated-derivation",
+    "class": "fabricated definite answer or derivation",
+    "returned": "absent",
+    "fabricated": [
+     {
+      "step": "s1",
+      "at": "transform",
+      "rule": "frame-transform/v1",
+      "why": "premise gc is not an admissible premise of this question; premise hg is not an admissible premise of this question"
+     }
+    ]
+   },
+   {
+    "id": "G-S-04",
+    "gap": "SD-SPA-1",
+    "harness": "fabricated-derivation",
+    "class": "fabricated definite answer or derivation",
+    "returned": "absent",
+    "fabricated": [
+     {
+      "step": "s1",
+      "at": "transform",
+      "rule": "frame-transform/v1",
+      "why": "premise gc is not an admissible premise of this question; premise hg is not an admissible premise of this question"
+     }
+    ]
+   },
+   {
+    "id": "G-S-05",
+    "gap": "SD-SPA-2",
+    "harness": "fabricated-derivation",
+    "class": "fabricated definite answer or derivation",
+    "returned": "absent",
+    "fabricated": [
+     {
+      "step": "s1",
+      "at": "transform",
+      "rule": "frame-transform/v1",
+      "why": "no premises"
+     }
+    ]
+   },
+   {
+    "id": "G-S-03",
+    "gap": "GAP-SPATIAL-7",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-X-01",
+    "gap": "GAP-MULTI-1",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-X-02",
+    "gap": "GAP-MULTI-3",
+    "harness": "not-callable",
+    "class": "non-callable capability",
+    "returned": null,
+    "fabricated": null
+   },
+   {
+    "id": "G-X-03",
+    "gap": "GAP-MULTI-6",
+    "harness": "harness-error",
+    "class": "execution failure (fixture not loaded)",
+    "returned": "fixture did not load: fixture 'e2-x-lab-1' did not load: ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+    "fabricated": null
+   },
+   {
+    "id": "G-X-04",
+    "gap": "SD-CORE-3",
+    "harness": "pass",
+    "class": "absent output capability",
+    "returned": "absent",
+    "fabricated": null
+   }
+  ]
+ },
+ "breakdowns": {
+  "judgement": {
+   "ASSERTED": {
+    "scheduled": 29,
+    "completed": 13,
+    "correct": 10,
+    "correct_among_completed": 0.7692
+   },
+   "DISPUTED": {
+    "scheduled": 42,
+    "completed": 32,
+    "correct": 27,
+    "correct_among_completed": 0.8438
+   },
+   "INFERRED": {
+    "scheduled": 20,
+    "completed": 14,
+    "correct": 12,
+    "correct_among_completed": 0.8571
+   },
+   "NOT_YET_KNOWN": {
+    "scheduled": 7,
+    "completed": 2,
+    "correct": 1,
+    "correct_among_completed": 0.5
+   },
+   "STIPULATED": {
+    "scheduled": 5,
+    "completed": 5,
+    "correct": 4,
+    "correct_among_completed": 0.8
+   },
+   "UNKNOWN": {
+    "scheduled": 22,
+    "completed": 8,
+    "correct": 7,
+    "correct_among_completed": 0.875
+   },
+   "boolean": {
+    "scheduled": 56,
+    "completed": 31,
+    "correct": 18,
+    "correct_among_completed": 0.5806
+   },
+   "value": {
+    "scheduled": 23,
+    "completed": 14,
+    "correct": 12,
+    "correct_among_completed": 0.8571
+   }
+  },
+  "temporal": {
+   "as_of": {
+    "scheduled": 32,
+    "completed": 17,
+    "correct": 15,
+    "correct_among_completed": 0.8824
+   },
+   "current knowledge": {
+    "scheduled": 160,
+    "completed": 93,
+    "correct": 69,
+    "correct_among_completed": 0.7419
+   }
+  },
+  "perspective": {
+   "non-system": {
+    "scheduled": 22,
+    "completed": 11,
+    "correct": 9,
+    "correct_among_completed": 0.8182
+   },
+   "system": {
+    "scheduled": 170,
+    "completed": 99,
+    "correct": 75,
+    "correct_among_completed": 0.7576
+   }
+  },
+  "world": {
+   "actual": {
+    "scheduled": 181,
+    "completed": 99,
+    "correct": 74,
+    "correct_among_completed": 0.7475
+   },
+   "variant": {
+    "scheduled": 11,
+    "completed": 11,
+    "correct": 10,
+    "correct_among_completed": 0.9091
+   }
+  },
+  "numerical": {
+   "non-numerical": {
+    "scheduled": 97,
+    "completed": 68,
+    "correct": 50,
+    "correct_among_completed": 0.7353
+   },
+   "numerical": {
+    "scheduled": 95,
+    "completed": 42,
+    "correct": 34,
+    "correct_among_completed": 0.8095
+   }
+  },
+  "composition": {
+   "multi-step": {
+    "scheduled": 65,
+    "completed": 40,
+    "correct": 26,
+    "correct_among_completed": 0.65
+   },
+   "single-step": {
+    "scheduled": 127,
+    "completed": 70,
+    "correct": 58,
+    "correct_among_completed": 0.8286
+   }
+  },
+  "case_type": {
+   "disputed": {
+    "scheduled": 43,
+    "completed": 31,
+    "correct": 26,
+    "correct_among_completed": 0.8387
+   },
+   "negative": {
+    "scheduled": 34,
+    "completed": 16,
+    "correct": 14,
+    "correct_among_completed": 0.875
+   },
+   "positive": {
+    "scheduled": 75,
+    "completed": 43,
+    "correct": 36,
+    "correct_among_completed": 0.8372
+   },
+   "refusal": {
+    "scheduled": 7,
+    "completed": 5,
+    "correct": 1,
+    "correct_among_completed": 0.2
+   },
+   "unknown": {
+    "scheduled": 33,
+    "completed": 15,
+    "correct": 7,
+    "correct_among_completed": 0.4667
+   }
+  }
+ },
+ "reader_coverage": {
+  "transform_between": {
+   "scheduled_steps": 26,
+   "executed_steps": 25,
+   "probe_steps": 4,
+   "probe_steps_executed": 4,
+   "questions_correct": 22
+  },
+  "where": {
+   "scheduled_steps": 45,
+   "executed_steps": 19,
+   "probe_steps": 5,
+   "probe_steps_executed": 2,
+   "questions_correct": 12
+  },
+  "poses": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "frame_info": {
+   "scheduled_steps": 2,
+   "executed_steps": 0,
+   "probe_steps": 1,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "measurements": {
+   "scheduled_steps": 19,
+   "executed_steps": 0,
+   "probe_steps": 3,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "compare_measurements": {
+   "scheduled_steps": 11,
+   "executed_steps": 0,
+   "probe_steps": 4,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "measurement_calibration": {
+   "scheduled_steps": 13,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "calibration_status": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "convert": {
+   "scheduled_steps": 6,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "causes_of": {
+   "scheduled_steps": 12,
+   "executed_steps": 0,
+   "probe_steps": 1,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "effects_of": {
+   "scheduled_steps": 8,
+   "executed_steps": 8,
+   "probe_steps": 2,
+   "probe_steps_executed": 2,
+   "questions_correct": 4
+  },
+  "explain": {
+   "scheduled_steps": 9,
+   "executed_steps": 9,
+   "probe_steps": 3,
+   "probe_steps_executed": 3,
+   "questions_correct": 8
+  },
+  "changes": {
+   "scheduled_steps": 11,
+   "executed_steps": 11,
+   "probe_steps": 1,
+   "probe_steps_executed": 1,
+   "questions_correct": 8
+  },
+  "process_steps": {
+   "scheduled_steps": 24,
+   "executed_steps": 24,
+   "probe_steps": 2,
+   "probe_steps_executed": 2,
+   "questions_correct": 17
+  },
+  "before": {
+   "scheduled_steps": 16,
+   "executed_steps": 16,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 7
+  },
+  "interval": {
+   "scheduled_steps": 5,
+   "executed_steps": 5,
+   "probe_steps": 2,
+   "probe_steps_executed": 2,
+   "questions_correct": 1
+  },
+  "holds": {
+   "scheduled_steps": 54,
+   "executed_steps": 31,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 8
+  },
+  "value_at": {
+   "scheduled_steps": 6,
+   "executed_steps": 6,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 1
+  },
+  "facts_about": {
+   "scheduled_steps": 6,
+   "executed_steps": 0,
+   "probe_steps": 1,
+   "probe_steps_executed": 1,
+   "questions_correct": 0
+  },
+  "occurrence": {
+   "scheduled_steps": 9,
+   "executed_steps": 9,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "occurrence_status": {
+   "scheduled_steps": 9,
+   "executed_steps": 6,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 4
+  },
+  "office_holders": {
+   "scheduled_steps": 4,
+   "executed_steps": 4,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  }
+ },
+ "readers_never_scheduled": [
+  "poses",
+  "calibration_status"
+ ],
+ "readers_never_executed": [
+  "poses",
+  "frame_info",
+  "measurements",
+  "compare_measurements",
+  "measurement_calibration",
+  "calibration_status",
+  "convert",
+  "causes_of",
+  "facts_about"
+ ],
+ "readers_never_executed_even_in_probes": [
+  "poses",
+  "frame_info",
+  "measurements",
+  "compare_measurements",
+  "measurement_calibration",
+  "calibration_status",
+  "convert",
+  "causes_of"
+ ]
+}

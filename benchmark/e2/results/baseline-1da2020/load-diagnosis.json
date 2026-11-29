@@ -1,0 +1,218 @@
+{
+ "e2-c-plant": {
+  "loaded": false,
+  "step_index": 60,
+  "step": {
+   "op": "claim_cause",
+   "id": "cc-sleet",
+   "world": "w",
+   "cause": "o-sleet",
+   "effect": "o-frost",
+   "polarity": true,
+   "start": "T20",
+   "end": "T22"
+  },
+  "error": "ValueError: give either an end or until_superseded, not both",
+  "raised_in": [
+   "loader.py:346 _op_claim_cause",
+   "dynamics.py:412 claim_cause",
+   "operations.py:63 wrapper",
+   "model.py:765 attest"
+  ]
+ },
+ "e2-f-workshop": {
+  "loaded": false,
+  "step_index": 37,
+  "step": {
+   "op": "attest",
+   "id": "sa-crate",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "crate-17",
+     "crate-B7"
+    ]
+   },
+   "start": "T1",
+   "until_superseded": true
+  },
+  "error": "ValueError: identity is timeless (ID-3): a same-as attestation takes no start or end; record a period of co-reference with a profile type instead",
+  "raised_in": [
+   "load_diag.py:11 tracking",
+   "loader.py:200 _run",
+   "operations.py:63 wrapper",
+   "model.py:752 attest"
+  ]
+ },
+ "e2-m-calib-1": {
+  "loaded": false,
+  "step_index": 26,
+  "step": {
+   "op": "measure",
+   "id": "c1",
+   "world": "w",
+   "bearer": "housing-h2",
+   "quality": "bore-diameter",
+   "value": 80.02,
+   "unit": "millimetre",
+   "uncertainty": 0.005,
+   "k": 2,
+   "start": "T8",
+   "instrument": "gauge-1",
+   "conditions": [
+    "20 C"
+   ],
+   "calibration": "G1-2026"
+  },
+  "error": "ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+  "raised_in": [
+   "model.py:787 attest",
+   "model.py:660 _ensure_proposition",
+   "model.py:631 _players",
+   "model.py:625 _kinds_of"
+  ]
+ },
+ "e2-m-length-1": {
+  "loaded": false,
+  "step_index": 14,
+  "step": {
+   "op": "measure",
+   "id": "l9",
+   "world": "w",
+   "bearer": "mast-m6",
+   "quality": "length",
+   "value": 12.0,
+   "unit": "metre",
+   "uncertainty": 0.01,
+   "k": 2,
+   "start": "T3",
+   "instrument": "laser-1",
+   "conditions": [
+    "wind below 2 m/s"
+   ]
+  },
+  "error": "ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+  "raised_in": [
+   "model.py:787 attest",
+   "model.py:660 _ensure_proposition",
+   "model.py:631 _players",
+   "model.py:625 _kinds_of"
+  ]
+ },
+ "e2-m-mass-1": {
+  "loaded": false,
+  "step_index": 11,
+  "step": {
+   "op": "measure",
+   "id": "mm1",
+   "world": "w",
+   "bearer": "bar-0417",
+   "quality": "mass",
+   "value": 2503.0,
+   "unit": "gram",
+   "uncertainty": 1.5,
+   "k": 2,
+   "start": "T2",
+   "end": "T4",
+   "instrument": "balance-1",
+   "conditions": [
+    "20 C"
+   ],
+   "calibration": "BAL1-C"
+  },
+  "error": "ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+  "raised_in": [
+   "model.py:787 attest",
+   "model.py:660 _ensure_proposition",
+   "model.py:631 _players",
+   "model.py:625 _kinds_of"
+  ]
+ },
+ "e2-m-thermal-1": {
+  "loaded": false,
+  "step_index": 18,
+  "step": {
+   "op": "measure",
+   "id": "t1",
+   "world": "w",
+   "bearer": "kiln-k3",
+   "quality": "temperature",
+   "value": 451.2,
+   "unit": "degC",
+   "uncertainty": 0.4,
+   "k": 2,
+   "start": "T3",
+   "end": "T6",
+   "instrument": "therm-a",
+   "operator": "op-rhee",
+   "conditions": [
+    "door closed",
+    "fan off"
+   ],
+   "calibration": "CAL-TA-2026-01"
+  },
+  "error": "ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+  "raised_in": [
+   "model.py:787 attest",
+   "model.py:660 _ensure_proposition",
+   "model.py:631 _players",
+   "model.py:625 _kinds_of"
+  ]
+ },
+ "e2-x-lab-1": {
+  "loaded": false,
+  "step_index": 30,
+  "step": {
+   "op": "measure",
+   "id": "m1",
+   "world": "w",
+   "bearer": "sample-s21",
+   "quality": "temperature",
+   "value": 21.4,
+   "unit": "celsius",
+   "uncertainty": 0.05,
+   "k": 2,
+   "start": "T6",
+   "instrument": "gauge-q4",
+   "operator": "op-rin",
+   "conditions": [
+    "ambient 101 kPa"
+   ],
+   "calibration": "OST-2207"
+  },
+  "error": "ValueError: no particular, concept, reference system, event description or proposition with id ['measurement']",
+  "raised_in": [
+   "model.py:787 attest",
+   "model.py:660 _ensure_proposition",
+   "model.py:631 _players",
+   "model.py:625 _kinds_of"
+  ]
+ },
+ "e2-xi-chain-1": {
+  "loaded": false,
+  "step_index": 8,
+  "step": {
+   "op": "attest",
+   "id": "s12",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "d1",
+     "d2"
+    ]
+   },
+   "accepted_by": [
+    "fleet-desk"
+   ]
+  },
+  "error": "ValueError: attestation 's12' or holder 'fleet-desk' not found",
+  "raised_in": [
+   "loader.py:290 _run",
+   "loader.py:150 _accept",
+   "operations.py:63 wrapper",
+   "model.py:831 accept"
+  ]
+ }
+}
