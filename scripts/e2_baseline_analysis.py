@@ -173,13 +173,13 @@ def attribution_flags(rs, qs):
 def derivations(results, qs):
     out = []
     for r in results:
-        fab = {(f["step"], f.get("rule")) for f in r.get("fabricated") or []}
+        fab = {(f["step"], f.get("at"), f.get("rule")) for f in r.get("fabricated") or []}
         for st in r.get("steps") or []:
             for d in st.get("derivations") or []:
                 out.append({"id": r["id"], "class": r["class"], "step": st["step"], "reader": st["reader"],
                             "rule": d.get("rule"), "premises": len(d.get("premises") or []),
                             "convention_question": bool(qs[r["id"]].get("convention")),
-                            "fabricated": (st["step"], d.get("rule")) in fab})
+                            "fabricated": (st["step"], d.get("at"), d.get("rule")) in fab})
     return out
 
 
