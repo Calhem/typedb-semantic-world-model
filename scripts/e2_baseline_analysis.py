@@ -225,13 +225,13 @@ def features(q, fixture):
     }
 
 
-def main(run_dir, root):
+def main(run_dir, root, corpus="benchmark/e2"):   # LABS-1.068: corpus dir (benchmark/e2s for the supplemental)
     run_dir, root = Path(run_dir), Path(root)
     R = json.loads((run_dir / "results.json").read_text())
     results = R["results"]
-    qs = {q["id"]: q for f in sorted((root / "benchmark/e2/questions").glob("*.jsonl")) for q in read_jsonl(f)}
+    qs = {q["id"]: q for f in sorted((root / corpus / "questions").glob("*.jsonl")) for q in read_jsonl(f)}
     fixtures = {json.loads(f.read_text())["id"]: json.loads(f.read_text())
-                for f in (root / "benchmark/e2/fixtures").glob("*.json")}
+                for f in (root / corpus / "fixtures").glob("*.json")}
     scored = [r for r in results if r["class"] != "G"]
     probes = [r for r in results if r["class"] == "G"]
     failed = {r["scenario"] for r in results if "fixture did not load" in str(r.get("harness_error") or
