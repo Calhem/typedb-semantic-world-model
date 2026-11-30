@@ -1,0 +1,941 @@
+reader                           identical extended  changed  other
+agency_report                            2        0        9      0
+authorised                               0        0       20      0
+calibration_status                    3555        0       20      0
+capable                                170        0     2240      0
+capable@acme                             0        0      145      0
+capable@ana                              0        0      335      0
+capable@apprentice                       0        0     1345      0
+capable@auditor                          0        0      145      0
+capable@bea                              0        0      145      0
+capable@bo                               0        0      335      0
+capable@cal                              0        0      145      0
+capable@cal-lab                          0        0      240      0
+capable@cam-2                            0        0     1265      0
+capable@cm-1                             0        0     1345      0
+capable@cmms                             0        0      710      0
+capable@design-office                    0        0     1760      0
+capable@hr                               0        0      145      0
+capable@inspector                        0        0     1760      0
+capable@lab-2                            0        0      335      0
+capable@qa                               0        0      335      0
+capable@scale-3                          0        0     1760      0
+capable@tag-reader                       0        0     1265      0
+capable@technician                       0        0     1345      0
+capable@tom                              0        0      335      0
+causes_of                              500        0       90      0
+changes                                311        0      404      0
+check_action                            22        0       52      0
+compare_measurements                    41        0       39      0
+composition                           3575        0        0      0
+connections                           3511        0       64      0
+contents                               100        0        0      0
+dependencies                          3575        0        0      0
+direct_dependencies                   3535        0       40      0
+effects_of                             290        0       80      0
+employment                            3525        0       50      0
+exists                                 906        0     2669      0
+facts_about                            710        0     2865      0
+facts_about@acme                       102        0       78      0
+facts_about@ana                        573        0      262      0
+facts_about@apprentice                2019        0       96      0
+facts_about@as_of                     3186        0      389      0
+facts_about@auditor                    177        0        3      0
+facts_about@bea                        177        0        3      0
+facts_about@bo                         610        0      225      0
+facts_about@cal                        157        0       23      0
+facts_about@cal-lab                    609        0       46      0
+facts_about@cam-2                     1913        0       22      0
+facts_about@cm-1                      2064        0       51      0
+facts_about@cmms                      1142        0       43      0
+facts_about@design-office             2356        0      204      0
+facts_about@hr                         125        0       55      0
+facts_about@inspector                 2104        0      456      0
+facts_about@lab-2                      736        0       99      0
+facts_about@qa                         771        0       64      0
+facts_about@scale-3                   2468        0       92      0
+facts_about@tag-reader                1925        0       10      0
+facts_about@technician                1377        0      738      0
+facts_about@tom                        781        0       54      0
+frame_info                              41        0       69      0
+holds                                  771        0     4204      0
+holds@as_of                           4423        0      552      0
+interpretations                         15        0      150      0
+materials                             3575        0        0      0
+measurement_calibration                 62        0       18      0
+measurements                            41        0       39      0
+occurrence_status                      215        0        5      0
+office_holders                           0        0       20      0
+offices_of                            3535        0       40      0
+official_act                             0        0        2      0
+parts                                 3575        0        0      0
+poses                                 3221        0      354      0
+process_steps                          197        0       23      0
+provenance                               5        0       15      0
+replacement                            370        0        0      0
+roles_of                              3503        0       72      0
+transform_between                       84        0       66      0
+value_of                               718        0      222      0
+added fields, measurements: {'coverage-level': 18}
+
+== agency_report: changed answers (first 3 of 9)
+   ['actual', 'agency_report']
+       [0].first_recorded: "2026-11-30T17:14:08.935822+00:00" -> "2026-11-30T17:14:13.806430+00:00"
+       [1].first_recorded: "2026-11-30T17:14:09.794327+00:00" -> "2026-11-30T17:14:14.632420+00:00"
+       [2].first_recorded: "2026-11-30T17:14:10.302157+00:00" -> "2026-11-30T17:14:15.175599+00:00"
+       [3].first_recorded: "2026-11-30T17:14:08.820626+00:00" -> "2026-11-30T17:14:13.708125+00:00"
+       [4].first_recorded: "2026-11-30T17:14:08.808334+00:00" -> "2026-11-30T17:14:13.697413+00:00"
+       [5].first_recorded: "2026-11-30T17:14:08.948774+00:00" -> "2026-11-30T17:14:13.818294+00:00"
+   ['lab', 'agency_report']
+       [0].first_recorded: "2026-11-30T17:14:11.565451+00:00" -> "2026-11-30T17:14:16.442741+00:00"
+       [1].first_recorded: "2026-11-30T17:14:10.896360+00:00" -> "2026-11-30T17:14:15.779246+00:00"
+       [2].first_recorded: "2026-11-30T17:14:11.106984+00:00" -> "2026-11-30T17:14:15.984166+00:00"
+   ['lab-plan-recal', 'agency_report']
+       [0].first_recorded: "2026-11-30T17:14:11.565451+00:00" -> "2026-11-30T17:14:16.442741+00:00"
+       [1].first_recorded: "2026-11-30T17:14:10.896360+00:00" -> "2026-11-30T17:14:15.779246+00:00"
+       [2].first_recorded: "2026-11-30T17:14:11.106984+00:00" -> "2026-11-30T17:14:15.984166+00:00"
+
+== authorised: changed answers (first 3 of 20)
+   ['org', '2026-11-01T08:59:59+00:00', 'authorised', 'bea', 'can-sign-off', 'depot-7']
+       .grants[0].evidence[0].attestation: "att:73f9263f496546fc" -> "att:e38e9e82014e4b11"
+   ['org', '2026-11-01T08:59:59+00:00', 'authorised', 'dan', 'can-sign-off', 'depot-7']
+       .grants[0].evidence[0].attestation: "att:8dc76fc30f5847c1" -> "att:41ccc481f10b4798"
+   ['org', '2026-11-03T08:59:59+00:00', 'authorised', 'bea', 'can-sign-off', 'depot-7']
+       .grants[0].evidence[0].attestation: "att:73f9263f496546fc" -> "att:e38e9e82014e4b11"
+       .support[0]: "att:73f9263f496546fc" -> "att:e38e9e82014e4b11"
+
+== calibration_status: changed answers (first 3 of 20)
+   ['lab', '2026-10-31T23:59:59+00:00', 'calibration_status', 'balance-b3']
+       .certificates[0].evidence[0].attestation: "att:842456542044411f" -> "att:9c9c498b2b904425"
+   ['lab', '2026-10-31T23:59:59+00:00', 'calibration_status', 'balance-b7']
+       .certificates[0].evidence[0].attestation: "att:1a50101146924604" -> "att:015a14c656694a26"
+       .certificates[0].evidence[0].attester: "qa" -> "cal-lab"
+       .certificates[0].evidence[0].polarity: false -> true
+       .certificates[0].evidence[1].attestation: "att:d5ea625e7dc1403c" -> "att:3eede198e680473a"
+       .certificates[0].evidence[1].attester: "cal-lab" -> "qa"
+       .certificates[0].evidence[1].polarity: true -> false
+   ['lab', '2026-11-10T09:05:00+00:00', 'calibration_status', 'balance-b3']
+       .certificates[0].evidence[0].attestation: "att:842456542044411f" -> "att:9c9c498b2b904425"
+       .support[0]: "att:842456542044411f" -> "att:9c9c498b2b904425"
+
+== capable: changed answers (first 3 of 2240)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+       .support[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@acme: changed answers (first 3 of 145)
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@acme', 'acme', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:4f3e2ae2538846cc" -> "att:9288c3d6b96c4502"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@acme', 'auditor', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:ddf65744fe7a4bf1" -> "att:c3be8a0b66ce46c3"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@acme', 'bea', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:61bd9fc7af66499a" -> "att:fb740d52112f4d46"
+
+== capable@ana: changed answers (first 3 of 335)
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@ana', 'ana', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:73833b29233348a6" -> "att:f6fdd684c83941a4"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@ana', 'ana', 'analyst', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:86a1dd4b509a42f2" -> "att:5923c8d10e4241d2"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@ana', 'ana', 'can-weigh', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:aeae3ee015524c3d" -> "att:5258064ddb3c4bbf"
+
+== capable@apprentice: changed answers (first 3 of 1345)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@apprentice', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@apprentice', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@apprentice', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@auditor: changed answers (first 3 of 145)
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@auditor', 'acme', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:4f3e2ae2538846cc" -> "att:9288c3d6b96c4502"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@auditor', 'auditor', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:ddf65744fe7a4bf1" -> "att:c3be8a0b66ce46c3"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@auditor', 'bea', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:61bd9fc7af66499a" -> "att:fb740d52112f4d46"
+
+== capable@bea: changed answers (first 3 of 145)
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@bea', 'acme', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:4f3e2ae2538846cc" -> "att:9288c3d6b96c4502"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@bea', 'auditor', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:ddf65744fe7a4bf1" -> "att:c3be8a0b66ce46c3"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@bea', 'bea', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:61bd9fc7af66499a" -> "att:fb740d52112f4d46"
+
+== capable@bo: changed answers (first 3 of 335)
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@bo', 'ana', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:73833b29233348a6" -> "att:f6fdd684c83941a4"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@bo', 'ana', 'analyst', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:86a1dd4b509a42f2" -> "att:5923c8d10e4241d2"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@bo', 'ana', 'can-weigh', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:aeae3ee015524c3d" -> "att:5258064ddb3c4bbf"
+
+== capable@cal: changed answers (first 3 of 145)
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@cal', 'acme', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:4f3e2ae2538846cc" -> "att:9288c3d6b96c4502"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@cal', 'auditor', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:ddf65744fe7a4bf1" -> "att:c3be8a0b66ce46c3"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@cal', 'bea', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:61bd9fc7af66499a" -> "att:fb740d52112f4d46"
+
+== capable@cal-lab: changed answers (first 3 of 240)
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@cal-lab', 'ana', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:73833b29233348a6" -> "att:f6fdd684c83941a4"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@cal-lab', 'ana', 'analyst', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:86a1dd4b509a42f2" -> "att:5923c8d10e4241d2"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@cal-lab', 'ana', 'can-weigh', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:aeae3ee015524c3d" -> "att:5258064ddb3c4bbf"
+
+== capable@cam-2: changed answers (first 3 of 1265)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cam-2', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cam-2', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cam-2', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@cm-1: changed answers (first 3 of 1345)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cm-1', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cm-1', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cm-1', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@cmms: changed answers (first 3 of 710)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cmms', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cmms', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@cmms', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@design-office: changed answers (first 3 of 1760)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@design-office', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@design-office', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@design-office', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@hr: changed answers (first 3 of 145)
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@hr', 'acme', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:4f3e2ae2538846cc" -> "att:9288c3d6b96c4502"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@hr', 'auditor', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:ddf65744fe7a4bf1" -> "att:c3be8a0b66ce46c3"
+   ['org', '2026-11-01T08:59:59+00:00', 'capable@hr', 'bea', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:61bd9fc7af66499a" -> "att:fb740d52112f4d46"
+
+== capable@inspector: changed answers (first 3 of 1760)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@inspector', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@inspector', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@inspector', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+       .support[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@lab-2: changed answers (first 3 of 335)
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@lab-2', 'ana', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:73833b29233348a6" -> "att:f6fdd684c83941a4"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@lab-2', 'ana', 'analyst', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:86a1dd4b509a42f2" -> "att:5923c8d10e4241d2"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@lab-2', 'ana', 'can-weigh', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:aeae3ee015524c3d" -> "att:5258064ddb3c4bbf"
+
+== capable@qa: changed answers (first 3 of 335)
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@qa', 'ana', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:73833b29233348a6" -> "att:f6fdd684c83941a4"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@qa', 'ana', 'analyst', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:86a1dd4b509a42f2" -> "att:5923c8d10e4241d2"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@qa', 'ana', 'can-weigh', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:aeae3ee015524c3d" -> "att:5258064ddb3c4bbf"
+
+== capable@scale-3: changed answers (first 3 of 1760)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@scale-3', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@scale-3', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@scale-3', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@tag-reader: changed answers (first 3 of 1265)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@tag-reader', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@tag-reader', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@tag-reader', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@technician: changed answers (first 3 of 1345)
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@technician', 'alu-blank-7', 'aluminium', 'None']
+       .applicable[0].attestations[0].attestation: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@technician', 'alu-blank-7', 'stock', 'None']
+       .applicable[0].attestations[0].attestation: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+   ['actual', '2026-11-02T07:59:59+00:00', 'capable@technician', 'aluminium', 'material', 'None']
+       .applicable[0].attestations[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+
+== capable@tom: changed answers (first 3 of 335)
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@tom', 'ana', 'agent', 'None']
+       .applicable[0].attestations[0].attestation: "att:73833b29233348a6" -> "att:f6fdd684c83941a4"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@tom', 'ana', 'analyst', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:86a1dd4b509a42f2" -> "att:5923c8d10e4241d2"
+   ['lab', '2026-10-31T23:59:59+00:00', 'capable@tom', 'ana', 'can-weigh', 'lab-1']
+       .applicable[0].attestations[0].attestation: "att:aeae3ee015524c3d" -> "att:5258064ddb3c4bbf"
+
+== causes_of: changed answers (first 3 of 90)
+   ['actual', '2026-11-02T07:59:59+00:00', 'causes_of', 'ev-cmms-replacement']
+       [0].attestations[0].attestation: "att:190efafd297e4b75" -> "att:f27a7b7273ef47d2"
+   ['actual', '2026-11-02T07:59:59+00:00', 'causes_of', 'ev-maintenance-record']
+       [0].attestations[0].attestation: "att:190efafd297e4b75" -> "att:f27a7b7273ef47d2"
+   ['actual', '2026-11-02T07:59:59+00:00', 'causes_of', 'ev-test-run']
+       [0].attestations[0].attestation: "att:ba18723d0a0b4bb3" -> "att:38851d849dd04a29"
+       [1].attestations[0].attestation: "att:be5abc39c3fb4f84" -> "att:d318a17ab9034576"
+       [2].attestations[0].attestation: "att:3b8c09d407d14610" -> "att:3ee44360132c4164"
+       [2].attestations[0].attester: "cm-1" -> "inspector"
+       [2].attestations[0].basis: "inference" -> "testimony"
+       [2].attestations[0].polarity: false -> true
+       [2].attestations[1].attestation: "att:666698dddf874834" -> "att:da3c896956ae419a"
+       [2].attestations[1].attester: "inspector" -> "cm-1"
+
+== changes: changed answers (first 3 of 404)
+   ['actual', 'changes', 'agent']
+       .began[0].support[0]: "att:73d9492aa3584dc3" -> "att:1b30446c13534fcb"
+       .began[1].support[0]: "att:53cc2ee8c6de4ca8" -> "att:5db256558b714ac2"
+       .began[2].support[0]: "att:92c757aeb65f4b39" -> "att:18c9ec93f26049a7"
+       .transitions[0].after.support[0]: "att:92c757aeb65f4b39" -> "att:18c9ec93f26049a7"
+       .transitions[1].after.support[0]: "att:53cc2ee8c6de4ca8" -> "att:5db256558b714ac2"
+       .transitions[2].after.support[0]: "att:73d9492aa3584dc3" -> "att:1b30446c13534fcb"
+   ['actual', 'changes', 'alu-blank-7']
+       .began[0].support[0]: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+       .began[1].support[0]: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+       .began[2].support[0]: "att:f288e79abe2e4196" -> "att:cc582d4324e241a7"
+       .transitions[0].after.support[0]: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+       .transitions[1].after.support[0]: "att:6c0c6b8d08404cc7" -> "att:64adb0e6d9064305"
+       .transitions[2].after.support[0]: "att:f288e79abe2e4196" -> "att:cc582d4324e241a7"
+   ['actual', 'changes', 'aluminium']
+       .began[0].support[0]: "att:dd5acf4896c94c46" -> "att:708cdb8d863247a9"
+       .began[1].support[0]: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+       .transitions[0].after.support[0]: "att:a10de3c930ce42ea" -> "att:6a3fbe048dfb414e"
+       .transitions[1].after.support[0]: "att:dd5acf4896c94c46" -> "att:708cdb8d863247a9"
+
+== check_action: changed answers (first 3 of 52)
+   ['actual', 'check_action', 'ev-cmms-replacement']
+       .actors[0].agent.applicable[0].attestations[0].attestation: "att:73d9492aa3584dc3" -> "att:1b30446c13534fcb"
+       .actors[0].agent.support[0]: "att:73d9492aa3584dc3" -> "att:1b30446c13534fcb"
+   ['actual', 'check_action', 'ev-disassembly']
+       .actors[0].agent.applicable[0].attestations[0].attestation: "att:73d9492aa3584dc3" -> "att:1b30446c13534fcb"
+       .actors[0].agent.support[0]: "att:73d9492aa3584dc3" -> "att:1b30446c13534fcb"
+   ['actual', 'check_action', 'ev-inspection-report']
+       .actors[0].agent.applicable[0].attestations[0].attestation: "att:53cc2ee8c6de4ca8" -> "att:5db256558b714ac2"
+       .actors[0].agent.support[0]: "att:53cc2ee8c6de4ca8" -> "att:5db256558b714ac2"
+
+== compare_measurements: changed answers (first 3 of 39)
+   ['actual', '2026-11-05T13:49:59+00:00', 'compare_measurements', 'housing', 'mass']
+       .statements[0].attestation: "att:003854d05b414f51" -> "att:af99c39fd8c842a7"
+       .statements[1].attestation: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+   ['actual', '2026-11-05T15:14:59+00:00', 'compare_measurements', 'housing', 'mass']
+       .statements[0].attestation: "att:003854d05b414f51" -> "att:af99c39fd8c842a7"
+       .statements[1].attestation: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+   ['actual', '2026-11-06T09:10:00+00:00', 'compare_measurements', 'housing', 'mass']
+       .measurements[0].attestation: "att:58860c883ff64d8d" -> "att:1013cab0b4df448f"
+       .measurements[0].content: "has-quality|bearer=housing|quality=mass|unit=kg|coverage-level=0.954499736104|lower=12.37|upper=12.45" -> "has-quality|bearer=housing|quality=mass|unit=kg|coverage-level=0.954499736104|lower=12.35|upper=12.45"
+       .measurements[0].range[0]: 12.370000000000001 -> 12.35
+       .measurements[0].records[0].activities[0].activity: "m-housing-scale-9-activity" -> "m-housing-scale-3-activity"
+       .measurements[0].records[0].activities[0].instrument[0]: "scale-9" -> "scale-3"
+       .measurements[0].records[0].calibration: "CAL-SCALE-9" -> "CAL-SCALE-3"
+       .measurements[0].records[0].raw_unit: "g" -> "kg"
+       .measurements[0].records[0].raw_value: 12410.0 -> 12.4
+
+== connections: changed answers (first 3 of 64)
+   ['actual', '2026-11-05T13:49:59+00:00', 'connections', 'bearing-1']
+       [0].support[0]: "att:8158102706b34b8a" -> "att:4d8736efa9ce4e8e"
+   ['actual', '2026-11-05T13:49:59+00:00', 'connections', 'bearing-2']
+       [0].support[0]: "att:6530684b108442d9" -> "att:3732235db3174646"
+   ['actual', '2026-11-05T13:49:59+00:00', 'connections', 'cover']
+       [0].support[0]: "att:e99cc341f35c40e2" -> "att:04a4cd7e5f1942eb"
+
+== direct_dependencies: changed answers (first 3 of 40)
+   ['actual', '2026-11-05T13:49:59+00:00', 'direct_dependencies', 'gbx-100']
+       [0].support[0]: "att:668d2bcdef4e4031" -> "att:90725af5f76e44b0"
+   ['actual', '2026-11-05T13:49:59+00:00', 'direct_dependencies', 'gear-in']
+       [0].support[0]: "att:381883bca1ca4b2a" -> "att:5448160221724fe0"
+   ['actual', '2026-11-05T13:49:59+00:00', 'direct_dependencies', 'gear-out']
+       [0].support[0]: "att:4cedb7c98d86471c" -> "att:ea418deb090146a1"
+
+== effects_of: changed answers (first 3 of 80)
+   ['actual', '2026-11-02T07:59:59+00:00', 'effects_of', 'ev-cmms-replacement']
+       [0].attestations[0].attestation: "att:057a6b84203545de" -> "att:55c5d5843ece4924"
+       [0].state.after.evidence[0].attestation: "att:047d641c08f54766" -> "att:a5461e4755894c0a"
+       [0].state.after.evidence[0].recorded_at: "2026-11-30T17:14:08.867007+00:00" -> "2026-11-30T17:14:13.749987+00:00"
+       [0].state.after.support[0]: "att:047d641c08f54766" -> "att:a5461e4755894c0a"
+       [1].attestations[0].attestation: "att:62ffa308d9a04831" -> "att:f9daba6d31d64b0a"
+       [1].state.after.evidence[0].attestation: "att:e06d035eb6274a34" -> "att:f3f8539a887e4fa7"
+       [1].state.after.evidence[0].recorded_at: "2026-11-30T17:14:08.846051+00:00" -> "2026-11-30T17:14:13.730062+00:00"
+       [1].state.after.support[0]: "att:e06d035eb6274a34" -> "att:f3f8539a887e4fa7"
+   ['actual', '2026-11-02T07:59:59+00:00', 'effects_of', 'ev-inspector-replacement']
+       [0].attestations[0].attestation: "att:fee2d88791754328" -> "att:7fa66e86ac3d4f8a"
+       [1].attestations[0].attestation: "att:af6474b73ce84459" -> "att:27ef079a64de4d8c"
+   ['actual', '2026-11-02T07:59:59+00:00', 'effects_of', 'ev-test-run']
+       [0].attestations[0].attestation: "att:c6a7cf1fce3d405b" -> "att:862fce30f1d44f62"
+       [0].state.after.evidence[0].attestation: "att:3f46284fd6d74291" -> "att:44ee034d33904a82"
+       [0].state.after.evidence[0].recorded_at: "2026-11-30T17:14:09.324357+00:00" -> "2026-11-30T17:14:14.190072+00:00"
+       [0].state.after.support[0]: "att:3f46284fd6d74291" -> "att:44ee034d33904a82"
+       [0].state.before.evidence[0].attestation: "att:28e124b17f2e4461" -> "att:d7e82219fb8e4658"
+       [0].state.before.evidence[0].recorded_at: "2026-11-30T17:14:09.170994+00:00" -> "2026-11-30T17:14:14.048556+00:00"
+       [0].state.before.support[0]: "att:28e124b17f2e4461" -> "att:d7e82219fb8e4658"
+       [1].attestations[0].attestation: "att:615002ca3f7245d8" -> "att:34268846a08d4443"
+
+== employment: changed answers (first 3 of 50)
+   ['org', '2026-11-01T08:59:59+00:00', 'employment', 'acme']
+       [0].evidence[0].attestation: "att:60a44afe9351403d" -> "att:3c6d4a5f978447d5"
+       [1].evidence[0].attestation: "att:c96c0c50275b41ec" -> "att:348a7dbfe1f14257"
+       [2].evidence[0].attestation: "att:f60a573f55c6442e" -> "att:24edf8f65837494c"
+       [3].evidence[0].attestation: "att:ba879069ee6241ee" -> "att:4b712c284e364526"
+   ['org', '2026-11-01T08:59:59+00:00', 'employment', 'bea']
+       [0].evidence[0].attestation: "att:60a44afe9351403d" -> "att:3c6d4a5f978447d5"
+   ['org', '2026-11-01T08:59:59+00:00', 'employment', 'cal']
+       [0].evidence[0].attestation: "att:c96c0c50275b41ec" -> "att:348a7dbfe1f14257"
+
+== exists: changed answers (first 3 of 2669)
+   ['actual', '2026-11-02T07:59:59+00:00', 'exists', 'action']
+       .evidence[0].attestation: "att:2b7592bd5d3549a5" -> "att:5156515489ed48d6"
+       .evidence[0].recorded_at: "2026-11-30T17:14:09.124142+00:00" -> "2026-11-30T17:14:14.001691+00:00"
+       .evidence[1].attestation: "att:79cd5d6ff5e34e84" -> "att:6c7226207d974a62"
+       .evidence[1].recorded_at: "2026-11-30T17:14:09.182067+00:00" -> "2026-11-30T17:14:14.057090+00:00"
+       .evidence[2].attestation: "att:d5be575ddeb64be7" -> "att:892624f0ccdb4eb8"
+       .evidence[2].recorded_at: "2026-11-30T17:14:09.308915+00:00" -> "2026-11-30T17:14:14.175025+00:00"
+       .evidence[3].attestation: "att:265b393900c94aec" -> "att:db8161e37c424eb4"
+       .evidence[3].recorded_at: "2026-11-30T17:14:09.538798+00:00" -> "2026-11-30T17:14:14.391447+00:00"
+   ['actual', '2026-11-02T07:59:59+00:00', 'exists', 'aluminium']
+       .evidence[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+       .evidence[0].recorded_at: "2026-11-30T17:14:08.368486+00:00" -> "2026-11-30T17:14:13.276513+00:00"
+       .support[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+   ['actual', '2026-11-02T07:59:59+00:00', 'exists', 'bay-1']
+       .evidence[0].attestation: "att:8039a8f00cab4867" -> "att:a7700471381a433e"
+       .evidence[0].recorded_at: "2026-11-30T17:14:08.305997+00:00" -> "2026-11-30T17:14:13.213215+00:00"
+       .support[0]: "att:8039a8f00cab4867" -> "att:a7700471381a433e"
+
+== facts_about: changed answers (first 3 of 2865)
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about', 'action']
+       [0].assertions[0]: "att:265b393900c94aec" -> "att:db8161e37c424eb4"
+       [0].support[0]: "att:265b393900c94aec" -> "att:db8161e37c424eb4"
+       [1].assertions[0]: "att:2b7592bd5d3549a5" -> "att:5156515489ed48d6"
+       [1].support[0]: "att:2b7592bd5d3549a5" -> "att:5156515489ed48d6"
+       [2].assertions[0]: "att:bead81629afb4e87" -> "att:dd985a612f764bf0"
+       [2].support[0]: "att:bead81629afb4e87" -> "att:dd985a612f764bf0"
+       [3].assertions[0]: "att:32a512a0bace4f96" -> "att:619e7b3ac98e4be5"
+       [3].support[0]: "att:32a512a0bace4f96" -> "att:619e7b3ac98e4be5"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about', 'aluminium']
+       [0].assertions[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+       [0].support[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about', 'bay-1']
+       [0].assertions[0]: "att:8039a8f00cab4867" -> "att:a7700471381a433e"
+       [0].support[0]: "att:8039a8f00cab4867" -> "att:a7700471381a433e"
+
+== facts_about@acme: changed answers (first 3 of 78)
+   ['org', '2026-11-01T08:59:59+00:00', 'facts_about@acme', 'ev-appoint-fay']
+       [0].assertions[0]: "att:4b85ab294507479e" -> "att:81e8bb1b0f684786"
+       [0].support[0]: "att:4b85ab294507479e" -> "att:81e8bb1b0f684786"
+       [1].assertions[0]: "att:44bff9a65c334d73" -> "att:a1dfdd2369a242e3"
+       [1].support[0]: "att:44bff9a65c334d73" -> "att:a1dfdd2369a242e3"
+   ['org', '2026-11-01T08:59:59+00:00', 'facts_about@acme', 'organisation:appointment']
+       [0].assertions[0]: "att:4b85ab294507479e" -> "att:81e8bb1b0f684786"
+       [0].support[0]: "att:4b85ab294507479e" -> "att:81e8bb1b0f684786"
+   ['org', '2026-11-01T08:59:59+00:00', 'facts_about@acme', 'p:16dcce3587ef43c905e3b21c']
+       [0].assertions[0]: "att:44bff9a65c334d73" -> "att:a1dfdd2369a242e3"
+       [0].support[0]: "att:44bff9a65c334d73" -> "att:a1dfdd2369a242e3"
+
+== facts_about@ana: changed answers (first 3 of 262)
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@ana', 'ev-sampling-1']
+       [0].assertions[0]: "att:aefb3efbd44646cc" -> "att:09c0b2ba6e0243a3"
+       [0].support[0]: "att:aefb3efbd44646cc" -> "att:09c0b2ba6e0243a3"
+       [1].assertions[0]: "att:d8363838a4034fb1" -> "att:59b31549a3c245b3"
+       [1].support[0]: "att:d8363838a4034fb1" -> "att:59b31549a3c245b3"
+       [2].assertions[0]: "att:e188c7de23ce4379" -> "att:9edc9236ebe145b8"
+       [2].support[0]: "att:e188c7de23ce4379" -> "att:9edc9236ebe145b8"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@ana', 'm-ana-b3-activity']
+       [0].assertions[0]: "att:59f364337d9745e3" -> "att:2d7a6411d5cf43ad"
+       [0].support[0]: "att:59f364337d9745e3" -> "att:2d7a6411d5cf43ad"
+       [1].assertions[0]: "att:f9a7fed246fd4476" -> "att:0ee3204b88c74b00"
+       [1].support[0]: "att:f9a7fed246fd4476" -> "att:0ee3204b88c74b00"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@ana', 'm-ana-b3-corr-activity']
+       [0].assertions[0]: "att:1d7ce8f23ae54538" -> "att:190d2930c26b4c61"
+       [0].support[0]: "att:1d7ce8f23ae54538" -> "att:190d2930c26b4c61"
+       [1].assertions[0]: "att:acbc5173b9a94f1a" -> "att:e8274d3d0fcb4a6e"
+       [1].support[0]: "att:acbc5173b9a94f1a" -> "att:e8274d3d0fcb4a6e"
+
+== facts_about@apprentice: changed answers (first 3 of 96)
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@apprentice', 'action']
+       [0].assertions[0]: "att:f7a8d20e72f44949" -> "att:9ba8b661f2ae4c60"
+       [0].support[0]: "att:f7a8d20e72f44949" -> "att:9ba8b661f2ae4c60"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@apprentice', 'ev-apprentice-fits']
+       [0].assertions[0]: "att:f7a8d20e72f44949" -> "att:9ba8b661f2ae4c60"
+       [0].support[0]: "att:f7a8d20e72f44949" -> "att:9ba8b661f2ae4c60"
+       [1].assertions[0]: "att:337f37d6097b49cc" -> "att:33b414ae208f4c52"
+       [1].support[0]: "att:337f37d6097b49cc" -> "att:33b414ae208f4c52"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@apprentice', 'fitting']
+       [0].assertions[0]: "att:337f37d6097b49cc" -> "att:33b414ae208f4c52"
+       [0].support[0]: "att:337f37d6097b49cc" -> "att:33b414ae208f4c52"
+
+== facts_about@as_of: changed answers (first 3 of 389)
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@as_of', 'aluminium']
+       [0].assertions[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+       [0].support[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@as_of', 'bay-1']
+       [0].assertions[0]: "att:8039a8f00cab4867" -> "att:a7700471381a433e"
+       [0].support[0]: "att:8039a8f00cab4867" -> "att:a7700471381a433e"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@as_of', 'cast-iron']
+       [0].assertions[0]: "att:01cac9cacf414779" -> "att:894dcd307f2845a7"
+       [0].support[0]: "att:01cac9cacf414779" -> "att:894dcd307f2845a7"
+
+== facts_about@auditor: changed answers (first 3 of 3)
+   ['org-plan-reorg', '2026-11-20T09:00:00+00:00', 'facts_about@auditor', 'dan']
+       [0].assertions[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+       [0].support[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+   ['org-plan-reorg', '2026-11-20T09:00:00+00:00', 'facts_about@auditor', 'depot-7']
+       [0].assertions[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+       [0].support[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+   ['org-plan-reorg', '2026-11-20T09:00:00+00:00', 'facts_about@auditor', 'site-manager']
+       [0].assertions[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+       [0].support[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+
+== facts_about@bea: changed answers (first 3 of 3)
+   ['org-plan-reorg', '2026-11-20T09:00:00+00:00', 'facts_about@bea', 'dan']
+       [0].assertions[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+       [0].support[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+   ['org-plan-reorg', '2026-11-20T09:00:00+00:00', 'facts_about@bea', 'depot-7']
+       [0].assertions[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+       [0].support[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+   ['org-plan-reorg', '2026-11-20T09:00:00+00:00', 'facts_about@bea', 'site-manager']
+       [0].assertions[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+       [0].support[0]: "att:138b5c1fdf6c493d" -> "att:090d8c958c0e45c0"
+
+== facts_about@bo: changed answers (first 3 of 225)
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@bo', 'ev-split-b']
+       [0].assertions[0]: "att:5533729e4fcf4f54" -> "att:6fdd23766d3c4ec4"
+       [0].support[0]: "att:5533729e4fcf4f54" -> "att:6fdd23766d3c4ec4"
+       [1].assertions[0]: "att:fe3be89290b94ca2" -> "att:5d4a086137c14ff8"
+       [1].support[0]: "att:fe3be89290b94ca2" -> "att:5d4a086137c14ff8"
+       [2].assertions[0]: "att:67830444ea934af7" -> "att:817f9271fb584c8a"
+       [2].support[0]: "att:67830444ea934af7" -> "att:817f9271fb584c8a"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@bo', 'ev-split-c']
+       [0].assertions[0]: "att:2b8b0f6b15a94110" -> "att:66a213e947b64bd8"
+       [0].support[0]: "att:2b8b0f6b15a94110" -> "att:66a213e947b64bd8"
+       [1].assertions[0]: "att:3dec81c8c7464c79" -> "att:3d925db585334c39"
+       [1].support[0]: "att:3dec81c8c7464c79" -> "att:3d925db585334c39"
+       [2].assertions[0]: "att:970fb0caef484f95" -> "att:aa46bf3d036543e1"
+       [2].support[0]: "att:970fb0caef484f95" -> "att:aa46bf3d036543e1"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@bo', 'm-bo-b7-activity']
+       [0].assertions[0]: "att:bda3aef4ee3a4bb7" -> "att:ead5a381904b47aa"
+       [0].support[0]: "att:bda3aef4ee3a4bb7" -> "att:ead5a381904b47aa"
+       [1].assertions[0]: "att:3d6688acfd334fa6" -> "att:d49238052d544a2a"
+       [1].support[0]: "att:3d6688acfd334fa6" -> "att:d49238052d544a2a"
+
+== facts_about@cal: changed answers (first 3 of 23)
+   ['org', '2026-11-01T08:59:59+00:00', 'facts_about@cal', 'ev-cal-signs']
+       [0].assertions[0]: "att:fc4f4646c5434abf" -> "att:69c4ba65b2d14f2f"
+       [0].support[0]: "att:fc4f4646c5434abf" -> "att:69c4ba65b2d14f2f"
+   ['org', '2026-11-01T08:59:59+00:00', 'facts_about@cal', 'o-signoff-9']
+       [0].assertions[0]: "att:fc4f4646c5434abf" -> "att:69c4ba65b2d14f2f"
+       [0].support[0]: "att:fc4f4646c5434abf" -> "att:69c4ba65b2d14f2f"
+   ['org', '2026-11-03T08:59:59+00:00', 'facts_about@cal', 'ev-cal-signs']
+       [0].assertions[0]: "att:fc4f4646c5434abf" -> "att:69c4ba65b2d14f2f"
+       [0].support[0]: "att:fc4f4646c5434abf" -> "att:69c4ba65b2d14f2f"
+
+== facts_about@cal-lab: changed answers (first 3 of 46)
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@cal-lab', 'ev-cal-b3']
+       [0].assertions[0]: "att:c58da02641054c52" -> "att:60d30e112cc24eb3"
+       [0].support[0]: "att:c58da02641054c52" -> "att:60d30e112cc24eb3"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@cal-lab', 'laboratory:calibration']
+       [0].assertions[0]: "att:c58da02641054c52" -> "att:60d30e112cc24eb3"
+       [0].support[0]: "att:c58da02641054c52" -> "att:60d30e112cc24eb3"
+   ['lab', '2026-11-10T09:05:00+00:00', 'facts_about@cal-lab', 'balance-b3']
+       [0].assertions[0]: "att:842456542044411f" -> "att:9c9c498b2b904425"
+       [0].support[0]: "att:842456542044411f" -> "att:9c9c498b2b904425"
+
+== facts_about@cam-2: changed answers (first 3 of 22)
+   ['actual', '2026-11-08T10:00:00+00:00', 'facts_about@cam-2', 'f-cam-2']
+       [0].assertions[0]: "att:78fd6c2ee5c14eb4" -> "att:3b4121e6a716486f"
+       [0].support[0]: "att:78fd6c2ee5c14eb4" -> "att:3b4121e6a716486f"
+   ['actual', '2026-11-08T10:00:00+00:00', 'facts_about@cam-2', 'gear-in']
+       [0].assertions[0]: "att:78fd6c2ee5c14eb4" -> "att:3b4121e6a716486f"
+       [0].support[0]: "att:78fd6c2ee5c14eb4" -> "att:3b4121e6a716486f"
+   ['plan-apprentice', '2026-11-08T10:00:00+00:00', 'facts_about@cam-2', 'apprentice']
+       [0].assertions[0]: "att:6e4d1fa919ab42d8" -> "att:e5d15ff6a0e04447"
+       [0].support[0]: "att:6e4d1fa919ab42d8" -> "att:e5d15ff6a0e04447"
+
+== facts_about@cm-1: changed answers (first 3 of 51)
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@cm-1', 'o-reassembly']
+       [0].assertions[0]: "att:dd6df41355ff4da9" -> "att:10243317a76f4c81"
+       [0].support[0]: "att:dd6df41355ff4da9" -> "att:10243317a76f4c81"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@cm-1', 'o-test-run']
+       [0].assertions[0]: "att:dd6df41355ff4da9" -> "att:10243317a76f4c81"
+       [0].support[0]: "att:dd6df41355ff4da9" -> "att:10243317a76f4c81"
+   ['actual', '2026-11-05T13:49:59+00:00', 'facts_about@cm-1', 'o-reassembly']
+       [0].assertions[0]: "att:dd6df41355ff4da9" -> "att:10243317a76f4c81"
+       [0].support[0]: "att:dd6df41355ff4da9" -> "att:10243317a76f4c81"
+
+== facts_about@cmms: changed answers (first 3 of 43)
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@cmms', 'ev-cmms-replacement']
+       [0].assertions[0]: "att:052ec2e321074d94" -> "att:50e1cb3007f64a16"
+       [0].support[0]: "att:052ec2e321074d94" -> "att:50e1cb3007f64a16"
+       [1].assertions[0]: "att:057a6b84203545de" -> "att:55c5d5843ece4924"
+       [1].support[0]: "att:057a6b84203545de" -> "att:55c5d5843ece4924"
+       [2].assertions[0]: "att:62ffa308d9a04831" -> "att:f9daba6d31d64b0a"
+       [2].support[0]: "att:62ffa308d9a04831" -> "att:f9daba6d31d64b0a"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@cmms', 'o-bearing-replacement']
+       [0].assertions[0]: "att:052ec2e321074d94" -> "att:50e1cb3007f64a16"
+       [0].support[0]: "att:052ec2e321074d94" -> "att:50e1cb3007f64a16"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@cmms', 'p:44c9af466c74a005c9c19d09']
+       [0].assertions[0]: "att:62ffa308d9a04831" -> "att:f9daba6d31d64b0a"
+       [0].support[0]: "att:62ffa308d9a04831" -> "att:f9daba6d31d64b0a"
+
+== facts_about@design-office: changed answers (first 3 of 204)
+   ['actual', '2026-11-05T13:49:59+00:00', 'facts_about@design-office', 'bearing-2']
+       [0].assertions[0]: "att:6530684b108442d9" -> "att:3732235db3174646"
+       [0].support[0]: "att:6530684b108442d9" -> "att:3732235db3174646"
+   ['actual', '2026-11-05T13:49:59+00:00', 'facts_about@design-office', 'cover']
+       [0].assertions[0]: "att:e99cc341f35c40e2" -> "att:04a4cd7e5f1942eb"
+       [0].support[0]: "att:e99cc341f35c40e2" -> "att:04a4cd7e5f1942eb"
+   ['actual', '2026-11-05T13:49:59+00:00', 'facts_about@design-office', 'dependency:functional']
+       [0].assertions[0]: "att:ebbdb8c227db48c5" -> "att:608e8b7ed0d3403b"
+       [0].support[0]: "att:ebbdb8c227db48c5" -> "att:608e8b7ed0d3403b"
+
+== facts_about@hr: changed answers (first 3 of 55)
+   ['org', '2026-11-03T08:59:59+00:00', 'facts_about@hr', 'acme']
+       [0].assertions[0]: "att:73f9263f496546fc" -> "att:e38e9e82014e4b11"
+       [0].support[0]: "att:73f9263f496546fc" -> "att:e38e9e82014e4b11"
+       [1].assertions[0]: "att:8dc76fc30f5847c1" -> "att:41ccc481f10b4798"
+       [1].support[0]: "att:8dc76fc30f5847c1" -> "att:41ccc481f10b4798"
+       [2].assertions[0]: "att:60a44afe9351403d" -> "att:3c6d4a5f978447d5"
+       [2].support[0]: "att:60a44afe9351403d" -> "att:3c6d4a5f978447d5"
+       [3].assertions[0]: "att:c96c0c50275b41ec" -> "att:348a7dbfe1f14257"
+       [3].support[0]: "att:c96c0c50275b41ec" -> "att:348a7dbfe1f14257"
+   ['org', '2026-11-03T08:59:59+00:00', 'facts_about@hr', 'bea']
+       [0].assertions[0]: "att:73f9263f496546fc" -> "att:e38e9e82014e4b11"
+       [0].support[0]: "att:73f9263f496546fc" -> "att:e38e9e82014e4b11"
+       [1].assertions[0]: "att:60a44afe9351403d" -> "att:3c6d4a5f978447d5"
+       [1].support[0]: "att:60a44afe9351403d" -> "att:3c6d4a5f978447d5"
+   ['org', '2026-11-03T08:59:59+00:00', 'facts_about@hr', 'cal']
+       [0].assertions[0]: "att:c96c0c50275b41ec" -> "att:348a7dbfe1f14257"
+       [0].support[0]: "att:c96c0c50275b41ec" -> "att:348a7dbfe1f14257"
+
+== facts_about@inspector: changed answers (first 3 of 456)
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@inspector', 'action']
+       [0].assertions[0]: "att:2b7592bd5d3549a5" -> "att:5156515489ed48d6"
+       [0].support[0]: "att:2b7592bd5d3549a5" -> "att:5156515489ed48d6"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@inspector', 'aluminium']
+       [0].assertions[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+       [0].support[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@inspector', 'cast-iron']
+       [0].assertions[0]: "att:01cac9cacf414779" -> "att:894dcd307f2845a7"
+       [0].support[0]: "att:01cac9cacf414779" -> "att:894dcd307f2845a7"
+
+== facts_about@lab-2: changed answers (first 3 of 99)
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@lab-2', 'm-lab2-activity']
+       [0].assertions[0]: "att:9f7b1f7d1e6c4ed0" -> "att:c991ed64d21e4475"
+       [0].support[0]: "att:9f7b1f7d1e6c4ed0" -> "att:c991ed64d21e4475"
+       [1].assertions[0]: "att:706ef8f0c8d34c03" -> "att:ee605ebaad5a4ea0"
+       [1].support[0]: "att:706ef8f0c8d34c03" -> "att:ee605ebaad5a4ea0"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@lab-2', 'm-lab2-result']
+       [0].assertions[0]: "att:706ef8f0c8d34c03" -> "att:ee605ebaad5a4ea0"
+       [0].support[0]: "att:706ef8f0c8d34c03" -> "att:ee605ebaad5a4ea0"
+       [1].assertions[0]: "att:d197a6ef08ae4d5e" -> "att:aadf40132ced4aa1"
+       [1].support[0]: "att:d197a6ef08ae4d5e" -> "att:aadf40132ced4aa1"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@lab-2', 'measurement']
+       [0].assertions[0]: "att:9f7b1f7d1e6c4ed0" -> "att:c991ed64d21e4475"
+       [0].support[0]: "att:9f7b1f7d1e6c4ed0" -> "att:c991ed64d21e4475"
+
+== facts_about@qa: changed answers (first 3 of 64)
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@qa', 'q-mass']
+       [0].assertions[0]: "att:ce1fd5ec60df46c9" -> "att:8f14248b7b544d89"
+       [0].support[0]: "att:ce1fd5ec60df46c9" -> "att:8f14248b7b544d89"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@qa', 'sample-12']
+       [0].assertions[0]: "att:ce1fd5ec60df46c9" -> "att:8f14248b7b544d89"
+       [0].support[0]: "att:ce1fd5ec60df46c9" -> "att:8f14248b7b544d89"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@qa', 'u-kg']
+       [0].assertions[0]: "att:ce1fd5ec60df46c9" -> "att:8f14248b7b544d89"
+       [0].support[0]: "att:ce1fd5ec60df46c9" -> "att:8f14248b7b544d89"
+
+== facts_about@scale-3: changed answers (first 3 of 92)
+   ['actual', '2026-11-05T13:49:59+00:00', 'facts_about@scale-3', 'housing']
+       [0].assertions[0]: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+       [0].support[0]: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+   ['actual', '2026-11-05T13:49:59+00:00', 'facts_about@scale-3', 'kg']
+       [0].assertions[0]: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+       [0].support[0]: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+   ['actual', '2026-11-05T13:49:59+00:00', 'facts_about@scale-3', 'mass']
+       [0].assertions[0]: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+       [0].support[0]: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+
+== facts_about@tag-reader: changed answers (first 3 of 10)
+   ['plan-apprentice', '2026-11-08T10:00:00+00:00', 'facts_about@tag-reader', 'apprentice']
+       [0].assertions[0]: "att:6e4d1fa919ab42d8" -> "att:e5d15ff6a0e04447"
+       [0].support[0]: "att:6e4d1fa919ab42d8" -> "att:e5d15ff6a0e04447"
+   ['plan-apprentice', '2026-11-08T10:00:00+00:00', 'facts_about@tag-reader', 'can-replace-bearing']
+       [0].assertions[0]: "att:6e4d1fa919ab42d8" -> "att:e5d15ff6a0e04447"
+       [0].support[0]: "att:6e4d1fa919ab42d8" -> "att:e5d15ff6a0e04447"
+   ['plan-apprentice', '2026-11-08T10:00:00+00:00', 'facts_about@tag-reader', 'workshop']
+       [0].assertions[0]: "att:6e4d1fa919ab42d8" -> "att:e5d15ff6a0e04447"
+       [0].support[0]: "att:6e4d1fa919ab42d8" -> "att:e5d15ff6a0e04447"
+
+== facts_about@technician: changed answers (first 3 of 738)
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@technician', 'action']
+       [0].assertions[0]: "att:265b393900c94aec" -> "att:db8161e37c424eb4"
+       [0].support[0]: "att:265b393900c94aec" -> "att:db8161e37c424eb4"
+       [1].assertions[0]: "att:bead81629afb4e87" -> "att:dd985a612f764bf0"
+       [1].support[0]: "att:bead81629afb4e87" -> "att:dd985a612f764bf0"
+       [2].assertions[0]: "att:32a512a0bace4f96" -> "att:619e7b3ac98e4be5"
+       [2].support[0]: "att:32a512a0bace4f96" -> "att:619e7b3ac98e4be5"
+       [3].assertions[0]: "att:d5be575ddeb64be7" -> "att:892624f0ccdb4eb8"
+       [3].support[0]: "att:d5be575ddeb64be7" -> "att:892624f0ccdb4eb8"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@technician', 'disassembly']
+       [0].assertions[0]: "att:4a33ddcd70334b5c" -> "att:f13d3d07559045ce"
+       [0].support[0]: "att:4a33ddcd70334b5c" -> "att:f13d3d07559045ce"
+   ['actual', '2026-11-02T07:59:59+00:00', 'facts_about@technician', 'ev-disassembly']
+       [0].assertions[0]: "att:265b393900c94aec" -> "att:db8161e37c424eb4"
+       [0].support[0]: "att:265b393900c94aec" -> "att:db8161e37c424eb4"
+       [1].assertions[0]: "att:4a33ddcd70334b5c" -> "att:f13d3d07559045ce"
+       [1].support[0]: "att:4a33ddcd70334b5c" -> "att:f13d3d07559045ce"
+       [2].assertions[0]: "att:355b0451b1644fc4" -> "att:d2a0466b966140e6"
+       [2].support[0]: "att:355b0451b1644fc4" -> "att:d2a0466b966140e6"
+
+== facts_about@tom: changed answers (first 3 of 54)
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@tom', 'action']
+       [0].assertions[0]: "att:591fe14527aa4813" -> "att:5bfb1d48a82d4c7d"
+       [0].support[0]: "att:591fe14527aa4813" -> "att:5bfb1d48a82d4c7d"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@tom', 'ev-tom-weighs']
+       [0].assertions[0]: "att:591fe14527aa4813" -> "att:5bfb1d48a82d4c7d"
+       [0].support[0]: "att:591fe14527aa4813" -> "att:5bfb1d48a82d4c7d"
+       [1].assertions[0]: "att:9b7c6d569d9f4f70" -> "att:6fb115736d514d62"
+       [1].support[0]: "att:9b7c6d569d9f4f70" -> "att:6fb115736d514d62"
+   ['lab', '2026-10-31T23:59:59+00:00', 'facts_about@tom', 'measurement']
+       [0].assertions[0]: "att:9b7c6d569d9f4f70" -> "att:6fb115736d514d62"
+       [0].support[0]: "att:9b7c6d569d9f4f70" -> "att:6fb115736d514d62"
+
+== frame_info: changed answers (first 3 of 69)
+   ['actual', '2026-11-05T13:49:59+00:00', 'frame_info', 'f-bench']
+       .children[0].support[0]: "att:058f73c94a1649ee" -> "att:2513998309424f88"
+       .parents[0].support[0]: "att:de97e4e98aa2415e" -> "att:3915ac9f8f164e35"
+   ['actual', '2026-11-05T13:49:59+00:00', 'frame_info', 'f-gearbox']
+       .parents[0].support[0]: "att:058f73c94a1649ee" -> "att:2513998309424f88"
+   ['actual', '2026-11-05T13:49:59+00:00', 'frame_info', 'f-workshop']
+       .children[0].support[0]: "att:de97e4e98aa2415e" -> "att:3915ac9f8f164e35"
+
+== holds: changed answers (first 3 of 4204)
+   ['actual', '2026-11-02T07:59:59+00:00', 'holds', '["causes", {"cause": ["ev-worklog-replacement"], "effect": ["ev-test-run"]}]']
+       .evidence[0].attestation: "att:ba18723d0a0b4bb3" -> "att:38851d849dd04a29"
+       .evidence[0].recorded_at: "2026-11-30T17:14:09.781306+00:00" -> "2026-11-30T17:14:14.620571+00:00"
+       .support[0]: "att:ba18723d0a0b4bb3" -> "att:38851d849dd04a29"
+   ['actual', '2026-11-02T07:59:59+00:00', 'holds', '["causes", {"cause": ["o-bearing-replacement"], "effect": ["o-test-run"]}]']
+       .evidence[0].attestation: "att:be5abc39c3fb4f84" -> "att:d318a17ab9034576"
+       .evidence[0].recorded_at: "2026-11-30T17:14:09.774932+00:00" -> "2026-11-30T17:14:14.614054+00:00"
+       .support[0]: "att:be5abc39c3fb4f84" -> "att:d318a17ab9034576"
+   ['actual', '2026-11-02T07:59:59+00:00', 'holds', '["causes", {"cause": ["o-disassembly"], "effect": ["o-bearing-replacement"]}]']
+       .evidence[0].attestation: "att:190efafd297e4b75" -> "att:f27a7b7273ef47d2"
+       .evidence[0].recorded_at: "2026-11-30T17:14:09.841660+00:00" -> "2026-11-30T17:14:14.676473+00:00"
+       .support[0]: "att:190efafd297e4b75" -> "att:f27a7b7273ef47d2"
+
+== holds@as_of: changed answers (first 3 of 552)
+   ['actual', '2026-11-02T07:59:59+00:00', 'holds@as_of', '["classified-as", {"class": ["material"], "classified": ["aluminium"]}]']
+       .evidence[0].attestation: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+       .evidence[0].recorded_at: "2026-11-30T17:14:08.368486+00:00" -> "2026-11-30T17:14:13.276513+00:00"
+       .support[0]: "att:d22e0e7afdac40d9" -> "att:f246187991164df6"
+   ['actual', '2026-11-02T07:59:59+00:00', 'holds@as_of', '["classified-as", {"class": ["material"], "classified": ["cast-iron"]}]']
+       .evidence[0].attestation: "att:01cac9cacf414779" -> "att:894dcd307f2845a7"
+       .evidence[0].recorded_at: "2026-11-30T17:14:08.362587+00:00" -> "2026-11-30T17:14:13.270655+00:00"
+       .support[0]: "att:01cac9cacf414779" -> "att:894dcd307f2845a7"
+   ['actual', '2026-11-02T07:59:59+00:00', 'holds@as_of', '["classified-as", {"class": ["material"], "classified": ["magnesium"]}]']
+       .evidence[0].attestation: "att:88fd732bce7b4319" -> "att:73e687e5976543ed"
+       .evidence[0].recorded_at: "2026-11-30T17:14:08.381072+00:00" -> "2026-11-30T17:14:13.287099+00:00"
+       .support[0]: "att:88fd732bce7b4319" -> "att:73e687e5976543ed"
+
+== interpretations: changed answers (first 3 of 150)
+   ['actual', '2026-11-02T07:59:59+00:00', 'interpretations', 'm-housing-scale-3-result']
+       [0].attestation: "att:9219fc83307142b3" -> "att:1013cab0b4df448f"
+   ['actual', '2026-11-02T07:59:59+00:00', 'interpretations', 'm-housing-scale-9-result']
+       [0].attestation: "att:58860c883ff64d8d" -> "att:f45657fa8f8842ec"
+   ['actual', '2026-11-05T13:49:59+00:00', 'interpretations', 'm-housing-scale-3-result']
+       [0].attestation: "att:9219fc83307142b3" -> "att:1013cab0b4df448f"
+
+== measurement_calibration: changed answers (first 3 of 18)
+   ['actual', '2026-11-06T09:10:00+00:00', 'measurement_calibration', 'housing', 'mass']
+       [0].attestation: "att:9219fc83307142b3" -> "att:1013cab0b4df448f"
+       [1].attestation: "att:58860c883ff64d8d" -> "att:f45657fa8f8842ec"
+   ['actual', '2026-11-08T10:00:00+00:00', 'measurement_calibration', 'housing', 'mass']
+       [0].attestation: "att:9219fc83307142b3" -> "att:1013cab0b4df448f"
+       [1].attestation: "att:58860c883ff64d8d" -> "att:f45657fa8f8842ec"
+   ['lab', '2026-11-10T09:05:00+00:00', 'measurement_calibration', 'sample-12', 'q-mass']
+       [0].attestation: "att:50c155f0a2684969" -> "att:ad707944db0c4289"
+       [0].attested.certificates[0].evidence[0].attestation: "att:842456542044411f" -> "att:9c9c498b2b904425"
+       [0].attested.support[0]: "att:842456542044411f" -> "att:9c9c498b2b904425"
+       [1].attestation: "att:aeadd8b028a54a6e" -> "att:cb1e227a92c342d1"
+       [1].attested.certificates[0].evidence[0].attestation: "att:842456542044411f" -> "att:9c9c498b2b904425"
+       [1].attested.support[0]: "att:842456542044411f" -> "att:9c9c498b2b904425"
+
+== measurements: changed answers (first 3 of 39)
+   ['actual', '2026-11-05T13:49:59+00:00', 'measurements', 'housing', 'mass']
+       [0]._record.acceptances[0][2]: "2026-11-30T17:14:08.826795+00:00" -> "2026-11-30T17:14:13.713748+00:00"
+       [0]._record.id: "att:003854d05b414f51" -> "att:af99c39fd8c842a7"
+       [0]._record.recorded_at: "2026-11-30T17:14:08.820626+00:00" -> "2026-11-30T17:14:13.708125+00:00"
+       [0].attestation: "att:003854d05b414f51" -> "att:af99c39fd8c842a7"
+       [1]._record.acceptances[0][2]: "2026-11-30T17:14:08.815999+00:00" -> "2026-11-30T17:14:13.704881+00:00"
+       [1]._record.id: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+       [1]._record.recorded_at: "2026-11-30T17:14:08.808334+00:00" -> "2026-11-30T17:14:13.697413+00:00"
+       [1].attestation: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+   ['actual', '2026-11-05T15:14:59+00:00', 'measurements', 'housing', 'mass']
+       [0]._record.acceptances[0][2]: "2026-11-30T17:14:08.826795+00:00" -> "2026-11-30T17:14:13.713748+00:00"
+       [0]._record.id: "att:003854d05b414f51" -> "att:af99c39fd8c842a7"
+       [0]._record.recorded_at: "2026-11-30T17:14:08.820626+00:00" -> "2026-11-30T17:14:13.708125+00:00"
+       [0].attestation: "att:003854d05b414f51" -> "att:af99c39fd8c842a7"
+       [1]._record.acceptances[0][2]: "2026-11-30T17:14:08.815999+00:00" -> "2026-11-30T17:14:13.704881+00:00"
+       [1]._record.id: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+       [1]._record.recorded_at: "2026-11-30T17:14:08.808334+00:00" -> "2026-11-30T17:14:13.697413+00:00"
+       [1].attestation: "att:462532e685b344be" -> "att:ee56a29231bc473a"
+   ['actual', '2026-11-06T09:10:00+00:00', 'measurements', 'housing', 'mass']
+       [0]._record.acceptances[0][2]: "2026-11-30T17:14:08.826795+00:00" -> "2026-11-30T17:14:14.815671+00:00"
+       [0]._record.attester: "design-office" -> "technician"
+       [0]._record.basis: "testimony" -> "observation"
+       [0]._record.content: "has-quality|bearer=housing|quality=mass|unit=kg|lower=12.5|upper=12.5" -> "has-quality|bearer=housing|quality=mass|unit=kg|coverage-level=0.954499736104|lower=12.35|upper=12.45"
+       [0]._record.id: "att:003854d05b414f51" -> "att:1013cab0b4df448f"
+       [0]._record.params.lower: 12.5 -> 12.35
+       [0]._record.params.upper: 12.5 -> 12.450000000000001
+       [0]._record.recorded_at: "2026-11-30T17:14:08.820626+00:00" -> "2026-11-30T17:14:14.717587+00:00"
+
+== occurrence_status: changed answers (first 3 of 5)
+   ['lab', '2026-10-31T23:59:59+00:00', 'occurrence_status', 'o-split-b']
+       .answer.evidence[0].attestation: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+       .answer.evidence[0].recorded_at: "2026-11-30T17:14:11.534733+00:00" -> "2026-11-30T17:14:16.413299+00:00"
+       .answer.support[0]: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+       .existence[0].attestations[0].attestation: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+   ['lab', '2026-11-10T09:05:00+00:00', 'occurrence_status', 'o-split-b']
+       .answer.evidence[0].attestation: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+       .answer.evidence[0].recorded_at: "2026-11-30T17:14:11.534733+00:00" -> "2026-11-30T17:14:16.413299+00:00"
+       .answer.support[0]: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+       .existence[0].attestations[0].attestation: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+   ['lab', '2026-11-10T12:04:59+00:00', 'occurrence_status', 'o-split-b']
+       .answer.evidence[0].attestation: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+       .answer.evidence[0].recorded_at: "2026-11-30T17:14:11.534733+00:00" -> "2026-11-30T17:14:16.413299+00:00"
+       .answer.support[0]: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+       .existence[0].attestations[0].attestation: "att:7041c5f864fa4753" -> "att:327e613a9d134e1a"
+
+== office_holders: changed answers (first 3 of 20)
+   ['org', '2026-11-01T08:59:59+00:00', 'office_holders', 'safety-officer', 'depot-7']
+       .appointments[0].evidence[0].attestation: "att:29db3f60c607434d" -> "att:77a5fb748b82479b"
+       .appointments[1].evidence[0].attestation: "att:f47be97c78664ab5" -> "att:cd0cf5606c804c90"
+   ['org', '2026-11-01T08:59:59+00:00', 'office_holders', 'site-manager', 'depot-7']
+       .appointments[0].evidence[0].attestation: "att:3cc300e88d454655" -> "att:a6a8a9792cb345e8"
+       .appointments[1].evidence[0].attestation: "att:29732677c2484db9" -> "att:719639de3b1a4038"
+       .appointments[1].evidence[1].attestation: "att:3fd59fa10d254bf2" -> "att:a6338e9d70c34d6b"
+   ['org', '2026-11-03T08:59:59+00:00', 'office_holders', 'safety-officer', 'depot-7']
+       .appointments[0].evidence[0].attestation: "att:29db3f60c607434d" -> "att:77a5fb748b82479b"
+       .appointments[1].evidence[0].attestation: "att:f47be97c78664ab5" -> "att:cd0cf5606c804c90"
+
+== offices_of: changed answers (first 3 of 40)
+   ['org', '2026-11-01T08:59:59+00:00', 'offices_of', 'bea']
+       [0].evidence[0].attestation: "att:3cc300e88d454655" -> "att:a6a8a9792cb345e8"
+   ['org', '2026-11-01T08:59:59+00:00', 'offices_of', 'cal']
+       [0].evidence[0].attestation: "att:29732677c2484db9" -> "att:719639de3b1a4038"
+       [0].evidence[1].attestation: "att:3fd59fa10d254bf2" -> "att:a6338e9d70c34d6b"
+   ['org', '2026-11-01T08:59:59+00:00', 'offices_of', 'dan']
+       [0].evidence[0].attestation: "att:29db3f60c607434d" -> "att:77a5fb748b82479b"
+
+== official_act: changed answers (first 2 of 2)
+   ['org', 'official_act', 'ev-cal-signs']
+       .by_official.cal.office_held.conflict.appointments[0].attestations[0]: "att:3cc300e88d454655" -> "att:a6a8a9792cb345e8"
+       .by_official.cal.office_held.conflict.appointments[1].attestations[0]: "att:3fd59fa10d254bf2" -> "att:a6338e9d70c34d6b"
+       .by_official.cal.office_held.conflict.constraint.support[0]: "att:55c7ad7b61854226" -> "att:34ef53542d6e4c95"
+       .office_held.conflict.appointments[0].attestations[0]: "att:3cc300e88d454655" -> "att:a6a8a9792cb345e8"
+       .office_held.conflict.appointments[1].attestations[0]: "att:3fd59fa10d254bf2" -> "att:a6338e9d70c34d6b"
+       .office_held.conflict.constraint.support[0]: "att:55c7ad7b61854226" -> "att:34ef53542d6e4c95"
+   ['org-plan-reorg', 'official_act', 'ev-cal-signs']
+       .by_official.cal.office_held.conflict.appointments[0].attestations[0]: "att:3cc300e88d454655" -> "att:a6a8a9792cb345e8"
+       .by_official.cal.office_held.conflict.appointments[1].attestations[0]: "att:3fd59fa10d254bf2" -> "att:a6338e9d70c34d6b"
+       .by_official.cal.office_held.conflict.appointments[1].attestations[1]: "att:98079171c60a4cd6" -> "att:ab112d538d3e4dc1"
+       .by_official.cal.office_held.conflict.constraint.support[0]: "att:55c7ad7b61854226" -> "att:34ef53542d6e4c95"
+       .office_held.conflict.appointments[0].attestations[0]: "att:3cc300e88d454655" -> "att:a6a8a9792cb345e8"
+       .office_held.conflict.appointments[1].attestations[0]: "att:3fd59fa10d254bf2" -> "att:a6338e9d70c34d6b"
+       .office_held.conflict.appointments[1].attestations[1]: "att:98079171c60a4cd6" -> "att:ab112d538d3e4dc1"
+       .office_held.conflict.constraint.support[0]: "att:55c7ad7b61854226" -> "att:34ef53542d6e4c95"
+
+== poses: changed answers (first 3 of 354)
+   ['actual', '2026-11-05T13:49:59+00:00', 'poses', 'bearing-1']
+       [0].support[0]: "att:525fa660d55f443f" -> "att:4f7a8a27d66a425c"
+   ['actual', '2026-11-05T13:49:59+00:00', 'poses', 'bearing-2']
+       [0].support[0]: "att:a30bfc254e96415b" -> "att:8b8bd886a186464e"
+   ['actual', '2026-11-05T13:49:59+00:00', 'poses', 'bench-1']
+       [0].support[0]: "att:41dbbdaa6c3746e3" -> "att:a681dc83df334c81"
+
+== process_steps: changed answers (first 3 of 23)
+   ['actual', '2026-11-02T07:59:59+00:00', 'process_steps', 'o-repair']
+       [0].support[0]: "att:f1f5d1cd88484ceb" -> "att:ca45fa24899c428f"
+       [1].support[0]: "att:b3117c5ae5314028" -> "att:5d8788d6a39948b5"
+       [2].support[0]: "att:20910771f36847ae" -> "att:0d45dac8657a407d"
+       [3].support[0]: "att:fcd820a861c744d8" -> "att:899c9aac7c36479c"
+       [4].support[0]: "att:a9137764929548f0" -> "att:11fe834007a947fe"
+   ['actual', '2026-11-05T13:49:59+00:00', 'process_steps', 'o-repair']
+       [0].support[0]: "att:f1f5d1cd88484ceb" -> "att:ca45fa24899c428f"
+       [1].support[0]: "att:b3117c5ae5314028" -> "att:5d8788d6a39948b5"
+       [2].support[0]: "att:20910771f36847ae" -> "att:0d45dac8657a407d"
+       [3].support[0]: "att:fcd820a861c744d8" -> "att:899c9aac7c36479c"
+       [4].support[0]: "att:a9137764929548f0" -> "att:11fe834007a947fe"
+   ['actual', '2026-11-05T15:14:59+00:00', 'process_steps', 'o-repair']
+       [0].support[0]: "att:f1f5d1cd88484ceb" -> "att:ca45fa24899c428f"
+       [1].support[0]: "att:b3117c5ae5314028" -> "att:5d8788d6a39948b5"
+       [2].support[0]: "att:20910771f36847ae" -> "att:0d45dac8657a407d"
+       [3].support[0]: "att:fcd820a861c744d8" -> "att:899c9aac7c36479c"
+       [4].support[0]: "att:a9137764929548f0" -> "att:11fe834007a947fe"
+
+== provenance: changed answers (first 3 of 15)
+   ['lab', '2026-10-31T23:59:59+00:00', 'provenance', 's12-a']
+       .chain[0].evidence[0].attestation: "att:37216b6ff20144ef" -> "att:505a8445519b40c2"
+       .chain[0].paths[0].blocked_by[0].evidence[0].attestation: "att:37216b6ff20144ef" -> "att:505a8445519b40c2"
+       .existence.attested.evidence[0].attestation: "att:2eeb39c277d84a1f" -> "att:8d74fac2a88f4edd"
+   ['lab', '2026-10-31T23:59:59+00:00', 'provenance', 's12-b']
+       .chain[0].evidence[0].attestation: "att:237ca13b96514d33" -> "att:7eec849f533644d1"
+       .chain[0].paths[0].blocked_by[0].evidence[0].attestation: "att:237ca13b96514d33" -> "att:7eec849f533644d1"
+       .chain[1].evidence[0].attestation: "att:37216b6ff20144ef" -> "att:505a8445519b40c2"
+       .chain[1].paths[0].blocked_by[0].evidence[0].attestation: "att:237ca13b96514d33" -> "att:7eec849f533644d1"
+       .chain[1].paths[0].blocked_by[1].evidence[0].attestation: "att:37216b6ff20144ef" -> "att:505a8445519b40c2"
+       .existence.attested.evidence[0].attestation: "att:39e89a15dcc94f7f" -> "att:b1cf7e2b2c4f4d10"
+   ['lab', '2026-11-10T09:05:00+00:00', 'provenance', 's12-a']
+       .chain[0].evidence[0].attestation: "att:37216b6ff20144ef" -> "att:505a8445519b40c2"
+       .chain[0].paths[0].blocked_by[0].evidence[0].attestation: "att:37216b6ff20144ef" -> "att:505a8445519b40c2"
+       .existence.attested.evidence[0].attestation: "att:2eeb39c277d84a1f" -> "att:8d74fac2a88f4edd"
+
+== roles_of: changed answers (first 3 of 72)
+   ['actual', '2026-11-05T13:49:59+00:00', 'roles_of', 'apprentice']
+       [0].support[0]: "att:99b0780ed49f442a" -> "att:64090487b5eb44ae"
+   ['actual', '2026-11-05T13:49:59+00:00', 'roles_of', 'technician']
+       [0].support[0]: "att:f3521147ca034b0e" -> "att:b43e68b1bc2141b0"
+   ['actual', '2026-11-05T15:14:59+00:00', 'roles_of', 'apprentice']
+       [0].support[0]: "att:99b0780ed49f442a" -> "att:64090487b5eb44ae"
+
+== transform_between: changed answers (first 3 of 66)
+   ['actual', '2026-11-05T13:49:59+00:00', 'transform_between', 'f-bench', 'f-gearbox']
+       .chain[0].support[0]: "att:058f73c94a1649ee" -> "att:2513998309424f88"
+   ['actual', '2026-11-05T13:49:59+00:00', 'transform_between', 'f-bench', 'f-workshop']
+       .chain[0].support[0]: "att:de97e4e98aa2415e" -> "att:3915ac9f8f164e35"
+   ['actual', '2026-11-05T13:49:59+00:00', 'transform_between', 'f-gearbox', 'f-workshop']
+       .chain[0].support[0]: "att:058f73c94a1649ee" -> "att:2513998309424f88"
+       .chain[1].support[0]: "att:de97e4e98aa2415e" -> "att:3915ac9f8f164e35"
+
+== value_of: changed answers (first 3 of 222)
+   ['actual', '2026-11-05T13:49:59+00:00', 'value_of', '["anchored-to", {"anchor": ["bench-1"], "frame": ["f-bench"]}]', "('frame',)"]
+       .evidence[0].attestation: "att:1d66af67afb840d2" -> "att:5a60296164de4508"
+       .evidence[0].recorded_at: "2026-11-30T17:14:08.692853+00:00" -> "2026-11-30T17:14:13.583163+00:00"
+       .support[0]: "att:1d66af67afb840d2" -> "att:5a60296164de4508"
+   ['actual', '2026-11-05T13:49:59+00:00', 'value_of', '["anchored-to", {"anchor": ["gbx-100"], "frame": ["f-gearbox"]}]', "('frame',)"]
+       .evidence[0].attestation: "att:ed0dc4333f1e4c4a" -> "att:9763146c69e04660"
+       .evidence[0].recorded_at: "2026-11-30T17:14:08.699730+00:00" -> "2026-11-30T17:14:13.588839+00:00"
+       .support[0]: "att:ed0dc4333f1e4c4a" -> "att:9763146c69e04660"
+   ['actual', '2026-11-05T13:49:59+00:00', 'value_of', '["anchored-to", {"anchor": ["workshop"], "frame": ["f-workshop"]}]', "('frame',)"]
+       .evidence[0].attestation: "att:57a0a8ecf38b472b" -> "att:d6c88fd2b080417a"
+       .evidence[0].recorded_at: "2026-11-30T17:14:08.686897+00:00" -> "2026-11-30T17:14:13.577254+00:00"
+       .support[0]: "att:57a0a8ecf38b472b" -> "att:d6c88fd2b080417a"
