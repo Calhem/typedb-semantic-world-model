@@ -119,6 +119,9 @@ def lint_fixture(fx):
 
 def main(quiet=False):
     coord = json.loads((E2 / "authoring" / "coordination.json").read_text())["families"]
+    changes = E2 / "clarified" / "corpus-changes.jsonl"
+    retargets = [c for c in map(json.loads, changes.read_text().splitlines()) if c["kind"] == "targeting metadata"] \
+        if changes.exists() else []
     fixtures = {}
     problems = []
     for f in sorted((E2 / "fixtures").glob("*.json")):
@@ -150,6 +153,12 @@ def main(quiet=False):
         if k != "XI" and got != gaps:
             problems.append(f"{k}: probes by gap {dict(got)} differ from {dict(gaps)}")
         targets = Counter(d for _, d, _ in v["targeted"])
+        # LABS-1.067: a targeting correction recorded in the clarification register (CL-10) replaces the coordinated
+        # target of that question; any other departure from the allocation is still a problem
+        for c in retargets:
+            if any(q["id"] == c["item"].split()[0] for q in mine):
+                targets -= Counter(c["original"])
+                targets += Counter(c["revised"])
         got_t = Counter(t for q in mine for t in q.get("targets") or [])
         if got_t != targets:
             problems.append(f"{k}: targets {dict(got_t)} differ from {dict(targets)}")

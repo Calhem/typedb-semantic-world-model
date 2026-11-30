@@ -1,0 +1,22 @@
+{
+ "claim_cause": {
+  "start only": "written",
+  "start and end": "ValueError: give either an end or until_superseded, not both",
+  "start, end, until_superseded=False": "written"
+ },
+ "claim_effect": {
+  "start only": "written",
+  "start and end": "ValueError: give either an end or until_superseded, not both",
+  "start, end, until_superseded=False": "written"
+ },
+ "describe_occurrence": {
+  "start only": "written",
+  "start and end": "ValueError: give either an end or until_superseded, not both",
+  "start, end, until_superseded=False": "written"
+ },
+ "depend (control)": {
+  "start only": "written",
+  "start and end": "written",
+  "start, end, until_superseded=False": "written"
+ }
+}
