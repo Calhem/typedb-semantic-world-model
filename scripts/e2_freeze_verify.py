@@ -25,6 +25,8 @@ GLOBS = {                                  # the file sets the freeze was built 
                                  "evaluation/loader.py", "evaluation/e2/*.py"],
     # LABS-1.067: the clarified freeze (FREEZE-clarified.json) also fixes the record of its corpus changes
     "clarification_record": ["benchmark/e2/clarified/corpus-changes.jsonl"],
+    # LABS-1.068: the final freeze (FREEZE-final.json) also fixes the record of the final corpus changes
+    "clarification_record_final": ["benchmark/e2/clarified/corpus-changes-final.jsonl"],
 }
 
 

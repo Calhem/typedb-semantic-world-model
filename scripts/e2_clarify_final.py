@@ -94,7 +94,8 @@ def main(root, premises_file):
         record("CL-6", path, f"{qid} admissible_premises", None, q["admissible_premises"],
                "CL-6 option A (LABS-1.068): authored blind by an isolated author and an independent blind verifier from "
                "the approved contracts (§0.7, TB-20/21, WH-20 to WH-23, SD-SPA-2) and the fixture only; "
-               f"{p['resolution']}. Basis: {p['basis']}", [qid], "premise set")
+               f"{p['resolution']}. Reading: {p['reading']}. Basis (author): {p['basis']} Note: {p['citation_note']}.",
+               [qid], "premise set")
 
     for path, qs in rows.items():
         (root / path).write_text("".join(json.dumps(q) + "\n" for q in qs))

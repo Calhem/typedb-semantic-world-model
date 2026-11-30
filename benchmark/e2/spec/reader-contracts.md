@@ -1009,7 +1009,7 @@ F8 (GAP-FRAME-3: must stay UNKNOWN between stated poses, E2-D 3.7), F10 (GAP-FRA
 | alternative | pairs in `conflict_details` with `unverified: true`, and supports of unverified candidates | answer UNKNOWN or DISPUTED by other pairs | [E] A2 LABS-1.009 ("cannot create a conflict"; "cannot support an authoritative answer") |
 | supporting (DISPUTED answer) | supports of candidates in no `conflicts` pair | DISPUTED | [P] P-WH-1: they are still evidence for their own candidate, scored as supporting; **not** for a candidate with no position (CL-8 below) |
 | conflicting | `chain[*].support` where `chain[*].disputed` is true, of a verified candidate with no position (x None) in no verified `conflicts` pair | the candidate is DISPUTED because a transform on its chain is disputed (WH-21) | [Approved LABS-1.068, CL-8] binding interpretation below |
-| not cited | `position_support` of a verified candidate with no position in no verified `conflicts` pair | always | [Approved LABS-1.068, CL-8] |
+| not cited | `position_support` of a verified candidate with no position in no verified `conflicts` pair | always | [LABS-1.068, recorded with CL-8 for confirmation: follows from "no supporting evidence"; the position statement is not a side of the dispute] |
 
    **CL-8 binding interpretation (approved LABS-1.068).**
    - A disputed chain may provide **conflicting** evidence explaining why a position cannot be established.

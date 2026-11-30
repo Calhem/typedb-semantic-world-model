@@ -1,0 +1,70 @@
+{
+ "author": [
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && ls -la . fixtures && cat probes.json && wc -c *.md fixtures/*\", \"description\": \"List work directory and show probes\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && cat fixtures/e2-f-anchor-assembly.json fixtures/e2-f-workshop.json fixtures/e2-s-gantry.json fixtures/e2-x-lab-1.json\", \"description\": \"Show the four fixtures\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && grep -n \\\"^#\\\" reader-contracts-author-edition.md | head -150; cat fixture-format.md\", \"description\": \"Show contract headings and fixture format\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && sed -n 1,248p reader-contracts-author-edition.md\", \"description\": \"Read shared contract rules section 0\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && sed -n 695,984p reader-contracts-author-edition.md\", \"description\": \"Read Part B spatial contracts\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && cat > build_premises.py <<'EOF'\\nimport json, sys, os\\nW = os.path.dirname(os.path.abspath(__file__))\\ndef fx(name): return json.load(open(os.path.join(W, \\\"fixtures\\\", name + \\\".json\\\")))\\ndef spatial_steps(f):\\n    return [s for s in f[\\\"steps\\\"] if s[\\\"op\\\"] in (\\\"position\\\", \\\"relate_frames\\\")\\n            or (s[\\\"op\\\"] == \\\"correct\\\" and s.get(\\\"type\\\") == \\\"frame-transform\\\")]\\n\\nDISP = (\\\"Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or \\\"\\n        \\\"position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED \\\"\\n        \\\"candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.\\\")\\nCORR = (\\\"'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated \\\"\\n        \\\"as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route \\\"\\n        \\\"here, so the set does not depend on this.\\\")\\n\\nout = []\\n\\n# ---------- G-F-01 ----------\\nf = fx(\\\"e2-f-anchor-assembly\\\")\\nexc = {\\n \\\"pos-tip\\\": \\\"visible, applicable, usable at T6 (system, from T1 until superseded) and about tip-1, but it is stated in f-tool and no frame-transform links f-tool to f-floor (anchor-tool is anchored-to, not a rule input: GAP-FRAME-1, TB section 9). No valid frame-transform/v1 derivation into f-floor can rest on it (WH-20 needs the transform"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && python3 -I - <<'EOF'\\nimport re\\np = \\\"build_premises.py\\\"\\ns = open(p).read()\\ns = s.replace('''    note = DISP + \\\" \\\" + CORR\\n    o[\\\"uncertain\\\"] = note if o[\\\"uncertain\\\"] is None else o[\\\"uncertain\\\"] + \\\" \\\" + note''',\\n'''    o[\\\"reasoning\\\"] += \\\" \\\" + DISP\\n    if any(st[\\\"op\\\"] == \\\"correct\\\" for st in fixmap[o[\\\"id\\\"]][\\\"steps\\\"]) and o[\\\"id\\\"] != \\\"G-S-05\\\":\\n        o[\\\"uncertain\\\"] = CORR if o[\\\"uncertain\\\"] is None else o[\\\"uncertain\\\"] + \\\" \\\" + CORR''')\\nopen(p, \\\"w\\\").write(s)\\nEOF\\npython3 -I build_premises.py && python3 -I -c \\\"\\nimport json; [print(o['id'], '|', o['uncertain']) for o in json.load(open('premises.json'))]\\\"\", \"description\": \"Move dispute note to reasoning and rebuild\"}"
+  },
+  {
+   "tool": "SubagentHandback",
+   "input": "{\"message\": \"I wrote `admissible_premises` for all nine probes. All nine records are in <workdir>/premises.json. The script that builds them is build_premises.py in the same folder. It also checks that, for every probe, each position, relate_frames and frame-transform `correct` step in the scenario is listed under either `included` or `excluded`, and that check passes.\\n\\n| Probe | admissible_premises |\\n|---|---|\\n| G-F-01 | [] |\\n| G-F-02 | [] |\\n| G-F-04 | [] |\\n| G-F-06 | [pos-drill-1, rf-hall-bench] |\\n| G-S-01 | [gc, hg] |\\n| G-S-02 | [gc, hg] |\\n| G-S-04 | [gc, hg] |\\n| G-S-05 | [] |\\n| G-X-03 | [fr-lb, pos-g1] |\\n\\nWhy each set:\\n- **G-F-01:** tip-1 is stated only in f-tool, and the fixture has no frame transforms at all, so nothing links f-tool to f-floor. The anchor is not something the rule takes (GAP-FRAME-1).\\n- **G-F-02:** neither of drill-7's statements holds at T7: one covers [T3, T6) and the other starts at T8 (WH-14). Even at a time when one held, a statement already in f-bench would be direct and present no derivation (WH-23).\\n- **G-F-04:** wheel-1 has no position of its own. The part-of link and the cart's position are not rule inputs (GAP-FRAME-6).\\n- **G-F-06:** pos-drill-1 holds at T4. rf-hall-bench is the only edge from f-bench to f-hall, because the frame graph is a tree. rf-hall-dock is superseded by reloc-dock.\\n- **G-S-01, G-S-02, G-S-04:** the only route from fr-carriage to fr-hall is gc then hg, and hg holds at T5 (it covers [T1, T10)). hg2 star"
+  }
+ ],
+ "verifier": [
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && ls -la . fixtures && wc -c * fixtures/* 2>/dev/null; cat probes.json\", \"description\": \"List workdir files and show probes\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && cat fixtures/*.json\", \"description\": \"Show all fixtures\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && grep -n '^#' reader-contracts-author-edition.md | head -150\", \"description\": \"List contract headings\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && sed -n 1,248p reader-contracts-author-edition.md\", \"description\": \"Read shared contract rules section 0\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && sed -n 695,984p reader-contracts-author-edition.md\", \"description\": \"Read Part B spatial contracts\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && cat fixture-format.md; grep -n -i 'accept\\\\|unreviewed\\\\|correct\\\\|supersed\\\\|anchor' world-ontology-v0.2.md | head -120\", \"description\": \"Read fixture format and grep ontology\"}"
+  },
+  {
+   "tool": "Bash",
+   "input": "{\"command\": \"cd <workdir> && cat > gen_premises.py <<'EOF'\\nimport json\\nDISP = (\\\"Disputed premises: none of the included steps is disputed at t for the system perspective. A disputed \\\"\\n        \\\"transform or position is treated as NOT admissible (TB-21 / WH-21: it cannot yield a transform/position; \\\"\\n        \\\"the answer is DISPUTED and the step is conflicting evidence, not a premise), so it would be excluded.\\\")\\nOTHER = \\\"different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing\\\"\\nout = []\\n\\n# ---------- G-F-01 ----------\\nout.append({\\n \\\"id\\\": \\\"G-F-01\\\", \\\"admissible_premises\\\": [],\\n \\\"reasoning\\\": \\\"where(w, tip-1, f-floor, T6). The only position of tip-1 is pos-tip, stated in f-tool. The fixture has no frame-transform at all (no relate_frames step), and anchoring (anchor-tool) is anchored-to content, which frame-transform/v1 does not take and which has no geometric effect (GAP-FRAME-1; TB section 9). No chain f-tool -> f-floor exists, so no valid frame-transform/v1 derivation can be formed: pos-tip is incomparable, not a premise. Empty set.\\\",\\n \\\"included\\\": {},\\n \\\"excluded\\\": {\\n   \\\"pos-tip\\\": \\\"visible, applicable, usable and holding at T6, but no frame-transform chain links f-tool to f-floor, so it cannot take part in any valid derivation (it is reported as incomparable)\\\",\\n   \\\"pos-robot-1\\\": OTHER + \\\"; also ended at T5 (half-open [T1,T5) does not hold at T6)\\\",\\n   \\\"pos-robot-2\\\": OTHER + \\"
+  },
+  {
+   "tool": "SubagentHandback",
+   "input": "{\"message\": \"I wrote premises.json for all nine probes. It is at <workdir>/premises.json and loads as valid JSON. I made it with gen_premises.py in the same WORKDIR. I read and wrote only inside WORKDIR, and the only thing I ran was `python3 -I`.\\n\\n| Probe | admissible_premises |\\n|---|---|\\n| G-F-01 | [] |\\n| G-F-02 | [] |\\n| G-F-04 | [] |\\n| G-F-06 | [\\\"pos-drill-1\\\", \\\"rf-hall-bench\\\"] |\\n| G-S-01 | [\\\"gc\\\", \\\"hg\\\"] |\\n| G-S-02 | [\\\"gc\\\", \\\"hg\\\"] |\\n| G-S-04 | [\\\"gc\\\", \\\"hg\\\"] |\\n| G-S-05 | [] |\\n| G-X-03 | [\\\"fr-lb\\\", \\\"pos-g1\\\"] |\\n\\nWhy each set is what it is:\\n- **G-F-01:** the empty set is because the fixture has no frame-transform at all. Anchoring has no geometric effect (GAP-FRAME-1), so pos-tip cannot be related to f-floor.\\n- **G-F-02:** the empty set is because neither drill-7 position holds at T7. Intervals are half-open and do not persist beyond their stated end (WH-14). Both positions are also stated directly in f-bench, so they would present no derivation anyway (WH-23).\\n- **G-F-04:** the empty set is because wheel-1 has no position, and parts are not positioned through their assembly (GAP-FRAME-6).\\n- **G-F-06:** the frames form a tree, so the only route from f-bench to f-hall is rf-hall-bench. pos-drill-1 holds at T4.\\n- **G-S-01, -02, -04:** the only route from fr-carriage to fr-hall is gc then hg, and hg holds over [T1, T10). The rest are excluded:\\n  - hg2 starts at T10.\\n  - hb was corrected (superseded) and also denied by a denial the system accepte"
+  }
+ ]
+}

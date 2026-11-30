@@ -171,3 +171,98 @@ def test_an_authored_probe_set_accepts_its_usable_premises():
 def test_an_authored_probe_set_rejects_unusable_premises(premise, why):
     r = gprobe(["att:ok-edge", premise])
     assert r["probe"] == "fabricated-derivation" and why in r["fabricated"][0]["why"]
+
+
+# ---- LABS-1.068 review (L5): the nine authored premise sets against their real fixtures -----------------------------
+import json as _json  # noqa: E402
+from evaluation.loader import T  # noqa: E402
+
+E2 = Path(__file__).resolve().parents[1] / "benchmark" / "e2"
+ROUTE_OPS = {"position", "relate_frames"}
+
+
+def _probes_with_premises():
+    for f in sorted((E2 / "questions").glob("*.jsonl")):
+        for line in f.read_text().splitlines():
+            q = _json.loads(line)
+            if q["class"] == "G" and "admissible_premises" in q:
+                yield q
+
+
+def test_every_authored_probe_premise_is_visible_applicable_and_usable_in_its_fixture():
+    probes = list(_probes_with_premises())
+    assert len(probes) == 9
+    for q in probes:
+        fx = _json.loads((E2 / "fixtures" / f"{q['scenario']}.json").read_text())
+        steps = {s.get("id"): s for s in fx["steps"]}
+        base = {s["id"]: s.get("base") for s in fx["steps"] if s["op"] == "world"}
+        st = [s for s in q["plan"] if s["reader"] in ("where", "transform_between")][-1]
+        world, t = st["params"]["world"], T(st["params"]["t"])
+        lineage, w = [], world
+        while w:
+            lineage.append(w)
+            w = base.get(w)
+        for p in q["admissible_premises"]:
+            s = steps[p]
+            assert s["op"] in ROUTE_OPS and s["world"] in lineage, (q["id"], p)              # applicable, visible
+            assert T(s["start"]) <= t and ("end" not in s or t < T(s["end"])), (q["id"], p)   # holds at t
+            assert not any(x.get("op") == "correct" and x.get("target") == p for x in fx["steps"]), (q["id"], p)
+            if s["op"] == "relate_frames":                                                    # not denied (accepted)
+                denials = [x for x in fx["steps"] if x.get("op") == "deny" and x.get("type") == "frame-transform"
+                           and x.get("roles") == {"parent": s["parent"], "child": s["child"]}]
+                assert not denials, (q["id"], p)
+
+
+def test_the_gantry_premise_names_resolve_to_recorded_attestations(driver):
+    fx = _json.loads((E2 / "fixtures" / "e2-s-gantry.json").read_text())
+    L = load(fx, driver)
+    try:
+        names = set(fixture_names(L, fx)[0].values())
+        for q in _probes_with_premises():
+            if q["scenario"] == "e2-s-gantry":
+                assert set(q["admissible_premises"]) <= names, q["id"]
+    finally:
+        drop(L)
+
+
+# ---- CL-12 (review L5): single-attestation fallback and attesters ------------------------------------------------------
+def test_a_measurement_may_supersede_a_single_attestation_statement_of_its_attester(driver):
+    stmt = {"op": "attest", "id": "stated", "world": "w", "type": "has-quality",
+            "roles": {"bearer": "bar", "quality": "mass", "unit": "kilogram"},
+            "params": {"lower": 2.4, "upper": 2.6, "coverage-level": 0.95}, "start": "T1", "until_superseded": True}
+    L = load(fixture(stmt, measure("m-b", 2.51, "T2", supersedes="stated")), driver)
+    try:
+        assert [r.id for r in L.wm.visible("w")[L.written["stated"][0]].superseded_by] == [L.contents["m-b"]]
+    finally:
+        drop(L)
+
+
+def test_supersession_by_another_attester_is_refused_and_by_the_same_external_attester_works(driver):
+    lab = {"op": "entity", "kind": "social-object", "id": "lab", "name": "lab"}
+    ok = fixture(lab, measure("mo1", 2.53, "T2", attester="lab"), measure("mo2", 2.51, "T2", attester="lab",
+                                                                         supersedes="mo1"))
+    L = load(ok, driver)
+    try:
+        assert [r.id for r in L.wm.visible("w", perspective="lab")[L.contents["mo1"]].superseded_by] == \
+            [L.contents["mo2"]]
+    finally:
+        drop(L)
+    with pytest.raises(Exception, match="attester"):
+        load(fixture(lab, measure("mo1", 2.53, "T2", attester="lab"), measure("ms", 2.51, "T2", supersedes="mo1")),
+             driver)
+
+
+def test_the_worker_passes_fixture_names_to_the_plan_runner():
+    """H-E end to end through the child process the evaluation uses (review L5)."""
+    from evaluation.e2.worker import Worker
+    w = Worker(fixture(measure("m-a", 2.50, "T2"), measure("m-c", 3.00, "T4"), fid="e2-final-worker-selftest"))
+    q = {"id": "Q", "plan": [
+        {"step": "s1", "reader": "measurements", "params": {"world": "w", "bearer": "bar", "quality": "mass"}},
+        {"step": "s2", "reader": "convert", "params": {"value": {"from": "s1", "path": "[attestation=m-c].range[0]"},
+                                                       "unit": "kilogram", "to": "gram"}}]}
+    w.start()
+    try:
+        out = w.ask(q, True, 60)
+        assert "run" in out and "plan_error" not in out["run"] and "error" not in out["run"], out
+    finally:
+        w.stop()

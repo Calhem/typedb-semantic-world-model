@@ -17,11 +17,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from e2_freeze_verify import GLOBS, sha  # noqa: E402
 
 
-def main(root):
+def main(root, name="FREEZE-clarified.json", about=None, previous=None):
     root = Path(root)
     original = json.loads((root / "benchmark/e2/FREEZE.json").read_text())
     files = {g: {str(p.relative_to(root)): sha(p) for pat in pats for p in sorted(root.glob(pat)) if p.is_file()}
              for g, pats in GLOBS.items()}
+    files = {g: f for g, f in files.items() if f}       # a group with no files yet (an earlier freeze) is left out
     corpus = hashlib.sha256("".join(f"{p}:{d}\n" for g in sorted(files)
                                     for p, d in sorted(files[g].items())).encode()).hexdigest()
     qs = [json.loads(x) for f in sorted((root / "benchmark/e2/questions").glob("*.jsonl"))
@@ -41,7 +42,11 @@ def main(root):
                       "targeted": sum(bool(q.get("targets")) for q in scored),
                       "probes": sum(q["class"] == "G" for q in qs), "total": len(qs)},
            "corpus_sha256": corpus, "files": files}
-    (root / "benchmark/e2/FREEZE-clarified.json").write_text(json.dumps(out, indent=1) + "\n")
+    if about:
+        out["about"] = about
+    if previous:
+        out["previous_freezes"] = previous
+    (root / "benchmark/e2" / name).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "files"}, indent=1))
 
 
