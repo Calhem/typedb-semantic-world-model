@@ -1,0 +1,23 @@
+# LABS-1.066 post-execution validation (2026-11-29T20:18:32Z)
+## freeze manifest, execution worktree (1da2020)
+ "files": 201,
+ "recorded_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "manifest_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "checkout_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "ok": true
+## freeze manifest, main checkout (feature/stage-e2-baseline)
+ "files": 201,
+ "recorded_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "manifest_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "checkout_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "ok": true
+## execution worktree status (empty = clean)
+1da2020
+## results branch vs freeze: src schema docs/architecture evaluation benchmark/e2 (excluding results)
+(nothing above = no difference)
+## harness tests on the freeze checkout
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+71 passed, 1 warning in 38.99s
+## databases left by the run, diagnosis and reproductions (wm-eval-*)
+[]

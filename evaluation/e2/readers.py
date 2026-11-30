@@ -90,7 +90,8 @@ def _chain_support(chain):
 def dv_where(a):
     out = []
     for i, c in enumerate(a["candidates"]):
-        if c.get("rule"):
+        # CL-8 (LABS-1.067): only a candidate with a position presents a derivation (WH-20, WH-21), as dv_transform
+        if c.get("rule") and c.get("x") is not None:
             out.append({"rule": c["rule"], "at": f"candidates[{i}]",
                         "premises": sorted(set(c.get("position_support", [])) | _chain_support(c.get("chain")))})
     return out

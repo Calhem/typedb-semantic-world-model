@@ -1,0 +1,39 @@
+# LABS-1.067 post-execution validation (2026-11-30T13:45:41Z)
+## original freeze (FREEZE.json), checkout of 1da2020
+ "files": 201,
+ "recorded_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "manifest_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "checkout_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "ok": true
+## original freeze file unchanged on the clarified branch
+(empty = unchanged)
+## clarified freeze (FREEZE-clarified.json), execution worktree (510ea1b)
+ "files": 202,
+ "recorded_corpus_sha256": "a364f7157b7c3de5e9707d7a85ef46f0b3438457a0ff380ebf44f4ae71df543f",
+ "manifest_corpus_sha256": "a364f7157b7c3de5e9707d7a85ef46f0b3438457a0ff380ebf44f4ae71df543f",
+ "checkout_corpus_sha256": "a364f7157b7c3de5e9707d7a85ef46f0b3438457a0ff380ebf44f4ae71df543f",
+ "ok": true
+## clarified freeze, main checkout
+ "files": 202,
+ "recorded_corpus_sha256": "a364f7157b7c3de5e9707d7a85ef46f0b3438457a0ff380ebf44f4ae71df543f",
+ "manifest_corpus_sha256": "a364f7157b7c3de5e9707d7a85ef46f0b3438457a0ff380ebf44f4ae71df543f",
+ "checkout_corpus_sha256": "a364f7157b7c3de5e9707d7a85ef46f0b3438457a0ff380ebf44f4ae71df543f",
+ "ok": true
+## execution worktree status (empty = clean)
+510ea1b
+## production code, schema, ontology: diff d06316c..510ea1b
+(empty = none)
+## E2 harness test suite on the clarified freeze (per file, then total)
+tests/test_zz_e2_harness.py: 51 tests collected in 0.07s
+tests/test_zz_e2_decisions.py: 20 tests collected in 0.04s
+tests/test_zz_e2_evidence_roles.py: 38 tests collected in 0.04s
+tests/test_zz_e2_clarifications.py: 17 tests collected in 0.02s
+126 passed in 23.53s
+## reconciliation on the original freeze (1da2020): the three LABS-1.065 files, and the two the LABS-1.066 command ran
+109 passed, 1 warning in 22.85s
+71 passed, 1 warning in 18.99s
+## E1 evaluations from the clarified branch vs main d06316c (excluding timings)
+{"questions": [272, 272], "summary_equal": true, "records_differing_excluding_ms": [], "correct": [267, 267]}
+{"questions": [272, 272], "summary_equal": true, "records_differing_excluding_ms": [], "correct": [272, 272]}
+## databases left (wm-eval-*)
+[]

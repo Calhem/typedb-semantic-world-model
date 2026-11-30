@@ -834,3 +834,41 @@ knowledge time, acceptance, perspective, world and supersession still applied; a
 **Correction (later):** strict precedence never discards a shared possible instant; certainty only across every
 admissible account and combination; every usable account reported with its attestation. Touching durative intervals
 stay "before" and B-time touching stays "consistent" (current behaviour conforms there).
+
+## DI-37 and DI-38: writer and reader defects found by the E2 baseline (LABS-1.067)
+
+**Registered LABS-1.067**, from the LABS-1.066 baseline adjudication (NEW-1, NEW-2). **Neither is implemented.** Each
+needs its own approved increment with tests and an E1 and reference-answer regression check. The minimal
+reproductions and their recorded outputs are in
+[docs/stage-e/e2-clarified/repros/](../stage-e/e2-clarified/repros/).
+
+## DI-37: three dynamics writers refuse an explicit end
+**Priority: high** (it blocks valid input: a whole E2 fixture, `e2-c-plant`, cannot load). Writers: `claim_cause`,
+`claim_effect`, `describe_occurrence` (dynamics.py lines 94, 107, 411).
+
+| Component | Kind | Evidence |
+|---|---|---|
+| `claim_cause(start, end)` raises "give either an end or until_superseded, not both" | reproduced | di37_explicit_end_writers.py; E2 `e2-c-plant` step `cc-sleet` (LABS-1.066 LF-1) |
+| `claim_effect(start, end)`: the same refusal | reproduced | di37_explicit_end_writers.py (no E2 fixture writes one) |
+| `describe_occurrence(start, end)`: the same refusal | reproduced | di37_explicit_end_writers.py (no E2 fixture writes one) |
+| cause: each sets `until_superseded=True` by default whether or not an end is given; `attest` refuses both | inspection | dynamics.py 94, 107, 411; model.py `attest` |
+| the five other writers with the same default guard it (`if "end" not in attest`) and accept an explicit end | inspection; `depend` reproduced as the control | agency.py, organisation.py, mechanical.py, model.py `depend`, laboratory.py |
+| `account` passes no end to `describe_occurrence` and is not affected | inspection | dynamics.py `account` |
+
+Passing `until_superseded=False` with the end avoids the refusal (shown in the reproduction only to locate the fault;
+it is not a correction, and no E2 fixture uses it). Readers are not affected: the defect stops the write.
+
+**Correction (later):** default `until_superseded` only when no end is given, as the other writers do; a regression
+test per writer.
+
+## DI-38: `transform_between` from a frame to itself returns status None
+**Priority: medium.** Related to DI-32 (the identity convention, SD-SPA-2).
+
+| Component | Kind | Evidence |
+|---|---|---|
+| `transform_between(w, f, f, t)` returns `status: None` with the identity transform, `rule: frame-transform/v1` and an empty chain | reproduced | di38_transform_identity_status.py; E2 S-023 (LABS-1.066) |
+| cause: `_resolve` returns `status: None` for source == target, and `transform_between` builds `{"status": r["status"] or INFERRED, ..., **r}`, so the spread `r` overwrites the default | inspection | physical.py 327-329, 381 |
+| `where` is not affected: a position stated in the asked frame is a direct candidate with its own support's status | inspection | physical.py `where` |
+
+**Correction (later):** with DI-32 (SD-SPA-2): a declared-convention identity with a defined status, no derivation and
+no supporting evidence; NOT_YET_KNOWN when nothing about the frame is visible.

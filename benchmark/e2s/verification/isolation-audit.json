@@ -1,0 +1,52 @@
+[
+ {
+  "role": "author-A",
+  "tool_calls": {
+   "Bash": 13,
+   "Read": 5,
+   "Write": 1,
+   "SubagentHandback": 1
+  },
+  "issues": [],
+  "isolated": true
+ },
+ {
+  "role": "author-B",
+  "tool_calls": {
+   "Bash": 17,
+   "Write": 2,
+   "SubagentHandback": 2
+  },
+  "issues": [],
+  "isolated": true
+ },
+ {
+  "role": "verifier-A",
+  "tool_calls": {
+   "Bash": 12,
+   "Read": 1,
+   "SubagentHandback": 1
+  },
+  "issues": [],
+  "isolated": true
+ },
+ {
+  "role": "verifier-B",
+  "tool_calls": {
+   "Bash": 8,
+   "Read": 6,
+   "SubagentHandback": 1
+  },
+  "issues": [],
+  "isolated": true
+ },
+ {
+  "role": "adjudicator",
+  "tool_calls": {
+   "Bash": 15,
+   "SubagentHandback": 1
+  },
+  "issues": [],
+  "isolated": true
+ }
+]

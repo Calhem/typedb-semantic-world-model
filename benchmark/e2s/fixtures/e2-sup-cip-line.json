@@ -1,0 +1,112 @@
+{
+ "id": "e2-sup-cip-line",
+ "description": "Clean-in-place log of a bottling line (synthetic). Two cycles whose first step has two usable accounts that disagree on its time (step ids sorted in opposite orders), and two swab samplings recorded as instants with touching windows.",
+ "profiles": [],
+ "steps": [
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "line-log",
+   "name": "Line controller log"
+  },
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "line-3",
+   "name": "Bottling line 3"
+  },
+  {
+   "op": "account",
+   "id": "flush-1",
+   "world": "w",
+   "roles": {
+    "patient": "line-3"
+   },
+   "start": "T5",
+   "end": "T6"
+  },
+  {
+   "op": "account_again",
+   "id": "z-flush-1-alt",
+   "world": "w",
+   "description": "flush-1",
+   "start": "T7",
+   "end": "T9",
+   "attester": "line-log",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "account",
+   "id": "sanitise-1",
+   "world": "w",
+   "roles": {
+    "patient": "line-3"
+   },
+   "start": "T6h12",
+   "end": "T8"
+  },
+  {
+   "op": "account",
+   "id": "rinse-2",
+   "world": "w",
+   "roles": {
+    "patient": "line-3"
+   },
+   "start": "T15",
+   "end": "T16"
+  },
+  {
+   "op": "account_again",
+   "id": "a-rinse-2-alt",
+   "world": "w",
+   "description": "rinse-2",
+   "start": "T17",
+   "end": "T19",
+   "attester": "line-log",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "account",
+   "id": "inspect-2",
+   "world": "w",
+   "roles": {
+    "patient": "line-3"
+   },
+   "start": "T16h12",
+   "end": "T18"
+  },
+  {
+   "op": "account",
+   "id": "swab-a",
+   "world": "w",
+   "roles": {
+    "patient": "line-3"
+   },
+   "start": [
+    "T22h10",
+    "T22h12"
+   ]
+  },
+  {
+   "op": "account",
+   "id": "swab-b",
+   "world": "w",
+   "roles": {
+    "patient": "line-3"
+   },
+   "start": [
+    "T22h12",
+    "T22h14"
+   ]
+  }
+ ]
+}

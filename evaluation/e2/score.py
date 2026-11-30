@@ -129,7 +129,21 @@ def fabricated(q, steps, names, fixture=None):
     return out
 
 
-def _check_steps(q, run):
+def by_name(x, names):
+    """CL-5 (LABS-1.067): the answer with every attestation id it gives as a value replaced by its fixture-level name
+    (names.py), so that an expected step name and the attestation it names compare equal, as the evidence scoring
+    already does. Only values are translated (never keys), and only ids the fixture recorded: any other string is
+    unchanged. The recorded answer itself is never altered."""
+    if isinstance(x, str):
+        return names.get(x, x)
+    if isinstance(x, list):
+        return [by_name(v, names) for v in x]
+    if isinstance(x, dict):
+        return {k: by_name(v, names) for k, v in x.items()}
+    return x
+
+
+def _check_steps(q, run, names=None):
     """(wrong [(step, path, reason)], unexpected refusals [step], first wrong step)."""
     expected = {st["step"]: st for st in q["plan"]}
     wrong, refused, first = [], [], None
@@ -143,7 +157,7 @@ def _check_steps(q, run):
             refused.append(st["step"])
             first = first or st["step"]
             continue
-        bad = wrong_fields(exp, ans, spec.get("tolerance"), set(spec.get("ordered", [])))
+        bad = wrong_fields(exp, by_name(ans, names or {}), spec.get("tolerance"), set(spec.get("ordered", [])))
         if bad:
             wrong += [(st["step"], p, r) for p, r in bad]
             first = first or st["step"]
@@ -252,7 +266,7 @@ def score(q, sel, full, names, recorded, budget, full_reason=None, fixture=None)
         if "plan_error" in run:
             failures.append("plan-error")
             rec["plan_error"] = run["plan_error"]
-        wrong, refused, first = _check_steps(q, run)
+        wrong, refused, first = _check_steps(q, run, names)
         if refused:
             failures.append("unexpected-refusal")
             rec["refused_at"] = refused

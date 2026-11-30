@@ -1,0 +1,178 @@
+{
+ "id": "e2-sup-pumphall-causes",
+ "description": "Pump hall incident log (synthetic). Occurrence-level causal claims about a feeder surge and a pump trip, a disputed claim about a pipe burst and a flood, and an alarm whose relay report description is linked to no occurrence.",
+ "profiles": [],
+ "steps": [
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "analyst-a",
+   "name": "Reliability analyst A"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "analyst-b",
+   "name": "Reliability analyst B"
+  },
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "feeder-1",
+   "name": "Feeder 1"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "pump-2",
+   "name": "Pump 2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "fan-3",
+   "name": "Cooling fan 3"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-surge",
+   "name": "feeder surge"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-trip",
+   "name": "pump trip"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-burst",
+   "name": "pipe burst"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-flood",
+   "name": "pit flooding"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-fan-stop",
+   "name": "fan stop"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-alarm",
+   "name": "over-temperature alarm"
+  },
+  {
+   "op": "account",
+   "id": "d-surge",
+   "world": "w",
+   "roles": {
+    "patient": "feeder-1"
+   },
+   "start": "T5h10",
+   "end": "T5h11",
+   "occurrence": "o-surge"
+  },
+  {
+   "op": "account",
+   "id": "d-trip",
+   "world": "w",
+   "roles": {
+    "patient": "pump-2"
+   },
+   "start": "T5h11",
+   "end": "T5h12",
+   "occurrence": "o-trip"
+  },
+  {
+   "op": "claim_cause",
+   "id": "c1",
+   "world": "w",
+   "cause": "o-surge",
+   "effect": "o-trip",
+   "polarity": true
+  },
+  {
+   "op": "claim_cause",
+   "id": "c2",
+   "world": "w",
+   "cause": "o-burst",
+   "effect": "o-flood",
+   "polarity": true,
+   "attester": "analyst-a",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "claim_cause",
+   "id": "c2-deny",
+   "world": "w",
+   "cause": "o-burst",
+   "effect": "o-flood",
+   "polarity": false,
+   "attester": "analyst-b",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "account",
+   "id": "d-relay-report",
+   "world": "w",
+   "roles": {
+    "patient": "fan-3"
+   },
+   "start": "T7h08",
+   "end": "T7h09"
+  },
+  {
+   "op": "account",
+   "id": "d-alarm",
+   "world": "w",
+   "roles": {
+    "patient": "pump-2"
+   },
+   "start": "T7h10",
+   "end": "T7h11"
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-alarm",
+   "world": "w",
+   "description": "d-alarm",
+   "occurrence": "o-alarm",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "claim_cause",
+   "id": "c4d",
+   "world": "w",
+   "cause": "d-relay-report",
+   "effect": "d-alarm",
+   "polarity": true
+  },
+  {
+   "op": "claim_cause",
+   "id": "c4o",
+   "world": "w",
+   "cause": "o-fan-stop",
+   "effect": "o-alarm",
+   "polarity": true
+  }
+ ]
+}

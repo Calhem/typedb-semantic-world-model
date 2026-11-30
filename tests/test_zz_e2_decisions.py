@@ -295,3 +295,53 @@ def test_targeted_defect_coverage_is_reported_apart():
     s = REP.summarise(recs)
     assert s["targeted"]["scheduled"] == 1 and s["targeted"]["by_di"] == {"DI-25": 1}
     assert s["competency"]["scheduled"] == 1 and s["families"]["S"]["scheduled"] == 2
+
+
+# ---- LABS-1.065: uncertain time windows in fixture steps (harness only) -------------------------------------------------
+WIN_FX = {"id": "e2-windows", "description": "LABS-1.065 harness self-test: uncertain windows. Synthetic; not E2.",
+          "profiles": [], "steps": [
+              {"op": "entity", "kind": "physical-object", "id": "tech"}, {"op": "entity", "kind": "occurrence", "id": "o-1"},
+              {"op": "world", "id": "w", "kind": "actual"},
+              {"op": "account", "id": "ev-1", "world": "w", "roles": {"actor": "tech"}, "start": ["T3", "T5"],
+               "end": ["T6", "T6h12"], "occurrence": "o-1"}]}
+
+
+def test_fixture_times_accept_windows_and_refuse_malformed_ones(driver):
+    from evaluation.loader import FixtureError, T
+    lo, hi = T(["T3", "T5h10"])
+    assert (lo.day, hi.day, hi.hour) == (3, 5, 10)
+    for bad in (["T5", "T3"], ["T3"], ["T3", "T4", "T5"]):
+        with pytest.raises(FixtureError):
+            T(bad)
+    L = load(WIN_FX, driver)
+    try:
+        out = run_plan(L, {"plan": [step("interval", description="ev-1")]}, True)
+        a = out["steps"][0]["answer"]
+        assert a["start"]["earliest"].startswith("2026-11-03") and a["start"]["latest"].startswith("2026-11-05")
+        assert a["end"]["latest"].startswith("2026-11-06T12")
+    finally:
+        drop(L)
+
+
+def test_account_again_adds_a_second_account_to_one_description(driver):
+    """LABS-1.065 loader step (harness only): two usable accounts of one description (SD-CAU-10)."""
+    fx = {"id": "e2-accounts-selftest", "description": "synthetic", "profiles": [], "steps": [
+        {"op": "entity", "kind": "physical-object", "id": "unit"}, {"op": "world", "id": "w", "kind": "actual"},
+        {"op": "account", "id": "acc-x", "world": "w", "roles": {"patient": "unit"}, "start": "T3", "end": "T4"},
+        {"op": "account_again", "id": "acc-y", "world": "w", "description": "acc-x", "start": ["T5", "T6"],
+         "end": "T7"}]}
+    L = load(fx, driver)
+    try:
+        assert len(L.written["acc-y"]) == 1 and L.written["acc-y"] != L.written["acc-x"]
+        assert set(L.wm.account_attestations("w", "acc-x")) >= set(L.written["acc-x"]) | set(L.written["acc-y"])
+    finally:
+        drop(L)
+
+
+def test_angle_tolerance_applies_to_each_rotation_in_a_list():
+    """LABS-1.065: `candidates[*].orientation` with {"rad": x} compares every quaternion (q and -q alike)."""
+    from evaluation.e2.values import matches
+    tol = {"rad": 1e-9}
+    assert matches([[1.0, 0, 0, 0], [0.96, 0, 0, 0.28]], [[0.96, 0, 0, 0.28], [-1.0, 0, 0, 0]], tol)
+    assert not matches([[1.0, 0, 0, 0], [0.96, 0, 0, 0.28]], [[1.0, 0, 0, 0], [0.28, 0, 0, 0.96]], tol)
+    assert matches([1.0, 0, 0, 0], [-1.0, 0, 0, 0], tol) and not matches([[1.0, 0, 0, 0]], [], tol)

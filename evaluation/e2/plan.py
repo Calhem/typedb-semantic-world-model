@@ -44,18 +44,20 @@ def _time(v):
     raise PlanError(f"not a time: {v!r}")
 
 
-def resolve(value, answers):
+def resolve(value, answers, names=None):
+    """H-E (LABS-1.068): `names` lets an intermediate selector name an attestation by its fixture-level name; the raw
+    identifier is what is passed on to the next reader."""
     if isinstance(value, dict) and set(value) == {"from", "path"}:
         if value["from"] not in answers:
             raise PlanError(f"parameter refers to step {value['from']!r}, which has not run before this one")
         try:
-            return select(answers[value["from"]], value["path"])
+            return select(answers[value["from"]], value["path"], names)
         except PathError as e:
             raise PlanError(f"step {value['from']!r} has no {value['path']!r}: {e}") from None
     if isinstance(value, dict):
-        return {k: resolve(v, answers) for k, v in value.items()}
+        return {k: resolve(v, answers, names) for k, v in value.items()}
     if isinstance(value, list):
-        return [resolve(v, answers) for v in value]
+        return [resolve(v, answers, names) for v in value]
     return value
 
 
@@ -69,7 +71,7 @@ def coerce(L, params):
     return out
 
 
-def run_plan(L, question, selective, extra_readers=None):
+def run_plan(L, question, selective, extra_readers=None, names=None):
     """Run every step of the question's plan on one path. Returns {"steps": [...], "ms": total reader time}, plus
     "error" or "plan_error" (with the step) when the plan stopped early."""
     L.wm.selective = selective
@@ -81,7 +83,7 @@ def run_plan(L, question, selective, extra_readers=None):
             rec = {"step": name, "reader": r.name}
             steps.append(rec)
             try:
-                raw = resolve(st.get("params", {}), answers)
+                raw = resolve(st.get("params", {}), answers, names)
                 params = coerce(L, raw)
             except PlanError as e:
                 rec["plan_error"] = str(e)

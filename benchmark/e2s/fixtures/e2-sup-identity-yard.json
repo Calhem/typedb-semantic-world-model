@@ -1,0 +1,260 @@
+{
+ "id": "e2-sup-identity-yard",
+ "description": "Yard and personnel records (synthetic). Three identity components in conflict: two names linked through a third, while their own link is denied and the denial accepted (personnel records, incident occurrences, bay names).",
+ "profiles": [
+  "organisation"
+ ],
+ "steps": [
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "records-office",
+   "name": "Records office"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "yard-scanner",
+   "name": "Yard scanner"
+  },
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "rec-k1",
+   "name": "personnel record K1"
+  },
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "rec-k2",
+   "name": "personnel record K2"
+  },
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "rec-k3",
+   "name": "personnel record K3"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "crew-blue",
+   "name": "Blue crew"
+  },
+  {
+   "op": "attest",
+   "id": "id-k12",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "rec-k1",
+     "rec-k2"
+    ]
+   }
+  },
+  {
+   "op": "attest",
+   "id": "id-k23",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "rec-k2",
+     "rec-k3"
+    ]
+   }
+  },
+  {
+   "op": "deny",
+   "id": "id-k13-deny",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "rec-k1",
+     "rec-k3"
+    ]
+   },
+   "attester": "records-office",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "m-k2",
+   "world": "w",
+   "type": "member-of",
+   "roles": {
+    "member": "rec-k2",
+    "group": "crew-blue"
+   },
+   "start": "T2",
+   "until_superseded": true
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "inc-a",
+   "name": "incident 114"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "inc-b",
+   "name": "incident 114 (duplicate ticket)"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "inc-c",
+   "name": "incident 117"
+  },
+  {
+   "op": "attest",
+   "id": "id-ab",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "inc-a",
+     "inc-b"
+    ]
+   }
+  },
+  {
+   "op": "attest",
+   "id": "id-bc",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "inc-b",
+     "inc-c"
+    ]
+   }
+  },
+  {
+   "op": "deny",
+   "id": "id-ac-deny",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "inc-a",
+     "inc-c"
+    ]
+   },
+   "attester": "records-office",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "declare_existence",
+   "id": "ex-b",
+   "world": "w",
+   "thing": "inc-b",
+   "start": "T4",
+   "end": "T5"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "bay-n1",
+   "name": "north bay (gate plan)"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "bay-n2",
+   "name": "north bay (survey)"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "bay-n3",
+   "name": "north bay ramp (scanner map)"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "crate-1",
+   "name": "Crate 1"
+  },
+  {
+   "op": "attest",
+   "id": "id-n12",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "bay-n1",
+     "bay-n2"
+    ]
+   }
+  },
+  {
+   "op": "attest",
+   "id": "id-n23",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "bay-n2",
+     "bay-n3"
+    ]
+   }
+  },
+  {
+   "op": "deny",
+   "id": "id-n13-deny",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "bay-n1",
+     "bay-n3"
+    ]
+   },
+   "attester": "records-office",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "loc-n1",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "crate-1",
+    "place": "bay-n1"
+   },
+   "start": "T2",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "loc-n3",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "crate-1",
+    "place": "bay-n3"
+   },
+   "start": "T3",
+   "until_superseded": true,
+   "attester": "yard-scanner",
+   "accepted_by": [
+    "system"
+   ]
+  }
+ ]
+}

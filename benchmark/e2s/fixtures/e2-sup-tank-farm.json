@@ -1,0 +1,227 @@
+{
+ "id": "e2-sup-tank-farm",
+ "description": "Tank farm operations record (synthetic). Tank states with the events claimed to initiate them: an unreviewed initiating claim, an accepted claim whose event has only an unreviewed account, a fill whose outcome had no deciding record before it, and a quarantine that ends before a clearance is first recorded.",
+ "profiles": [],
+ "steps": [
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "shift-lead",
+   "name": "Shift lead"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "contractor",
+   "name": "Drainage contractor"
+  },
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "tank-4",
+   "name": "Tank 4"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "tank-5",
+   "name": "Tank 5"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "tank-6",
+   "name": "Tank 6"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "tank-7",
+   "name": "Tank 7"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "sealed"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "drained"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "full"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "quarantined"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "cleared"
+  },
+  {
+   "op": "account",
+   "id": "d-seal",
+   "world": "w",
+   "roles": {
+    "patient": "tank-5"
+   },
+   "start": "T5",
+   "end": "T6"
+  },
+  {
+   "op": "claim_effect",
+   "id": "ce-seal",
+   "world": "w",
+   "event": "d-seal",
+   "kind": "initiates",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-5",
+    "class": "sealed"
+   },
+   "polarity": true,
+   "attester": "shift-lead"
+  },
+  {
+   "op": "attest",
+   "id": "x-sealed",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-5",
+    "class": "sealed"
+   },
+   "start": "T6",
+   "until_superseded": true
+  },
+  {
+   "op": "account",
+   "id": "d-drain",
+   "world": "w",
+   "roles": {
+    "patient": "tank-6"
+   },
+   "start": "T14",
+   "end": "T15",
+   "attester": "contractor"
+  },
+  {
+   "op": "claim_effect",
+   "id": "ce-drain",
+   "world": "w",
+   "event": "d-drain",
+   "kind": "initiates",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-6",
+    "class": "drained"
+   },
+   "polarity": true
+  },
+  {
+   "op": "attest",
+   "id": "y-drained",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-6",
+    "class": "drained"
+   },
+   "start": "T8",
+   "until_superseded": true
+  },
+  {
+   "op": "account",
+   "id": "d-fill",
+   "world": "w",
+   "roles": {
+    "patient": "tank-7"
+   },
+   "start": "T8",
+   "end": "T9"
+  },
+  {
+   "op": "claim_effect",
+   "id": "ce-fill",
+   "world": "w",
+   "event": "d-fill",
+   "kind": "initiates",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-7",
+    "class": "full"
+   },
+   "polarity": true
+  },
+  {
+   "op": "attest",
+   "id": "z-full",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-7",
+    "class": "full"
+   },
+   "start": "T9",
+   "until_superseded": true
+  },
+  {
+   "op": "account",
+   "id": "d-topup",
+   "world": "w",
+   "roles": {
+    "patient": "tank-7"
+   },
+   "start": "T10",
+   "end": "T11"
+  },
+  {
+   "op": "claim_effect",
+   "id": "ce-topup",
+   "world": "w",
+   "event": "d-topup",
+   "kind": "initiates",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-7",
+    "class": "full"
+   },
+   "polarity": true
+  },
+  {
+   "op": "attest",
+   "id": "q-quar",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-4",
+    "class": "quarantined"
+   },
+   "start": "T3",
+   "end": "T6"
+  },
+  {
+   "op": "attest",
+   "id": "r-clear",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "tank-4",
+    "class": "cleared"
+   },
+   "start": "T9",
+   "until_superseded": true
+  }
+ ]
+}

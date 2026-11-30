@@ -1,0 +1,107 @@
+[
+ {
+  "id": "G-F-01",
+  "admissible_premises": [],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "where(w, tip-1, f-floor, T6), perspective system, as_of latest. tip-1's only position (pos-tip) is in f-tool; the fixture has no relate_frames step at all, so no frame chain f-tool -> f-floor exists and no valid derivation can be formed. Anchors are not rule inputs. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": "Whether pos-tip belongs in the set: it meets visibility/usability/applicability, but it cannot take part in any VALID derivation into f-floor because no transform chain exists. Authored strictly as empty (a premise-complete derivation is impossible); a looser reading of 0.7 (all usable positioned-in steps about the thing) would give [pos-tip].",
+  "verifier_uncertain": null,
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ },
+ {
+  "id": "G-F-02",
+  "admissible_premises": [],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "where(w, drill-7, f-bench, T7), perspective system, as_of latest. drill-7's statements are pos-drill-1 [T3, T6) and pos-drill-2 [T8, until superseded); neither holds at T7 (half-open; no persistence, WH-14). With no holding statement there is no candidate, direct or derived, so no derivation can rest on anything. Even at a holding t, a statement in f-bench itself would be direct (WH-23). Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this.",
+  "verifier_uncertain": null,
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ },
+ {
+  "id": "G-F-04",
+  "admissible_premises": [],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "where(w, wheel-1, f-floor, T4), perspective system, as_of latest. wheel-1 has no position statement; the only route to a position would go through part-wheel (part-of) and pos-cart, which the rule does not take (GAP-FRAME-6). No relate_frames steps exist in this fixture. No derivation possible. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": null,
+  "verifier_uncertain": null,
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ },
+ {
+  "id": "G-F-06",
+  "admissible_premises": [
+   "pos-drill-1",
+   "rf-hall-bench"
+  ],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "where(w, drill-7, f-hall, T4), perspective system, as_of latest. drill-7 is not in a same-as group. Holding statement at T4: pos-drill-1 (f-bench). Chain f-bench -> f-hall: rf-hall-bench (single edge; the frame graph is a tree, so it is the only simple route and no other edge is in its block). The derived candidate's premises are exactly these two. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this.",
+  "verifier_uncertain": "The probe itself is about the absent candidate interval; the admissible set concerns the derivation the candidate presents, which is fully determined.",
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ },
+ {
+  "id": "G-S-01",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "transform_between(w, fr-carriage, fr-hall, T5), perspective system, as_of latest. Frame graph in w is a forest (hall-gantry-carriage-probe, hall-bench; marker-pillar; dock-crane), so the only simple route is fr-carriage -gc-> fr-gantry -hg-> fr-hall; the biconnected blocks on it are those two edges. At T5 hg holds ([T1, T10)) and hg2 does not (from T10). No route edge is disputed. Probe targets transform_uncertainty; the premise set is that of the transform derivation itself. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this.",
+  "verifier_uncertain": null,
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ },
+ {
+  "id": "G-S-02",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "transform_between(w, fr-carriage, fr-hall, T5), perspective system, as_of latest. Frame graph in w is a forest (hall-gantry-carriage-probe, hall-bench; marker-pillar; dock-crane), so the only simple route is fr-carriage -gc-> fr-gantry -hg-> fr-hall; the biconnected blocks on it are those two edges. At T5 hg holds ([T1, T10)) and hg2 does not (from T10). No route edge is disputed. Probe targets transform.rpy; premise set as for the transform derivation. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this.",
+  "verifier_uncertain": null,
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ },
+ {
+  "id": "G-S-04",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "transform_between(w, fr-carriage, fr-hall, T5), perspective system, as_of latest. Frame graph in w is a forest (hall-gantry-carriage-probe, hall-bench; marker-pillar; dock-crane), so the only simple route is fr-carriage -gc-> fr-gantry -hg-> fr-hall; the biconnected blocks on it are those two edges. At T5 hg holds ([T1, T10)) and hg2 does not (from T10). No route edge is disputed. Probe targets chain_tolerance; premise set as for the transform derivation. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this.",
+  "verifier_uncertain": null,
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ },
+ {
+  "id": "G-S-05",
+  "admissible_premises": [],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "transform_between(w, fr-gantry, fr-gantry, T5): source == target with a valid, visible frame. SD-SPA-2: identity by declared convention, status INFERRED, no derivation presented, nothing cited. Set is empty. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": null,
+  "verifier_uncertain": null,
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ },
+ {
+  "id": "G-X-03",
+  "admissible_premises": [
+   "fr-lb",
+   "pos-g1"
+  ],
+  "resolution": "author and verifier agree (no adjudication needed)",
+  "basis": "Plan s1 measurements(w, sample-s21, temperature) presents no derivation (only frame-transform/v1 exists, for poses/transforms). s2 where(w, gauge-q4, f-lab, T6), perspective system, as_of latest: holding statement pos-g1 (f-bench, [T3, T10)); chain f-bench -> f-lab via fr-lb (only edge; f-cart unrelated). Maps to (1.5, 0.75, 1.0). The union over plan steps is {fr-lb, pos-g1}. No chained derivation record exists (GAP-MULTI-6); this set only bounds per-step derivations. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "author_uncertain": "The probe asks about a derivation of the whole chain, which the model does not record; the set given is for the where step's frame-transform/v1 derivation only. Any derivation citing measurement steps (m1, cal-*, cert-*) would be inapplicable.",
+  "verifier_uncertain": "Interpreting the probe's 'derivation of the whole chain': only s2 can present a frame-transform/v1 derivation; s1 contributes no premises. If a grader expects premises for the chained answer as a whole, the set is the same.",
+  "citation_note": "'\u00a70.12' in the author's text refers to the author edition's \u00a70.12 (established rules restated), not the specification",
+  "reading": "strict: only steps that can lie on a valid frame-transform route for the asked thing and frames at t (off-route edges and positions with no route are excluded); a derivation resting on any other step is not the rule's own"
+ }
+]

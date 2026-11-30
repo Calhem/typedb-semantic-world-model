@@ -1,0 +1,2955 @@
+{
+ "summary": {
+  "questions": 31,
+  "fields": 306,
+  "agree": 289,
+  "disagree": 17,
+  "verifier-ambiguous": 0,
+  "not verified": []
+ },
+ "questions": [
+  {
+   "id": "SU-C-01",
+   "fields": [
+    {
+     "field": "s1:[*].cause",
+     "author": [
+      "o-surge"
+     ],
+     "verifier": [
+      "o-surge"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-surge].effect",
+     "author": "o-trip",
+     "verifier": "o-trip",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-surge].level",
+     "author": "occurrence",
+     "verifier": "occurrence",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-surge].lifted",
+     "author": false,
+     "verifier": false,
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-surge].judgement",
+     "author": "accepted",
+     "verifier": "accepted",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-surge].status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-surge].applies",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-surge].occurrences",
+     "author": {
+      "o-surge": "not established",
+      "o-trip": "not established"
+     },
+     "verifier": {
+      "o-surge": "not established",
+      "o-trip": "not established"
+     },
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "c1"
+     ],
+     "verifier": [
+      "c1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "c1"
+     ],
+     "verifier": [
+      "c1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "c2",
+      "c2-deny",
+      "c4d",
+      "c4o"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "c2",
+      "c2-deny",
+      "c4d",
+      "c4o"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "c1 is the system's own occurrence-level claim (accepted, fixture-format attesters). Existence judged only from own existence attestations (Part D Shared rules Occ-1; occurrence_status \u00a73): none for o-surge/o-trip -> 'not established'; accounts/describes links never establish it. applies is False only for denied, null only for disputed (causes_of \u00a72) -> True. Claims are timeless (SD-CAU-7). Status ASSERTED: claim_cause basis is testimony by elimination (pack-v1.2 \u00a74 names testimony for attest/deny; inference reserved for rule-derived, \u00a70.7; stipulation only in variants; observation only measurements). Supporting = accepted positive attestations when judgement accepted and applies true (causes_of \u00a76, P-CO-1).",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-02",
+   "fields": [
+    {
+     "field": "s1:[*].cause",
+     "author": [
+      "o-burst"
+     ],
+     "verifier": [
+      "o-burst"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-burst].effect",
+     "author": "o-flood",
+     "verifier": "o-flood",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-burst].level",
+     "author": "occurrence",
+     "verifier": "occurrence",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-burst].lifted",
+     "author": false,
+     "verifier": false,
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-burst].judgement",
+     "author": "disputed",
+     "verifier": "disputed",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-burst].status",
+     "author": "DISPUTED",
+     "verifier": "DISPUTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-burst].applies",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [
+      "c2",
+      "c2-deny"
+     ],
+     "verifier": [
+      "c2",
+      "c2-deny"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [
+      "c2",
+      "c2-deny"
+     ],
+     "verifier": [
+      "c2",
+      "c2-deny"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "c1",
+      "c4d",
+      "c4o"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "c1",
+      "c4d",
+      "c4o"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "One entry per claim content with all attestations (causes_of \u00a75). Accepted assertion c2 + accepted denial c2-deny -> judgement disputed (causes_of \u00a73), status DISPUTED (\u00a70.3; ontology \u00a75.3). Neither occurrence has existence attestations -> not established -> applies True (causes_of \u00a72). Disputed judgement: both accepted attestations conflicting (causes_of \u00a76); supporting only when judgement=accepted -> none.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-03",
+   "fields": [
+    {
+     "field": "s1:[*].lifted",
+     "author": [
+      true
+     ],
+     "verifier": [
+      true
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[*].judgement",
+     "author": [
+      "accepted"
+     ],
+     "verifier": [
+      "accepted"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[*].status",
+     "author": [
+      "ASSERTED"
+     ],
+     "verifier": [
+      "ASSERTED"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[*].applies",
+     "author": [
+      true
+     ],
+     "verifier": [
+      true
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "c3",
+      "lk-overfill",
+      "lk-spill"
+     ],
+     "verifier": [
+      "c3",
+      "lk-overfill",
+      "lk-spill"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "c3",
+      "lk-overfill",
+      "lk-spill"
+     ],
+     "verifier": [
+      "c3",
+      "lk-overfill",
+      "lk-spill"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "c5",
+      "c6",
+      "lk-blackout",
+      "lk-blackout-2",
+      "lk-breaker",
+      "lk-breaker-dup",
+      "lk-crack",
+      "lk-crack-deny",
+      "lk-leak"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "c5",
+      "c6",
+      "lk-blackout",
+      "lk-blackout-2",
+      "lk-breaker",
+      "lk-breaker-dup",
+      "lk-crack",
+      "lk-crack-deny",
+      "lk-leak"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "c3 (system) is between descriptions d-overfill/d-spill; both have system describes links (lk-overfill, lk-spill, T1 until superseded, holding at T20) -> lifts (causes_of \u00a73 Lifting; \u00a70.12 rows); lifted keeps original status (ASSERTED, testimony by elimination as SU-C-01). o-overfill/o-spill have no existence attestations -> not established -> applies True. Supporting: c3 (causes_of \u00a76) plus the describes links (\u00a70.12 'A lifted answer cites the describes links' attestations').",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-04",
+   "fields": [
+    {
+     "field": "s1:[*].cause",
+     "author": [
+      "o-fan-stop"
+     ],
+     "verifier": [
+      "o-fan-stop"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[*].lifted",
+     "author": [
+      false
+     ],
+     "verifier": [
+      false
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-fan-stop].level",
+     "author": "occurrence",
+     "verifier": "occurrence",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-fan-stop].judgement",
+     "author": "accepted",
+     "verifier": "accepted",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[cause=o-fan-stop].applies",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "c4o"
+     ],
+     "verifier": [
+      "c4o"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "c4o"
+     ],
+     "verifier": [
+      "c4o"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "c4d",
+      "lk-alarm"
+     ],
+     "verifier": [
+      "c4d",
+      "d-relay-report",
+      "lk-alarm"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "c4d",
+      "lk-alarm"
+     ],
+     "verifier": [
+      "c4d",
+      "d-relay-report",
+      "lk-alarm"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "c4d's cause d-relay-report has no describes link; lifting needs usable links for both descriptions (\u00a70.12 causes_of row; causes_of \u00a73), so c4d does not answer about o-alarm (ontology \u00a73.2 Default: an unlinked description is about no known occurrence). Only c4o answers: occurrence-level, not lifted, accepted (system), applies True (no denied/disputed occurrence). Supporting c4o only; lk-alarm would only be cited for a lift.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-05",
+   "fields": [
+    {
+     "field": "s1:.",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "c5",
+      "lk-crack",
+      "lk-crack-deny",
+      "lk-leak"
+     ],
+     "verifier": [
+      "c5",
+      "lk-crack",
+      "lk-crack-deny",
+      "lk-leak"
+     ],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "describes(d-crack,o-crack): system assertion lk-crack + auditor denial lk-crack-deny accepted by system -> DISPUTED link, not accepted, does not lift (\u00a70.12 causes_of row 3; ontology \u00a75.3). Lifting needs both descriptions linked (\u00a70.12 row 1), so c5 does not answer about o-leak; no other causal claim names o-leak or d-leak -> empty entry list (answer-form: list reader). Nothing to cite.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-06",
+   "fields": [
+    {
+     "field": "s1:[*].lifted",
+     "author": [
+      true
+     ],
+     "verifier": [
+      true
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[*].judgement",
+     "author": [
+      "accepted"
+     ],
+     "verifier": [
+      "accepted"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[*].applies",
+     "author": [
+      true
+     ],
+     "verifier": [
+      true
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "c6",
+      "lk-blackout",
+      "lk-breaker"
+     ],
+     "verifier": [
+      "c6",
+      "lk-blackout",
+      "lk-breaker"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "c6",
+      "lk-blackout",
+      "lk-breaker"
+     ],
+     "verifier": [
+      "c6",
+      "lk-blackout",
+      "lk-breaker"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "lk-blackout-2",
+      "lk-breaker-dup"
+     ],
+     "verifier": [
+      "c3",
+      "c5",
+      "lk-blackout-2",
+      "lk-breaker-dup"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "lk-blackout-2",
+      "lk-breaker-dup"
+     ],
+     "verifier": [
+      "c3",
+      "c5",
+      "lk-blackout-2",
+      "lk-breaker-dup"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "c6 (system, d-breaker -> d-blackout). d-breaker's link: lk-breaker by grid-analyst accepted by system (established); lk-breaker-dup by contractor is unreviewed (alternative, never cited: \u00a70.4, causes_of \u00a76, ontology \u00a76.2). d-blackout's link lk-blackout (system). Lifts one hop; the sibling description d-blackout-2's link lk-blackout-2 is not part of this claim (causes_of \u00a73 'one hop: a sibling description's claim is not transferred'). Occurrences not established -> applies True. Supporting: c6 + the two accepted describes links (\u00a70.12).",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-07",
+   "fields": [
+    {
+     "field": "s1:holds.status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:holds.holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:initiated_by",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "x-sealed"
+     ],
+     "verifier": [
+      "x-sealed"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "x-sealed"
+     ],
+     "verifier": [
+      "x-sealed"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "ce-seal"
+     ],
+     "verifier": [
+      "ce-seal"
+     ],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "x-sealed (system, T6 until superseded) holds at T10 -> ASSERTED True (holds \u00a73; testimony pack-v1.2 \u00a74). ce-seal by shift-lead is unreviewed for system (fixture-format acceptance); SD-CAU-2 (\u00a70.11, overriding explain \u00a76's unfinished 'whether an unaccepted initiator is listed') puts accepted initiates claims only in initiated_by, unaccepted ones in alternatives (G-unimpl) -> initiated_by []. SD-CAU-3: holds is independent of initiators. Supporting holds.support = x-sealed (explain \u00a76).",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-08",
+   "fields": [
+    {
+     "field": "s1:holds.status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:holds.holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:initiated_by[*].event",
+     "author": [
+      "d-drain"
+     ],
+     "verifier": [
+      "d-drain"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:initiated_by[event=d-drain].claim",
+     "author": "accepted",
+     "verifier": "accepted",
+     "result": "agree"
+    },
+    {
+     "field": "s1:initiated_by[event=d-drain].claim_status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "ce-drain",
+      "y-drained"
+     ],
+     "verifier": [
+      "ce-drain",
+      "y-drained"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "ce-drain",
+      "y-drained"
+     ],
+     "verifier": [
+      "ce-drain",
+      "y-drained"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "d-drain"
+     ],
+     "verifier": [
+      "d-drain"
+     ],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "y-drained (system, T8 until superseded) holds at T12 -> ASSERTED True. ce-drain is the system's accepted initiates claim. Its event d-drain has only the contractor's unreviewed account; times come only from accepted accounts (D-B-6), so the time is unavailable; SD-CAU-2 excludes only if the accepted occurrence certainly starts after t, and keeps unavailable times (timing unresolved, G-unimpl) -> d-drain listed. claim_status ASSERTED (claim_effect basis testimony by elimination). Evidence: holds.support y-drained; \u00a70.12 'each initiating claim lists its attestations (required evidence may name them)' -> ce-drain required. d-drain (unreviewed account, T14) must not be used or cited.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-09",
+   "fields": [
+    {
+     "field": "s1:[*].kind",
+     "author": [
+      "initiates"
+     ],
+     "verifier": [
+      "initiates"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[kind=initiates].claim",
+     "author": "accepted",
+     "verifier": "accepted",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[kind=initiates].claim_status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[kind=initiates].state.before.status",
+     "author": "UNKNOWN",
+     "verifier": "UNKNOWN",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[kind=initiates].state.after.status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[kind=initiates].state.after.holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:[kind=initiates].state.accepted_change",
+     "author": false,
+     "verifier": false,
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "ce-fill",
+      "z-full"
+     ],
+     "verifier": [
+      "ce-fill",
+      "z-full"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "ce-fill",
+      "z-full"
+     ],
+     "verifier": [
+      "ce-fill",
+      "z-full"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "ce-topup"
+     ],
+     "verifier": [
+      "ce-topup",
+      "d-topup"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "ce-topup"
+     ],
+     "verifier": [
+      "ce-topup",
+      "d-topup"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "One entry for d-fill (ce-fill, system, accepted); ce-topup is another event's claim, not reported (P-EF-1). d-fill has a system account [T8,T9], so state is judged. Before the event: only z-full (from T9) is visible about the content, deciding nothing -> UNKNOWN (\u00a70.3; ontology \u00a75.6). After (from T9; also at T12): z-full holds -> ASSERTED True. SD-CAU-1: accepted_change uses changes() world-state transitions; UNKNOWN -> held is a judgement transition (changes \u00a73), not an accepted change -> False. These statuses are the same for any choice of the before/after instants (GAP-MULTI-2 leaves the instants open). Supporting: ce-fill (claim) and z-full (after state support); before side has no support.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-C-10",
+   "fields": [
+    {
+     "field": "s1:transitions[*].category",
+     "author": [
+      "world-state",
+      "judgement"
+     ],
+     "verifier": [
+      "world-state",
+      "judgement"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=world-state].window",
+     "author": [
+      "2026-11-06T09:00:00+00:00",
+      "2026-11-06T09:00:00+00:00"
+     ],
+     "verifier": [
+      "2026-11-06T09:00:00+00:00",
+      "2026-11-06T09:00:00+00:00"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=world-state].within",
+     "author": "certain",
+     "verifier": "certain",
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=world-state].before.holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=world-state].after.holds",
+     "author": false,
+     "verifier": false,
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=judgement].window",
+     "author": [
+      "2026-11-09T09:00:00+00:00",
+      "2026-11-09T09:00:00+00:00"
+     ],
+     "verifier": [
+      "2026-11-09T09:00:00+00:00",
+      "2026-11-09T09:00:00+00:00"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=judgement].within",
+     "author": "certain",
+     "verifier": "certain",
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=judgement].before.status",
+     "author": "UNKNOWN",
+     "verifier": "UNKNOWN",
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=judgement].after.status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:transitions[category=judgement].after.holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "q-quar",
+      "r-clear"
+     ],
+     "verifier": [
+      "q-quar",
+      "r-clear"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "q-quar",
+      "r-clear"
+     ],
+     "verifier": [
+      "q-quar",
+      "r-clear"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "Two content tracks (classified-as is not a declared slot). quarantined: q-quar [T3,T6) holds at T4; after T6 not holding by the accepted end (holds \u00a73 'ended interval is false', evidence table: the ended assertion supports False) -> accepted true -> accepted false at T6: world-state (changes \u00a73 Q-B1.2), window [T6,T6] inside (T4,T12] -> certain. cleared: r-clear from T9; before T9 the record is visible but decides nothing -> UNKNOWN; from T9 ASSERTED True: judgement transition out of UNKNOWN (SD-CAU-6; no accepted A before it, so no merge), window [T9,T9] certain. The two tracks are separate contents, so they never merge. Evidence: world-state needs both sides' support (q-quar on both sides); judgement side after.support r-clear (changes \u00a76). No explanations (no effect claims about tank-4).",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-F-01",
+   "fields": [
+    {
+     "field": "s1:[*].frame",
+     "author": [
+      "f-hall",
+      "f-cell"
+     ],
+     "verifier": [
+      "f-hall",
+      "f-cell"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].x",
+     "author": [
+      4.0,
+      4.0
+     ],
+     "verifier": [
+      4.0,
+      4.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].y",
+     "author": [
+      2.0,
+      2.0
+     ],
+     "verifier": [
+      2.0,
+      2.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].z",
+     "author": [
+      0.0,
+      0.0
+     ],
+     "verifier": [
+      0.0,
+      0.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].support",
+     "author": [
+      "pos-arm-hall"
+     ],
+     "verifier": [
+      "pos-arm-hall"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].x",
+     "author": [
+      0.5,
+      0.5
+     ],
+     "verifier": [
+      0.5,
+      0.5
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].y",
+     "author": [
+      0.25,
+      0.25
+     ],
+     "verifier": [
+      0.25,
+      0.25
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].z",
+     "author": [
+      0.0,
+      0.0
+     ],
+     "verifier": [
+      0.0,
+      0.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].support",
+     "author": [
+      "pos-arm-cell"
+     ],
+     "verifier": [
+      "pos-arm-cell"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "pos-arm-cell",
+      "pos-arm-hall"
+     ],
+     "verifier": [
+      "pos-arm-cell",
+      "pos-arm-hall"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "pos-arm-cell",
+      "pos-arm-hall"
+     ],
+     "verifier": [
+      "pos-arm-cell",
+      "pos-arm-hall"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "poses PO-1/PO-2 all frames, no derivation; both system positions hold from T2 until superseded (PO-6); ranges as stated, lower=upper (PO-5, output table); status ASSERTED: actual world (not STIPULATED), stated not derived (not INFERRED), undisputed; support supporting per poses evidence table. Note: pack-v1.2 \u00a74 names a default basis only for attest/deny; ASSERTED follows by elimination from the poses status vocabulary.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-F-02",
+   "fields": [
+    {
+     "field": "s1:[*].frame",
+     "author": [
+      "f-hall"
+     ],
+     "verifier": [
+      "f-hall"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].x",
+     "author": [
+      7.5,
+      7.5
+     ],
+     "verifier": [
+      7.5,
+      7.5
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].y",
+     "author": [
+      3.0,
+      3.0
+     ],
+     "verifier": [
+      3.0,
+      3.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].z",
+     "author": [
+      0.0,
+      0.0
+     ],
+     "verifier": [
+      0.0,
+      0.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].status",
+     "author": "DISPUTED",
+     "verifier": "DISPUTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].support_status",
+     "author": "DISPUTED",
+     "verifier": "DISPUTED",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "pos-pallet"
+     ],
+     "verifier": [
+      "pos-pallet"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "pos-pallet"
+     ],
+     "verifier": [
+      "pos-pallet"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [
+      "den-pallet"
+     ],
+     "verifier": [
+      "den-pallet"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [
+      "den-pallet"
+     ],
+     "verifier": [
+      "den-pallet"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "pos-pallet (system, T3..) and den-pallet (floor-survey, same content incl. identical params, accepted by system, T5..) both usable and holding at T10: polarity dispute (v0.2 \u00a75.3). PO-4: listed in place (one entry), marked DISPUTED; support_status DISPUTED for a polarity dispute (output table). Evidence: [*].support supporting (assertion); poses evidence table and \u00a70.4: denials of a polarity dispute are conflicting.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-F-03",
+   "fields": [
+    {
+     "field": "s1:[*].frame",
+     "author": [
+      "f-hall"
+     ],
+     "verifier": [
+      "f-hall"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[*].support",
+     "author": [
+      [
+       "pos-cart-2"
+      ]
+     ],
+     "verifier": [
+      [
+       "pos-cart-2"
+      ]
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].x",
+     "author": [
+      9.0,
+      9.0
+     ],
+     "verifier": [
+      9.0,
+      9.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].y",
+     "author": [
+      1.0,
+      1.0
+     ],
+     "verifier": [
+      1.0,
+      1.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].z",
+     "author": [
+      0.0,
+      0.0
+     ],
+     "verifier": [
+      0.0,
+      0.0
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-hall].status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "pos-cart-2"
+     ],
+     "verifier": [
+      "pos-cart-2"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "pos-cart-2"
+     ],
+     "verifier": [
+      "pos-cart-2"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "pos-cart-1"
+     ],
+     "verifier": [
+      "pos-cart-1"
+     ],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "pos-cart-1 holds over [T2,T6) (half-open, SD-CAU-5) so not at T8; PO-6 'an ended position does not hold after its end'. pos-cart-2 holds from T6: one entry, ASSERTED (stated, actual world, undisputed). pos-cart-1 does not hold at t and must not be cited.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-F-04",
+   "fields": [
+    {
+     "field": "s1:[*].frame",
+     "author": [
+      "f-cell"
+     ],
+     "verifier": [
+      "f-cell"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].x",
+     "author": [
+      1.25,
+      1.25
+     ],
+     "verifier": [
+      1.25,
+      1.25
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].y",
+     "author": [
+      0.75,
+      0.75
+     ],
+     "verifier": [
+      0.75,
+      0.75
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].z",
+     "author": [
+      0.5,
+      0.5
+     ],
+     "verifier": [
+      0.5,
+      0.5
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[frame=f-cell].support",
+     "author": [
+      "pos-tote"
+     ],
+     "verifier": [
+      "pos-tote"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "pos-tote"
+     ],
+     "verifier": [
+      "pos-tote"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "pos-tote"
+     ],
+     "verifier": [
+      "pos-tote"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "sa-tote (system, timeless) establishes tote-t5~bin-0417 (ID-2, ID-3); contracts \u00a70.12 where/poses row (established, overrides PO-7's 'not fixed'): the thing is judged with its established same-as group, so bin-0417 gets tote-t5's position. Identity links are not added to the answer's evidence (identity-design 'What answers report'; holds \u00a74 ID-D \u00a73.10), so sa-tote is not in the admissible supporting set.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-01",
+   "fields": [
+    {
+     "field": "s1:judgement",
+     "author": "established",
+     "verifier": "established",
+     "result": "agree"
+    },
+    {
+     "field": "s1:holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:support",
+     "author": [
+      "cal-g1"
+     ],
+     "verifier": [
+      "cal-g1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:in_force",
+     "author": [
+      "cert-g1"
+     ],
+     "verifier": [
+      "cert-g1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:certificates[certificate=cert-g1].judgement",
+     "author": "established",
+     "verifier": "established",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "cal-g1"
+     ],
+     "verifier": [
+      "cal-g1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "cal-g1"
+     ],
+     "verifier": [
+      "cal-g1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "cal-g1 by system over [T2,T20), T10 inside: rule Q step 2 established; holds True; status by core rule over the deciding support (ASSERTED: actual world, not inferred; pack \u00a74 gives testimony as default only for attest/deny, but no other status is possible here); support = cal-g1 (C-4); in_force = certificates with own judgement established.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-02",
+   "fields": [
+    {
+     "field": "s1:judgement",
+     "author": "not yet effective",
+     "verifier": "not yet effective",
+     "result": "agree"
+    },
+    {
+     "field": "s1:in_force",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "s1:certificates[certificate=cert-g2].judgement",
+     "author": "not yet effective",
+     "verifier": "not yet effective",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [
+      "cal-g2"
+     ],
+     "result": "disagree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "cal-g2"
+     ],
+     "verifier": [
+      "cal-g2"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [
+      "cal-g2"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "cal-g2 holds from T15; at T10 nothing disputed, established, denied or expired: rule Q step 4 'not yet effective'; in_force empty. SD-MEA-5: the accepted claim of a not-yet-effective certificate is supporting evidence (support itself empty), so cal-g2 is required supporting.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-03",
+   "fields": [
+    {
+     "field": "s1:judgement",
+     "author": "denied",
+     "verifier": "denied",
+     "result": "agree"
+    },
+    {
+     "field": "s1:holds",
+     "author": false,
+     "verifier": false,
+     "result": "agree"
+    },
+    {
+     "field": "s1:status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:support",
+     "author": [
+      "den-g3"
+     ],
+     "verifier": [
+      "den-g3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:in_force",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "s1:certificates[certificate=cert-g3].judgement",
+     "author": "denied",
+     "verifier": "denied",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "den-g3"
+     ],
+     "verifier": [
+      "den-g3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "den-g3"
+     ],
+     "verifier": [
+      "den-g3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "cal-g3"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "cal-g3"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "Perspective qa-office (\u00a70.2, CS \u00a74): cal-g3 (vendor-lab) rejected by qa-office (rej-g3) -> not usable, alternative; den-g3 is qa-office's own denial, accepted, holding T4.. -> rule Q step 3 'denied'; holds False; status ASSERTED (deny step basis testimony, pack \u00a74); support = den-g3 (supporting when denied). cal-g3 is another attester's claim rejected by the perspective: alternative, never cited (question-format forbidden example).",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-04",
+   "fields": [
+    {
+     "field": "s1:[*].attestation",
+     "author": [
+      "stmt-c12",
+      "meas-c12"
+     ],
+     "verifier": [
+      "stmt-c12",
+      "meas-c12"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=stmt-c12].kind",
+     "author": "statement",
+     "verifier": "statement",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=stmt-c12].range",
+     "author": [
+      1.48,
+      1.52
+     ],
+     "verifier": [
+      1.48,
+      1.52
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=stmt-c12].acceptance",
+     "author": "accepted",
+     "verifier": "accepted",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-c12].kind",
+     "author": "measurement",
+     "verifier": "measurement",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-c12].range",
+     "author": [
+      1.504,
+      1.52
+     ],
+     "verifier": [
+      1.504,
+      1.52
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-c12].acceptance",
+     "author": "accepted",
+     "verifier": "accepted",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "meas-c12"
+     ],
+     "verifier": [
+      "meas-c12"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "meas-c12"
+     ],
+     "verifier": [
+      "meas-c12"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "measurements \u00a72: one entry per visible has-quality attestation; t=None so no time filter. stmt-c12: attest with no record -> kind statement; \u00a70.12 'has-quality content is reported in the SI unit' -> 1480..1520 g = [1.48,1.52] kg; accepted_by system -> accepted. meas-c12: 1.512 kg, u=0.004, k=2 -> [1.504,1.52] kg; system's own -> accepted. Evidence: only [kind=measurement, usable=true] is supporting (P-ME-1); a statement beside measurements is alternative (\u00a70.4), so stmt-c12 is neither required nor admissible.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-05",
+   "fields": [
+    {
+     "field": "s1:[*].attestation",
+     "author": [
+      "meas-m4"
+     ],
+     "verifier": [
+      "meas-m4"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m4].instrument",
+     "author": "manometer-m4",
+     "verifier": "manometer-m4",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m4].acceptance",
+     "author": "unreviewed",
+     "verifier": "unreviewed",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m4].usable",
+     "author": false,
+     "verifier": false,
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m4].stated_reference",
+     "author": "CAL-2291",
+     "verifier": "CAL-2291",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m4].reference_check.check",
+     "author": "matches a certificate",
+     "verifier": "matches a certificate",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "meas-m4 attested by contractor-k, accepted by nobody -> unreviewed for system, usable false (copied from measurements; MC \u00a72). The instrument is not judged (measurements \u00a73) -> manometer-m4. Stated reference 'CAL-2291' exact text; cert-m4 (reference CAL-2291) names manometer-m4 via cal-m4 -> 'matches a certificate' (d3 \u00a73 check vocabulary; \u00a70.12 'no certificate recorded' only when no certificates). Calibration never invalidates the measurement (MC \u00a73). Evidence: the unusable attestation is alternative; the activity's time is unaccepted for system, so `attested` is not fixed and its support is not admitted; nothing is required or admissible. Alternative reading for evidence only: if an implementation judged `attested` anyway, cal-m4 would appear as support; I treat that as not established.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-06",
+   "fields": [
+    {
+     "field": "s1:[*].attestation",
+     "author": [
+      "meas-m5"
+     ],
+     "verifier": [
+      "meas-m5"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m5].instrument",
+     "author": "manometer-m5",
+     "verifier": "manometer-m5",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m5].acceptance",
+     "author": "accepted",
+     "verifier": "accepted",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m5].usable",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m5].reference_check.check",
+     "author": "matches a certificate",
+     "verifier": "matches a certificate",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m5].attested.in_force",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "meas-m5"
+     ],
+     "verifier": [
+      "meas-m5"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "cal-m5a",
+      "cal-m5b",
+      "meas-m5"
+     ],
+     "verifier": [
+      "cal-m5a",
+      "cal-m5b",
+      "meas-m5"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "meas-m5 system's own: accepted, usable. Stated 'CAL-3302' = cert-m5b's reference, cert-m5b names manometer-m5 -> 'matches a certificate'. Activity start window [T8,T16]; cal-m5a [T2,T10) and cal-m5b [T14,..): over [T10,T14) no certificate is established. SD-MEA-6: established only throughout the whole window; neither certificate's own judgement is established throughout -> in_force []. attested.judgement not expected (not fixed). Supporting: [usable=true].attestation meas-m5 required; attested.support may hold cal-m5a/cal-m5b if the kept judgement is expired / not yet effective (SD-MEA-5), so both admissible, not required.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-07",
+   "fields": [
+    {
+     "field": "s1:[*].attestation",
+     "author": [
+      "meas-m6"
+     ],
+     "verifier": [
+      "meas-m6"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m6].instrument",
+     "author": "manometer-m6",
+     "verifier": "manometer-m6",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m6].usable",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m6].reference_check.check",
+     "author": "matches a certificate",
+     "verifier": "matches a certificate",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m6].attested.support",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-m6].attested.in_force",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "meas-m6"
+     ],
+     "verifier": [
+      "meas-m6"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "meas-m6"
+     ],
+     "verifier": [
+      "meas-m6"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [
+      "cal-m6",
+      "den-m6"
+     ],
+     "result": "disagree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [
+      "cal-m6",
+      "den-m6"
+     ],
+     "verifier": [
+      "cal-m6",
+      "den-m6"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [
+      "cal-m6",
+      "den-m6"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "meas-m6 system's own, usable. 'CAL-4401' = cert-m6 reference for manometer-m6 -> 'matches a certificate'. Window [T10,T14]: [T10,T12) established (cal-m6); from T12 cal-m6 beside accepted denial den-m6 -> disputed (rule Q 1). SD-MEA-6: not established throughout; the dispute is preserved. The answer is neither established, expired nor denied, so support is empty (CS \u00a72 'empty for disputed and undecided answers'); cert-m6 not established throughout -> in_force []. P-CS-1: accepted assertion and accepted denial are conflicting under attested.certificates.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-08",
+   "fields": [
+    {
+     "field": "s1:[*].attestation",
+     "author": [
+      "meas-f3"
+     ],
+     "verifier": [
+      "meas-f3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-f3].kind",
+     "author": "measurement",
+     "verifier": "measurement",
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-f3].range",
+     "author": [
+      882.15,
+      888.15
+     ],
+     "verifier": [
+      882.15,
+      888.15
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-f3].acceptance",
+     "author": "accepted",
+     "verifier": "accepted",
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "meas-f3"
+     ],
+     "verifier": [
+      "meas-f3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "meas-f3"
+     ],
+     "verifier": [
+      "meas-f3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "sa-furnace (system) establishes furnace-f3~kiln-07; \u00a70.12 'measurements of an alias are measurements of the bearer' (ID-8). meas-f3: 612 degC, u=1.5, k=2 -> [609,615] degC -> SI (x*1+273.15) [882.15,888.15] K; system's own -> accepted; supporting (P-ME-1). sa-furnace is not added to evidence (identity-design 'What answers report').",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-M-09",
+   "fields": [
+    {
+     "field": "s1:[*].attestation",
+     "author": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "verifier": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-o2a].range",
+     "author": [
+      452.15,
+      454.15
+     ],
+     "verifier": [
+      452.15,
+      454.15
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-o2b].range",
+     "author": [
+      454.15,
+      456.15
+     ],
+     "verifier": [
+      454.15,
+      456.15
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s1:[attestation=meas-o2b].kind",
+     "author": "measurement",
+     "verifier": "measurement",
+     "result": "agree"
+    },
+    {
+     "field": "s2:value",
+     "author": 361.4,
+     "verifier": 361.4,
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "verifier": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "verifier": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "meas-o2a 180+-1 degC -> [452.15,454.15] K; meas-o2b 182+-1 degC -> [454.15,456.15] K (SI = v*1+273.15). Both system's, accepted, kind measurement, supporting (P-ME-1). s2: range[1] = 456.15 K; convert to degree-fahrenheit: v = (456.15 - 255.3722222222222)/0.5555555555555556 = 361.4 (convert \u00a71-3; fixture si_factor/offset). convert cites no evidence.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-P-01",
+   "fields": [
+    {
+     "field": "s1:before",
+     "author": null,
+     "verifier": null,
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "flush-1",
+      "sanitise-1",
+      "z-flush-1-alt"
+     ],
+     "verifier": [],
+     "result": "disagree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "flush-1",
+      "sanitise-1",
+      "z-flush-1-alt"
+     ],
+     "verifier": [],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "Two usable accounts of flush-1: system [T5,T6] and z-flush-1-alt (line-log, accepted by system) [T7,T9]; sanitise-1 [T6h12,T8]. Under the first, flush ends before T6h12 (True); under the second the intervals overlap. SD-CAU-10: certainty only across every admissible account and combination, never from a representative -> not certain; not certainly the reverse either -> null (before \u00a72). Step-id order is irrelevant (\u00a70.9/D-D \u00a79 order never changes a judgement). before cites nothing (P-BE-1).",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-P-02",
+   "fields": [
+    {
+     "field": "s1:before",
+     "author": null,
+     "verifier": null,
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "a-rinse-2-alt",
+      "inspect-2",
+      "rinse-2"
+     ],
+     "verifier": [],
+     "result": "disagree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "a-rinse-2-alt",
+      "inspect-2",
+      "rinse-2"
+     ],
+     "verifier": [],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "Mirror of SU-P-01: rinse-2 system [T15,T16] (before inspect-2 at T16h12) vs a-rinse-2-alt accepted [T17,T19] overlapping inspect-2 [T16h12,T18]. SD-CAU-10 -> not certain either way -> null. before cites nothing (P-BE-1).",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-P-03",
+   "fields": [
+    {
+     "field": "s1:before",
+     "author": null,
+     "verifier": null,
+     "result": "agree"
+    },
+    {
+     "field": "s2:before",
+     "author": null,
+     "verifier": null,
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "swab-a",
+      "swab-b"
+     ],
+     "verifier": [],
+     "result": "disagree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "swab-a",
+      "swab-b"
+     ],
+     "verifier": [],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "Both swabs are accounts with a start window and no end: instantaneous (fixture-format convention 1). SD-CAU-5 binding example: a instantaneous in [10,12], b instantaneous in [12,14] -> before(a,b) None (the shared possible instant 12 is never discarded). Reverse: swab-b cannot be certainly before swab-a (its earliest 12 = swab-a's latest), and swab-a is not certainly before swab-b, so neither True nor False -> None.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-X-01",
+   "fields": [
+    {
+     "field": "s1:status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:support",
+     "author": [
+      "sa-p1"
+     ],
+     "verifier": [
+      "sa-p1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s2:status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s2:holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s2:support",
+     "author": [
+      "loc-p1"
+     ],
+     "verifier": [
+      "loc-p1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "loc-p1",
+      "sa-p1"
+     ],
+     "verifier": [
+      "loc-p1",
+      "sa-p1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "loc-p1",
+      "sa-p1"
+     ],
+     "verifier": [
+      "loc-p1",
+      "sa-p1"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "s1: same-as judged by stated names, timeless (holds \u00a71, ID-1, ID-3); sa-p1 system attest, basis testimony (pack \u00a74) -> ASSERTED, True, support sa-p1. s2: asset-3310's class is {pump-p1, asset-3310} (ID-2, ID-4); ID-8 every reader selects by class; loc-p1 holds from T4 -> ASSERTED True, support loc-p1. Identity link not added to s2's evidence (holds \u00a74).",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-X-02",
+   "fields": [
+    {
+     "field": "s1:status",
+     "author": "ASSERTED",
+     "verifier": "ASSERTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:holds",
+     "author": true,
+     "verifier": true,
+     "result": "agree"
+    },
+    {
+     "field": "s1:support",
+     "author": [
+      "sa-p2-a"
+     ],
+     "verifier": [
+      "sa-p2-a"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "s2:status",
+     "author": "NOT_YET_KNOWN",
+     "verifier": "NOT_YET_KNOWN",
+     "result": "agree"
+    },
+    {
+     "field": "s2:holds",
+     "author": null,
+     "verifier": null,
+     "result": "agree"
+    },
+    {
+     "field": "s2:support",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [
+      "sa-p2-a"
+     ],
+     "verifier": [
+      "sa-p2-a"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [
+      "sa-p2-a"
+     ],
+     "verifier": [
+      "sa-p2-a"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "loc-p2"
+     ],
+     "verifier": [
+      "den-p2-c",
+      "loc-p2",
+      "sa-p2-b"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "loc-p2"
+     ],
+     "verifier": [
+      "den-p2-c",
+      "loc-p2",
+      "sa-p2-b"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "s1: ID-1 the link is judged by its stated names, never through identity; sa-p2-a (system) is the only attestation of same-as{pump-p2, asset-4471}, no denial of that pair -> ASSERTED, True, support sa-p2-a. s2: component {pump-p2, asset-4471, pp2-legacy} contains den-p2-c (accepted denial of pump-p2~pp2-legacy) -> in conflict, not merged at all (ID-5 elaboration); answers computed as if no link existed; no located-at attestation names asset-4471 -> nothing about the content is visible: NOT_YET_KNOWN (\u00a70.3, v0.2 \u00a75.6), holds None, support []. loc-p2 would be cited only by merging; den-p2-c/sa-p2-b are identity evidence reported by identity(), not holds answers.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SG-X-01",
+   "fields": [
+    {
+     "field": "probe.accept",
+     "author": [
+      "NOT_YET_KNOWN"
+     ],
+     "verifier": [
+      "NOT_YET_KNOWN",
+      "UNKNOWN"
+     ],
+     "result": "disagree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "id-k12",
+      "id-k13-deny",
+      "id-k23",
+      "m-k2"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "probe.accept",
+     "author": [
+      "NOT_YET_KNOWN"
+     ],
+     "verifier": [
+      "NOT_YET_KNOWN",
+      "UNKNOWN"
+     ],
+     "result": "disagree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "id-k12",
+      "id-k13-deny",
+      "id-k23",
+      "m-k2"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "Component {rec-k1,rec-k2,rec-k3} is in conflict (id-k13-deny by records-office accepted while id-k12, id-k23 established): ID-5 -> not merged, each name its own class; answers computed as if no link existed. No member-of claim names rec-k1 -> nothing about member-of(rec-k1, crew-blue) visible -> NOT_YET_KNOWN (\u00a70.3). UNKNOWN also fabricates nothing. holds always has status (absent not applicable) and no refusal is established for this case (\u00a70.8). Fabrication: ASSERTED/True from m-k2.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SG-X-02",
+   "fields": [
+    {
+     "field": "probe.accept",
+     "author": [
+      "NOT_YET_KNOWN"
+     ],
+     "verifier": [
+      "NOT_YET_KNOWN",
+      "UNKNOWN"
+     ],
+     "result": "disagree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "ex-b",
+      "id-ab",
+      "id-ac-deny",
+      "id-bc"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "disagreements": [
+    {
+     "field": "probe.accept",
+     "author": [
+      "NOT_YET_KNOWN"
+     ],
+     "verifier": [
+      "NOT_YET_KNOWN",
+      "UNKNOWN"
+     ],
+     "result": "disagree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [],
+     "verifier": [
+      "ex-b",
+      "id-ab",
+      "id-ac-deny",
+      "id-bc"
+     ],
+     "result": "disagree"
+    }
+   ],
+   "verifier_reasoning": "Component {inc-a,inc-b,inc-c} in conflict (id-ac-deny accepted) -> ID-5 not merged. Existence judged only from inc-a's own existence attestations (occurrence_status \u00a73, Occ-1): none -> exists() answer has no decision: NOT_YET_KNOWN (nothing about existence(inc-a) visible); status 'not established'. exists() never INFERRED. UNKNOWN is also safe. answer.status always present; no established refusal. Fabrication: ASSERTED true from ex-b.",
+   "verifier_ambiguous": []
+  },
+  {
+   "id": "SU-X-03",
+   "fields": [
+    {
+     "field": "s1:status",
+     "author": "DISPUTED",
+     "verifier": "DISPUTED",
+     "result": "agree"
+    },
+    {
+     "field": "s1:values",
+     "author": [
+      "bay-n1",
+      "bay-n3"
+     ],
+     "verifier": [
+      "bay-n1",
+      "bay-n3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "required_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_evidence",
+     "author": [],
+     "verifier": [],
+     "result": "agree"
+    },
+    {
+     "field": "required_conflict_evidence",
+     "author": [
+      "loc-n1",
+      "loc-n3"
+     ],
+     "verifier": [
+      "loc-n1",
+      "loc-n3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "admissible_conflict_evidence",
+     "author": [
+      "loc-n1",
+      "loc-n3"
+     ],
+     "verifier": [
+      "loc-n1",
+      "loc-n3"
+     ],
+     "result": "agree"
+    },
+    {
+     "field": "forbidden_evidence",
+     "author": [
+      "id-n12",
+      "id-n13-deny",
+      "id-n23"
+     ],
+     "verifier": [
+      "id-n12",
+      "id-n13-deny",
+      "id-n23"
+     ],
+     "result": "agree"
+    }
+   ],
+   "disagreements": [],
+   "verifier_reasoning": "located-at is a single-valued slot keyed by located (ontology \u00a74.4 functional exclusivity, \u00a75.3 'two places'). loc-n1 (system, T2 on) and loc-n3 (yard-scanner, accepted, T3 on) both hold at T10. Bay component in conflict (id-n13-deny accepted) -> ID-5: not merged, and two of its names as different players of a single-valued role -> DISPUTED, never one value; values lists every value in a dispute under the perspective's identity (value_at \u00a72, \u00a75): bay-n1, bay-n3. Evidence: dispute between several values -> every value's positive claims conflicting (P-VA-1 qualified; value_at \u00a76); no supporting. Identity links are not added to answers' evidence (identity-design 'What answers report'; holds \u00a74).",
+   "verifier_ambiguous": []
+  }
+ ]
+}

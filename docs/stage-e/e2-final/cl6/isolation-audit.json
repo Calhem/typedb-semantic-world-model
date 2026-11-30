@@ -1,0 +1,20 @@
+[
+ {
+  "role": "author",
+  "tool_calls": {
+   "Bash": 7,
+   "SubagentHandback": 1
+  },
+  "issues": [],
+  "isolated": true
+ },
+ {
+  "role": "verifier",
+  "tool_calls": {
+   "Bash": 7,
+   "SubagentHandback": 1
+  },
+  "issues": [],
+  "isolated": true
+ }
+]

@@ -44,7 +44,15 @@ class Clock:
 
 
 def T(spec):
-    """'T<d>' -> 2026-11-<d> 09:00 UTC; 'T<d>h<hh>' sets the hour."""
+    """'T<d>' -> 2026-11-<d> 09:00 UTC; 'T<d>h<hh>' sets the hour. A two-item list ["T3", "T5"] is an uncertain
+    instant known to lie in that closed window (LABS-1.065: E2 fixtures; the writers take (earliest, latest))."""
+    if isinstance(spec, list):
+        if len(spec) != 2:
+            raise FixtureError(f"a time window is [earliest, latest]: {spec!r}")
+        lo, hi = T(spec[0]), T(spec[1])
+        if hi < lo:
+            raise FixtureError(f"a time window's latest bound precedes its earliest: {spec!r}")
+        return (lo, hi)
     if not isinstance(spec, str) or not spec.startswith("T"):
         raise FixtureError(f"not a valid time: {spec!r} (use 'T<d>' or 'T<d>h<hh>')")
     day, _, hour = spec[1:].partition("h")
@@ -60,6 +68,7 @@ class Loaded:
     wm: WorldModel
     marks: dict = field(default_factory=dict)          # name -> knowledge time
     written: dict = field(default_factory=dict)        # step id -> attestation ids it wrote (evidence names)
+    contents: dict = field(default_factory=dict)       # measure step id -> its reported content's attestation id
 
     def at(self, spec):
         """A knowledge time: '@mark' -> its time; None -> None."""
@@ -100,6 +109,20 @@ def _one(loaded, step, key):
     if not old or len(old) != 1:
         raise FixtureError(f"step {step.get('id')!r}: {key} {step[key]!r} must name a step that wrote one attestation")
     return old[0]
+
+
+def _superseded_content(loaded, step):
+    """CL-12 (LABS-1.068): the attestation a `measure` step's `supersedes` names. A measure step writes five
+    attestations; the one a correction supersedes is the earlier measurement's reported content, identified by its
+    semantic role (the `content` the writer returned, recorded per step in `loaded.contents`), never by list position.
+    Any other step must have written exactly one attestation; an unknown step, or another multi-attestation step
+    (ambiguous), is refused."""
+    target = step["supersedes"]
+    if target in loaded.contents:
+        return loaded.contents[target]
+    if target not in loaded.written:
+        raise FixtureError(f"step {step.get('id')!r}: supersedes {target!r} names no earlier step that wrote attestations")
+    return _one(loaded, step, "supersedes")
 
 
 def _time_or_none(step, key):
@@ -328,7 +351,8 @@ def _op_measure(L, s, attester):
                      operator=s.get("operator"), conditions=tuple(s.get("conditions", ())),
                      calibration=s.get("calibration"), attester=attester, occurrence=s.get("occurrence"),
                      persists=s.get("persists", False),
-                     supersedes=_one(L, s, "supersedes") if "supersedes" in s else None, id=s["id"])
+                     supersedes=_superseded_content(L, s) if "supersedes" in s else None, id=s["id"])
+    L.contents[s["id"]] = r["content"]
     # the reported content first: it is what a measurement answer cites; then the activity's account and links
     return [r["content"]] + _account_ids(L, s["world"], r["activity"]) + [r["produced"], r["reports"]]
 
@@ -385,7 +409,19 @@ def _op_interpret(L, s, attester):
                           id=s["id"], **_interval(s))]
 
 
-E2_OPS = {"position": _op_position, "relate_frames": _op_relate_frames, "anchor_frame": _op_anchor_frame,
+def _op_account_again(L, s, attester):
+    """LABS-1.065: another account of an existing event description (an earlier `account` or `record_event` step):
+    the description's occurrence attested again by `attester` over its own interval (SD-CAU-10 needs several usable
+    accounts of one description). Uses the public writer `attest(world, event=...)`."""
+    _check_keys(s, ("world", "description", "start", "end", "attester"))
+    if s["description"] not in L.written:
+        raise FixtureError(f"step {s['id']!r}: description {s['description']!r} names no earlier step")
+    start = T(s["start"])
+    return [L.wm.attest(s["world"], event=s["description"], start=start,
+                        end=T(s["end"]) if "end" in s else start, attester=attester, id=s["id"])]
+
+
+E2_OPS = {"account_again": _op_account_again, "position": _op_position, "relate_frames": _op_relate_frames, "anchor_frame": _op_anchor_frame,
           "define_unit": _op_define_unit, "define_quality_kind": _op_define_quality_kind, "measure": _op_measure,
           "claim_cause": _op_claim_cause, "claim_effect": _op_claim_effect,
           "describe_occurrence": _op_describe_occurrence, "record_event": _op_record_event,

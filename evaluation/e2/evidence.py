@@ -170,6 +170,9 @@ def ev_office_holders(r):
 
 
 def ev_transform_between(a):
+    """Contracts transform_between section 6. CL-7 (LABS-1.067): an undisputed chain step's support is supporting
+    only when the answer is INFERRED; on any other status (a DISPUTED answer from an inconsistent edge elsewhere,
+    for example) the contract gives it no role, so it is not cited."""
     ev = Ev()
     verified = (a.get("search") or {}).get("verified") is True         # explicit only (finding 3)
     for n, s in enumerate(a.get("chain") or []):
@@ -178,7 +181,7 @@ def ev_transform_between(a):
             ev.add("conflicting", s.get("support"))
         elif not verified:
             ev.add("alternative", s.get("support"))        # unverified (truncated) candidate: never authoritative
-        else:
+        elif a.get("status") == "INFERRED":
             ev.add("supporting", s.get("support"))
     ev.at("search")
     for x in (a.get("search") or {}).get("inconsistent") or []:
@@ -203,7 +206,14 @@ def ev_where(a):
         ev.at(f"candidates[{i}]")
         if c.get("verified") is not True:
             ev.add("alternative", support_of(c))
-        elif i in paired or c.get("x") is None or c.get("status") == "DISPUTED":
+        elif c.get("x") is None and i not in paired:
+            # CL-8 (LABS-1.067): a candidate with no position (WH-21: a disputed transform yields none) is not in a
+            # supporting row of the where table. Its disputed chain steps are the dispute's sides (common 0.4; the
+            # transform_between table's disputed-chain row, the same chain); its position statement is not cited.
+            for s in c.get("chain") or []:
+                if s.get("disputed") is not False:
+                    ev.add("conflicting", s.get("support"))
+        elif i in paired or c.get("status") == "DISPUTED":
             ev.add("conflicting", support_of(c))           # a side of a verified conflict, or chains that disagree
         else:
             ev.add("supporting", support_of(c))

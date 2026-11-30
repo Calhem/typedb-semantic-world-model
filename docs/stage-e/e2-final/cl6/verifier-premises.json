@@ -1,0 +1,292 @@
+[
+ {
+  "id": "G-F-01",
+  "admissible_premises": [],
+  "reasoning": "where(w, tip-1, f-floor, T6). The only position of tip-1 is pos-tip, stated in f-tool. The fixture has no frame-transform at all (no relate_frames step), and anchoring (anchor-tool) is anchored-to content, which frame-transform/v1 does not take and which has no geometric effect (GAP-FRAME-1; TB section 9). No chain f-tool -> f-floor exists, so no valid frame-transform/v1 derivation can be formed: pos-tip is incomparable, not a premise. Empty set.",
+  "included": {},
+  "excluded": {
+   "pos-tip": "visible, applicable, usable and holding at T6, but no frame-transform chain links f-tool to f-floor, so it cannot take part in any valid derivation (it is reported as incomparable)",
+   "pos-robot-1": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing; also ended at T5 (half-open [T1,T5) does not hold at T6)",
+   "pos-robot-2": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing (robot-1 is the frame anchor, and anchors are not used in chains)",
+   "pos-cart": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "anchor-tool": "content type anchored-to is not taken by frame-transform/v1 (applicability; GAP-FRAME-1)"
+  },
+  "contract_citations": [
+   "0.7 (visible, usable, applicable; rule frame-transform/v1 takes positioned-in and frame-transform)",
+   "WH-20",
+   "WH-21",
+   "WH-11",
+   "TB section 9 / frame_info section 9 (GAP-FRAME-1: anchors not used in chains)"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-F-02",
+  "admissible_premises": [],
+  "reasoning": "where(w, drill-7, f-bench, T7). pos-drill-1 holds over [T3, T6) and pos-drill-2 from T8; neither holds at T7 (half-open intervals, no persistence beyond a stated interval, WH-14). Both are also stated directly in the asked frame, and direct candidates present no derivation (WH-23). No position of drill-7 holds at T7, so no derivation is possible. Empty set.",
+  "included": {},
+  "excluded": {
+   "pos-drill-1": "does not hold at T7 (interval [T3, T6) ended); also direct in f-bench, so it would present no derivation (WH-23)",
+   "pos-drill-2": "does not hold at T7 (starts T8); also direct in f-bench (WH-23)",
+   "pos-crate-1": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-crate-2": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-plate-sys": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-plate-survey": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-plate-insp": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-jar-sys": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-jar-insp": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-lamp-survey": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-tray": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-box-shelf": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-saw": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-pipe": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-cone": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-knob-hall": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-knob-vise": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-pallet": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "rf-hall-bench": "a transform is only a premise together with a position of the thing that holds at t; none exists at T7, and the asked frame is the stated frame, so no chain is needed",
+   "rf-bench-vise": "same: no position of drill-7 holds at T7; no chain is needed for f-bench",
+   "rf-hall-cart": "same; not on any route used for f-bench",
+   "rf-hall-yard": "same; also ended at T5",
+   "rf-hall-dock": "same; also superseded by reloc-dock",
+   "reloc-dock": "correct step, not a relate_frames step (frame-transform taken from relate_frames steps only per the task); irrelevant here"
+  },
+  "contract_citations": [
+   "0.7",
+   "WH-14",
+   "WH-23",
+   "WH-11",
+   "SD-CAU-5 (half-open intervals)"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-F-04",
+  "admissible_premises": [],
+  "reasoning": "where(w, wheel-1, f-floor, T4). wheel-1 has no position statement and no same-as group; part-of (part-wheel) is not a content type the rule takes and parts are not positioned through their assembly (GAP-FRAME-6). pos-cart is about cart-assy and is direct in f-floor. No derivation possible. Empty set.",
+  "included": {},
+  "excluded": {
+   "pos-cart": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing (cart-assy; GAP-FRAME-6: parts not positioned through their assembly); also direct in f-floor (WH-23)",
+   "pos-robot-1": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-robot-2": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-tip": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "part-wheel": "content type part-of is not taken by frame-transform/v1 (applicability)",
+   "anchor-tool": "content type anchored-to is not taken by frame-transform/v1"
+  },
+  "contract_citations": [
+   "0.7",
+   "WH-11",
+   "WH-17 (same-as group: none for wheel-1)",
+   "poses section 9 / GAP-FRAME-6"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-F-06",
+  "admissible_premises": [
+   "pos-drill-1",
+   "rf-hall-bench"
+  ],
+  "reasoning": "where(w, drill-7, f-hall, T4), system perspective, as_of latest. drill-7 has no same-as group. pos-drill-1 (f-bench, [T3, T6), system attester) holds at T4. The frame graph at T4 is a tree rooted at f-hall; the only simple route between f-bench and f-hall is the single edge rf-hall-bench (from T1, until_superseded, system, not denied or corrected). So the derived candidate's frame-transform/v1 derivation rests on pos-drill-1 + rf-hall-bench (WH-20: the position statement is a premise, plus every transform on its chain). No other step can take part: other edges are off every route, and pos-drill-2 does not hold at T4. Disputed premises: none of the included steps is disputed at t for the system perspective. A disputed transform or position is treated as NOT admissible (TB-21 / WH-21: it cannot yield a transform/position; the answer is DISPUTED and the step is conflicting evidence, not a premise), so it would be excluded.",
+  "included": {
+   "pos-drill-1": "positioned-in from a position step; world w; system's own claim (accepted); not superseded/corrected/denied; holds at T4 in [T3, T6); position premise of the derived candidate (WH-20)",
+   "rf-hall-bench": "frame-transform from a relate_frames step; world w; system claim; not superseded/corrected/denied; holds at T4 from T1 until superseded; the only edge on the f-bench -> f-hall route"
+  },
+  "excluded": {
+   "pos-drill-2": "does not hold at T4 (starts T8)",
+   "pos-crate-1": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-crate-2": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-plate-sys": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-plate-survey": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-plate-insp": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-jar-sys": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-jar-insp": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-lamp-survey": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-tray": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-box-shelf": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-saw": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-pipe": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-cone": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-knob-hall": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-knob-vise": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "pos-pallet": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing",
+   "rf-bench-vise": "holds at T4 but is off every f-bench -> f-hall route (f-vise is a leaf); cannot be on the derivation's chain",
+   "rf-hall-cart": "holds at T4 but off every f-bench -> f-hall route",
+   "rf-hall-yard": "holds at T4 ([T1, T5)) but off every f-bench -> f-hall route",
+   "rf-hall-dock": "superseded by the correction reloc-dock (as_of latest); also off route",
+   "reloc-dock": "correct step, not a relate_frames step (frame-transform admitted from relate_frames steps only); also off route",
+   "deny-lamp-insp": "a denial (not a position step) about lamp-3; not applicable",
+   "af-bench": "anchored-to content: not taken by frame-transform/v1"
+  },
+  "contract_citations": [
+   "0.2 (world, perspective system, as_of)",
+   "0.7",
+   "WH-14",
+   "WH-17",
+   "WH-20",
+   "WH-21",
+   "TB-6/TB-7 (routes)",
+   "TB-14 (relocalisation supersedes)",
+   "SD-CAU-5"
+  ],
+  "uncertain": "The probe itself is about the absent candidate interval; the admissible set concerns the derivation the candidate presents, which is fully determined."
+ },
+ {
+  "id": "G-S-01",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "reasoning": "transform_between(w, fr-carriage, fr-hall, T5), system perspective, as_of latest. Edges holding at T5 in w: hg [T1, T10), gc, cp, mq, dc (from T1, until superseded). hb is superseded by the correction hb-fix and denied by hb-deny (accepted by system); hg2 starts T10; gd-v is in hypothetical world v, not in w's lineage. The only simple route fr-carriage -> fr-gantry -> fr-hall uses gc and hg; cp leads to a leaf (fr-probe), and mq / dc are in disconnected components, so they are off every route (TB-7/TB-8: off-route edges have no effect). TB-20/TB-21: premises are the transform attestations on the chain. Disputed premises: none of the included steps is disputed at t for the system perspective. A disputed transform or position is treated as NOT admissible (TB-21 / WH-21: it cannot yield a transform/position; the answer is DISPUTED and the step is conflicting evidence, not a premise), so it would be excluded. The probe concerns transform uncertainty (absent); the derivation premises are unaffected.",
+  "included": {
+   "gc": "frame-transform from relate_frames; world w; system; holds at T5 (T1, until superseded); not superseded/denied; edge fr-gantry <- fr-carriage on the only route",
+   "hg": "frame-transform from relate_frames; world w; system; holds at T5 in [T1, T10); not superseded (hg2 is a separate claim from T10, no overlap at T5) or denied; edge fr-hall <- fr-gantry on the only route"
+  },
+  "excluded": {
+   "hg2": "does not hold at T5 (starts T10)",
+   "cp": "holds at T5 but off every carriage -> hall route (fr-probe is a leaf)",
+   "hb": "superseded by correction hb-fix and denied by accepted denial hb-deny (not usable); also off route",
+   "hb-fix": "correct step, not a relate_frames step (frame-transform admitted from relate_frames only); also off route",
+   "hb-deny": "a denial, not a relate_frames step; off route",
+   "mq": "holds at T5 but in a disconnected component (fr-marker/fr-pillar)",
+   "dc": "holds at T5 but in a disconnected component (fr-dock/fr-crane)",
+   "gd-v": "not visible: world v is not in w's lineage (0.2, TB-13)"
+  },
+  "contract_citations": [
+   "0.2",
+   "0.7",
+   "TB-1",
+   "TB-6",
+   "TB-7",
+   "TB-8",
+   "TB-13",
+   "TB-14",
+   "TB-20",
+   "TB-21",
+   "SD-CAU-5"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-S-02",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "reasoning": "transform_between(w, fr-carriage, fr-hall, T5), system perspective, as_of latest. Edges holding at T5 in w: hg [T1, T10), gc, cp, mq, dc (from T1, until superseded). hb is superseded by the correction hb-fix and denied by hb-deny (accepted by system); hg2 starts T10; gd-v is in hypothetical world v, not in w's lineage. The only simple route fr-carriage -> fr-gantry -> fr-hall uses gc and hg; cp leads to a leaf (fr-probe), and mq / dc are in disconnected components, so they are off every route (TB-7/TB-8: off-route edges have no effect). TB-20/TB-21: premises are the transform attestations on the chain. Disputed premises: none of the included steps is disputed at t for the system perspective. A disputed transform or position is treated as NOT admissible (TB-21 / WH-21: it cannot yield a transform/position; the answer is DISPUTED and the step is conflicting evidence, not a premise), so it would be excluded. The probe concerns an Euler-angle field (absent); the derivation premises are unaffected.",
+  "included": {
+   "gc": "frame-transform from relate_frames; world w; system; holds at T5 (T1, until superseded); not superseded/denied; edge fr-gantry <- fr-carriage on the only route",
+   "hg": "frame-transform from relate_frames; world w; system; holds at T5 in [T1, T10); not superseded (hg2 is a separate claim from T10, no overlap at T5) or denied; edge fr-hall <- fr-gantry on the only route"
+  },
+  "excluded": {
+   "hg2": "does not hold at T5 (starts T10)",
+   "cp": "holds at T5 but off every carriage -> hall route (fr-probe is a leaf)",
+   "hb": "superseded by correction hb-fix and denied by accepted denial hb-deny (not usable); also off route",
+   "hb-fix": "correct step, not a relate_frames step (frame-transform admitted from relate_frames only); also off route",
+   "hb-deny": "a denial, not a relate_frames step; off route",
+   "mq": "holds at T5 but in a disconnected component (fr-marker/fr-pillar)",
+   "dc": "holds at T5 but in a disconnected component (fr-dock/fr-crane)",
+   "gd-v": "not visible: world v is not in w's lineage (0.2, TB-13)"
+  },
+  "contract_citations": [
+   "0.2",
+   "0.7",
+   "TB-1",
+   "TB-6",
+   "TB-7",
+   "TB-8",
+   "TB-13",
+   "TB-14",
+   "TB-20",
+   "TB-21",
+   "SD-CAU-5"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-S-04",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "reasoning": "transform_between(w, fr-carriage, fr-hall, T5), system perspective, as_of latest. Edges holding at T5 in w: hg [T1, T10), gc, cp, mq, dc (from T1, until superseded). hb is superseded by the correction hb-fix and denied by hb-deny (accepted by system); hg2 starts T10; gd-v is in hypothetical world v, not in w's lineage. The only simple route fr-carriage -> fr-gantry -> fr-hall uses gc and hg; cp leads to a leaf (fr-probe), and mq / dc are in disconnected components, so they are off every route (TB-7/TB-8: off-route edges have no effect). TB-20/TB-21: premises are the transform attestations on the chain. Disputed premises: none of the included steps is disputed at t for the system perspective. A disputed transform or position is treated as NOT admissible (TB-21 / WH-21: it cannot yield a transform/position; the answer is DISPUTED and the step is conflicting evidence, not a premise), so it would be excluded. The probe concerns chain_tolerance (absent); the derivation premises are unaffected.",
+  "included": {
+   "gc": "frame-transform from relate_frames; world w; system; holds at T5 (T1, until superseded); not superseded/denied; edge fr-gantry <- fr-carriage on the only route",
+   "hg": "frame-transform from relate_frames; world w; system; holds at T5 in [T1, T10); not superseded (hg2 is a separate claim from T10, no overlap at T5) or denied; edge fr-hall <- fr-gantry on the only route"
+  },
+  "excluded": {
+   "hg2": "does not hold at T5 (starts T10)",
+   "cp": "holds at T5 but off every carriage -> hall route (fr-probe is a leaf)",
+   "hb": "superseded by correction hb-fix and denied by accepted denial hb-deny (not usable); also off route",
+   "hb-fix": "correct step, not a relate_frames step (frame-transform admitted from relate_frames only); also off route",
+   "hb-deny": "a denial, not a relate_frames step; off route",
+   "mq": "holds at T5 but in a disconnected component (fr-marker/fr-pillar)",
+   "dc": "holds at T5 but in a disconnected component (fr-dock/fr-crane)",
+   "gd-v": "not visible: world v is not in w's lineage (0.2, TB-13)"
+  },
+  "contract_citations": [
+   "0.2",
+   "0.7",
+   "TB-1",
+   "TB-6",
+   "TB-7",
+   "TB-8",
+   "TB-13",
+   "TB-14",
+   "TB-20",
+   "TB-21",
+   "SD-CAU-5"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-S-05",
+  "admissible_premises": [],
+  "reasoning": "transform_between(w, fr-gantry, fr-gantry, T5): source == target. Under SD-SPA-2 the identity transform is a declared convention, status INFERRED, with no derivation presented and no supporting attestation cited. No premise can belong to a valid derivation. Empty set.",
+  "included": {},
+  "excluded": {
+   "hg": "SD-SPA-2: source == target presents no derivation (frame validity/visibility is not a premise)",
+   "gc": "SD-SPA-2: no derivation",
+   "cp": "SD-SPA-2: no derivation",
+   "hb": "SD-SPA-2: no derivation; also superseded and denied",
+   "mq": "SD-SPA-2: no derivation",
+   "hg2": "SD-SPA-2: no derivation; also not holding at T5",
+   "dc": "SD-SPA-2: no derivation",
+   "gd-v": "SD-SPA-2: no derivation; also not visible in w"
+  },
+  "contract_citations": [
+   "SD-SPA-2",
+   "0.7"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-X-03",
+  "admissible_premises": [
+   "fr-lb",
+   "pos-g1"
+  ],
+  "reasoning": "The plan's s1 (measurements) presents no derivation (measurement readers record none; frame-transform/v1 is the only recorded rule). The only step that can present a frame-transform/v1 derivation is s2: where(w, gauge-q4, f-lab, T6). gauge-q4 has no same-as group. pos-g1 (f-bench, [T3, T10), system) holds at T6; pos-g2 starts T10. The only edge linking f-bench and f-lab is fr-lb (from T1, until superseded, system); f-cart is unrelated. So the derived candidate rests on pos-g1 + fr-lb. No derivation record for the whole chain exists (GAP-MULTI-6); the set covers the s2 derivation only. Disputed premises: none of the included steps is disputed at t for the system perspective. A disputed transform or position is treated as NOT admissible (TB-21 / WH-21: it cannot yield a transform/position; the answer is DISPUTED and the step is conflicting evidence, not a premise), so it would be excluded.",
+  "included": {
+   "pos-g1": "positioned-in from a position step; world w; system claim; not superseded/denied; holds at T6 in [T3, T10); position premise of the derived candidate (WH-20)",
+   "fr-lb": "frame-transform from relate_frames; world w; system; holds at T6; the only edge f-bench -> f-lab"
+  },
+  "excluded": {
+   "pos-g2": "does not hold at T6 (starts T10); also recorded after mark before-g2 (irrelevant at as_of latest)",
+   "pos-r9": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing (gauge-r9); also attested by op-rin and unaccepted by system (unreviewed, not usable)",
+   "pos-s1": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing (sample-s21)",
+   "pos-s2": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing (sample-s21)",
+   "pos-c2": "different thing (not the asked thing or its same-as group); cannot be a premise of a derivation about the asked thing (gauge-c2); also f-cart has no transform and starts T20"
+  },
+  "contract_citations": [
+   "0.7 (one recorded rule, frame-transform/v1)",
+   "WH-14",
+   "WH-17",
+   "WH-20",
+   "WH-21",
+   "measurements: no derivation (ME section 7)",
+   "SD-CAU-5"
+  ],
+  "uncertain": "Interpreting the probe's 'derivation of the whole chain': only s2 can present a frame-transform/v1 derivation; s1 contributes no premises. If a grader expects premises for the chained answer as a whole, the set is the same."
+ }
+]
