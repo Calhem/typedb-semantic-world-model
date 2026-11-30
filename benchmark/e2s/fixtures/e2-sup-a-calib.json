@@ -1,0 +1,117 @@
+{
+ "id": "e2-sup-a-calib",
+ "description": "Instrument register of an invented test laboratory: gauge G1 with a certificate in force, gauge G2 whose new certificate takes effect later, gauge G3 whose vendor-claimed calibration the QA office denies and rejects.",
+ "profiles": [
+  "laboratory"
+ ],
+ "steps": [
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "gauge-g1",
+   "name": "Pressure gauge G1"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "gauge-g2",
+   "name": "Pressure gauge G2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "gauge-g3",
+   "name": "Pressure gauge G3"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "vendor-lab",
+   "name": "Vendor calibration lab"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "qa-office",
+   "name": "QA office"
+  },
+  {
+   "op": "certificate",
+   "id": "cert-g1",
+   "name": "Certificate for G1",
+   "reference": "CAL-1101"
+  },
+  {
+   "op": "calibrate",
+   "id": "cal-g1",
+   "world": "w",
+   "certificate": "cert-g1",
+   "instrument": "gauge-g1",
+   "start": "T2",
+   "end": "T20"
+  },
+  {
+   "op": "certificate",
+   "id": "cert-g2",
+   "name": "Certificate for G2",
+   "reference": "CAL-1102"
+  },
+  {
+   "op": "calibrate",
+   "id": "cal-g2",
+   "world": "w",
+   "certificate": "cert-g2",
+   "instrument": "gauge-g2",
+   "start": "T15",
+   "until_superseded": true
+  },
+  {
+   "op": "certificate",
+   "id": "cert-g3",
+   "name": "Certificate for G3",
+   "reference": "CAL-1103"
+  },
+  {
+   "op": "calibrate",
+   "id": "cal-g3",
+   "world": "w",
+   "certificate": "cert-g3",
+   "instrument": "gauge-g3",
+   "start": "T2",
+   "until_superseded": true,
+   "attester": "vendor-lab"
+  },
+  {
+   "op": "deny",
+   "id": "den-g3",
+   "world": "w",
+   "type": "calibration-of",
+   "roles": {
+    "certificate": "cert-g3",
+    "calibrated": "gauge-g3"
+   },
+   "start": "T4",
+   "until_superseded": true,
+   "attester": "qa-office",
+   "accepted_by": [
+    "qa-office"
+   ]
+  },
+  {
+   "op": "accept",
+   "id": "rej-g3",
+   "target": "cal-g3",
+   "holder": "qa-office",
+   "verdict": "rejected"
+  },
+  {
+   "op": "mark",
+   "name": "end"
+  }
+ ]
+}

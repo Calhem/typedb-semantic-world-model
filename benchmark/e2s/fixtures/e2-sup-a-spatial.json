@@ -1,0 +1,172 @@
+{
+ "id": "e2-sup-a-spatial",
+ "description": "Assembly hall of an invented robotics workshop: a robot arm placed in the hall frame and in a work-cell frame; a pallet whose surveyed position a floor survey denies; a cart moved from one stated position to another; a tote recorded under two names linked by an established same-as.",
+ "profiles": [],
+ "steps": [
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "spatial-frame",
+   "id": "f-hall",
+   "name": "Hall frame"
+  },
+  {
+   "op": "entity",
+   "kind": "spatial-frame",
+   "id": "f-cell",
+   "name": "Work-cell 2 frame"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "arm-r1",
+   "name": "Robot arm R1"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "pallet-p9",
+   "name": "Pallet P9"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "cart-c3",
+   "name": "Cart C3"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "tote-t5",
+   "name": "Tote T5"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "bin-0417",
+   "name": "Bin 0417 (stores register name)"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "floor-survey",
+   "name": "Floor survey team"
+  },
+  {
+   "op": "position",
+   "id": "pos-arm-hall",
+   "world": "w",
+   "thing": "arm-r1",
+   "frame": "f-hall",
+   "x": 4.0,
+   "y": 2.0,
+   "z": 0.0,
+   "start": "T2",
+   "until_superseded": true
+  },
+  {
+   "op": "position",
+   "id": "pos-arm-cell",
+   "world": "w",
+   "thing": "arm-r1",
+   "frame": "f-cell",
+   "x": 0.5,
+   "y": 0.25,
+   "z": 0.0,
+   "start": "T2",
+   "until_superseded": true
+  },
+  {
+   "op": "position",
+   "id": "pos-pallet",
+   "world": "w",
+   "thing": "pallet-p9",
+   "frame": "f-hall",
+   "x": 7.5,
+   "y": 3.0,
+   "z": 0.0,
+   "start": "T3",
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "den-pallet",
+   "world": "w",
+   "type": "positioned-in",
+   "roles": {
+    "positioned": "pallet-p9",
+    "frame": "f-hall"
+   },
+   "params": {
+    "x-min": 7.5,
+    "x-max": 7.5,
+    "y-min": 3.0,
+    "y-max": 3.0,
+    "z-min": 0.0,
+    "z-max": 0.0
+   },
+   "start": "T5",
+   "until_superseded": true,
+   "attester": "floor-survey",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "position",
+   "id": "pos-cart-1",
+   "world": "w",
+   "thing": "cart-c3",
+   "frame": "f-hall",
+   "x": 1.0,
+   "y": 1.0,
+   "z": 0.0,
+   "start": "T2",
+   "end": "T6"
+  },
+  {
+   "op": "position",
+   "id": "pos-cart-2",
+   "world": "w",
+   "thing": "cart-c3",
+   "frame": "f-hall",
+   "x": 9.0,
+   "y": 1.0,
+   "z": 0.0,
+   "start": "T6",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "sa-tote",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "tote-t5",
+     "bin-0417"
+    ]
+   }
+  },
+  {
+   "op": "position",
+   "id": "pos-tote",
+   "world": "w",
+   "thing": "tote-t5",
+   "frame": "f-cell",
+   "x": 1.25,
+   "y": 0.75,
+   "z": 0.5,
+   "start": "T4",
+   "until_superseded": true
+  },
+  {
+   "op": "mark",
+   "name": "end"
+  }
+ ]
+}

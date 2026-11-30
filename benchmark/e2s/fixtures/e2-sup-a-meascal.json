@@ -1,0 +1,216 @@
+{
+ "id": "e2-sup-a-meascal",
+ "description": "Pressure-vessel inspections at an invented plant: a contractor's reading not yet reviewed; a reading whose uncertain time spans the gap between two manometer certificates; a reading whose uncertain time spans the start of the QA office's denial of a manometer's calibration.",
+ "profiles": [
+  "laboratory"
+ ],
+ "steps": [
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "measurement"
+  },
+  {
+   "op": "define_unit",
+   "id": "pascal",
+   "name": "pascal",
+   "dimension": "pressure",
+   "si_factor": 1
+  },
+  {
+   "op": "define_unit",
+   "id": "kilopascal",
+   "name": "kilopascal",
+   "dimension": "pressure",
+   "si_factor": 1000
+  },
+  {
+   "op": "define_quality_kind",
+   "id": "pressure",
+   "name": "pressure",
+   "dimension": "pressure"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "contractor-k",
+   "name": "Inspection contractor K"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "qa-office",
+   "name": "QA office"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "vessel-v2",
+   "name": "Vessel V2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "vessel-v5",
+   "name": "Vessel V5"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "vessel-v6",
+   "name": "Vessel V6"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "manometer-m4",
+   "name": "Manometer M4"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "manometer-m5",
+   "name": "Manometer M5"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "manometer-m6",
+   "name": "Manometer M6"
+  },
+  {
+   "op": "certificate",
+   "id": "cert-m4",
+   "name": "Certificate for M4",
+   "reference": "CAL-2291"
+  },
+  {
+   "op": "calibrate",
+   "id": "cal-m4",
+   "world": "w",
+   "certificate": "cert-m4",
+   "instrument": "manometer-m4",
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "measure",
+   "id": "meas-m4",
+   "world": "w",
+   "bearer": "vessel-v2",
+   "quality": "pressure",
+   "value": 250.0,
+   "unit": "kilopascal",
+   "uncertainty": 0.5,
+   "k": 2,
+   "start": "T6",
+   "instrument": "manometer-m4",
+   "calibration": "CAL-2291",
+   "attester": "contractor-k"
+  },
+  {
+   "op": "certificate",
+   "id": "cert-m5a",
+   "name": "Certificate for M5 (first)",
+   "reference": "CAL-3301"
+  },
+  {
+   "op": "calibrate",
+   "id": "cal-m5a",
+   "world": "w",
+   "certificate": "cert-m5a",
+   "instrument": "manometer-m5",
+   "start": "T2",
+   "end": "T10"
+  },
+  {
+   "op": "certificate",
+   "id": "cert-m5b",
+   "name": "Certificate for M5 (renewal)",
+   "reference": "CAL-3302"
+  },
+  {
+   "op": "calibrate",
+   "id": "cal-m5b",
+   "world": "w",
+   "certificate": "cert-m5b",
+   "instrument": "manometer-m5",
+   "start": "T14",
+   "until_superseded": true
+  },
+  {
+   "op": "measure",
+   "id": "meas-m5",
+   "world": "w",
+   "bearer": "vessel-v5",
+   "quality": "pressure",
+   "value": 180.0,
+   "unit": "kilopascal",
+   "uncertainty": 0.4,
+   "k": 2,
+   "start": [
+    "T8",
+    "T16"
+   ],
+   "instrument": "manometer-m5",
+   "calibration": "CAL-3302"
+  },
+  {
+   "op": "certificate",
+   "id": "cert-m6",
+   "name": "Certificate for M6",
+   "reference": "CAL-4401"
+  },
+  {
+   "op": "calibrate",
+   "id": "cal-m6",
+   "world": "w",
+   "certificate": "cert-m6",
+   "instrument": "manometer-m6",
+   "start": "T2",
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "den-m6",
+   "world": "w",
+   "type": "calibration-of",
+   "roles": {
+    "certificate": "cert-m6",
+    "calibrated": "manometer-m6"
+   },
+   "start": "T12",
+   "until_superseded": true,
+   "attester": "qa-office",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "measure",
+   "id": "meas-m6",
+   "world": "w",
+   "bearer": "vessel-v6",
+   "quality": "pressure",
+   "value": 95.0,
+   "unit": "kilopascal",
+   "uncertainty": 0.3,
+   "k": 2,
+   "start": [
+    "T10",
+    "T14"
+   ],
+   "instrument": "manometer-m6",
+   "calibration": "CAL-4401"
+  },
+  {
+   "op": "mark",
+   "name": "end"
+  }
+ ]
+}

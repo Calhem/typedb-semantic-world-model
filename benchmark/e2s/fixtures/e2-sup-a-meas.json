@@ -1,0 +1,204 @@
+{
+ "id": "e2-sup-a-meas",
+ "description": "Goods-in and heat-treatment records of an invented foundry: a crate's mass from a supplier datasheet (in grams) beside a weighing; a furnace measured under its asset name and asked about under its register alias; two oven temperature readings.",
+ "profiles": [],
+ "steps": [
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "measurement"
+  },
+  {
+   "op": "define_unit",
+   "id": "kilogram",
+   "name": "kilogram",
+   "dimension": "mass",
+   "si_factor": 1
+  },
+  {
+   "op": "define_unit",
+   "id": "gram",
+   "name": "gram",
+   "dimension": "mass",
+   "si_factor": 0.001
+  },
+  {
+   "op": "define_unit",
+   "id": "kelvin",
+   "name": "kelvin",
+   "dimension": "temperature",
+   "si_factor": 1
+  },
+  {
+   "op": "define_unit",
+   "id": "degree-celsius",
+   "name": "degree-celsius",
+   "dimension": "temperature",
+   "si_factor": 1,
+   "si_offset": 273.15
+  },
+  {
+   "op": "define_unit",
+   "id": "degree-fahrenheit",
+   "name": "degree-fahrenheit",
+   "dimension": "temperature",
+   "si_factor": 0.5555555555555556,
+   "si_offset": 255.3722222222222
+  },
+  {
+   "op": "define_quality_kind",
+   "id": "mass",
+   "name": "mass",
+   "dimension": "mass"
+  },
+  {
+   "op": "define_quality_kind",
+   "id": "temperature",
+   "name": "temperature",
+   "dimension": "temperature"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "supplier-s",
+   "name": "Supplier S"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "crate-c12",
+   "name": "Crate C12"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "scale-s1",
+   "name": "Platform scale S1"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "furnace-f3",
+   "name": "Furnace F3"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "kiln-07",
+   "name": "Kiln 07 (maintenance register name)"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "pyrometer-p2",
+   "name": "Pyrometer P2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "oven-o2",
+   "name": "Tempering oven O2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "thermocouple-t8",
+   "name": "Thermocouple T8"
+  },
+  {
+   "op": "attest",
+   "id": "stmt-c12",
+   "world": "w",
+   "type": "has-quality",
+   "roles": {
+    "bearer": "crate-c12",
+    "quality": "mass",
+    "unit": "gram"
+   },
+   "params": {
+    "lower": 1480.0,
+    "upper": 1520.0,
+    "coverage-level": 0.95
+   },
+   "start": "T3",
+   "until_superseded": true,
+   "attester": "supplier-s",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "measure",
+   "id": "meas-c12",
+   "world": "w",
+   "bearer": "crate-c12",
+   "quality": "mass",
+   "value": 1.512,
+   "unit": "kilogram",
+   "uncertainty": 0.004,
+   "k": 2,
+   "start": "T5",
+   "instrument": "scale-s1"
+  },
+  {
+   "op": "attest",
+   "id": "sa-furnace",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "furnace-f3",
+     "kiln-07"
+    ]
+   }
+  },
+  {
+   "op": "measure",
+   "id": "meas-f3",
+   "world": "w",
+   "bearer": "furnace-f3",
+   "quality": "temperature",
+   "value": 612.0,
+   "unit": "degree-celsius",
+   "uncertainty": 1.5,
+   "k": 2,
+   "start": "T7",
+   "instrument": "pyrometer-p2"
+  },
+  {
+   "op": "measure",
+   "id": "meas-o2a",
+   "world": "w",
+   "bearer": "oven-o2",
+   "quality": "temperature",
+   "value": 180.0,
+   "unit": "degree-celsius",
+   "uncertainty": 0.5,
+   "k": 2,
+   "start": "T9",
+   "instrument": "thermocouple-t8"
+  },
+  {
+   "op": "measure",
+   "id": "meas-o2b",
+   "world": "w",
+   "bearer": "oven-o2",
+   "quality": "temperature",
+   "value": 182.0,
+   "unit": "degree-celsius",
+   "uncertainty": 0.5,
+   "k": 2,
+   "start": "T11",
+   "instrument": "thermocouple-t8"
+  },
+  {
+   "op": "mark",
+   "name": "end"
+  }
+ ]
+}

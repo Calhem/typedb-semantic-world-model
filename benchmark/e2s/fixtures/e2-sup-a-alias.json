@@ -1,0 +1,140 @@
+{
+ "id": "e2-sup-a-alias",
+ "description": "Asset register of an invented water plant: pump P1 also recorded as asset 3310 (established link); pump P2 linked to asset 4471 and asset 4471 linked to a legacy name, while the asset registry denies that P2 and the legacy name are one pump.",
+ "profiles": [],
+ "steps": [
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "pump-p1",
+   "name": "Pump P1"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "asset-3310",
+   "name": "Asset 3310"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "pump-p2",
+   "name": "Pump P2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "asset-4471",
+   "name": "Asset 4471"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "pp2-legacy",
+   "name": "PP2 (legacy register name)"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "plant-room-b",
+   "name": "Plant room B"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "plant-room-c",
+   "name": "Plant room C"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "asset-registry",
+   "name": "Asset registry"
+  },
+  {
+   "op": "attest",
+   "id": "sa-p1",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "pump-p1",
+     "asset-3310"
+    ]
+   }
+  },
+  {
+   "op": "attest",
+   "id": "loc-p1",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "pump-p1",
+    "place": "plant-room-b"
+   },
+   "start": "T4",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "sa-p2-a",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "pump-p2",
+     "asset-4471"
+    ]
+   }
+  },
+  {
+   "op": "attest",
+   "id": "sa-p2-b",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "asset-4471",
+     "pp2-legacy"
+    ]
+   }
+  },
+  {
+   "op": "deny",
+   "id": "den-p2-c",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "pump-p2",
+     "pp2-legacy"
+    ]
+   },
+   "attester": "asset-registry",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "loc-p2",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "pump-p2",
+    "place": "plant-room-c"
+   },
+   "start": "T4",
+   "until_superseded": true
+  },
+  {
+   "op": "mark",
+   "name": "end"
+  }
+ ]
+}
