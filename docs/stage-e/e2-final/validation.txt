@@ -1,0 +1,40 @@
+# LABS-1.068 final validation (2026-11-30T14:31:20Z), branch feature/stage-e2-final-evaluation c110466
+## original freeze (FREEZE.json) on a checkout of 1da2020
+ "files": 201,
+ "checkout_corpus_sha256": "b98c43da95c1538b5fc5d123bf5bc27f717984a229f18c2f3781a7920fa8d4f6",
+ "ok": true
+## clarified freeze (FREEZE-clarified.json) on a checkout of 510ea1b
+ "files": 202,
+ "checkout_corpus_sha256": "a364f7157b7c3de5e9707d7a85ef46f0b3438457a0ff380ebf44f4ae71df543f",
+ "ok": true
+## final freeze (FREEZE-final.json), this branch
+ "files": 203,
+ "checkout_corpus_sha256": "c441ea4dcb6b8cfb14a1e83ed552637f68138cb4201918ffc2b34ea421edf310",
+ "ok": true
+## supplemental freeze (benchmark/e2s/FREEZE.json), this branch
+ "files": 60,
+ "checkout_corpus_sha256": "117932e1132474fe3bed86670682e1ba0923e6f81e40df2d5a8b2ef356ff7eb3",
+ "ok": true
+## earlier manifests unchanged on this branch
+(empty = unchanged)
+## execution worktrees clean
+(empty = clean)
+## production code, schema, ontology: diff d06316c..HEAD
+(empty = none)
+## E1 from this branch (rc 0, 0) vs main d06316c (excluding timings)
+{"questions": [272, 272], "summary_equal": true, "records_differing_excluding_ms": [], "correct": [267, 267]}
+{"questions": [272, 272], "summary_equal": true, "records_differing_excluding_ms": [], "correct": [272, 272]}
+## E2 harness test suite (per file, then total)
+tests/test_zz_e2_harness.py: 51 tests collected in 0.09s
+tests/test_zz_e2_decisions.py: 20 tests collected in 0.04s
+tests/test_zz_e2_evidence_roles.py: 38 tests collected in 0.05s
+tests/test_zz_e2_clarifications.py: 17 tests collected in 0.03s
+tests/test_zz_e2_final.py: 22 tests collected in 0.03s
+148 passed in 37.53s
+## E1 harness tests
+21 passed in 7.46s
+## static checks
+{"fixtures": 24, "scored": 192, "probes": 37, "targeted": 28, "problems": 0}
+supplemental 10 31 0 problems
+## databases left (wm-eval-*)
+[]
