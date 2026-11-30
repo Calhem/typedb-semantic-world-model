@@ -27,6 +27,13 @@ GLOBS = {                                  # the file sets the freeze was built 
     "clarification_record": ["benchmark/e2/clarified/corpus-changes.jsonl"],
     # LABS-1.068: the final freeze (FREEZE-final.json) also fixes the record of the final corpus changes
     "clarification_record_final": ["benchmark/e2/clarified/corpus-changes-final.jsonl"],
+    # LABS-1.068: the supplemental corpus freeze (benchmark/e2s/FREEZE.json)
+    "e2s_fixtures": ["benchmark/e2s/fixtures/*.json"],
+    "e2s_questions": ["benchmark/e2s/questions/*.jsonl"],
+    "e2s_calculations": ["benchmark/e2s/calc/*.md"],
+    "e2s_author_pack_v1_2": ["benchmark/e2s/author-pack/*"],
+    "e2s_authoring_and_verification": ["benchmark/e2s/authoring/*/*", "benchmark/e2s/verification/*",
+                                       "benchmark/e2s/assembly-log.json"],
 }
 
 

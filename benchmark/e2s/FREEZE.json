@@ -1,0 +1,89 @@
+{
+ "about": "LABS-1.068 supplemental E2 corpus freeze, independent of the original 229 cases. The supplemental freeze commit is the commit that adds this file. Results are reported separately and never pooled into the E2 denominator.",
+ "tier": "development-tier specification-conformance evaluation; procedurally isolated authoring and blind verification; not externally independent or sealed",
+ "executable_baseline": "d06316c",
+ "author_pack": "v1.2 (benchmark/e2s/author-pack)",
+ "harness": "the final E2 harness (freeze f183dde)",
+ "counts": {
+  "fixtures": 10,
+  "scored": 29,
+  "targeted": 17,
+  "probes": 2,
+  "total": 31
+ },
+ "corpus_sha256": "117932e1132474fe3bed86670682e1ba0923e6f81e40df2d5a8b2ef356ff7eb3",
+ "files": {
+  "e2s_fixtures": {
+   "benchmark/e2s/fixtures/e2-sup-a-alias.json": "d6b0158e0b97b25310540f30576d7d46843822bb06de2eeac2a00522ee1fb61d",
+   "benchmark/e2s/fixtures/e2-sup-a-calib.json": "cf203598f4ccd341666fbf462a04a8a18820ee38f2cc2cfb201123e121a68139",
+   "benchmark/e2s/fixtures/e2-sup-a-meas.json": "47d63257d5396d6c932bede6c2ded023e9e40513e15351c445589813034b8374",
+   "benchmark/e2s/fixtures/e2-sup-a-meascal.json": "bdf61d7988c75b49e47e5bdb30dbcbb9d05e225316aa179a507b5c2975a822a2",
+   "benchmark/e2s/fixtures/e2-sup-a-spatial.json": "4c7840e43ee933b523756d82dbf5551bf04869156e690c05217732888ca6590e",
+   "benchmark/e2s/fixtures/e2-sup-cip-line.json": "fe66cd2c13ac76ae1fc96e474d4f3339289d72303fd616c2d23f392d98321b37",
+   "benchmark/e2s/fixtures/e2-sup-identity-yard.json": "71b2adf21dd482853a6ffd7124bb19d5fec964ffdc8c37508ea731a933aac873",
+   "benchmark/e2s/fixtures/e2-sup-pumphall-causes.json": "6a3d80779e739b6fff6d2f718b2e8880bfb205ac714cef3e2da1e11f079384f7",
+   "benchmark/e2s/fixtures/e2-sup-substation-lifting.json": "a8239b2d1d8d9fa216588404aad247fea9994dd9eca02ec7362916b7a524ee3a",
+   "benchmark/e2s/fixtures/e2-sup-tank-farm.json": "1d69fc9576fd4ee97776f61be95571b7ba5248ec0605f24c3af38c03dbbba264"
+  },
+  "e2s_questions": {
+   "benchmark/e2s/questions/C.jsonl": "d232f375de1299ef5844c87f059be0e05de1b3864cac0d69514ac419e5310c17",
+   "benchmark/e2s/questions/F.jsonl": "b15a273a5dfd2b9f0adbcf8af026fc237f4c78c1b66b63ef7a8dc0b444ead60b",
+   "benchmark/e2s/questions/M.jsonl": "75f2447b1aadb56db31681414d8ae147ae421544d1f424aa5d46e7a4a9afc90a",
+   "benchmark/e2s/questions/P.jsonl": "52b72bcbda6258eb3ecdd8886686d80cccd7c42331a2a51056f3e63e9ec69f32",
+   "benchmark/e2s/questions/X.jsonl": "169d1c681a21a47e329221d4e793bab57620c00ddd84b0c5b77b6079014026e0"
+  },
+  "e2s_calculations": {
+   "benchmark/e2s/calc/SU-F-01.md": "67e4eaa2f514669c37250bfccee096b1a78594542f3e1027a39e5712cd52cd7f",
+   "benchmark/e2s/calc/SU-F-02.md": "2a9e0ff41a5399daad273c2fabc1beee2194239ec562b056104bb729c4117d7c",
+   "benchmark/e2s/calc/SU-F-03.md": "e1e3a483d14f5a4a19122d585eb4b1409f545c64913a07bd80434657b24ec382",
+   "benchmark/e2s/calc/SU-F-04.md": "de812c76df06b92a4df9e24dbd01f68cc677e384b3b2d8e7be1c3953c68241b9",
+   "benchmark/e2s/calc/SU-M-04.md": "d85ab7f2105229bec4d7eeb32e2610862c4152152e57b172bd56d98b291e381f",
+   "benchmark/e2s/calc/SU-M-08.md": "03421dfd8585f076ce80466ef756bfa5f1dc54a24533b24e65d49c6b3f3f00d5",
+   "benchmark/e2s/calc/SU-M-09.md": "a963d2d3183362c22e3b60c79470d73e0179d491f59e02959e10a8d71c9790f5"
+  },
+  "e2s_author_pack_v1_2": {
+   "benchmark/e2s/author-pack/MANIFEST.json": "4347ae7ff6dbbfa8a909a66ef3ee09b4420b6cdcd3ea2040585b71ead729ddfa",
+   "benchmark/e2s/author-pack/README.md": "b5f5f5d52d7a0e42fc297dcb1e9a1ba72d41be44eb9e85764658f37dc08bbeb6",
+   "benchmark/e2s/author-pack/answer-form.md": "bb53749c4366d835b01aebd3a1c6b27912eb775a9113fcf4d09f600c49ef8ad7",
+   "benchmark/e2s/author-pack/competency-questions.md": "2573e135cdf7a923a6b802d7035fc5a08ae69f01cd339680697f920c97c97706",
+   "benchmark/e2s/author-pack/fixture-format.md": "eeb248c3822794214f1b8b4db2254b118c9a64c22b6baa726df53b9e948bba99",
+   "benchmark/e2s/author-pack/gaps.md": "1036de36c564d10d5bec60af3a55db2cf7e734a70a09cf7d123e399129cee333",
+   "benchmark/e2s/author-pack/identity-design.md": "05f51bf56fd34281b0a912e2797cacd0b9c67680869d5082a6d934f341def043",
+   "benchmark/e2s/author-pack/pack-v1.2.md": "323708a7cecdc98ea78156e6eb7a3bf6c41be13f1aff49196e2f6a989970c7f5",
+   "benchmark/e2s/author-pack/question-format.md": "0ce7d09d60707ea0d64dae43b8cd213cc4b011725b08b602471cb235e4fdefa0",
+   "benchmark/e2s/author-pack/reader-contracts-author-edition.md": "8b0db262708c5189308c6f9ef0445646df362e5184b3187f451c12c3487ddcf2",
+   "benchmark/e2s/author-pack/world-ontology-v0.2.md": "f6b1b0ebb385675340056ee86d97dbfd2cbaed9e3f28374a10ad53e03f98a211"
+  },
+  "e2s_authoring_and_verification": {
+   "benchmark/e2s/authoring/sa-author/allocation.md": "ea58354a6eddd3482cdd8e21656f376d85c39f4501309b8691a56f626159da6a",
+   "benchmark/e2s/authoring/sa-author/ambiguities.md": "dcdcf36e5b5ae587250715b90fe6fcc4e9e5bd4e92cfc319bcfc3843fe760c2d",
+   "benchmark/e2s/authoring/sb-author/allocation.md": "f37905912a44b9bd12c10a3c92b73141d9bc887fbb7adc015bd64160c18ef79d",
+   "benchmark/e2s/authoring/sb-author/ambiguities.md": "9fe64308b470decab21105a5e16cf897bf1a824fe0d8966b686569760fc2466b",
+   "benchmark/e2s/verification/adjudication-applied.jsonl": "3edba254afcd5296905efea3b4bd1195e7e41e68774a18246de21acd18c8fd18",
+   "benchmark/e2s/verification/adjudication.jsonl": "50ae78031d0ef215cde72f1f91232555bf349d85884a6ed375d877e8705ee3c2",
+   "benchmark/e2s/verification/author-vs-verifier.json": "b4150582fa50cbad84461a6535b9d28c0a6e03d1cd644b74aa7ce29505022e75",
+   "benchmark/e2s/verification/isolation-audit.json": "060214b6288dbdd59b7828f68213d692322eac826509275761aa859f50e445e1",
+   "benchmark/e2s/verification/verifier-A-answers.jsonl": "e14ed529c829c1139ffa6d5e4abd866da5b5430e6cc5cc2b546abf1c13e49ae4",
+   "benchmark/e2s/verification/verifier-B-answers.jsonl": "ed23696bf924be22d2ce37c88434d02694a71f5463920104f3c2ea4471eadcad",
+   "benchmark/e2s/assembly-log.json": "ae0c7e744c7cec3bda470bc8f585c03d832dea1da841436e7081a8c06e6e47c4"
+  },
+  "evaluation_configuration": {
+   "benchmark/e2/spec/blocked.json": "781cce79e91ab7421bec7316d9b10c65a73cdd6bb445e04409e82eb809a5d95b",
+   "benchmark/e2/spec/reader-contracts.md": "c3ccd0418b5c56336a1d577ee8ab1ea32bea2eed258b922fe480497589c2a08c",
+   "evaluation/loader.py": "c46d8c34d66065be7c7d13513a03cabe74ff43302e4f7fb04f62db73de870636",
+   "evaluation/e2/__init__.py": "c90fbbdce28958c53241b75ae0851a63c6e5fd8ca22d85d6c6069fce8eb2b937",
+   "evaluation/e2/check.py": "9b4dc995bfab312863306bf04a26da15c8799a7aa9275ad6e05aaaea77c91000",
+   "evaluation/e2/evidence.py": "7ae01de6ade8283288a1e8353e2dea848dc7552e7305a042e3d9f08a568518b6",
+   "evaluation/e2/names.py": "72bf585782b98762590cf49e5b74410558def1a4d77efe0389e45ccb7c42a882",
+   "evaluation/e2/plan.py": "2938b125a226dcfaec1b6794f9da19c6a49f85a5e1d39f4044013fd928dacae7",
+   "evaluation/e2/reader_docs.py": "6bd959ae23fe13f61d041efc8518341353986533fe70c47759d1f59ac22829be",
+   "evaluation/e2/readers.py": "d19725d111ca7470776c89803b874ba88d4d317ab49b6bbfe497b74441c4fc66",
+   "evaluation/e2/report.py": "7c11e318d1f922c7a7441c40522685a3b37fab54b97dcf9abb9dc27b981f473c",
+   "evaluation/e2/run.py": "c79186dfd1f3bd88b37adee1db37ea067de1506a6cae0850b1477ee2abb4ee9f",
+   "evaluation/e2/score.py": "d1d53117d256b5ccb9892b762f5c9cf07b8b117c531ade03e1d342ce328e95e8",
+   "evaluation/e2/selftest.py": "9845d0ed9ec85e55a33b807e7633138216923fb38ce61ea03f5e0c600714b22b",
+   "evaluation/e2/values.py": "aeae2d80cca0c1a78f6e6ef9132e08397dc0546c3365e728aa042f00d57b5f3b",
+   "evaluation/e2/worker.py": "5fa7a036ff3f91a6be7fe69ec9f64cc5abadc21653e854db0ced6ee8ee214098"
+  }
+ }
+}

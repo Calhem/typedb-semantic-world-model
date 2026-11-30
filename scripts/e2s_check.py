@@ -23,7 +23,7 @@ def main(d, load=False):
     problems = []
     for fid, fx in fixtures.items():
         problems += [f"fixture {fid}: {p}" for p in CC.lint_fixture(fx)]
-    qfiles = sorted(d.glob("questions*.jsonl"))
+    qfiles = sorted(d.glob("questions*.jsonl")) + sorted(d.glob("questions/*.jsonl"))
     problems += [f"{Path(f).name}:{n} {qid}: {p}" for f, n, qid, p in C.check(qfiles, fixtures)]
     out = {"fixtures": len(fixtures), "questions": sum(1 for f in qfiles for _ in f.read_text().splitlines()),
            "static_problems": problems}

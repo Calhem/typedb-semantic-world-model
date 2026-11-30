@@ -1,0 +1,277 @@
+{
+ "id": "e2-sup-substation-lifting",
+ "description": "Substation and tank-yard reports (synthetic). Causal claims stated between event descriptions, lifted to occurrences through describes links: two usable links, one link disputed by an accepted denial, and one with a corroborating but unreviewed duplicate.",
+ "profiles": [],
+ "steps": [
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "auditor",
+   "name": "Site auditor"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "grid-analyst",
+   "name": "Grid analyst"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "contractor",
+   "name": "Maintenance contractor"
+  },
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "tank-9",
+   "name": "Tank 9"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "pipe-6",
+   "name": "Pipe 6"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "breaker-8",
+   "name": "Breaker 8"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-overfill",
+   "name": "tank overfill"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-spill",
+   "name": "bund spill"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-crack",
+   "name": "pipe crack"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-leak",
+   "name": "pipe leak"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-breaker",
+   "name": "breaker opening"
+  },
+  {
+   "op": "entity",
+   "kind": "occurrence",
+   "id": "o-blackout",
+   "name": "west bay blackout"
+  },
+  {
+   "op": "account",
+   "id": "d-overfill",
+   "world": "w",
+   "roles": {
+    "patient": "tank-9"
+   },
+   "start": "T4h10",
+   "end": "T4h11"
+  },
+  {
+   "op": "account",
+   "id": "d-spill",
+   "world": "w",
+   "roles": {
+    "patient": "tank-9"
+   },
+   "start": "T4h11",
+   "end": "T4h13"
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-overfill",
+   "world": "w",
+   "description": "d-overfill",
+   "occurrence": "o-overfill",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-spill",
+   "world": "w",
+   "description": "d-spill",
+   "occurrence": "o-spill",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "claim_cause",
+   "id": "c3",
+   "world": "w",
+   "cause": "d-overfill",
+   "effect": "d-spill",
+   "polarity": true
+  },
+  {
+   "op": "account",
+   "id": "d-crack",
+   "world": "w",
+   "roles": {
+    "patient": "pipe-6"
+   },
+   "start": "T6h09",
+   "end": "T6h10"
+  },
+  {
+   "op": "account",
+   "id": "d-leak",
+   "world": "w",
+   "roles": {
+    "patient": "pipe-6"
+   },
+   "start": "T6h10",
+   "end": "T6h14"
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-crack",
+   "world": "w",
+   "description": "d-crack",
+   "occurrence": "o-crack",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-crack-deny",
+   "world": "w",
+   "description": "d-crack",
+   "occurrence": "o-crack",
+   "polarity": false,
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "auditor",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-leak",
+   "world": "w",
+   "description": "d-leak",
+   "occurrence": "o-leak",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "claim_cause",
+   "id": "c5",
+   "world": "w",
+   "cause": "d-crack",
+   "effect": "d-leak",
+   "polarity": true
+  },
+  {
+   "op": "account",
+   "id": "d-breaker",
+   "world": "w",
+   "roles": {
+    "patient": "breaker-8"
+   },
+   "start": "T8h15",
+   "end": "T8h16"
+  },
+  {
+   "op": "account",
+   "id": "d-blackout",
+   "world": "w",
+   "roles": {
+    "patient": "breaker-8"
+   },
+   "start": "T8h16",
+   "end": "T8h20"
+  },
+  {
+   "op": "account",
+   "id": "d-blackout-2",
+   "world": "w",
+   "roles": {
+    "patient": "breaker-8"
+   },
+   "start": "T8h16",
+   "end": "T8h19"
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-breaker",
+   "world": "w",
+   "description": "d-breaker",
+   "occurrence": "o-breaker",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "grid-analyst",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-breaker-dup",
+   "world": "w",
+   "description": "d-breaker",
+   "occurrence": "o-breaker",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "contractor"
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-blackout",
+   "world": "w",
+   "description": "d-blackout",
+   "occurrence": "o-blackout",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "describe_occurrence",
+   "id": "lk-blackout-2",
+   "world": "w",
+   "description": "d-blackout-2",
+   "occurrence": "o-blackout",
+   "polarity": true,
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "claim_cause",
+   "id": "c6",
+   "world": "w",
+   "cause": "d-breaker",
+   "effect": "d-blackout",
+   "polarity": true
+  }
+ ]
+}
