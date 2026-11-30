@@ -1,0 +1,200 @@
+{
+ "typedb": "3.14.1 (wm-typedb)",
+ "candidates": {
+  "define-values": {
+   "statement": "define attribute end-basis value string @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\");",
+   "records_before": 9,
+   "transition": "refused: TypeDBDriverException: [DEX15] Defining annotation '@values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")' for type 'end-basis' failed since a different 'end-basis @values(\"stated\", \"unknown\", \"until-superseded\")' is already defined. Try redefine instead? Caused: [QEX2] Failed to execute define query. Near 1:8 -----",
+   "records_preserved": true
+  },
+  "redefine-values": {
+   "statement": "redefine attribute end-basis value string @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\");",
+   "records_before": 9,
+   "transition": "accepted",
+   "records_preserved": true,
+   "write_instant_on_existing": "accepted",
+   "write_undeclared_value": "refused: TypeDBDriverException: [CNT8] Constraint '@values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")' has been violated: value '\"bogus\"' does not match the set of values. Caused: [DVL7] Constraint on attribute type 'end-basis' was violated. Caused: [COW5] Concept write failed due to a data validation error. Caused: [WEX1",
+   "repeat_transition": "refused: TypeDBDriverException: [REX25] Redefining annotation '@values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")' for type 'end-basis' failed since 'end-basis @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")' is already defined. Caused: [QEX3] Failed to execute redefine query. Near 1:10 ----- --> redefine attr",
+   "records_after_repeat_unchanged_except_migrated": [
+    [
+     "a-equal",
+     "instant",
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ]
+   ],
+   "rollback_to_three_values_with_instant_present": "refused: TypeDBDriverException: [CNT8] Constraint '@values(\"stated\", \"unknown\", \"until-superseded\")' has been violated: value '\"instant\"' does not match the set of values. Caused: [DVL7] Constraint on attribute type 'end-basis' was violated. Caused: [SVL58] Cannot set annotation as the result would not be compatible with existing ",
+   "existing_reader_on_instant_record": {
+    "end_basis": "instant",
+    "verdict_at_start": false,
+    "verdict_after": false
+   },
+   "export": {
+    "built": true,
+    "validation_errors": [],
+    "end_basis_values_in_export": true,
+    "attribution_status": null,
+    "attribution_mentions_end_basis": true,
+    "attribution_keys": [
+     "counts",
+     "facts",
+     "functions",
+     "limitations",
+     "method",
+     "modules",
+     "problems",
+     "provenance",
+     "repository_notes",
+     "statuses",
+     "types",
+     "unresolved",
+     "verification"
+    ],
+    "attribution_summary": {
+     "provenance": "reconstructed",
+     "method": "The modules recorded in the database are replayed from this repository's code into temporary databases: the core one module at a time, each profile alone on the core, and all together. The complete replay must equal the database's schema facts and module records exactly. A verified attribution says the schema is reproducible from the recorded modules, and which module adds each declaration in that reproduction; it is not the database's installation history, which TypeDB does not keep.",
+     "verification": "failed"
+    },
+    "end_basis_attribution": [
+     "in the replay but not in the database: end-basis value @values(\\",
+     "in the database but not in the replay: end-basis value @values(\\",
+     "attestation owns end-basis",
+     "attribute end-basis",
+     "end-basis value @values(\\"
+    ],
+    "format": "wm-schema-export/3",
+    "attribution_verification": "failed",
+    "attribution_problems": [
+     "in the replay but not in the database: end-basis value @values(\"stated\", \"unknown\", \"until-superseded\")",
+     "in the database but not in the replay: end-basis value @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")"
+    ],
+    "attribution_unresolved": [
+     "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")"
+    ],
+    "end_basis_fact_attribution": {
+     "attestation owns end-basis": {
+      "status": "consistent_unverified",
+      "modules": [
+       "core"
+      ]
+     },
+     "attribute end-basis": {
+      "status": "consistent_unverified",
+      "modules": [
+       "core"
+      ]
+     },
+     "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")": {
+      "status": "unresolved",
+      "modules": []
+     },
+     "end-basis value string": {
+      "status": "consistent_unverified",
+      "modules": [
+       "core"
+      ]
+     }
+    }
+   }
+  },
+  "redefine-annotation-only": {
+   "statement": "redefine attribute end-basis @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\");",
+   "records_before": 9,
+   "transition": "refused: TypeDBDriverException: [ANN3] Annotation '@values' is not supported for attribute types. Caused: [REX32] Redefining 'end-basis' to have annotation '@values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")' failed as this is an illegal annotation. Caused: [QEX3] Failed to execute redefine query. Near 1:10 ----- --> rede",
+   "records_preserved": true
+  },
+  "module-redefine": {
+   "statement": "MODULE",
+   "records_before": 9,
+   "transition": "accepted",
+   "records_preserved": true,
+   "write_instant_on_existing": "accepted",
+   "write_undeclared_value": "refused: TypeDBDriverException: [CNT8] Constraint '@values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")' has been violated: value '\"bogus\"' does not match the set of values. Caused: [DVL7] Constraint on attribute type 'end-basis' was violated. Caused: [COW5] Concept write failed due to a data validation error. Caused: [WEX1",
+   "repeat_transition": "refused: TypeDBDriverException: [REX25] Redefining annotation '@values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")' for type 'end-basis' failed since 'end-basis @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")' is already defined. Caused: [QEX3] Failed to execute redefine query. Near 1:10 ----- --> redefine attr",
+   "records_after_repeat_unchanged_except_migrated": [
+    [
+     "a-equal",
+     "instant",
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ]
+   ],
+   "rollback_to_three_values_with_instant_present": "refused: TypeDBDriverException: [CNT8] Constraint '@values(\"stated\", \"unknown\", \"until-superseded\")' has been violated: value '\"instant\"' does not match the set of values. Caused: [DVL7] Constraint on attribute type 'end-basis' was violated. Caused: [SVL58] Cannot set annotation as the result would not be compatible with existing ",
+   "existing_reader_on_instant_record": {
+    "end_basis": "instant",
+    "verdict_at_start": false,
+    "verdict_after": false
+   },
+   "export": {
+    "built": true,
+    "validation_errors": [],
+    "end_basis_values_in_export": true,
+    "attribution_status": null,
+    "attribution_mentions_end_basis": true,
+    "attribution_keys": [
+     "counts",
+     "facts",
+     "functions",
+     "limitations",
+     "method",
+     "modules",
+     "problems",
+     "provenance",
+     "repository_notes",
+     "statuses",
+     "types",
+     "unresolved",
+     "verification"
+    ],
+    "attribution_summary": {
+     "provenance": "reconstructed",
+     "method": "The modules recorded in the database are replayed from this repository's code into temporary databases: the core one module at a time, each profile alone on the core, and all together. The complete replay must equal the database's schema facts and module records exactly. A verified attribution says the schema is reproducible from the recorded modules, and which module adds each declaration in that reproduction; it is not the database's installation history, which TypeDB does not keep.",
+     "verification": "verified"
+    },
+    "end_basis_attribution": [
+     "attestation owns end-basis",
+     "attribute end-basis",
+     "end-basis value @values(\\",
+     "end-basis value string",
+     "attestation owns end-basis"
+    ],
+    "format": "wm-schema-export/3",
+    "attribution_verification": "verified",
+    "attribution_problems": [],
+    "attribution_unresolved": [],
+    "end_basis_fact_attribution": {
+     "attestation owns end-basis": {
+      "status": "attributed",
+      "modules": [
+       "core"
+      ]
+     },
+     "attribute end-basis": {
+      "status": "attributed",
+      "modules": [
+       "core"
+      ]
+     },
+     "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")": {
+      "status": "attributed",
+      "modules": [
+       "core-0.4-e-instant"
+      ]
+     },
+     "end-basis value string": {
+      "status": "attributed",
+      "modules": [
+       "core"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "dropped": [
+  "wm-probe-di33-define-values-4b967d",
+  "wm-probe-di33-redefine-values-8b3068",
+  "wm-probe-di33-redefine-annotation-only-5d9356",
+  "wm-probe-di33-module-redefine-e4882d"
+ ]
+}

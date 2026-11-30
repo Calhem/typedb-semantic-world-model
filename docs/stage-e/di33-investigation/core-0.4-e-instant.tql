@@ -1,0 +1,2 @@
+# DI-33 probe module (disposable, not in the repository): the instant end basis.
+redefine attribute end-basis value string @values("stated", "unknown", "until-superseded", "instant");

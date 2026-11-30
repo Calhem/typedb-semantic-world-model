@@ -1,0 +1,64 @@
+{
+ "wm-probe-stage-e": {
+  "attestations": 322,
+  "stated_end": 46,
+  "equal_ended": 4,
+  "by_kind": [
+   {
+    "content_type": "RelationType(official-act)",
+    "basis": "testimony",
+    "database_evidence": "other content",
+    "start": "exact start",
+    "count": 2
+   },
+   {
+    "content_type": "RelationType(event)",
+    "basis": "testimony",
+    "database_evidence": "event description interval (account/act)",
+    "start": "exact start",
+    "count": 2
+   }
+  ]
+ },
+ "wm-reference-gearbox": {
+  "attestations": 159,
+  "stated_end": 18,
+  "equal_ended": 1,
+  "by_kind": [
+   {
+    "content_type": "RelationType(event)",
+    "basis": "testimony",
+    "database_evidence": "event description interval (account/act)",
+    "start": "exact start",
+    "count": 1
+   }
+  ]
+ },
+ "wm-reference-lab": {
+  "attestations": 45,
+  "stated_end": 8,
+  "equal_ended": 0,
+  "by_kind": []
+ },
+ "wm-reference-organisation": {
+  "attestations": 33,
+  "stated_end": 5,
+  "equal_ended": 3,
+  "by_kind": [
+   {
+    "content_type": "RelationType(official-act)",
+    "basis": "testimony",
+    "database_evidence": "other content",
+    "start": "exact start",
+    "count": 2
+   },
+   {
+    "content_type": "RelationType(event)",
+    "basis": "testimony",
+    "database_evidence": "event description interval (account/act)",
+    "start": "exact start",
+    "count": 1
+   }
+  ]
+ }
+}
