@@ -34,6 +34,7 @@ def child_main(conn, selftest):
     if selftest:
         from evaluation.e2.selftest import READERS as extra
     L = None
+    names = None
     try:
         while True:
             msg = conn.recv()
@@ -53,7 +54,7 @@ def child_main(conn, selftest):
             elif kind == "ask":
                 _, question, selective = msg
                 try:
-                    conn.send(("answer", run_plan(L, question, selective, extra)))
+                    conn.send(("answer", run_plan(L, question, selective, extra, names)))
                 except Exception as e:                         # a harness defect, never a reader's answer
                     conn.send(("harness-error", f"{type(e).__name__}: {e}", traceback.format_exc(limit=6)[-1500:]))
             elif kind == "stop":

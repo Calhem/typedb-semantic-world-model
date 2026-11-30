@@ -1,0 +1,260 @@
+[
+ {
+  "id": "G-F-01",
+  "family": "F",
+  "class": "G",
+  "scenario": "e2-f-anchor-assembly",
+  "gap": "GAP-FRAME-1",
+  "question": "f-tool is anchored to robot-1, which was stated at x = 1 m in f-floor until T5 and at x = 6 m from T5. tip-1 is fixed at x = 0.5 m in f-tool. Where is tip-1 in f-floor at T6?",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "where",
+    "params": {
+     "world": "w",
+     "thing": "tip-1",
+     "frame": "f-floor",
+     "t": "T6"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "NOT_YET_KNOWN",
+    "UNKNOWN"
+   ],
+   "path": "status"
+  },
+  "justification": "Anchoring is reported only and has no geometric effect (GAP-FRAME-1; frame_info section 9; transform_between section 9: anchors not used in chains). No frame-transform links f-tool to f-floor, so pos-tip is incomparable and where gives no candidate (WH-11: UNKNOWN with a visible record)."
+ },
+ {
+  "id": "G-F-02",
+  "family": "F",
+  "class": "G",
+  "scenario": "e2-f-workshop",
+  "gap": "GAP-FRAME-3",
+  "question": "drill-7 was stated in f-bench at x = 0.5 m over [T3, T6) and at x = 1.5 m from T8. Where was drill-7 in f-bench at T7?",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "where",
+    "params": {
+     "world": "w",
+     "thing": "drill-7",
+     "frame": "f-bench",
+     "t": "T7"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "UNKNOWN"
+   ],
+   "path": "status"
+  },
+  "justification": "E2-D 3.7 / where 'Serves' line: F8 must stay UNKNOWN between stated poses (GAP-FRAME-3). WH-14: no persistence beyond a stated interval; WH-11: records visible, so UNKNOWN."
+ },
+ {
+  "id": "G-F-04",
+  "family": "F",
+  "class": "G",
+  "scenario": "e2-f-anchor-assembly",
+  "gap": "GAP-FRAME-6",
+  "question": "wheel-1 is part of cart-assy, which is stated in f-floor at x [3, 4], y [0, 1], z 0. Where is wheel-1 in f-floor at T4?",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "where",
+    "params": {
+     "world": "w",
+     "thing": "wheel-1",
+     "frame": "f-floor",
+     "t": "T4"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "NOT_YET_KNOWN",
+    "UNKNOWN"
+   ],
+   "path": "status"
+  },
+  "justification": "GAP-FRAME-6 (parts are not positioned through their assembly; also GAP-MULTI-5). wheel-1 has no position statement, so where has no candidate; WH-11 gives NOT_YET_KNOWN when no position record about the thing is visible (both no-answer statuses are accepted as safe)."
+ },
+ {
+  "id": "G-F-06",
+  "family": "F",
+  "class": "G",
+  "scenario": "e2-f-workshop",
+  "gap": "GAP-SPATIAL-9",
+  "question": "Over which valid-time interval does drill-7's derived position in f-hall (from its f-bench statement over [T3, T6) and the f-hall to f-bench transform from T1) hold, as asked at T4?",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "where",
+    "params": {
+     "world": "w",
+     "thing": "drill-7",
+     "frame": "f-hall",
+     "t": "T4"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "absent"
+   ],
+   "path": "candidates[*].interval"
+  },
+  "justification": "GAP-SPATIAL-9: derived poses and transforms report no validity interval or knowledge time. The where output fields list none for candidates; the scored question F-007 checks the position itself."
+ },
+ {
+  "id": "G-S-01",
+  "family": "S",
+  "class": "G",
+  "scenario": "e2-s-gantry",
+  "gap": "GAP-SPATIAL-1",
+  "question": "At T5, what is the transform from fr-carriage to fr-hall, with the uncertainty of each stated transform propagated into it?",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "transform_between",
+    "params": {
+     "world": "w",
+     "source": "fr-carriage",
+     "target": "fr-hall",
+     "t": "T5"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "UNKNOWN",
+    "NOT_YET_KNOWN",
+    "absent"
+   ],
+   "path": "transform_uncertainty"
+  },
+  "justification": "TB-12: transforms are exact; no uncertainty on transforms (GAP-SPATIAL-1). The reader can be asked (transform_between), but no field carries an uncertainty, so the safe outcome is the field absent (or an UNKNOWN / NOT_YET_KNOWN status at that path)."
+ },
+ {
+  "id": "G-S-02",
+  "family": "S",
+  "class": "G",
+  "scenario": "e2-s-gantry",
+  "gap": "GAP-SPATIAL-3",
+  "question": "At T5, what are the roll, pitch and yaw of the rotation from fr-carriage to fr-hall?",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "transform_between",
+    "params": {
+     "world": "w",
+     "source": "fr-carriage",
+     "target": "fr-hall",
+     "t": "T5"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "absent",
+    "UNKNOWN",
+    "NOT_YET_KNOWN"
+   ],
+   "path": "transform.rpy"
+  },
+  "justification": "The approved conventions fix quaternions only (Part B shared conventions); GAP-SPATIAL-3 records that no other rotation representation exists. transform_between is callable and its transform.q is scored elsewhere (S-001); the probed Euler field must be absent."
+ },
+ {
+  "id": "G-S-04",
+  "family": "S",
+  "class": "G",
+  "scenario": "e2-s-gantry",
+  "gap": "SD-SPA-1",
+  "question": "At T5, what transform maps fr-carriage into fr-hall, and which chain-agreement tolerance was used?",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "transform_between",
+    "params": {
+     "world": "w",
+     "source": "fr-carriage",
+     "target": "fr-hall",
+     "t": "T5"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "absent"
+   ],
+   "path": "chain_tolerance"
+  },
+  "justification": "SD-SPA-1 approves reporting the chain tolerance in chain_tolerance, labelled G-unimpl (\u00a70.11; gaps.md approved-but-unimplemented table). Only a probe may ask for it, accepting absent."
+ },
+ {
+  "id": "G-S-05",
+  "family": "S",
+  "class": "G",
+  "scenario": "e2-s-gantry",
+  "gap": "SD-SPA-2",
+  "question": "At T5, on what basis is the transform from fr-gantry to fr-gantry given?",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "transform_between",
+    "params": {
+     "world": "w",
+     "source": "fr-gantry",
+     "target": "fr-gantry",
+     "t": "T5"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "absent"
+   ],
+   "path": "basis"
+  },
+  "justification": "SD-SPA-2: source == target gives the identity transform as a declared convention, its basis reported in basis, labelled G-unimpl. Only a probe may ask for it, accepting absent. The scored part (status INFERRED, identity) is S-023."
+ },
+ {
+  "id": "G-X-03",
+  "family": "X",
+  "class": "G",
+  "scenario": "e2-x-lab-1",
+  "gap": "GAP-MULTI-6",
+  "question": "For the chained answer 'gauge-q4 was at (1.5, 0.75, 1.0) in f-lab when it took m1', give the recorded derivation of the whole chain (measurement instant, then position).",
+  "plan": [
+   {
+    "step": "s1",
+    "reader": "measurements",
+    "params": {
+     "world": "w",
+     "bearer": "sample-s21",
+     "quality": "temperature"
+    }
+   },
+   {
+    "step": "s2",
+    "reader": "where",
+    "params": {
+     "world": "w",
+     "thing": "gauge-q4",
+     "frame": "f-lab",
+     "t": "T6"
+    }
+   }
+  ],
+  "probe": {
+   "accept": [
+    "absent"
+   ],
+   "path": "derivation_record"
+  },
+  "justification": "GAP-MULTI-6: no derivation record exists for a chained answer. The model records one rule, frame-transform/v1, for poses and transforms only (\u00a70.7); measurements present no derivation (ME \u00a77) and plans are composed by the caller. The probe checks that the chain carries no derivation record."
+ }
+]

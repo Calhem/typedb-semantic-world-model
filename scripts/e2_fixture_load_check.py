@@ -23,9 +23,7 @@ sys.path[:0] = [".", "src"]
 import evaluation.loader as ld  # noqa: E402
 
 BLOCKED = {("e2-c-plant", "cc-sleet"): "DI-37 (claim_cause refuses an explicit end)"}
-HARNESS_BLOCKED = {("e2-m-mass-1", "mm3"): "loader: `supersedes` on a measure step must name a step that wrote one "
-                                          "attestation, but a measure step writes four; the pack's fixture format "
-                                          "allows it (CL-12, proposed for review, not applied)"}
+HARNESS_BLOCKED = {}                                   # LABS-1.068: CL-12 resolved e2-m-mass-1 (mm3)
 
 
 def main(folder="benchmark/e2/fixtures"):

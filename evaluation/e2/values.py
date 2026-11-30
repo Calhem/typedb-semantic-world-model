@@ -78,8 +78,11 @@ def parse_path(path):
     return out
 
 
-def select(obj, path):
-    """The value at `path` in a normalised answer."""
+def select(obj, path, names=None):
+    """The value at `path` in a normalised answer. H-E (LABS-1.068): with `names` (attestation id -> fixture-level
+    name), a `[field=value]` selector also matches an item whose field is an attestation id named `value`; the item
+    and the value returned are the raw ones. The selector must still match exactly one item: a name shared by two
+    items (a restatement beside its original, for example) is ambiguous and raises PathError."""
     def walk(v, segs, where):
         if not segs:
             return v
@@ -93,7 +96,8 @@ def select(obj, path):
             if not isinstance(v, list):
                 raise PathError(f"{where}: [{k}={want}] needs a list, found {type(v).__name__}")
             hits = [i for i, w in enumerate(v) if isinstance(w, dict) and k in w and
-                    (w[k] if isinstance(w[k], str) else canonical(w[k])) == want]
+                    ((w[k] if isinstance(w[k], str) else canonical(w[k])) == want or
+                     (names is not None and isinstance(w[k], str) and names.get(w[k]) == want))]
             if len(hits) != 1:
                 raise PathError(f"{where}: [{k}={want}] matches {len(hits)} items, not one")
             return walk(v[hits[0]], rest, f"{where}[{k}={want}]")

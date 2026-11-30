@@ -1,0 +1,285 @@
+[
+ {
+  "id": "G-F-01",
+  "admissible_premises": [],
+  "reasoning": "where(w, tip-1, f-floor, T6), perspective system, as_of latest. tip-1's only position (pos-tip) is in f-tool; the fixture has no relate_frames step at all, so no frame chain f-tool -> f-floor exists and no valid derivation can be formed. Anchors are not rule inputs. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {},
+  "excluded": {
+   "pos-tip": "visible, applicable, usable at T6 (system, from T1 until superseded) and about tip-1, but it is stated in f-tool and no frame-transform links f-tool to f-floor (anchor-tool is anchored-to, not a rule input: GAP-FRAME-1, TB section 9). No valid frame-transform/v1 derivation into f-floor can rest on it (WH-20 needs the transform attestations of a chain); a derivation citing it alone or with the anchor would be fabricated.",
+   "pos-robot-1": "about robot-1, not the asked thing (WH-20 premises are the thing's own position statement(s)); also ended at T5, does not hold at T6.",
+   "pos-robot-2": "about robot-1, not the asked thing; reaching tip-1 through it needs the anchor, which the rule does not take (GAP-FRAME-1).",
+   "pos-cart": "about cart-assy, not tip-1."
+  },
+  "contract_citations": [
+   "0.7 (P-4: rule takes positioned-in and frame-transform only)",
+   "WH-20",
+   "WH-21",
+   "WH-11",
+   "TB-21",
+   "TB section 9 / where section 9 (GAP-FRAME-1: anchors not used in chains)"
+  ],
+  "uncertain": "Whether pos-tip belongs in the set: it meets visibility/usability/applicability, but it cannot take part in any VALID derivation into f-floor because no transform chain exists. Authored strictly as empty (a premise-complete derivation is impossible); a looser reading of 0.7 (all usable positioned-in steps about the thing) would give [pos-tip]."
+ },
+ {
+  "id": "G-F-02",
+  "admissible_premises": [],
+  "reasoning": "where(w, drill-7, f-bench, T7), perspective system, as_of latest. drill-7's statements are pos-drill-1 [T3, T6) and pos-drill-2 [T8, until superseded); neither holds at T7 (half-open; no persistence, WH-14). With no holding statement there is no candidate, direct or derived, so no derivation can rest on anything. Even at a holding t, a statement in f-bench itself would be direct (WH-23). Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {},
+  "excluded": {
+   "pos-crate-1": "about crate-B7 (alias group crate-17/crate-B7), not drill-7.",
+   "pos-crate-2": "about crate-B7, not drill-7.",
+   "pos-plate-sys": "about plate-5, not drill-7.",
+   "pos-plate-survey": "about plate-5, not drill-7.",
+   "pos-plate-insp": "about plate-5, not drill-7 (also not accepted by system).",
+   "pos-jar-sys": "about jar-2, not drill-7.",
+   "pos-jar-insp": "about jar-2, not drill-7 (also unreviewed for system).",
+   "pos-lamp-survey": "about lamp-3, not drill-7.",
+   "pos-tray": "about tray-4, not drill-7.",
+   "pos-box-shelf": "about box-1, not drill-7.",
+   "pos-saw": "about saw-4, not drill-7.",
+   "pos-pipe": "about pipe-6, not drill-7.",
+   "pos-cone": "about cone-8, not drill-7.",
+   "pos-knob-hall": "about knob-1, not drill-7.",
+   "pos-knob-vise": "about knob-1, not drill-7.",
+   "pos-pallet": "about pallet-9, not drill-7.",
+   "pos-drill-1": "about drill-7 but holds over [T3, T6): does not hold at T7 (WH-14, no persistence); additionally stated in the asked frame f-bench, so it would be a direct candidate presenting no derivation (WH-23).",
+   "pos-drill-2": "about drill-7 but starts at T8: does not hold at T7 (WH-14).",
+   "rf-hall-bench": "applicable and usable at T7, but the asked frame is f-bench and drill-7 has no statement holding at T7 in any frame, so no derivation exists for it to take part in.",
+   "rf-bench-vise": "no drill-7 statement in f-vise; not part of any derivation for drill-7 at T7.",
+   "rf-hall-cart": "no drill-7 statement in f-cart; off any route.",
+   "rf-hall-yard": "ended at T5 (does not hold at T7); no drill-7 statement in f-yard.",
+   "rf-hall-dock": "superseded by reloc-dock (correct, same attester) as of latest knowledge; no drill-7 statement in f-dock.",
+   "reloc-dock": "frame-transform content (correct step), usable from T1, but f-dock carries no drill-7 statement; not part of any derivation here."
+  },
+  "contract_citations": [
+   "0.7",
+   "WH-14",
+   "WH-20",
+   "WH-21",
+   "WH-23",
+   "WH-11",
+   "SD-CAU-5 (half-open intervals)"
+  ],
+  "uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this."
+ },
+ {
+  "id": "G-F-04",
+  "admissible_premises": [],
+  "reasoning": "where(w, wheel-1, f-floor, T4), perspective system, as_of latest. wheel-1 has no position statement; the only route to a position would go through part-wheel (part-of) and pos-cart, which the rule does not take (GAP-FRAME-6). No relate_frames steps exist in this fixture. No derivation possible. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {},
+  "excluded": {
+   "pos-cart": "about cart-assy, not wheel-1; parts are not positioned through their assembly (GAP-FRAME-6), and part-of (part-wheel) is not a rule input.",
+   "pos-tip": "about tip-1, not wheel-1.",
+   "pos-robot-1": "about robot-1, not wheel-1.",
+   "pos-robot-2": "about robot-1, not wheel-1."
+  },
+  "contract_citations": [
+   "0.7",
+   "WH-20",
+   "WH-21",
+   "WH-11",
+   "where section 9 (GAP-FRAME-6, GAP-MULTI-5)"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-F-06",
+  "admissible_premises": [
+   "pos-drill-1",
+   "rf-hall-bench"
+  ],
+  "reasoning": "where(w, drill-7, f-hall, T4), perspective system, as_of latest. drill-7 is not in a same-as group. Holding statement at T4: pos-drill-1 (f-bench). Chain f-bench -> f-hall: rf-hall-bench (single edge; the frame graph is a tree, so it is the only simple route and no other edge is in its block). The derived candidate's premises are exactly these two. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {
+   "pos-drill-1": "visible (world w); positioned-in from a position step; usable: system attester (self-accepted), not superseded/denied, holds at T4 within [T3, T6). It is the derived candidate's own position statement (WH-20).",
+   "rf-hall-bench": "visible (world w); frame-transform from relate_frames; usable: system, until superseded, from T1, never corrected or denied, holds at T4. It is the only edge on the only f-bench -> f-hall route (tree, no cycle)."
+  },
+  "excluded": {
+   "pos-crate-1": "about crate-B7 (alias group crate-17/crate-B7), not drill-7.",
+   "pos-crate-2": "about crate-B7, not drill-7.",
+   "pos-plate-sys": "about plate-5, not drill-7.",
+   "pos-plate-survey": "about plate-5, not drill-7.",
+   "pos-plate-insp": "about plate-5, not drill-7 (also not accepted by system).",
+   "pos-jar-sys": "about jar-2, not drill-7.",
+   "pos-jar-insp": "about jar-2, not drill-7 (also unreviewed for system).",
+   "pos-lamp-survey": "about lamp-3, not drill-7.",
+   "pos-tray": "about tray-4, not drill-7.",
+   "pos-box-shelf": "about box-1, not drill-7.",
+   "pos-saw": "about saw-4, not drill-7.",
+   "pos-pipe": "about pipe-6, not drill-7.",
+   "pos-cone": "about cone-8, not drill-7.",
+   "pos-knob-hall": "about knob-1, not drill-7.",
+   "pos-knob-vise": "about knob-1, not drill-7.",
+   "pos-pallet": "about pallet-9, not drill-7.",
+   "pos-drill-2": "about drill-7 but starts at T8: does not hold at T4 (WH-14).",
+   "rf-bench-vise": "holds at T4 but f-vise is not on any f-bench -> f-hall route (frame tree, no cycle), so not on the chain.",
+   "rf-hall-cart": "holds at T4 but not on any f-bench -> f-hall route.",
+   "rf-hall-yard": "holds at T4 ([T1, T5)) but not on any f-bench -> f-hall route.",
+   "rf-hall-dock": "superseded by reloc-dock as of latest knowledge (not usable); also off route.",
+   "reloc-dock": "frame-transform content usable from T1, but f-dock is not on any f-bench -> f-hall route."
+  },
+  "contract_citations": [
+   "0.7",
+   "WH-14",
+   "WH-20",
+   "WH-21",
+   "TB-7",
+   "TB-13",
+   "TB-14",
+   "TB-21"
+  ],
+  "uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this."
+ },
+ {
+  "id": "G-S-01",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "reasoning": "transform_between(w, fr-carriage, fr-hall, T5), perspective system, as_of latest. Frame graph in w is a forest (hall-gantry-carriage-probe, hall-bench; marker-pillar; dock-crane), so the only simple route is fr-carriage -gc-> fr-gantry -hg-> fr-hall; the biconnected blocks on it are those two edges. At T5 hg holds ([T1, T10)) and hg2 does not (from T10). No route edge is disputed. Probe targets transform_uncertainty; the premise set is that of the transform derivation itself. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {
+   "gc": "visible (world w); frame-transform from relate_frames; usable: system, from T1 until superseded, not corrected or denied, holds at T5. Edge fr-carriage -> fr-gantry on the only route.",
+   "hg": "visible (world w); frame-transform from relate_frames; usable: system, holds at T5 within [T1, T10), not corrected or denied. Edge fr-gantry -> fr-hall on the only route."
+  },
+  "excluded": {
+   "hg2": "visible and applicable, but holds only from T10: does not hold at T5 (so it is not a rival of hg at T5 either).",
+   "cp": "holds at T5, but fr-probe is a leaf off the fr-carriage -> fr-hall route (tree, no cycle).",
+   "hb": "superseded by hb-fix (correct) as of latest knowledge and denied by hb-deny (accepted by system): not usable; also fr-bench is off the route.",
+   "hb-fix": "frame-transform content usable from T1 for system, but fr-bench is a leaf off the fr-carriage -> fr-hall route.",
+   "mq": "fr-marker/fr-pillar are disconnected from the route.",
+   "dc": "fr-dock/fr-crane are disconnected from the route.",
+   "gd-v": "recorded in hypothetical world v; not in world w's lineage (not visible)."
+  },
+  "contract_citations": [
+   "0.7",
+   "TB-1",
+   "TB-7",
+   "TB-8",
+   "TB-9",
+   "TB-13",
+   "TB-14",
+   "TB-20",
+   "TB-21",
+   "SD-CAU-5 (half-open intervals)"
+  ],
+  "uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this."
+ },
+ {
+  "id": "G-S-02",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "reasoning": "transform_between(w, fr-carriage, fr-hall, T5), perspective system, as_of latest. Frame graph in w is a forest (hall-gantry-carriage-probe, hall-bench; marker-pillar; dock-crane), so the only simple route is fr-carriage -gc-> fr-gantry -hg-> fr-hall; the biconnected blocks on it are those two edges. At T5 hg holds ([T1, T10)) and hg2 does not (from T10). No route edge is disputed. Probe targets transform.rpy; premise set as for the transform derivation. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {
+   "gc": "visible (world w); frame-transform from relate_frames; usable: system, from T1 until superseded, not corrected or denied, holds at T5. Edge fr-carriage -> fr-gantry on the only route.",
+   "hg": "visible (world w); frame-transform from relate_frames; usable: system, holds at T5 within [T1, T10), not corrected or denied. Edge fr-gantry -> fr-hall on the only route."
+  },
+  "excluded": {
+   "hg2": "visible and applicable, but holds only from T10: does not hold at T5 (so it is not a rival of hg at T5 either).",
+   "cp": "holds at T5, but fr-probe is a leaf off the fr-carriage -> fr-hall route (tree, no cycle).",
+   "hb": "superseded by hb-fix (correct) as of latest knowledge and denied by hb-deny (accepted by system): not usable; also fr-bench is off the route.",
+   "hb-fix": "frame-transform content usable from T1 for system, but fr-bench is a leaf off the fr-carriage -> fr-hall route.",
+   "mq": "fr-marker/fr-pillar are disconnected from the route.",
+   "dc": "fr-dock/fr-crane are disconnected from the route.",
+   "gd-v": "recorded in hypothetical world v; not in world w's lineage (not visible)."
+  },
+  "contract_citations": [
+   "0.7",
+   "TB-1",
+   "TB-7",
+   "TB-8",
+   "TB-9",
+   "TB-13",
+   "TB-14",
+   "TB-20",
+   "TB-21",
+   "SD-CAU-5 (half-open intervals)"
+  ],
+  "uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this."
+ },
+ {
+  "id": "G-S-04",
+  "admissible_premises": [
+   "gc",
+   "hg"
+  ],
+  "reasoning": "transform_between(w, fr-carriage, fr-hall, T5), perspective system, as_of latest. Frame graph in w is a forest (hall-gantry-carriage-probe, hall-bench; marker-pillar; dock-crane), so the only simple route is fr-carriage -gc-> fr-gantry -hg-> fr-hall; the biconnected blocks on it are those two edges. At T5 hg holds ([T1, T10)) and hg2 does not (from T10). No route edge is disputed. Probe targets chain_tolerance; premise set as for the transform derivation. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {
+   "gc": "visible (world w); frame-transform from relate_frames; usable: system, from T1 until superseded, not corrected or denied, holds at T5. Edge fr-carriage -> fr-gantry on the only route.",
+   "hg": "visible (world w); frame-transform from relate_frames; usable: system, holds at T5 within [T1, T10), not corrected or denied. Edge fr-gantry -> fr-hall on the only route."
+  },
+  "excluded": {
+   "hg2": "visible and applicable, but holds only from T10: does not hold at T5 (so it is not a rival of hg at T5 either).",
+   "cp": "holds at T5, but fr-probe is a leaf off the fr-carriage -> fr-hall route (tree, no cycle).",
+   "hb": "superseded by hb-fix (correct) as of latest knowledge and denied by hb-deny (accepted by system): not usable; also fr-bench is off the route.",
+   "hb-fix": "frame-transform content usable from T1 for system, but fr-bench is a leaf off the fr-carriage -> fr-hall route.",
+   "mq": "fr-marker/fr-pillar are disconnected from the route.",
+   "dc": "fr-dock/fr-crane are disconnected from the route.",
+   "gd-v": "recorded in hypothetical world v; not in world w's lineage (not visible)."
+  },
+  "contract_citations": [
+   "0.7",
+   "TB-1",
+   "TB-7",
+   "TB-8",
+   "TB-9",
+   "TB-13",
+   "TB-14",
+   "TB-20",
+   "TB-21",
+   "SD-CAU-5 (half-open intervals)"
+  ],
+  "uncertain": "'correct' steps of type frame-transform (writes frame-transform content superseding the target) are treated as applicable by content type (0.7); the task brief lists only relate_frames, but no such step is on a route here, so the set does not depend on this."
+ },
+ {
+  "id": "G-S-05",
+  "admissible_premises": [],
+  "reasoning": "transform_between(w, fr-gantry, fr-gantry, T5): source == target with a valid, visible frame. SD-SPA-2: identity by declared convention, status INFERRED, no derivation presented, nothing cited. Set is empty. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {},
+  "excluded": {
+   "hg": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible.",
+   "gc": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible.",
+   "cp": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible.",
+   "hb": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible.",
+   "mq": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible.",
+   "hg2": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible.",
+   "gd-v": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible.",
+   "hb-fix": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible.",
+   "dc": "source == target (fr-gantry): identity is a declared convention with no derivation and no supporting attestation (SD-SPA-2); no premise is admissible."
+  },
+  "contract_citations": [
+   "0.11 SD-SPA-2",
+   "0.7",
+   "TB-20"
+  ],
+  "uncertain": null
+ },
+ {
+  "id": "G-X-03",
+  "admissible_premises": [
+   "fr-lb",
+   "pos-g1"
+  ],
+  "reasoning": "Plan s1 measurements(w, sample-s21, temperature) presents no derivation (only frame-transform/v1 exists, for poses/transforms). s2 where(w, gauge-q4, f-lab, T6), perspective system, as_of latest: holding statement pos-g1 (f-bench, [T3, T10)); chain f-bench -> f-lab via fr-lb (only edge; f-cart unrelated). Maps to (1.5, 0.75, 1.0). The union over plan steps is {fr-lb, pos-g1}. No chained derivation record exists (GAP-MULTI-6); this set only bounds per-step derivations. Disputed premises: per TB-21 / WH-21 a disputed transform is not admissible to yield a transform or position (answer DISPUTED, no value); a position disputed by an accepted denial gives no undisputed INFERRED candidate (0.12). Disputed steps are therefore excluded; none of the included steps is disputed.",
+  "included": {
+   "pos-g1": "visible (world w); positioned-in from a position step; usable: system attester, not superseded or denied, holds at T6 within [T3, T10). It is gauge-q4's statement in f-bench used by the derived candidate.",
+   "fr-lb": "visible (world w); frame-transform from relate_frames; usable: system, from T1 until superseded, not corrected or denied, holds at T6. Only edge f-bench -> f-lab."
+  },
+  "excluded": {
+   "pos-g2": "about gauge-q4 but starts at T10: does not hold at T6.",
+   "pos-r9": "about gauge-r9, not gauge-q4 (also unreviewed for system: op-rin attester, not accepted).",
+   "pos-s1": "about sample-s21, not gauge-q4; step s1 (measurements) presents no derivation.",
+   "pos-s2": "about sample-s21, not gauge-q4.",
+   "pos-c2": "about gauge-c2 in the unrelatable f-cart; not gauge-q4."
+  },
+  "contract_citations": [
+   "0.7",
+   "WH-14",
+   "WH-20",
+   "WH-21",
+   "TB-21",
+   "Part C measurements (no derivation presented)"
+  ],
+  "uncertain": "The probe asks about a derivation of the whole chain, which the model does not record; the set given is for the where step's frame-transform/v1 derivation only. Any derivation citing measurement steps (m1, cal-*, cert-*) would be inapplicable."
+ }
+]

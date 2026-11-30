@@ -68,6 +68,7 @@ class Loaded:
     wm: WorldModel
     marks: dict = field(default_factory=dict)          # name -> knowledge time
     written: dict = field(default_factory=dict)        # step id -> attestation ids it wrote (evidence names)
+    contents: dict = field(default_factory=dict)       # measure step id -> its reported content's attestation id
 
     def at(self, spec):
         """A knowledge time: '@mark' -> its time; None -> None."""
@@ -108,6 +109,20 @@ def _one(loaded, step, key):
     if not old or len(old) != 1:
         raise FixtureError(f"step {step.get('id')!r}: {key} {step[key]!r} must name a step that wrote one attestation")
     return old[0]
+
+
+def _superseded_content(loaded, step):
+    """CL-12 (LABS-1.068): the attestation a `measure` step's `supersedes` names. A measure step writes five
+    attestations; the one a correction supersedes is the earlier measurement's reported content, identified by its
+    semantic role (the `content` the writer returned, recorded per step in `loaded.contents`), never by list position.
+    Any other step must have written exactly one attestation; an unknown step, or another multi-attestation step
+    (ambiguous), is refused."""
+    target = step["supersedes"]
+    if target in loaded.contents:
+        return loaded.contents[target]
+    if target not in loaded.written:
+        raise FixtureError(f"step {step.get('id')!r}: supersedes {target!r} names no earlier step that wrote attestations")
+    return _one(loaded, step, "supersedes")
 
 
 def _time_or_none(step, key):
@@ -336,7 +351,8 @@ def _op_measure(L, s, attester):
                      operator=s.get("operator"), conditions=tuple(s.get("conditions", ())),
                      calibration=s.get("calibration"), attester=attester, occurrence=s.get("occurrence"),
                      persists=s.get("persists", False),
-                     supersedes=_one(L, s, "supersedes") if "supersedes" in s else None, id=s["id"])
+                     supersedes=_superseded_content(L, s) if "supersedes" in s else None, id=s["id"])
+    L.contents[s["id"]] = r["content"]
     # the reported content first: it is what a measurement answer cites; then the activity's account and links
     return [r["content"]] + _account_ids(L, s["world"], r["activity"]) + [r["produced"], r["reports"]]
 
