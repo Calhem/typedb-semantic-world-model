@@ -157,6 +157,10 @@ def main(quiet=False):
         # target of that question; any other departure from the allocation is still a problem
         for c in retargets:
             if any(q["id"] == c["item"].split()[0] for q in mine):
+                if c["clarification"] != "CL-10" or Counter(c["original"]) - targets:
+                    problems.append(f"{k}: targeting change {c['item']} is not an approved CL-10 retarget of a "
+                                    "coordinated target")
+                    continue
                 targets -= Counter(c["original"])
                 targets += Counter(c["revised"])
         got_t = Counter(t for q in mine for t in q.get("targets") or [])

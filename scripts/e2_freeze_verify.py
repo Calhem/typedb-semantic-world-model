@@ -23,6 +23,8 @@ GLOBS = {                                  # the file sets the freeze was built 
     "author_pack_v1_1": ["benchmark/e2/author-pack/*"],
     "evaluation_configuration": ["benchmark/e2/spec/blocked.json", "benchmark/e2/spec/reader-contracts.md",
                                  "evaluation/loader.py", "evaluation/e2/*.py"],
+    # LABS-1.067: the clarified freeze (FREEZE-clarified.json) also fixes the record of its corpus changes
+    "clarification_record": ["benchmark/e2/clarified/corpus-changes.jsonl"],
 }
 
 

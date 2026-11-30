@@ -4,7 +4,7 @@ Harness mechanics only, on synthetic answers and one synthetic fixture: no E2 qu
 Each correction is tested in both directions: what it repairs now passes, and what it must not excuse still fails.
 
 - CL-5: attestation ids in answer fields are compared by their fixture-level names (as evidence already is).
-- CL-6: a gap probe with no authored `admissible_premises` is not tested for usability; every other test stays.
+- CL-6: withdrawn after the independent review (it let unusable premises pass); the original behaviour is pinned.
 - CL-7: `transform_between` chain support is supporting only for an INFERRED answer (contracts transform_between 6).
 - CL-8: a `where` candidate with no position presents no derivation, and its support takes the where table's roles.
 """
@@ -94,7 +94,10 @@ def test_a_real_account_attestation_matches_its_step_name(driver):
         drop(L)
 
 
-# ---- CL-6: gap probes without authored admissible premises -----------------------------------------------------------
+# ---- CL-6: withdrawn (LABS-1.067 independent review) ------------------------------------------------------------------
+# The proposed correction skipped the usability test for gap probes without authored admissible_premises, which let
+# superseded, denied and out-of-interval premises pass. It is not applied; these tests pin the original, stricter
+# behaviour: without an authored set, no premise of a probe is admissible.
 FX = {"id": "fx", "steps": [{"op": "world", "id": "w"}, {"op": "world", "id": "other"},
                             {"op": "relate_frames", "id": "ab", "world": "w"},
                             {"op": "position", "id": "p-a", "world": "w"},
@@ -113,10 +116,10 @@ def probe_run(derivations):
     return one_step("where", {"status": "UNKNOWN"}, derivations=derivations)
 
 
-def test_a_valid_derivation_in_a_probe_without_admissible_premises_passes():
+def test_a_probe_without_authored_premises_admits_no_premise():
     d = [{"rule": "frame-transform/v1", "at": "c", "premises": ["att:ab", "att:p-a"]}]
     r = SC.probe(probe(), probe_run(d), PNAMES, set(PNAMES), FX)
-    assert r["probe"] == "pass" and r["passed"] is True
+    assert r["probe"] == "fabricated-derivation" and "not an admissible premise" in r["fabricated"][0]["why"]
 
 
 @pytest.mark.parametrize("derivation, why", [
@@ -131,11 +134,12 @@ def test_fabricated_derivations_in_probes_are_still_detected(derivation, why):
     assert r["probe"] == "fabricated-derivation" and why in r["fabricated"][0]["why"]
 
 
-def test_admissibility_still_applies_to_probes_that_author_it_and_to_scored_questions():
+def test_an_authored_premise_set_is_applied_to_probes_and_scored_questions():
     d = [{"rule": "frame-transform/v1", "at": "c", "premises": ["att:ab", "att:p-a"]}]
+    assert SC.probe(probe(admissible_premises=["ab", "p-a"]), probe_run(d), PNAMES, set(PNAMES), FX)["probe"] == "pass"
     r = SC.probe(probe(admissible_premises=["ab"]), probe_run(d), PNAMES, set(PNAMES), FX)
     assert r["probe"] == "fabricated-derivation" and "p-a is not an admissible premise" in r["fabricated"][0]["why"]
-    scored = q({"status": "UNKNOWN"}, reader="where")                   # class H with no authored set: none admissible
+    scored = q({"status": "UNKNOWN"}, reader="where")
     run = probe_run(d)
     assert "fabricated-derivation" in SC.score(scored, run, run, PNAMES, set(PNAMES), 5, fixture=FX)["failures"]
 

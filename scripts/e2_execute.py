@@ -9,6 +9,9 @@ step's parameters, answer, cited evidence, derivations, reader time, errors and 
 wall-clock time) are appended to `<out>/raw.jsonl`. The harness's own results.json keeps the full-load steps only
 when the paths disagree; raw.jsonl keeps them always. The tee runs after the answer has arrived, outside the
 budgeted wait, and passes the same arguments on unchanged, so it cannot change an answer, a score or a timing.
+
+LABS-1.067: the tee also writes, once per scenario, the fixture-level name map and the recorded attestation ids the
+harness scored with (`<out>/names.json`), so that results can be rescored offline (attribution only).
 """
 import json
 import sys
@@ -26,11 +29,14 @@ def main():
 
     raw = (out / "raw.jsonl").open("w")
     scored = run.score
+    names_by_scenario = {}
 
     def tee(q, sel, full, names, recorded, budget, full_reason=None, fixture=None):
         raw.write(json.dumps({"id": q["id"], "scenario": q["scenario"], "selective": sel, "full": full,
                               "full_reason": full_reason}, default=str) + "\n")
         raw.flush()
+        if q["scenario"] not in names_by_scenario:
+            names_by_scenario[q["scenario"]] = {"names": names, "recorded": sorted(recorded or [])}
         return scored(q, sel, full, names, recorded, budget, full_reason, fixture=fixture)
 
     run.score = tee
@@ -38,6 +44,7 @@ def main():
         return run.main(args)
     finally:
         raw.close()
+        (out / "names.json").write_text(json.dumps(names_by_scenario, indent=1, sort_keys=True, default=str))
 
 
 if __name__ == "__main__":

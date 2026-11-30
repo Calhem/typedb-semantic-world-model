@@ -1,0 +1,228 @@
+{
+ "summary": {
+  "fixtures": 24,
+  "loaded": 22,
+  "implementation_blocked": [
+   "e2-c-plant"
+  ],
+  "harness_blocked": [
+   "e2-m-mass-1"
+  ],
+  "unclassified": []
+ },
+ "fixtures": {
+  "e2-c-plant": {
+   "loaded": false,
+   "steps": 64,
+   "step_index": 60,
+   "step": {
+    "op": "claim_cause",
+    "id": "cc-sleet",
+    "world": "w",
+    "cause": "o-sleet",
+    "effect": "o-frost",
+    "polarity": true,
+    "start": "T20",
+    "end": "T22"
+   },
+   "error": "ValueError: give either an end or until_superseded, not both",
+   "raised_in": [
+    "loader.py:346 _op_claim_cause",
+    "dynamics.py:412 claim_cause",
+    "operations.py:63 wrapper",
+    "model.py:765 attest"
+   ],
+   "class": "implementation-blocked",
+   "defect": "DI-37 (claim_cause refuses an explicit end)",
+   "load_s": 1.26
+  },
+  "e2-c-press": {
+   "loaded": true,
+   "steps": 45,
+   "steps_run": 45,
+   "attestations_written": 33,
+   "load_s": 1.12
+  },
+  "e2-c-yard": {
+   "loaded": true,
+   "steps": 30,
+   "steps_run": 30,
+   "attestations_written": 18,
+   "load_s": 0.93
+  },
+  "e2-f-anchor-assembly": {
+   "loaded": true,
+   "steps": 13,
+   "steps_run": 13,
+   "attestations_written": 6,
+   "load_s": 0.45
+  },
+  "e2-f-disputes": {
+   "loaded": true,
+   "steps": 42,
+   "steps_run": 42,
+   "attestations_written": 23,
+   "load_s": 0.9
+  },
+  "e2-f-variant": {
+   "loaded": true,
+   "steps": 15,
+   "steps_run": 15,
+   "attestations_written": 7,
+   "load_s": 0.47
+  },
+  "e2-f-workshop": {
+   "loaded": true,
+   "steps": 58,
+   "steps_run": 58,
+   "attestations_written": 28,
+   "load_s": 0.92
+  },
+  "e2-m-calib-1": {
+   "loaded": true,
+   "steps": 33,
+   "steps_run": 33,
+   "attestations_written": 37,
+   "load_s": 1.38
+  },
+  "e2-m-length-1": {
+   "loaded": true,
+   "steps": 31,
+   "steps_run": 31,
+   "attestations_written": 78,
+   "load_s": 1.81
+  },
+  "e2-m-mass-1": {
+   "loaded": false,
+   "steps": 20,
+   "step_index": 15,
+   "step": {
+    "op": "measure",
+    "id": "mm3",
+    "world": "w",
+    "bearer": "ingot-n4",
+    "quality": "mass",
+    "value": 2.509,
+    "unit": "kilogram",
+    "uncertainty": 0.002,
+    "k": 2,
+    "start": "T6",
+    "persists": true,
+    "supersedes": "mm2",
+    "instrument": "balance-2",
+    "conditions": [
+     "20 C"
+    ],
+    "calibration": "BAL2-C"
+   },
+   "error": "FixtureError: step 'mm3': supersedes 'mm2' must name a step that wrote one attestation",
+   "raised_in": [
+    "e2_fixture_load_check.py:40 tracking",
+    "loader.py:282 _run",
+    "loader.py:339 _op_measure",
+    "loader.py:109 _one"
+   ],
+   "class": "harness-blocked",
+   "defect": "loader: `supersedes` on a measure step must name a step that wrote one attestation, but a measure step writes four; the pack's fixture format allows it (CL-12, proposed for review, not applied)",
+   "load_s": 1.1
+  },
+  "e2-m-thermal-1": {
+   "loaded": true,
+   "steps": 26,
+   "steps_run": 26,
+   "attestations_written": 23,
+   "load_s": 1.23
+  },
+  "e2-p-accounts": {
+   "loaded": true,
+   "steps": 11,
+   "steps_run": 11,
+   "attestations_written": 4,
+   "load_s": 0.75
+  },
+  "e2-p-batch": {
+   "loaded": true,
+   "steps": 58,
+   "steps_run": 58,
+   "attestations_written": 36,
+   "load_s": 1.32
+  },
+  "e2-p-timing": {
+   "loaded": true,
+   "steps": 48,
+   "steps_run": 48,
+   "attestations_written": 25,
+   "load_s": 1.33
+  },
+  "e2-s-gantry": {
+   "loaded": true,
+   "steps": 27,
+   "steps_run": 27,
+   "attestations_written": 10,
+   "load_s": 0.81
+  },
+  "e2-s-mesh": {
+   "loaded": true,
+   "steps": 23,
+   "steps_run": 23,
+   "attestations_written": 10,
+   "load_s": 0.81
+  },
+  "e2-s-survey": {
+   "loaded": true,
+   "steps": 35,
+   "steps_run": 35,
+   "attestations_written": 14,
+   "load_s": 0.85
+  },
+  "e2-x-core-1": {
+   "loaded": true,
+   "steps": 8,
+   "steps_run": 8,
+   "attestations_written": 2,
+   "load_s": 0.72
+  },
+  "e2-x-lab-1": {
+   "loaded": true,
+   "steps": 50,
+   "steps_run": 50,
+   "attestations_written": 50,
+   "load_s": 1.99
+  },
+  "e2-x-plant-1": {
+   "loaded": true,
+   "steps": 45,
+   "steps_run": 45,
+   "attestations_written": 30,
+   "load_s": 1.21
+  },
+  "e2-x-proc-1": {
+   "loaded": true,
+   "steps": 51,
+   "steps_run": 51,
+   "attestations_written": 29,
+   "load_s": 1.43
+  },
+  "e2-x-slot-1": {
+   "loaded": true,
+   "steps": 11,
+   "steps_run": 11,
+   "attestations_written": 3,
+   "load_s": 0.51
+  },
+  "e2-xi-chain-1": {
+   "loaded": true,
+   "steps": 18,
+   "steps_run": 18,
+   "attestations_written": 7,
+   "load_s": 0.56
+  },
+  "e2-xi-cycle-1": {
+   "loaded": true,
+   "steps": 51,
+   "steps_run": 51,
+   "attestations_written": 22,
+   "load_s": 0.76
+  }
+ }
+}

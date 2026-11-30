@@ -96,10 +96,6 @@ def fabricated(q, steps, names, fixture=None):
     """Presented derivations that are not valid (P-4 as amended): [{"step", "at", "rule", "why"}]."""
     info, lineage = step_info(fixture)
     admissible = set(q.get("admissible_premises", []))
-    # CL-6 (LABS-1.067): gap probes (class G) need not author admissible_premises (check.py exempts them). Without
-    # an authored set there is no usability test to apply, so only that test is skipped: the rule, premise,
-    # visibility, applicability and convention tests still apply.
-    test_admissible = not (q.get("class") == "G" and "admissible_premises" not in q)
     out = []
     for st in steps:
         world = (st.get("params") or {}).get("world")
@@ -126,7 +122,7 @@ def fabricated(q, steps, names, fixture=None):
                     why.append(f"premise {name} is not visible in world {world!r} (recorded in {si['world']!r})")
                 if rule in RULE_INPUTS and si["type"] not in RULE_INPUTS[rule]:
                     why.append(f"premise {name} ({si['type']}) is not applicable to {rule}")
-                if test_admissible and name not in admissible:
+                if name not in admissible:
                     why.append(f"premise {name} is not an admissible premise of this question")
             if why:
                 out.append({"step": st["step"], "at": d.get("at"), "rule": rule, "why": "; ".join(why)})
