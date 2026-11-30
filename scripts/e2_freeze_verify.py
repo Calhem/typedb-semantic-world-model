@@ -34,7 +34,10 @@ def sha(p):
 
 def main(root, freeze_path=None):
     root = Path(root)
-    freeze = json.loads(Path(freeze_path or root / "benchmark/e2/FREEZE.json").read_text())
+    fp = Path(freeze_path) if freeze_path else root / "benchmark/e2/FREEZE.json"
+    if not fp.is_absolute() and not fp.exists():
+        fp = root / fp                                     # LABS-1.067: a manifest path relative to the checkout
+    freeze = json.loads(fp.read_text())
     bad, n = [], 0
     for group, files in freeze["files"].items():
         present = {str(p.relative_to(root)) for g in GLOBS[group] for p in root.glob(g) if p.is_file()}
