@@ -27,9 +27,10 @@ def main(root):
     qs = [json.loads(x) for f in sorted((root / "benchmark/e2/questions").glob("*.jsonl"))
           for x in f.read_text().splitlines()]
     scored = [q for q in qs if q["class"] in ("A", "H")]
-    out = {"about": "LABS-1.067 clarified E2 corpus freeze: the original LABS-1.065 freeze with the approved "
-                    "clarifications CL-1 to CL-11 (benchmark/e2/clarified/corpus-changes.jsonl; harness corrections "
-                    "CL-5 to CL-8 in evaluation/e2). The clarified freeze commit is the commit that adds this file.",
+    out = {"about": "LABS-1.067 clarified E2 corpus freeze: the original LABS-1.065 freeze with the applied "
+                    "clarifications (benchmark/e2/clarified/corpus-changes.jsonl; harness corrections CL-5, CL-7, CL-8 "
+                    "in evaluation/e2; CL-6 withdrawn, CL-12 not applied). The clarified freeze commit is the commit "
+                    "that adds this file.",
            "tier": original["tier"],
            "executable_baseline": original["executable_baseline"],
            "original_freeze": {"commit": "1da2020", "corpus_sha256": original["corpus_sha256"],
