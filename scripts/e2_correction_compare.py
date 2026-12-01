@@ -8,12 +8,14 @@ For every question (scored and probe) it reports the outcome before and after, a
 - `newly_executable`: not run before (its fixture did not load), run now; split into correct and incorrect (probes:
   their probe outcome);
 - `previously_executable`: run in both; the raw reader answers of both paths are compared with generated
-  attestation ids masked. `identical`, `order_only` (the same answer once lists are sorted and the two sides of a
-  pair's "X vs Y" reason are unordered: ids are generated, so the order they impose is arbitrary) or `changed`
+  attestation ids masked. `identical`, `order_only` (the same answer once lists are sorted and, in a `reason` field,
+  the two sides of compare_measurements' symmetric incomparability reasons are unordered, SYMMETRIC_REASONS: ids
+  are generated, so the order they impose is arbitrary) or `changed`
   (listed for investigation, with the outcome before and after);
 - `still_not_run`.
 It also reports path agreement and selective-path latency for the previously executable questions in both runs.
 """
+import ast
 import json
 import re
 import statistics
@@ -21,7 +23,11 @@ import sys
 from pathlib import Path
 
 ATT = re.compile(r"att:[0-9a-f]{6,}")
-VS = re.compile(r"^(.*) \((.+) vs (.+)\)$")       # a pair's reason: "... (<one side> vs <other side>)"
+# The only reasons whose two sides may be swapped: compare_measurements' incomparability reasons
+# (worldmodel.qualities._incomparable), whose tests are symmetric in the two measurements; the order of the sides
+# follows the measurements' order, which follows generated ids. Every other string, including any other
+# "... (X vs Y)" text, stays as it is (LABS-1.070).
+SYMMETRIC_REASONS = {"different coverage levels": "number", "different measurement conditions": "list"}
 
 
 def load_results(d):
@@ -42,14 +48,37 @@ def outcome(r):
     return ("correct" if r["correct"] else "incorrect", tuple(r["failures"]))
 
 
-def canon(v):
+def _side(text, kind):
+    """`text` parsed as one side of a symmetric reason (a number or None; a list of condition tuples), else None."""
+    try:
+        v = ast.literal_eval(text)
+    except (ValueError, SyntaxError):
+        return None
+    ok = (v is None or isinstance(v, (int, float))) if kind == "number" else isinstance(v, list)
+    return (v,) if ok else None
+
+
+def symmetric_reason(text):
+    """The reason with its two sides in a fixed order, if it is a known symmetric reason; else the text unchanged.
+    Every " vs " split is tried, and the reason is reordered only when exactly one split gives two valid sides."""
+    for prefix, kind in SYMMETRIC_REASONS.items():
+        head = prefix + " ("
+        if text.startswith(head) and text.endswith(")"):
+            body = text[len(head):-1]
+            splits = [(body[:i], body[i + 4:]) for i in range(len(body)) if body.startswith(" vs ", i)]
+            valid = [(a, b) for a, b in splits if _side(a, kind) and _side(b, kind)]
+            if len(valid) == 1:
+                return f"{head}{' vs '.join(sorted(valid[0]))})"
+    return text
+
+
+def canon(v, key=None):
     if isinstance(v, dict):
-        return {k: canon(x) for k, x in v.items()}
+        return {k: canon(x, k) for k, x in v.items()}
     if isinstance(v, list):
         return sorted((canon(x) for x in v), key=lambda x: json.dumps(x, sort_keys=True))
-    if isinstance(v, str) and VS.match(v):       # the two sides follow the measurements' (generated-id) order
-        m = VS.match(v)
-        return f"{m.group(1)} ({' vs '.join(sorted(m.group(2, 3)))})"
+    if key == "reason" and isinstance(v, str):    # only a pair's reason field, only the known symmetric reasons
+        return symmetric_reason(v)
     return v
 
 

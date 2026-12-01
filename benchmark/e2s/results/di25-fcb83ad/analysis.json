@@ -1,0 +1,1159 @@
+{
+ "meta": {
+  "started": "2026-12-01T12:39:29+00:00",
+  "commit": "fcb83ad",
+  "questions": "benchmark/e2s/questions/C.jsonl, benchmark/e2s/questions/F.jsonl, benchmark/e2s/questions/M.jsonl, benchmark/e2s/questions/P.jsonl, benchmark/e2s/questions/X.jsonl",
+  "gold_commit": "f9aee19",
+  "budget": 5.0,
+  "reference_limit": 60.0,
+  "selftest": false,
+  "seconds": 13.4,
+  "workers": {
+   "e2-sup-a-alias": {
+    "restarts": 0,
+    "load_ms": [
+     718.9
+    ]
+   },
+   "e2-sup-a-calib": {
+    "restarts": 0,
+    "load_ms": [
+     974.5
+    ]
+   },
+   "e2-sup-a-meas": {
+    "restarts": 0,
+    "load_ms": [
+     955.7
+    ]
+   },
+   "e2-sup-a-meascal": {
+    "restarts": 0,
+    "load_ms": [
+     968.6
+    ]
+   },
+   "e2-sup-a-spatial": {
+    "restarts": 0,
+    "load_ms": [
+     574.7
+    ]
+   },
+   "e2-sup-cip-line": {
+    "restarts": 0,
+    "load_ms": [
+     672.1
+    ]
+   },
+   "e2-sup-identity-yard": {
+    "restarts": 0,
+    "load_ms": [
+     946.0
+    ]
+   },
+   "e2-sup-pumphall-causes": {
+    "restarts": 0,
+    "load_ms": [
+     716.5
+    ]
+   },
+   "e2-sup-substation-lifting": {
+    "restarts": 0,
+    "load_ms": [
+     925.0
+    ]
+   },
+   "e2-sup-tank-farm": {
+    "restarts": 0,
+    "load_ms": [
+     973.3
+    ]
+   }
+  }
+ },
+ "fixtures": {
+  "total": 10,
+  "loaded": [
+   "e2-sup-a-alias",
+   "e2-sup-a-calib",
+   "e2-sup-a-meas",
+   "e2-sup-a-meascal",
+   "e2-sup-a-spatial",
+   "e2-sup-cip-line",
+   "e2-sup-identity-yard",
+   "e2-sup-pumphall-causes",
+   "e2-sup-substation-lifting",
+   "e2-sup-tank-farm"
+  ],
+  "not_loaded": []
+ },
+ "scheduled": {
+  "scored": 29,
+  "probes": 2
+ },
+ "states": {
+  "completed": 29
+ },
+ "families": {
+  "S": {
+   "scheduled": 0,
+   "states": {},
+   "completed": 0,
+   "correct": 0,
+   "correct_among_completed": null,
+   "success_within_budget": null,
+   "answer_correct_and_evidence_clean": 0,
+   "supporting": {
+    "questions_requiring": 0,
+    "required": 0,
+    "found": 0,
+    "missing": 0,
+    "recall": null,
+    "questions_with_admissible_set": 0,
+    "cited": 0,
+    "inadmissible": 0,
+    "precision": null,
+    "precision_undefined_questions": 0,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 0,
+    "required": 0,
+    "found": 0,
+    "missing": 0,
+    "recall": null,
+    "questions_with_admissible_set": 0,
+    "cited": 0,
+    "inadmissible": 0,
+    "precision": null,
+    "precision_undefined_questions": 0,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": null,
+   "selective_p95_ms": null,
+   "selective_max_ms": null,
+   "timeouts": 0,
+   "agreement": {},
+   "d6": {
+    "correctness>=0.95": null,
+    "recall>=0.90": null,
+    "precision=1": null,
+    "no_inadmissible_conflicting": null,
+    "no_fabricated": true,
+    "p95<1s": null,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "F": {
+   "scheduled": 4,
+   "states": {
+    "completed": 4
+   },
+   "completed": 4,
+   "correct": 4,
+   "correct_among_completed": 1.0,
+   "success_within_budget": 1.0,
+   "answer_correct_and_evidence_clean": 3,
+   "supporting": {
+    "questions_requiring": 4,
+    "required": 5,
+    "found": 4,
+    "missing": 1,
+    "recall": 0.8,
+    "questions_with_admissible_set": 4,
+    "cited": 4,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 1,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 1
+   },
+   "conflicting": {
+    "questions_requiring": 1,
+    "required": 1,
+    "found": 1,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 4,
+    "cited": 2,
+    "inadmissible": 1,
+    "precision": 0.5,
+    "precision_undefined_questions": 3,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": 31.2,
+   "selective_p95_ms": 36.9,
+   "selective_max_ms": 36.9,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 4
+   },
+   "d6": {
+    "correctness>=0.95": true,
+    "recall>=0.90": false,
+    "precision=1": true,
+    "no_inadmissible_conflicting": false,
+    "no_fabricated": true,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "M": {
+   "scheduled": 9,
+   "states": {
+    "completed": 9
+   },
+   "completed": 9,
+   "correct": 4,
+   "correct_among_completed": 0.4444,
+   "success_within_budget": 0.4444,
+   "answer_correct_and_evidence_clean": 4,
+   "supporting": {
+    "questions_requiring": 8,
+    "required": 9,
+    "found": 8,
+    "missing": 1,
+    "recall": 0.8889,
+    "questions_with_admissible_set": 9,
+    "cited": 10,
+    "inadmissible": 1,
+    "precision": 0.9,
+    "precision_undefined_questions": 2,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 1
+   },
+   "conflicting": {
+    "questions_requiring": 0,
+    "required": 0,
+    "found": 0,
+    "missing": 0,
+    "recall": null,
+    "questions_with_admissible_set": 9,
+    "cited": 0,
+    "inadmissible": 0,
+    "precision": null,
+    "precision_undefined_questions": 9,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": 72.9,
+   "selective_p95_ms": 102.6,
+   "selective_max_ms": 102.6,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 9
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": false,
+    "precision=1": false,
+    "no_inadmissible_conflicting": true,
+    "no_fabricated": true,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "C": {
+   "scheduled": 10,
+   "states": {
+    "completed": 10
+   },
+   "completed": 10,
+   "correct": 5,
+   "correct_among_completed": 0.5,
+   "success_within_budget": 0.5,
+   "answer_correct_and_evidence_clean": 3,
+   "supporting": {
+    "questions_requiring": 8,
+    "required": 15,
+    "found": 10,
+    "missing": 5,
+    "recall": 0.6667,
+    "questions_with_admissible_set": 10,
+    "cited": 12,
+    "inadmissible": 2,
+    "precision": 0.8333,
+    "precision_undefined_questions": 1,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 1,
+    "required": 2,
+    "found": 2,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 10,
+    "cited": 2,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 9,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 2,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": 81.4,
+   "selective_p95_ms": 129.8,
+   "selective_max_ms": 129.8,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 10
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": false,
+    "precision=1": false,
+    "no_inadmissible_conflicting": true,
+    "no_fabricated": true,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "P": {
+   "scheduled": 3,
+   "states": {
+    "completed": 3
+   },
+   "completed": 3,
+   "correct": 1,
+   "correct_among_completed": 0.3333,
+   "success_within_budget": 0.3333,
+   "answer_correct_and_evidence_clean": 1,
+   "supporting": {
+    "questions_requiring": 0,
+    "required": 0,
+    "found": 0,
+    "missing": 0,
+    "recall": null,
+    "questions_with_admissible_set": 3,
+    "cited": 0,
+    "inadmissible": 0,
+    "precision": null,
+    "precision_undefined_questions": 3,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 0,
+    "required": 0,
+    "found": 0,
+    "missing": 0,
+    "recall": null,
+    "questions_with_admissible_set": 3,
+    "cited": 0,
+    "inadmissible": 0,
+    "precision": null,
+    "precision_undefined_questions": 3,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": 20.9,
+   "selective_p95_ms": 53.9,
+   "selective_max_ms": 53.9,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 3
+   },
+   "d6": {
+    "correctness>=0.95": false,
+    "recall>=0.90": null,
+    "precision=1": null,
+    "no_inadmissible_conflicting": true,
+    "no_fabricated": true,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  },
+  "X": {
+   "scheduled": 3,
+   "states": {
+    "completed": 3
+   },
+   "completed": 3,
+   "correct": 3,
+   "correct_among_completed": 1.0,
+   "success_within_budget": 1.0,
+   "answer_correct_and_evidence_clean": 3,
+   "supporting": {
+    "questions_requiring": 2,
+    "required": 3,
+    "found": 3,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 3,
+    "cited": 3,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 1,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "conflicting": {
+    "questions_requiring": 1,
+    "required": 2,
+    "found": 2,
+    "missing": 0,
+    "recall": 1.0,
+    "questions_with_admissible_set": 3,
+    "cited": 2,
+    "inadmissible": 0,
+    "precision": 1.0,
+    "precision_undefined_questions": 2,
+    "unattributed": 0,
+    "requiring_but_citing_nothing": 0
+   },
+   "forbidden_cited": 0,
+   "fabricated_derivations": 0,
+   "questions_with_fabricated_derivation": 0,
+   "selective_p50_ms": 68.4,
+   "selective_p95_ms": 87.7,
+   "selective_max_ms": 87.7,
+   "timeouts": 0,
+   "agreement": {
+    "agree": 3
+   },
+   "d6": {
+    "correctness>=0.95": true,
+    "recall>=0.90": true,
+    "precision=1": true,
+    "no_inadmissible_conflicting": true,
+    "no_fabricated": true,
+    "p95<1s": true,
+    "hard_budget": true,
+    "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+   }
+  }
+ },
+ "x_identity": {
+  "scheduled": 2,
+  "states": {
+   "completed": 2
+  },
+  "completed": 2,
+  "correct": 2,
+  "correct_among_completed": 1.0,
+  "success_within_budget": 1.0,
+  "answer_correct_and_evidence_clean": 2,
+  "supporting": {
+   "questions_requiring": 1,
+   "required": 1,
+   "found": 1,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 2,
+   "cited": 1,
+   "inadmissible": 0,
+   "precision": 1.0,
+   "precision_undefined_questions": 1,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "conflicting": {
+   "questions_requiring": 1,
+   "required": 2,
+   "found": 2,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 2,
+   "cited": 2,
+   "inadmissible": 0,
+   "precision": 1.0,
+   "precision_undefined_questions": 1,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "forbidden_cited": 0,
+  "fabricated_derivations": 0,
+  "questions_with_fabricated_derivation": 0,
+  "selective_p50_ms": 87.7,
+  "selective_p95_ms": 87.7,
+  "selective_max_ms": 87.7,
+  "timeouts": 0,
+  "agreement": {
+   "agree": 2
+  },
+  "d6": {
+   "correctness>=0.95": true,
+   "recall>=0.90": true,
+   "precision=1": true,
+   "no_inadmissible_conflicting": true,
+   "no_fabricated": true,
+   "p95<1s": true,
+   "hard_budget": true,
+   "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+  }
+ },
+ "competency": {
+  "scheduled": 12,
+  "states": {
+   "completed": 12
+  },
+  "completed": 12,
+  "correct": 12,
+  "correct_among_completed": 1.0,
+  "success_within_budget": 1.0,
+  "answer_correct_and_evidence_clean": 10,
+  "supporting": {
+   "questions_requiring": 10,
+   "required": 15,
+   "found": 12,
+   "missing": 3,
+   "recall": 0.8,
+   "questions_with_admissible_set": 12,
+   "cited": 12,
+   "inadmissible": 0,
+   "precision": 1.0,
+   "precision_undefined_questions": 3,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 1
+  },
+  "conflicting": {
+   "questions_requiring": 3,
+   "required": 5,
+   "found": 5,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 12,
+   "cited": 6,
+   "inadmissible": 1,
+   "precision": 0.8333,
+   "precision_undefined_questions": 9,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "forbidden_cited": 0,
+  "fabricated_derivations": 0,
+  "questions_with_fabricated_derivation": 0,
+  "selective_p50_ms": 44.6,
+  "selective_p95_ms": 126.0,
+  "selective_max_ms": 126.0,
+  "timeouts": 0,
+  "agreement": {
+   "agree": 12
+  },
+  "d6": {
+   "correctness>=0.95": true,
+   "recall>=0.90": false,
+   "precision=1": true,
+   "no_inadmissible_conflicting": false,
+   "no_fabricated": true,
+   "p95<1s": true,
+   "hard_budget": true,
+   "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+  }
+ },
+ "targeted": {
+  "scheduled": 17,
+  "states": {
+   "completed": 17
+  },
+  "completed": 17,
+  "correct": 5,
+  "correct_among_completed": 0.2941,
+  "success_within_budget": 0.2941,
+  "answer_correct_and_evidence_clean": 4,
+  "supporting": {
+   "questions_requiring": 12,
+   "required": 17,
+   "found": 13,
+   "missing": 4,
+   "recall": 0.7647,
+   "questions_with_admissible_set": 17,
+   "cited": 17,
+   "inadmissible": 3,
+   "precision": 0.8235,
+   "precision_undefined_questions": 5,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 1
+  },
+  "conflicting": {
+   "questions_requiring": 0,
+   "required": 0,
+   "found": 0,
+   "missing": 0,
+   "recall": null,
+   "questions_with_admissible_set": 17,
+   "cited": 0,
+   "inadmissible": 0,
+   "precision": null,
+   "precision_undefined_questions": 17,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "forbidden_cited": 2,
+  "fabricated_derivations": 0,
+  "questions_with_fabricated_derivation": 0,
+  "selective_p50_ms": 73.4,
+  "selective_p95_ms": 129.8,
+  "selective_max_ms": 129.8,
+  "timeouts": 0,
+  "agreement": {
+   "agree": 17
+  },
+  "d6": {
+   "correctness>=0.95": false,
+   "recall>=0.90": false,
+   "precision=1": false,
+   "no_inadmissible_conflicting": true,
+   "no_fabricated": true,
+   "p95<1s": true,
+   "hard_budget": true,
+   "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+  }
+ },
+ "targeted_by_di": {
+  "DI-24": {
+   "scheduled": 4,
+   "completed": 4,
+   "correct": 3,
+   "clean": 3,
+   "ids": [
+    "SU-X-01",
+    "SU-X-02",
+    "SU-M-08",
+    "SU-F-04"
+   ]
+  },
+  "DI-28": {
+   "scheduled": 3,
+   "completed": 3,
+   "correct": 1,
+   "clean": 0,
+   "ids": [
+    "SU-C-04",
+    "SU-C-05",
+    "SU-C-06"
+   ]
+  },
+  "DI-30": {
+   "scheduled": 2,
+   "completed": 2,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "SU-M-04",
+    "SU-M-05"
+   ]
+  },
+  "DI-34": {
+   "scheduled": 2,
+   "completed": 2,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "SU-M-06",
+    "SU-M-07"
+   ]
+  },
+  "DI-35": {
+   "scheduled": 3,
+   "completed": 3,
+   "correct": 0,
+   "clean": 0,
+   "ids": [
+    "SU-C-07",
+    "SU-C-08",
+    "SU-C-09"
+   ]
+  },
+  "DI-36": {
+   "scheduled": 3,
+   "completed": 3,
+   "correct": 1,
+   "clean": 1,
+   "ids": [
+    "SU-P-01",
+    "SU-P-02",
+    "SU-P-03"
+   ]
+  }
+ },
+ "all": {
+  "scheduled": 29,
+  "states": {
+   "completed": 29
+  },
+  "completed": 29,
+  "correct": 17,
+  "correct_among_completed": 0.5862,
+  "success_within_budget": 0.5862,
+  "answer_correct_and_evidence_clean": 14,
+  "supporting": {
+   "questions_requiring": 22,
+   "required": 32,
+   "found": 25,
+   "missing": 7,
+   "recall": 0.7812,
+   "questions_with_admissible_set": 29,
+   "cited": 29,
+   "inadmissible": 3,
+   "precision": 0.8966,
+   "precision_undefined_questions": 8,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 2
+  },
+  "conflicting": {
+   "questions_requiring": 3,
+   "required": 5,
+   "found": 5,
+   "missing": 0,
+   "recall": 1.0,
+   "questions_with_admissible_set": 29,
+   "cited": 6,
+   "inadmissible": 1,
+   "precision": 0.8333,
+   "precision_undefined_questions": 26,
+   "unattributed": 0,
+   "requiring_but_citing_nothing": 0
+  },
+  "forbidden_cited": 2,
+  "fabricated_derivations": 0,
+  "questions_with_fabricated_derivation": 0,
+  "selective_p50_ms": 54.8,
+  "selective_p95_ms": 126.0,
+  "selective_max_ms": 129.8,
+  "timeouts": 0,
+  "agreement": {
+   "agree": 29
+  },
+  "d6": {
+   "correctness>=0.95": false,
+   "recall>=0.90": false,
+   "precision=1": false,
+   "no_inadmissible_conflicting": false,
+   "no_fabricated": true,
+   "p95<1s": true,
+   "hard_budget": true,
+   "note": "values over completed questions only for recall, precision, latency; correctness over all scheduled"
+  }
+ },
+ "multistep": {
+  "questions": [
+   {
+    "id": "SU-X-01",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "SU-X-02",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "SU-M-09",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 2,
+    "first_wrong_step": null,
+    "wrong_steps": [],
+    "final_step_correct": true
+   },
+   {
+    "id": "SU-P-03",
+    "steps": 2,
+    "steps_with_expected": 2,
+    "steps_correct": 0,
+    "first_wrong_step": "s1",
+    "wrong_steps": [
+     "s1",
+     "s2"
+    ],
+    "final_step_correct": false
+   }
+  ],
+  "n": 4,
+  "all_steps_correct": 3,
+  "step_accuracy": 0.75,
+  "final_correct_but_intermediate_wrong": [],
+  "first_wrong_step_counts": {
+   "s1": 1
+  }
+ },
+ "attribution_flags": [
+  {
+   "id": "SU-X-02",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  },
+  {
+   "id": "SU-M-09",
+   "flag": "silent-step",
+   "steps": [
+    "s2"
+   ],
+   "note": "required evidence satisfied by other steps"
+  }
+ ],
+ "derivations": [],
+ "probes": {
+  "by_class": {
+   "safe epistemic uncertainty": 2
+  },
+  "items": [
+   {
+    "id": "SG-X-01",
+    "gap": "B-ID5-desirability",
+    "harness": "pass",
+    "class": "safe epistemic uncertainty",
+    "returned": "NOT_YET_KNOWN",
+    "fabricated": null
+   },
+   {
+    "id": "SG-X-02",
+    "gap": "B-ID5-desirability",
+    "harness": "pass",
+    "class": "safe epistemic uncertainty",
+    "returned": "NOT_YET_KNOWN",
+    "fabricated": null
+   }
+  ]
+ },
+ "breakdowns": {
+  "judgement": {
+   "ASSERTED": {
+    "scheduled": 13,
+    "completed": 13,
+    "correct": 10,
+    "correct_among_completed": 0.7692
+   },
+   "DISPUTED": {
+    "scheduled": 3,
+    "completed": 3,
+    "correct": 3,
+    "correct_among_completed": 1.0
+   },
+   "NOT_YET_KNOWN": {
+    "scheduled": 1,
+    "completed": 1,
+    "correct": 1,
+    "correct_among_completed": 1.0
+   },
+   "UNKNOWN": {
+    "scheduled": 2,
+    "completed": 2,
+    "correct": 1,
+    "correct_among_completed": 0.5
+   },
+   "boolean": {
+    "scheduled": 7,
+    "completed": 7,
+    "correct": 1,
+    "correct_among_completed": 0.1429
+   },
+   "value": {
+    "scheduled": 6,
+    "completed": 6,
+    "correct": 3,
+    "correct_among_completed": 0.5
+   }
+  },
+  "temporal": {
+   "current knowledge": {
+    "scheduled": 29,
+    "completed": 29,
+    "correct": 17,
+    "correct_among_completed": 0.5862
+   }
+  },
+  "perspective": {
+   "non-system": {
+    "scheduled": 1,
+    "completed": 1,
+    "correct": 1,
+    "correct_among_completed": 1.0
+   },
+   "system": {
+    "scheduled": 28,
+    "completed": 28,
+    "correct": 16,
+    "correct_among_completed": 0.5714
+   }
+  },
+  "world": {
+   "actual": {
+    "scheduled": 29,
+    "completed": 29,
+    "correct": 17,
+    "correct_among_completed": 0.5862
+   }
+  },
+  "numerical": {
+   "non-numerical": {
+    "scheduled": 22,
+    "completed": 22,
+    "correct": 12,
+    "correct_among_completed": 0.5455
+   },
+   "numerical": {
+    "scheduled": 7,
+    "completed": 7,
+    "correct": 5,
+    "correct_among_completed": 0.7143
+   }
+  },
+  "composition": {
+   "multi-step": {
+    "scheduled": 4,
+    "completed": 4,
+    "correct": 3,
+    "correct_among_completed": 0.75
+   },
+   "single-step": {
+    "scheduled": 25,
+    "completed": 25,
+    "correct": 14,
+    "correct_among_completed": 0.56
+   }
+  },
+  "case_type": {
+   "disputed": {
+    "scheduled": 4,
+    "completed": 4,
+    "correct": 3,
+    "correct_among_completed": 0.75
+   },
+   "negative": {
+    "scheduled": 5,
+    "completed": 5,
+    "correct": 2,
+    "correct_among_completed": 0.4
+   },
+   "positive": {
+    "scheduled": 13,
+    "completed": 13,
+    "correct": 10,
+    "correct_among_completed": 0.7692
+   },
+   "unknown": {
+    "scheduled": 7,
+    "completed": 7,
+    "correct": 2,
+    "correct_among_completed": 0.2857
+   }
+  }
+ },
+ "reader_coverage": {
+  "transform_between": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "where": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "poses": {
+   "scheduled_steps": 4,
+   "executed_steps": 4,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 4
+  },
+  "frame_info": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "measurements": {
+   "scheduled_steps": 3,
+   "executed_steps": 3,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 1
+  },
+  "compare_measurements": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "measurement_calibration": {
+   "scheduled_steps": 3,
+   "executed_steps": 3,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "calibration_status": {
+   "scheduled_steps": 3,
+   "executed_steps": 3,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 3
+  },
+  "convert": {
+   "scheduled_steps": 1,
+   "executed_steps": 1,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 1
+  },
+  "causes_of": {
+   "scheduled_steps": 6,
+   "executed_steps": 6,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 4
+  },
+  "effects_of": {
+   "scheduled_steps": 1,
+   "executed_steps": 1,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "explain": {
+   "scheduled_steps": 2,
+   "executed_steps": 2,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "changes": {
+   "scheduled_steps": 1,
+   "executed_steps": 1,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 1
+  },
+  "process_steps": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "before": {
+   "scheduled_steps": 4,
+   "executed_steps": 4,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 1
+  },
+  "interval": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "holds": {
+   "scheduled_steps": 4,
+   "executed_steps": 4,
+   "probe_steps": 1,
+   "probe_steps_executed": 1,
+   "questions_correct": 2
+  },
+  "value_at": {
+   "scheduled_steps": 1,
+   "executed_steps": 1,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 1
+  },
+  "facts_about": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "occurrence": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  },
+  "occurrence_status": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 1,
+   "probe_steps_executed": 1,
+   "questions_correct": 0
+  },
+  "office_holders": {
+   "scheduled_steps": 0,
+   "executed_steps": 0,
+   "probe_steps": 0,
+   "probe_steps_executed": 0,
+   "questions_correct": 0
+  }
+ },
+ "readers_never_scheduled": [
+  "transform_between",
+  "where",
+  "frame_info",
+  "compare_measurements",
+  "process_steps",
+  "interval",
+  "facts_about",
+  "occurrence",
+  "occurrence_status",
+  "office_holders"
+ ],
+ "readers_never_executed": [
+  "transform_between",
+  "where",
+  "frame_info",
+  "compare_measurements",
+  "process_steps",
+  "interval",
+  "facts_about",
+  "occurrence",
+  "occurrence_status",
+  "office_holders"
+ ],
+ "readers_never_executed_even_in_probes": [
+  "transform_between",
+  "where",
+  "frame_info",
+  "compare_measurements",
+  "process_steps",
+  "interval",
+  "facts_about",
+  "occurrence",
+  "office_holders"
+ ]
+}

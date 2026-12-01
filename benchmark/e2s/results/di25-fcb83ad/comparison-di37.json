@@ -1,0 +1,681 @@
+{
+ "summary": {
+  "questions": 31,
+  "scored_correct": {
+   "before": 17,
+   "after": 17
+  },
+  "newly_executable": [],
+  "previously_executable": {
+   "identical": 31,
+   "order_only": [],
+   "changed": []
+  },
+  "still_not_run": [],
+  "outcome_changed": [],
+  "newly_executable_outcomes": {},
+  "previously_executable_agreement": {
+   "before": {
+    "agree": 29,
+    "null": 2
+   },
+   "after": {
+    "agree": 29,
+    "null": 2
+   }
+  },
+  "previously_executable_selective_latency_ms": {
+   "before": {
+    "n": 31,
+    "median": 43.1,
+    "p90": 78.6,
+    "max": 93.7
+   },
+   "after": {
+    "n": 31,
+    "median": 54.8,
+    "p90": 102.6,
+    "max": 129.8
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "SU-X-01",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-sup-a-alias",
+   "targets": [
+    "DI-24"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-X-02",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-sup-a-alias",
+   "targets": [
+    "DI-24"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-01",
+   "family": "M",
+   "class": "A",
+   "scenario": "e2-sup-a-calib",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-02",
+   "family": "M",
+   "class": "A",
+   "scenario": "e2-sup-a-calib",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-03",
+   "family": "M",
+   "class": "A",
+   "scenario": "e2-sup-a-calib",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-04",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-sup-a-meas",
+   "targets": [
+    "DI-30"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-08",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-sup-a-meas",
+   "targets": [
+    "DI-24"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-09",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-sup-a-meas",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-05",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-sup-a-meascal",
+   "targets": [
+    "DI-30"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-06",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-sup-a-meascal",
+   "targets": [
+    "DI-34"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-M-07",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-sup-a-meascal",
+   "targets": [
+    "DI-34"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "inadmissible-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "inadmissible-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-F-01",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-sup-a-spatial",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-F-02",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-sup-a-spatial",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "inadmissible-conflict-evidence",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "inadmissible-conflict-evidence",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-F-03",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-sup-a-spatial",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-F-04",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-sup-a-spatial",
+   "targets": [
+    "DI-24"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-P-01",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-sup-cip-line",
+   "targets": [
+    "DI-36"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-P-02",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-sup-cip-line",
+   "targets": [
+    "DI-36"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-P-03",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-sup-cip-line",
+   "targets": [
+    "DI-36"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SG-X-01",
+   "family": "X",
+   "class": "G",
+   "scenario": "e2-sup-identity-yard",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SG-X-02",
+   "family": "X",
+   "class": "G",
+   "scenario": "e2-sup-identity-yard",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-X-03",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-sup-identity-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-01",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-pumphall-causes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-02",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-pumphall-causes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-04",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-pumphall-causes",
+   "targets": [
+    "DI-28"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-03",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-substation-lifting",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-05",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-substation-lifting",
+   "targets": [
+    "DI-28"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-06",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-substation-lifting",
+   "targets": [
+    "DI-28"
+   ],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-07",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-tank-farm",
+   "targets": [
+    "DI-35"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-08",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-tank-farm",
+   "targets": [
+    "DI-35"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-09",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-tank-farm",
+   "targets": [
+    "DI-35"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "SU-C-10",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-sup-tank-farm",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  }
+ ]
+}

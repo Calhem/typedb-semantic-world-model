@@ -220,7 +220,8 @@ How `source` frame coordinates map into `target` at t: {"status", "transform" (q
 shortest chain, each step with its direction and supporting attestations), "frames", "reason", "search"}.
 INFERRED from the transforms that hold for the perspective; DISPUTED when chains disagree or use a disputed
 transform (no transform is chosen); UNKNOWN when no chain exists or the search was truncated (see `search`;
-a truncated search that reached the target returns its transform as an unverified candidate).
+a truncated search that reached the target returns its transform as an unverified candidate, or DISPUTED with
+no transform when the chain it reached has a disputed transform: DI-25, SD-SPA-3).
 ```
 
 ## `WorldModel.value_at(world, type, subject, t, as_of=None, perspective='system', key_role=None, value_role=None)`
@@ -240,4 +241,7 @@ overlapping ranges can both be true (compatible), disjoint ranges conflict, and 
 their angular separation exceeds `angle_tolerance` (policy, default 1e-9 rad). A statement whose frame cannot
 be related to `frame` is listed as incomparable, with the search metadata saying whether the search completed
 or was truncated. Where chains disagree, the candidate has no position (none is chosen) and is DISPUTED.
+A derived candidate from a position disputed by an accepted denial is DISPUTED whatever its chain, keeps its
+mapped coordinates as a conditional computation and presents no derivation (`rule` None); such a candidate,
+or a truncated search through a disputed transform, makes the answer DISPUTED (DI-25, D-25-1).
 ```
