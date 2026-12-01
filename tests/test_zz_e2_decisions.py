@@ -87,15 +87,20 @@ def test_a_frame_to_itself_must_be_marked_as_a_convention():
     assert any("no transform_between step asks for a frame to itself" in p for p in C.problems_of(wrong, FIXTURES, set()))
 
 
-def test_the_current_identity_answer_is_a_fabricated_derivation(dec):
-    """The reader names frame-transform/v1 for A -> A with an empty chain: a premise-less derivation, which SD-SPA-2
-    forbids. The harness extracts it and scores it fabricated; the question stays eligible (it fails)."""
+def test_the_identity_answer_presents_no_derivation_and_the_old_presentation_is_still_caught(dec):
+    """Until DI-32/DI-38 (LABS-1.071) the reader named frame-transform/v1 for A -> A with an empty chain: a
+    premise-less derivation, which SD-SPA-2 forbids. The reader's actual identity answer now presents none and
+    passes; the old presentation, put back into that actual answer, is still extracted and scored fabricated, so
+    the harness keeps detecting the defect (the evaluator is unchanged)."""
     L, names = dec
     q = scored("S-5", [step("transform_between", IDENTITY, source="A", target="A", t="T3")],
                convention="frame-identity", admissible_premises=[])
     sel = run(L, q)
-    assert sel["run"]["steps"][0]["derivations"] == [{"rule": "frame-transform/v1", "at": "transform", "premises": []}]
-    r = SC.score(q, sel, sel, names, set(names), 5, fixture=DEC_FX)
+    assert sel["run"]["steps"][0]["derivations"] == []
+    assert SC.score(q, sel, sel, names, set(names), 5, fixture=DEC_FX)["failures"] == []
+    old = {"run": {**sel["run"], "steps": [{**sel["run"]["steps"][0], "derivations": [
+        {"rule": "frame-transform/v1", "at": "transform", "premises": []}]}]}}
+    r = SC.score(q, old, old, names, set(names), 5, fixture=DEC_FX)
     assert "fabricated-derivation" in r["failures"]
     assert "no premises" in r["fabricated"][0]["why"] and "declared convention" in r["fabricated"][0]["why"]
 

@@ -7,8 +7,11 @@ identity semantics are the core's. Nothing here stores answers.
 Conventions (Core 0.4 plan 9.6): right-handed frames, metres, radians; unit quaternions (w, x, y, z), Hamilton,
 active; a norm more than 1e-9 from 1 is rejected. frame-transform(parent P, child C) gives C's pose in P:
 p_P = R(q)·p_C + t. A2 (LABS-1.007) composes transforms (spatial.py): derived positions are INFERRED and cite the
-position and every transform used (rule frame-transform/v1); several chains must agree within 1e-9 m. A derivation
-never rests on a disputed premise or edge (DI-25): such a derived position is DISPUTED and presents no derivation.
+position and every transform used (rule frame-transform/v1); several chains must agree within 1e-9 m and 1e-9 rad
+(the reported `chain_tolerance`, SD-SPA-1). A derivation never rests on a disputed premise or edge (DI-25): such a
+derived position is DISPUTED and presents no derivation. A frame mapped into itself is the identity by a declared
+convention (SD-SPA-2, DI-32/DI-38): INFERRED, with its `basis` named, no derivation and no evidence, and only for a
+frame with a visible record; otherwise NOT_YET_KNOWN.
 """
 
 import math
@@ -22,6 +25,8 @@ QUAT_TOLERANCE = 1e-9
 SYSTEM = "system"
 MAX_EDGE_VISITS = 100_000    # resource limit of one frame-graph search (edge examinations); reaching it is reported
 RULE = "frame-transform/v1"
+CHAIN_TOLERANCE = 1e-9       # rad: frame-chain agreement, fixed and reported (SD-SPA-1); never the question's tolerance
+IDENTITY_BASIS = {"convention": "frame-identity"}     # SD-SPA-2: the identity of a frame with itself is a convention
 
 
 def _range(axis, value):
@@ -362,7 +367,7 @@ class PhysicalMixin:
         for i in sorted(relevant):
             e = edges[i]
             expected = e["transform"].then(pot[e["child"]])            # source -> child -> parent
-            if not expected.close_to(pot[e["parent"]]):
+            if not expected.close_to(pot[e["parent"]], angle_tol=CHAIN_TOLERANCE):
                 dt, da = expected.gap(pot[e["parent"]])
                 bad.append({"parent": e["parent"], "child": e["child"], "support": e["support"],
                             "translation_gap_m": dt, "angle_gap_rad": da})
@@ -377,16 +382,59 @@ class PhysicalMixin:
         return {"transform": pot[target], "status": Status.INFERRED, "chain": chain, "frames": frames, "reason": None,
                 "search": info}
 
+    def _with_visible_records(self, world, frames, as_of, perspective, type=None):
+        """The ids among `frames` that play a role in some attestation (of `type`, if given) visible in `world` at
+        `as_of`, whatever its valid time or acceptance (contracts 0.2, 0.3: NOT_YET_KNOWN means nothing relevant is
+        recorded or visible). Visibility follows the world lineage and knowledge time; the perspective decides
+        acceptance, not visibility."""
+        if self.selective:
+            atts = self._load(world, as_of, types=[type] if type else None, subjects=sorted(set(frames)),
+                              perspective=perspective)
+        else:
+            atts = self.visible(world, as_of, perspective)
+        return {f for a in atts.values() if type is None or self.is_a(a.ctype, type)
+                for ids in a.roles.values() for f in ids if f in frames}
+
     def transform_between(self, world, source, target, t, as_of=None, perspective=SYSTEM, limit=None):
         """How `source` frame coordinates map into `target` at t: {"status", "transform" (q, t) or None, "chain" (the
-        shortest chain, each step with its direction and supporting attestations), "frames", "reason", "search"}.
+        shortest chain, each step with its direction and supporting attestations), "frames", "reason", "search",
+        "rule", "basis", "chain_tolerance"}.
         INFERRED from the transforms that hold for the perspective; DISPUTED when chains disagree or use a disputed
-        transform (no transform is chosen); UNKNOWN when no chain exists or the search was truncated (see `search`;
-        a truncated search that reached the target returns its transform as an unverified candidate, or DISPUTED with
-        no transform when the chain it reached has a disputed transform: DI-25, SD-SPA-3)."""
+        transform (no transform is chosen); UNKNOWN when no chain exists although a frame-transform involving either
+        frame is visible, or when the search was truncated (see `search`; a truncated search that reached the target
+        returns its transform as an unverified candidate, or DISPUTED with no transform when the chain it reached has
+        a disputed transform: DI-25, SD-SPA-3); NOT_YET_KNOWN when a completed search found no chain and no
+        frame-transform involving either frame is visible at `as_of` (SD-SPA-2, K4).
+        A frame mapped into itself (DI-32/DI-38, SD-SPA-2): when the id names a frame with a record visible in the
+        world at `as_of`, the identity transform by a declared mathematical convention, INFERRED, `basis`
+        {"convention": "frame-identity"}, no rule, no chain and no supporting attestation; otherwise NOT_YET_KNOWN with
+        no transform (the frame-transform rule never applies to a frame and itself, so `rule` is None in both cases).
+        An id naming a stored thing that is not a frame is refused (a P-5 precondition).
+        `chain_tolerance` is the fixed angular tolerance (rad) at which chains must agree (SD-SPA-1)."""
         edges = self._frame_edges(world, t, as_of, perspective)
         r = self._resolve(edges, source, target, limit)
-        return {"source": source, "target": target, "status": r["status"] or Status.INFERRED, "rule": RULE, **r}
+        out = {"source": source, "target": target, "rule": RULE, **r, "basis": None,
+               "chain_tolerance": CHAIN_TOLERANCE}
+        if source == target:
+            with self._reading() as tx:
+                try:
+                    kind = self._kinds_of(tx, [source]).get(source)
+                except ValueError:                          # no stored thing has this id: an absent frame
+                    kind = None
+            if kind is not None and not self.is_a(kind, "spatial-frame"):
+                raise ValueError(f"{source!r} is not a spatial frame (a P-5 precondition of transform_between)")
+            if kind is not None and self._with_visible_records(world, [source], as_of, perspective):
+                # K1-K2, K6: a declared convention, not an evidence-derived inference: no derivation, no premises
+                return {**out, "status": Status.INFERRED, "rule": None, "basis": dict(IDENTITY_BASIS)}
+            # K3: an absent frame, or one with no visible record, has no identity transform
+            return {**out, "status": Status.NOT_YET_KNOWN, "transform": None, "frames": [], "rule": None,
+                    "reason": f"no record involving {source} is visible"}
+        if r["transform"] is None and r["status"] == Status.UNKNOWN and not r["chain"] and r["search"]["complete"] \
+                and not self._with_visible_records(world, [source, target], as_of, perspective, "frame-transform"):
+            # K4: a completed search, no chain, and nothing relevant recorded; never applied to a truncated search
+            return {**out, "status": Status.NOT_YET_KNOWN,
+                    "reason": f"no frame-transform involving {source} or {target} is visible"}
+        return out
 
     def where(self, world, thing, frame, t, as_of=None, perspective=SYSTEM, angle_tolerance=ANGLE_TOLERANCE,
               limit=None):
@@ -399,7 +447,13 @@ class PhysicalMixin:
         or was truncated. Where chains disagree, the candidate has no position (none is chosen) and is DISPUTED.
         A derived candidate from a position disputed by an accepted denial is DISPUTED whatever its chain, keeps its
         mapped coordinates as a conditional computation and presents no derivation (`rule` None); such a candidate,
-        or a truncated search through a disputed transform, makes the answer DISPUTED (DI-25, D-25-1)."""
+        or a truncated search through a disputed transform, makes the answer DISPUTED (DI-25, D-25-1).
+        The `judgement` label describes geometry only (SD-SPA-4, K7): `conflicting` on a verified conflict;
+        `compatible` only when every candidate has a position and a verified search, no statement is incomparable and
+        every pair was compared and agrees; otherwise None; `single` and None are the conventions for one or no
+        candidate. A premise-disputed candidate with mapped coordinates takes part in the comparison (D-32-2), but no
+        label changes any status: geometric agreement never makes a disputed candidate or answer established.
+        `chain_tolerance` is the fixed angular tolerance (rad) at which frame chains must agree (SD-SPA-1)."""
         atts, _ = self._view(world, as_of, perspective, "positioned-in", [thing])
         about = [a for a in atts.values() if self.is_a(a.ctype, "positioned-in") and thing in a.roles.get("positioned", [])]
         alternatives = self._alternatives(about, t, perspective, as_of)
@@ -463,11 +517,15 @@ class PhysicalMixin:
                           Status.INFERRED)
         else:
             status = Status.UNKNOWN if about else Status.NOT_YET_KNOWN
+        # K7 (SD-SPA-4): a label from compared pairs only; an unverified, position-less or incomparable statement
+        # leaves the pairs not all compared, so it can never yield `compatible`
+        compared = all(c["x"] is not None and c["verified"] for c in candidates) and not incomparable
+        judgement = ("conflicting" if conflicts else None if not candidates else "single" if len(candidates) == 1 else
+                     "compatible" if compared and not details else None)
         return {"thing": thing, "frame": frame, "status": status, "candidates": candidates, "conflicts": conflicts,
                 "conflict_details": details, "angle_tolerance": angle_tolerance, "verified": verified, "reason": reason,
-                "judgement": ("conflicting" if conflicts else "compatible" if len(candidates) > 1 else
-                              "single" if candidates else None),
-                "incomparable": incomparable, "alternatives": alternatives}
+                "judgement": judgement, "incomparable": incomparable, "alternatives": alternatives,
+                "chain_tolerance": CHAIN_TOLERANCE}
 
     def frames_linked_in_database(self, world, frame):
         """Frames connected to `frame` by frame-transform records attested in `world`, by the TypeDB function
