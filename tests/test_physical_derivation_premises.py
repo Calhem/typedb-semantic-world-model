@@ -3,8 +3,9 @@
 C1: a derived `where` candidate from a position disputed by an accepted denial (a polarity dispute: the position's own
 support is DISPUTED, WH-22) is DISPUTED whatever its chain's status. Under D-25-1 option A it keeps its mapped
 coordinates as a conditional computation, presents no `frame-transform/v1` derivation (`rule` None), and makes the
-answer DISPUTED; the evidence of the dispute (the assertion and the denial) stays in `position_support`, which the
-approved evidence roles classify as conflicting. Rival positions (a slot conflict) are compared by `where` itself as
+answer DISPUTED; the evidence of the dispute (the assertion and the denial) stays in `position_support`, and the
+denial is never cited as supporting. (`position_support` carries no per-id polarity, so which side is which is not in
+the answer: a provenance item of DI-29, "dispute sides".) Rival positions (a slot conflict) are compared by `where` itself as
 before (D-A2-7, SD-SPA-1).
 
 C2: a truncated search whose reached chain contains a disputed transform gives DISPUTED with no transform
@@ -118,9 +119,8 @@ def test_disputed_position_with_established_chain_is_disputed_keeps_coordinates_
     assert c["rule"] is None and c["reason"] == "the position premise is disputed"
     assert c["verified"] is True and c["direct"] is False and c["stated_in"] == "B"   # still a computed mapping
     assert dv_where(normalise(a)) == []                                            # no derivation presented
-    ev = EV.ev_where(normalise(a))
-    assert {p, d} <= ev["conflicting"] and ev["supporting"] == set()               # the dispute's two sides
-    assert set(c["position_support"]) == {p, d} and [s["support"] for s in c["chain"]] == [[ab]]
+    assert set(c["position_support"]) == {p, d} and [s["support"] for s in c["chain"]] == [[ab]]  # both sides kept
+    assert d not in EV.ev_where(normalise(a))["supporting"]                        # the denial never supports
 
 
 def test_established_position_with_disputed_chain_has_no_position(space):
@@ -214,7 +214,8 @@ def test_truncation_does_not_hide_a_disputed_position_premise(space):
     assert a["status"] == Status.DISPUTED and a["verified"] is False               # the dispute is established
     assert (c["status"], c["x"], c["rule"], c["verified"]) == (Status.DISPUTED, (11.0, 11.0), None, False)
     assert dv_where(normalise(a)) == []
-    assert {p, d} <= EV.ev_where(normalise(a))["alternative"]                       # unverified: never supporting
+    assert set(c["position_support"]) == {p, d}                                     # both sides kept
+    assert not {p, d} & EV.ev_where(normalise(a))["supporting"]                     # unverified: never supporting
 
 
 def test_a_complete_search_is_unchanged_in_the_disputed_and_undisputed_cases(space):

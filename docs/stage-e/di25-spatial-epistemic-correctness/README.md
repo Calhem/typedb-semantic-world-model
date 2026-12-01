@@ -24,7 +24,7 @@ required.
 | visible as a candidate, coordinates kept | the candidate's `x`, `y`, `z` and `orientation` (as computed), `direct: false`, `stated_in`, `chain` |
 | conditional, not established | the candidate's `status: DISPUTED`; the answer's `status: DISPUTED`; `reason: "the position premise is disputed"` (the existing reason field) |
 | no derivation presented | the candidate's `rule: None`, which is the value direct candidates already carry. A candidate presents a derivation only with a rule and a position (WH-20, WH-23; the harness reads it that way) |
-| evidence of the dispute kept | `position_support` lists the assertion **and** the accepted denial (as `poses` and `facts_about` do since DI-1). A verified DISPUTED candidate's support is classified **conflicting** by the approved evidence roles (contracts 0.4; CL-8); an unverified one is **alternative** |
+| evidence of the dispute kept | `position_support` lists the assertion **and** the accepted denial (as `poses` and `facts_about` do since DI-1), and the chain keeps its transforms' support. The denial is never cited as supporting. **Limitation:** `position_support` carries no per-id polarity, so the answer does not say which id is the assertion and which the denial. The approved evidence roles (assertion supporting, denial conflicting, as the E2 gold for F-010 and F-011 has it) can therefore not be recovered from the answer alone. That is DI-29's registered "dispute sides" provenance item, not added here (no new fields). The frozen harness classifies all of a verified DISPUTED candidate's support as conflicting (§6 of the LABS-1.070 review) |
 | not consumed internally | §4 below |
 
 ## 2. Semantics implemented
@@ -130,3 +130,18 @@ asserts that the two answers agree.
 | a disputed candidate is never stored or reused | §4 | **fails** |
 
 Result: 9 defect-specific tests fail on the DI-37 code and 6 controls pass; all 15 pass with DI-25.
+
+## 6. Validation record
+
+[validate/](validate/), produced by [validate/validate-di25.sh](validate/validate-di25.sh) (paths scrubbed), run
+from a worktree at `fcb83ad`. Summary in the LABS-1.070 review §5.
+
+| File | What |
+|---|---|
+| `suite-summary.txt`, `status.txt` | full suite, 4 configurations: 1071 passed each |
+| `diff-wm-probe-*.out.txt` | 106,752 reference answers per kept database vs the DI-37 snapshots: 0 changed |
+| `diff-fresh-normalised.out.txt`, `fresh_compare_di25.py` | fresh builds (DI-37 vs DI-25), masked: 0 differ |
+| `views-*.out.txt` | 398 views per kept database: 0 changes |
+| `e1-*-di25.md` | E1 267/272 and 272/272, item-for-item identical to DI-37 |
+| `sweep-*.json` | `probes/di25_spatial_sweep.py --compare`: 16,680 `where` and truncating `transform_between` answers per kept database, DI-37 vs DI-25: 0 changed (the reference data contain no disputed position or transform) |
+| `contract-diagnostics.txt` | DX-1 reproduced on DI-37, not on DI-25; DX-2 to DX-14 unchanged |
