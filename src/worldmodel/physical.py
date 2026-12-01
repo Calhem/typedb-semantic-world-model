@@ -7,7 +7,8 @@ identity semantics are the core's. Nothing here stores answers.
 Conventions (Core 0.4 plan 9.6): right-handed frames, metres, radians; unit quaternions (w, x, y, z), Hamilton,
 active; a norm more than 1e-9 from 1 is rejected. frame-transform(parent P, child C) gives C's pose in P:
 p_P = R(q)·p_C + t. A2 (LABS-1.007) composes transforms (spatial.py): derived positions are INFERRED and cite the
-position and every transform used (rule frame-transform/v1); several chains must agree within 1e-9 m.
+position and every transform used (rule frame-transform/v1); several chains must agree within 1e-9 m. A derivation
+never rests on a disputed premise or edge (DI-25): such a derived position is DISPUTED and presents no derivation.
 """
 
 import math
@@ -322,7 +323,8 @@ class PhysicalMixin:
         agree exactly when every such edge is consistent (within 1e-9 m and the angular tolerance). An inconsistent
         edge makes the answer DISPUTED with no transform chosen; a disputed transform on any such chain likewise.
         A truncated search that reached the target returns the shortest chain's transform as an unverified
-        candidate: status UNKNOWN, `verified: False` (LABS-1.009)."""
+        candidate: status UNKNOWN, `verified: False` (LABS-1.009), unless that chain contains a disputed transform:
+        then DISPUTED with no transform, still `verified: False` (DI-25, SD-SPA-3)."""
         limit = MAX_EDGE_VISITS if limit is None else limit
         if source == target:
             return {"transform": Transform(), "status": None, "chain": [], "frames": [source], "reason": None,
@@ -347,6 +349,11 @@ class PhysicalMixin:
         info = {**search, "hops": len(steps), "cycle": None, "relevant_edges": None, "verified": False,
                 "inconsistent": []}
         if search["truncated"]:      # a candidate only: not authoritative until every route is checked (LABS-1.009)
+            if any(edges[i]["disputed"] for _, i, _ in steps):
+                # DI-25 C2 (SD-SPA-3): a disputed transform on the reached chain is an established dispute whatever
+                # the unchecked routes say, so truncation must not turn it into a usable (if unverified) transform
+                return {"transform": None, "status": Status.DISPUTED, "chain": chain, "frames": frames,
+                        "reason": "a transform on a chain is disputed", "search": info}
             return {"transform": pot[target], "status": Status.UNKNOWN, "chain": chain, "frames": frames,
                     "reason": "verification incomplete: search truncated, other chains were not checked for agreement",
                     "search": info}
@@ -375,7 +382,8 @@ class PhysicalMixin:
         shortest chain, each step with its direction and supporting attestations), "frames", "reason", "search"}.
         INFERRED from the transforms that hold for the perspective; DISPUTED when chains disagree or use a disputed
         transform (no transform is chosen); UNKNOWN when no chain exists or the search was truncated (see `search`;
-        a truncated search that reached the target returns its transform as an unverified candidate)."""
+        a truncated search that reached the target returns its transform as an unverified candidate, or DISPUTED with
+        no transform when the chain it reached has a disputed transform: DI-25, SD-SPA-3)."""
         edges = self._frame_edges(world, t, as_of, perspective)
         r = self._resolve(edges, source, target, limit)
         return {"source": source, "target": target, "status": r["status"] or Status.INFERRED, "rule": RULE, **r}
@@ -388,7 +396,10 @@ class PhysicalMixin:
         overlapping ranges can both be true (compatible), disjoint ranges conflict, and orientations conflict when
         their angular separation exceeds `angle_tolerance` (policy, default 1e-9 rad). A statement whose frame cannot
         be related to `frame` is listed as incomparable, with the search metadata saying whether the search completed
-        or was truncated. Where chains disagree, the candidate has no position (none is chosen) and is DISPUTED."""
+        or was truncated. Where chains disagree, the candidate has no position (none is chosen) and is DISPUTED.
+        A derived candidate from a position disputed by an accepted denial is DISPUTED whatever its chain, keeps its
+        mapped coordinates as a conditional computation and presents no derivation (`rule` None); such a candidate,
+        or a truncated search through a disputed transform, makes the answer DISPUTED (DI-25, D-25-1)."""
         atts, _ = self._view(world, as_of, perspective, "positioned-in", [thing])
         about = [a for a in atts.values() if self.is_a(a.ctype, "positioned-in") and thing in a.roles.get("positioned", [])]
         alternatives = self._alternatives(about, t, perspective, as_of)
@@ -403,6 +414,11 @@ class PhysicalMixin:
                                      "search": r["search"]})
                 continue
             direct, total = p["frame"] == frame, r["transform"]
+            # DI-25 C1 (v0.2 E6; contracts 0.7, WH-22; D-25-1 option A): a position disputed by an accepted denial is
+            # an inadmissible premise. Mapped through a chain it stays a conditional computation: DISPUTED whatever
+            # the chain's status, its coordinates kept, and no frame-transform/v1 derivation presented. As for direct
+            # candidates, the position's own support status decides (rival positions are compared below, D-A2-7).
+            premise_disputed = not direct and p["support_status"] == Status.DISPUTED
             mapped = map_box(total, box) if total is not None else {a: None for a in AXES}
             candidates.append({
                 **mapped,
@@ -410,9 +426,12 @@ class PhysicalMixin:
                 (p["orientation"] if direct else None),
                 # where() judges conflicts between candidates itself, under the question's angle tolerance (D-A2-7),
                 # so a direct candidate carries its own support's status, not the default-tolerance conflict status
-                "status": p["support_status"] if direct else r["status"], "stated_in": p["frame"], "stated": box,
+                "status": p["support_status"] if direct else Status.DISPUTED if premise_disputed else r["status"],
+                "stated_in": p["frame"], "stated": box,
                 "orientation_stated": p["orientation"], "position_support": p["support"], "direct": direct,
-                "rule": None if direct else RULE, "chain": r["chain"], "reason": r["reason"], "search": r["search"],
+                "rule": None if direct or premise_disputed else RULE, "chain": r["chain"],
+                "reason": r["reason"] or ("the position premise is disputed" if premise_disputed else None),
+                "search": r["search"],
                 "verified": r["search"]["verified"]})
         details = []
         for i, a in enumerate(candidates):
@@ -429,10 +448,12 @@ class PhysicalMixin:
                                         "tolerance_rad": angle_tolerance, "unverified": unverified})
         # Only verified candidates decide (LABS-1.009): an unverified one (truncated search) can neither create a
         # conflict nor support an authoritative answer; it keeps the whole answer UNKNOWN unless a verified conflict.
+        # A DISPUTED candidate is an established dispute even when its search was truncated (DI-25: a disputed
+        # position premise, or a disputed transform on the reached chain, SD-SPA-3), so truncation never hides it.
         conflicts = [d["pair"] for d in details if not d["unverified"]]
         verified = all(c["verified"] for c in candidates) and not any(i["search"]["truncated"] for i in incomparable)
         reason = None if verified else "verification incomplete: a frame search was truncated by its resource limit"
-        if conflicts or any(c["status"] == Status.DISPUTED and c["verified"] for c in candidates):
+        if conflicts or any(c["status"] == Status.DISPUTED for c in candidates):
             status = Status.DISPUTED
         elif not verified:
             status = Status.UNKNOWN
