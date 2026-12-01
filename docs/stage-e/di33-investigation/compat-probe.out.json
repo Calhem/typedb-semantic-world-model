@@ -1,0 +1,37 @@
+{
+ "1 pre-DI-33 implementation on an instant database": {
+  "opened": true,
+  "recorded_modules": [
+   "core",
+   "core-0.4-a",
+   "core-0.4-a0",
+   "core-0.4-a2",
+   "core-0.4-b",
+   "core-0.4-c",
+   "core-0.4-d",
+   "core-0.4-e-instant",
+   "core-0.4-event-multiplicity",
+   "core-0.4-event-roles"
+  ],
+  "unknown_module_detected": false,
+  "end_basis_read": "instant",
+  "end_read": "None",
+  "in_interval_at_the_instant": null,
+  "verdict_at_the_instant": null,
+  "in_interval_after": null,
+  "holds_at_the_instant": "Status.UNKNOWN",
+  "reading": "no error and no warning; see the values above for what the record means to this implementation"
+ },
+ "2 recorded-module gate": {
+  "refused": true,
+  "error": "database 'wm-probe-di33-compat-d53a43a5' records module(s) ['core-0.4-e-instant'] that this implementation does not support (known: ['core', 'core-0.4-a', 'core-0.4-a0', 'core-0.4-a2', 'core-0.4-b', 'core-0.4-c', 'core-0.4-d', 'core-0.4-event-multiplicity', 'core-0.4-event-roles']); nothing was read",
+  "applies_to": "implementations that ship the gate; one released before it cannot be made to refuse (section 1 is what it does)"
+ },
+ "3 exports through the existing validator": {
+  "format_3_document_format_field_errors": [],
+  "new_format_document_format_field_errors": [
+   "$.format: must be 'wm-schema-export/3'"
+  ],
+  "reading": "a format-3 consumer checks `format` and the generic schema only, so a format-3 export of an upgraded database is accepted (LABS-1.069 schema probe: it builds and validates) with an undefined fourth value; a document declaring a new format is refused at `format`"
+ }
+}

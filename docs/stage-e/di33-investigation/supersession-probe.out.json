@@ -1,0 +1,194 @@
+{
+ "about": "DI-33 supersession probe (LABS-1.071 item 67): does migrating an equal-ended record by ordinary supersession preserve\nthe record's semantics? Disposable: the database (wm-probe-di33-sup-*) is created here and dropped at the end; the\nrepository is not changed; production code is used read-only from <checkout>.",
+ "cases": {
+  "M0 system migration attester supersedes": {
+   "written": false,
+   "refused": "an attestation can only be superseded by its own attester (E3)"
+  },
+  "M1 replacement written in the original attester's name": {
+   "replacement_attester": "tracker",
+   "in_effect_actual_now": {
+    "system": [
+     "original"
+    ],
+    "cam": [
+     "original"
+    ],
+    "tracker": [
+     "replacement"
+    ],
+    "auditor": []
+   },
+   "in_effect_actual_before_migration": {
+    "system": [
+     "original"
+    ],
+    "cam": [
+     "original"
+    ],
+    "tracker": [
+     "original"
+    ],
+    "auditor": []
+   },
+   "in_effect_variant_now": {
+    "system": [
+     "original"
+    ],
+    "cam": [
+     "original"
+    ],
+    "tracker": [
+     "original"
+    ],
+    "auditor": []
+   },
+   "original_state_now": {
+    "system": {
+     "acceptance": "accepted",
+     "superseded": false,
+     "usable": true,
+     "attester": "tracker",
+     "successors": [
+      "m1"
+     ]
+    },
+    "cam": {
+     "acceptance": "accepted",
+     "superseded": false,
+     "usable": true,
+     "attester": "tracker",
+     "successors": [
+      "m1"
+     ]
+    },
+    "tracker": {
+     "acceptance": "accepted",
+     "superseded": true,
+     "usable": false,
+     "attester": "tracker",
+     "successors": [
+      "m1"
+     ]
+    },
+    "auditor": {
+     "acceptance": "unreviewed",
+     "superseded": false,
+     "usable": false,
+     "attester": "tracker",
+     "successors": [
+      "m1"
+     ]
+    }
+   },
+   "replacement_acceptances": {
+    "system": "unreviewed",
+    "cam": "unreviewed",
+    "tracker": "accepted",
+    "auditor": "unreviewed"
+   }
+  },
+  "M2 M1 plus acceptances recorded for the perspectives": {
+   "in_effect_actual_now": {
+    "system": [
+     "replacement"
+    ],
+    "cam": [
+     "replacement"
+    ],
+    "tracker": [
+     "replacement"
+    ],
+    "auditor": []
+   },
+   "in_effect_actual_after_m1_before_proxy": {
+    "system": [
+     "original"
+    ],
+    "cam": [
+     "original"
+    ],
+    "tracker": [
+     "replacement"
+    ],
+    "auditor": []
+   },
+   "in_effect_actual_before_migration": {
+    "system": [
+     "original"
+    ],
+    "cam": [
+     "original"
+    ],
+    "tracker": [
+     "original"
+    ],
+    "auditor": []
+   },
+   "in_effect_variant_now": {
+    "system": [
+     "original"
+    ],
+    "cam": [
+     "original"
+    ],
+    "tracker": [
+     "original"
+    ],
+    "auditor": []
+   },
+   "variant_sees_supersession": {
+    "acceptance": "accepted",
+    "superseded": false,
+    "usable": true,
+    "attester": "tracker",
+    "successors": []
+   },
+   "acceptance_records_of_replacement": "written by the migration for holders system and cam",
+   "cited_support_system_now": [
+    "replacement"
+   ],
+   "denial_still_disputes": {
+    "denial_usable_system": true,
+    "same_content": true
+   }
+  },
+  "chains": {
+   "r1_successors_after_migration": [
+    "r2",
+    "c1"
+   ],
+   "r1_in_effect": false,
+   "c1_in_effect": true,
+   "note_c1": "c1 replaces r1, which its source had already replaced with r2: the migration revives the replaced claim's content as a usable record beside r2/c2 (a fork in the chain)",
+   "r2_successors": [
+    "c2"
+   ],
+   "c2_in_effect": true
+  },
+  "references": {
+   "acceptances_of_original": [
+    [
+     "cam",
+     "accepted"
+    ],
+    [
+     "system",
+     "accepted"
+    ]
+   ],
+   "acceptances_of_replacement": [
+    [
+     "cam",
+     "accepted"
+    ],
+    [
+     "system",
+     "accepted"
+    ]
+   ],
+   "note": "acceptance relations, supersession links, rests-on evidence links and any external citation (gold, fixtures, reference snapshots) keep naming r0; answers after M2 cite m1 instead"
+  }
+ },
+ "database": "wm-probe-di33-sup-* (dropped)"
+}
