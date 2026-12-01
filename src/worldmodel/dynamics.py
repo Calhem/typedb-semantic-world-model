@@ -91,7 +91,8 @@ class DynamicsMixin:
 
     def describe_occurrence(self, world, description, occurrence, **attest):
         """Claim that an event description describes an occurrence (an identity judgement, usable per perspective)."""
-        attest.setdefault("until_superseded", True)
+        if attest.get("end") is None:                  # DI-37: an explicit end is kept (no until-superseded default)
+            attest.setdefault("until_superseded", True)
         return self.attest(world, "describes", {"description": description, "occurrence": occurrence}, **attest)
 
     @atomic
@@ -104,7 +105,8 @@ class DynamicsMixin:
         if not self.has_proposition_ids():
             raise ValueError("effects need proposition ids (the core-0.4-a0 module)")
         pid = self.proposition_id(self.proposition(type, roles, params))
-        attest.setdefault("until_superseded", True)
+        if attest.get("end") is None:                  # DI-37: an explicit end is kept (no until-superseded default)
+            attest.setdefault("until_superseded", True)
         return self.attest(world, kind, {"event": event, "outcome": pid}, polarity=polarity, **attest)
 
     # ---- reading: helpers ------------------------------------------------------------------------------------------
@@ -408,7 +410,8 @@ class DynamicsMixin:
         polarity False a denial. Timeless content; its acceptance is per perspective. Never inferred by the model."""
         if cause == effect:
             raise ValueError("a happening does not cause itself")
-        attest.setdefault("until_superseded", True)
+        if attest.get("end") is None:                  # DI-37: an explicit end is kept (no until-superseded default)
+            attest.setdefault("until_superseded", True)
         return self.attest(world, "causes", {"cause": cause, "effect": effect}, polarity=polarity, **attest)
 
     def _kind_of_id(self, i):
