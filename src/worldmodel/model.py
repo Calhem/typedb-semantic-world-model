@@ -27,6 +27,7 @@ from .profiles import ProfileMixin
 from .physical import PhysicalMixin
 from .judgement import JudgementMixin
 from .spatial import params_compatible
+from . import compatibility
 from .operations import (Operation, OperationError, RoleCardinalityError, atomic, atomic_schema,  # noqa: F401
                          cardinality_error)
 from .semantics import (Answer, AttestationRecord, Identity, Replacement, Status, Window, acceptance_state, decide,
@@ -172,6 +173,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         self._scopes = None
         self._event_role_cache = None
         self._relates = None
+        self._compatible = False          # the recorded-module gate (LABS-1.072): checked on first access
 
     def _reset_caches(self):
         """Forget everything read from the schema or the module records (after a schema change or a rollback)."""
@@ -182,6 +184,23 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         self._scopes = None
         self._event_role_cache = None
         self._relates = None
+        self._compatible = False          # a schema change or a rollback: check the module records again
+
+    def compatibility(self):
+        """The recorded-module assessment of this database (compatibility.Assessment), without raising."""
+        with self.driver.transaction(self.database, READ) as tx:
+            return compatibility.assess(tx, self.database)
+
+    def _check_compatibility(self):
+        """The recorded-module gate (LABS-1.072, DI-33 step 0): before this instance's first transaction, and again
+        after a schema change or a rollback, refuse a database whose recorded modules this implementation cannot read
+        (compatibility.IncompatibleDatabase), before any reader interprets its data. Once per instance otherwise."""
+        if self._compatible:
+            return
+        assessment = self.compatibility()
+        if not assessment.readable:
+            raise assessment.error()
+        self._compatible = True
 
     # ---- operations (DI-8) ---------------------------------------------------------------------------------------------
     @contextmanager
@@ -209,6 +228,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
                 raise
             return
         kind = SCHEMA if schema else WRITE
+        self._check_compatibility()
         mark = self._last_recorded
         tx = self.driver.transaction(self.database, kind)
         op = self._op = Operation(tx, kind)
@@ -238,6 +258,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         if self._op is not None:
             yield self._op.tx
             return
+        self._check_compatibility()
         with self.driver.transaction(self.database, READ) as tx:
             yield tx
 
@@ -267,13 +288,19 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
 
     @classmethod
     def open(cls, database, driver=None, clock=utcnow):
-        return cls(driver or connect(), database, clock)
+        """Open an existing database. Its recorded modules are checked at once (compatibility gate, LABS-1.072):
+        IncompatibleDatabase if this implementation cannot read it. A WorldModel built directly is checked at its first
+        transaction instead."""
+        wm = cls(driver or connect(), database, clock)
+        wm._check_compatibility()
+        return wm
 
     @atomic_schema
     def install_module(self, name, files=None, version=None):
         """Install a core module: its schema, its module record, and the slots and concepts it seeds, in one schema
         operation (DI-8)."""
         version, files = (version, files) if files else MODULES[name]
+        compatibility.check_installable(name, version)    # never create a database this implementation would refuse
         tx = self._op.tx
         for f in files:
             tx.query((Path(f) if Path(f).is_absolute() else SCHEMA_DIR / f).read_text()).resolve()

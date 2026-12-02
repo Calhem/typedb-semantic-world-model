@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 from typedb.driver import TransactionType
 
+from .. import compatibility
 from .. import typeql as q
 from .parse import SchemaExportError
 
@@ -102,6 +103,10 @@ def snapshot(driver, database):
     db = driver.databases.get(database)
     before = db.schema()
     with driver.transaction(database, READ) as tx:
+        # the recorded-module gate (LABS-1.072): an export never describes a database this implementation cannot read
+        assessment = compatibility.assess(tx, database)
+        if not assessment.readable:
+            raise assessment.error()
         answers = read_answers(tx)
         modules = read_modules(tx, answers["kinds"])
         data = read_module_data(tx, answers["kinds"])
