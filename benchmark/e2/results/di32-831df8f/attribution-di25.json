@@ -1,0 +1,219 @@
+{
+ "additive_only": [
+  "G-F-01",
+  "G-F-04",
+  "F-010",
+  "F-011",
+  "F-014",
+  "F-015",
+  "F-016",
+  "F-018",
+  "F-019",
+  "F-029",
+  "F-032",
+  "F-033",
+  "F-024",
+  "F-025",
+  "F-026",
+  "F-027",
+  "F-001",
+  "F-002",
+  "F-003",
+  "F-004",
+  "F-005",
+  "F-006",
+  "F-007",
+  "F-008",
+  "F-009",
+  "F-013",
+  "F-017",
+  "F-020",
+  "F-021",
+  "F-022",
+  "F-023",
+  "F-028",
+  "F-030",
+  "F-031",
+  "G-F-02",
+  "G-F-06",
+  "S-001",
+  "S-002",
+  "S-003",
+  "S-006",
+  "S-007",
+  "S-008",
+  "S-015",
+  "S-016",
+  "S-020",
+  "S-021",
+  "S-022",
+  "G-S-01",
+  "G-S-02",
+  "G-S-04",
+  "S-024",
+  "S-025",
+  "S-004",
+  "S-005",
+  "S-009",
+  "S-010",
+  "S-011",
+  "S-012",
+  "S-013",
+  "S-017",
+  "S-018",
+  "S-019",
+  "X-001",
+  "X-002",
+  "X-003",
+  "X-004",
+  "X-029",
+  "X-030",
+  "G-X-03",
+  "X-009",
+  "X-011"
+ ],
+ "semantic": {
+  "F-012": [
+   {
+    "path": "selective",
+    "step": 0,
+    "reader": "where",
+    "fields": [
+     "judgement"
+    ],
+    "before": {
+     "judgement": "compatible"
+    },
+    "after": {
+     "judgement": null
+    }
+   },
+   {
+    "path": "full",
+    "step": 0,
+    "reader": "where",
+    "fields": [
+     "judgement"
+    ],
+    "before": {
+     "judgement": "compatible"
+    },
+    "after": {
+     "judgement": null
+    }
+   }
+  ],
+  "S-014": [
+   {
+    "path": "selective",
+    "step": 0,
+    "reader": "transform_between",
+    "fields": [
+     "reason",
+     "status"
+    ],
+    "before": {
+     "reason": "no frame chain from fr-dock to fr-crane",
+     "status": "UNKNOWN"
+    },
+    "after": {
+     "reason": "no frame-transform involving fr-dock or fr-crane is visible",
+     "status": "NOT_YET_KNOWN"
+    }
+   },
+   {
+    "path": "full",
+    "step": 0,
+    "reader": "transform_between",
+    "fields": [
+     "reason",
+     "status"
+    ],
+    "before": {
+     "reason": "no frame chain from fr-dock to fr-crane",
+     "status": "UNKNOWN"
+    },
+    "after": {
+     "reason": "no frame-transform involving fr-dock or fr-crane is visible",
+     "status": "NOT_YET_KNOWN"
+    }
+   }
+  ],
+  "S-023": [
+   {
+    "path": "selective",
+    "step": 0,
+    "reader": "transform_between",
+    "fields": [
+     "basis",
+     "rule",
+     "status"
+    ],
+    "before": {
+     "basis": null,
+     "rule": "frame-transform/v1",
+     "status": null
+    },
+    "after": {
+     "basis": {
+      "convention": "frame-identity"
+     },
+     "rule": null,
+     "status": "INFERRED"
+    }
+   },
+   {
+    "path": "full",
+    "step": 0,
+    "reader": "transform_between",
+    "fields": [
+     "basis",
+     "rule",
+     "status"
+    ],
+    "before": {
+     "basis": null,
+     "rule": "frame-transform/v1",
+     "status": null
+    },
+    "after": {
+     "basis": {
+      "convention": "frame-identity"
+     },
+     "rule": null,
+     "status": "INFERRED"
+    }
+   }
+  ],
+  "G-S-05": [
+   {
+    "path": "selective",
+    "step": 0,
+    "reader": "transform_between",
+    "fields": [
+     "basis",
+     "rule",
+     "status"
+    ],
+    "before": {
+     "basis": null,
+     "rule": "frame-transform/v1",
+     "status": null
+    },
+    "after": {
+     "basis": {
+      "convention": "frame-identity"
+     },
+     "rule": null,
+     "status": "INFERRED"
+    }
+   }
+  ]
+ },
+ "additive_only_count": 71,
+ "additive_only_readers_selective_steps": {
+  "where": 49,
+  "transform_between": 27
+ },
+ "changed_count": 75
+}

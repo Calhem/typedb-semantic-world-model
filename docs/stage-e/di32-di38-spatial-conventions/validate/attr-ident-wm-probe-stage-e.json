@@ -1,0 +1,60 @@
+{
+ "before": "ident-base-wm-probe-stage-e.json",
+ "after": "ident-new-wm-probe-stage-e.json",
+ "fresh": false,
+ "answers": 2225,
+ "changed_answers": 2225,
+ "changed_by_reader": {
+  "transform_between": 2225
+ },
+ "answers_by_category": {
+  "additive reporting fields": 2225,
+  "identity status corrections": 880,
+  "convention and derivation corrections": 2225,
+  "visibility corrections": 1345,
+  "compatibility-label corrections": 0,
+  "unexpected": 0
+ },
+ "field_changes": {
+  "additive reporting fields: basis None": 1345,
+  "additive reporting fields: basis frame-identity convention": 880,
+  "additive reporting fields: chain_tolerance": 2225,
+  "convention and derivation corrections: identity rule frame-transform/v1 -> None (K2)": 2225,
+  "identity status corrections: status None -> INFERRED (K1)": 880,
+  "visibility corrections: identity of a frame with no visible record -> NOT_YET_KNOWN (K3)": 1345
+ },
+ "examples": {
+  "additive reporting fields: chain_tolerance": [
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@apprentice\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@as_of\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@cam-2\"]"
+  ],
+  "additive reporting fields: basis frame-identity convention": [
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@apprentice\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@as_of\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@cam-2\"]"
+  ],
+  "identity status corrections: status None -> INFERRED (K1)": [
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@apprentice\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@as_of\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@cam-2\"]"
+  ],
+  "convention and derivation corrections: identity rule frame-transform/v1 -> None (K2)": [
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@apprentice\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@as_of\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-bench\", \"@cam-2\"]"
+  ],
+  "additive reporting fields: basis None": [
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-cam-2\", \"f-cam-2\", \"@as_of\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"no-such-frame-di32\", \"no-such-frame-di32\", \"@apprentice\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"no-such-frame-di32\", \"no-such-frame-di32\", \"@as_of\"]"
+  ],
+  "visibility corrections: identity of a frame with no visible record -> NOT_YET_KNOWN (K3)": [
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-cam-2\", \"f-cam-2\", \"@as_of\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"no-such-frame-di32\", \"no-such-frame-di32\", \"@apprentice\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"no-such-frame-di32\", \"no-such-frame-di32\", \"@as_of\"]"
+  ]
+ },
+ "unexpected": [],
+ "unexpected_total": 0
+}

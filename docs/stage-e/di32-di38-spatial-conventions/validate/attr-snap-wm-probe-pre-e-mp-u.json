@@ -1,0 +1,36 @@
+{
+ "before": "snap-new-wm-probe-pre-e-mp-u.json",
+ "after": "snap-new-wm-probe-pre-e-mp-u.json",
+ "fresh": false,
+ "answers": 106752,
+ "changed_answers": 150,
+ "changed_by_reader": {
+  "transform_between": 150
+ },
+ "answers_by_category": {
+  "additive reporting fields": 150,
+  "identity status corrections": 0,
+  "convention and derivation corrections": 0,
+  "visibility corrections": 0,
+  "compatibility-label corrections": 0,
+  "unexpected": 0
+ },
+ "field_changes": {
+  "additive reporting fields: basis None": 150,
+  "additive reporting fields: chain_tolerance": 150
+ },
+ "examples": {
+  "additive reporting fields: chain_tolerance": [
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-cam-2\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-gearbox\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-workshop\"]"
+  ],
+  "additive reporting fields: basis None": [
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-cam-2\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-gearbox\"]",
+   "[\"actual\", \"2026-11-02T07:59:59+00:00\", \"transform_between\", \"f-bench\", \"f-workshop\"]"
+  ]
+ },
+ "unexpected": [],
+ "unexpected_total": 0
+}

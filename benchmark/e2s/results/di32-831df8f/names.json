@@ -1,0 +1,312 @@
+{
+ "e2-sup-a-alias": {
+  "names": {
+   "den-p2-c": "den-p2-c",
+   "loc-p1": "loc-p1",
+   "loc-p2": "loc-p2",
+   "sa-p1": "sa-p1",
+   "sa-p2-a": "sa-p2-a",
+   "sa-p2-b": "sa-p2-b"
+  },
+  "recorded": [
+   "den-p2-c",
+   "loc-p1",
+   "loc-p2",
+   "sa-p1",
+   "sa-p2-a",
+   "sa-p2-b"
+  ]
+ },
+ "e2-sup-a-calib": {
+  "names": {
+   "cal-g1": "cal-g1",
+   "cal-g2": "cal-g2",
+   "cal-g3": "cal-g3",
+   "den-g3": "den-g3"
+  },
+  "recorded": [
+   "cal-g1",
+   "cal-g2",
+   "cal-g3",
+   "den-g3"
+  ]
+ },
+ "e2-sup-a-meas": {
+  "names": {
+   "att:0a5a7f7a6d1c4d4b": "meas-o2b",
+   "att:192bcbe0e087455b": "meas-o2a/reports",
+   "att:37b105f6e9a24ed2": "meas-o2b/activity",
+   "att:40a9fccdc8f04f7c": "meas-o2a",
+   "att:45400e143a034386": "meas-o2a/kind:measurement",
+   "att:472cef8bdea446bc": "meas-o2a/produced",
+   "att:475aec3b899f4997": "meas-o2a/activity",
+   "att:5780988c8dca414c": "meas-f3",
+   "att:587d29bce91b409a": "meas-c12/reports",
+   "att:5a31e786631f4bdf": "meas-c12/kind:measurement",
+   "att:5baad0286bd742e5": "meas-f3/kind:measurement",
+   "att:773a6067bd8145dd": "meas-f3/reports",
+   "att:7c5d8dd3edbc42be": "meas-c12/produced",
+   "att:7dcbeebc34e74982": "meas-o2b/kind:measurement",
+   "att:ad7370d6fb074732": "meas-o2b/produced",
+   "att:bd5568c1d13e4e89": "meas-o2b/reports",
+   "att:c93caea84e4849f4": "meas-f3/produced",
+   "att:cdbfe965eaaa40ea": "meas-c12",
+   "att:efbdfd85aef24d01": "meas-c12/activity",
+   "att:ff6fb370912b4a4d": "meas-f3/activity",
+   "sa-furnace": "sa-furnace",
+   "stmt-c12": "stmt-c12"
+  },
+  "recorded": [
+   "att:0a5a7f7a6d1c4d4b",
+   "att:192bcbe0e087455b",
+   "att:37b105f6e9a24ed2",
+   "att:40a9fccdc8f04f7c",
+   "att:45400e143a034386",
+   "att:472cef8bdea446bc",
+   "att:475aec3b899f4997",
+   "att:5780988c8dca414c",
+   "att:587d29bce91b409a",
+   "att:5a31e786631f4bdf",
+   "att:5baad0286bd742e5",
+   "att:773a6067bd8145dd",
+   "att:7c5d8dd3edbc42be",
+   "att:7dcbeebc34e74982",
+   "att:ad7370d6fb074732",
+   "att:bd5568c1d13e4e89",
+   "att:c93caea84e4849f4",
+   "att:cdbfe965eaaa40ea",
+   "att:efbdfd85aef24d01",
+   "att:ff6fb370912b4a4d",
+   "sa-furnace",
+   "stmt-c12"
+  ]
+ },
+ "e2-sup-a-meascal": {
+  "names": {
+   "att:078341f05c8a4726": "meas-m4/activity",
+   "att:0eda1addfa684292": "meas-m5/activity",
+   "att:31f37d8f786b4da2": "meas-m4/kind:measurement",
+   "att:60bc36b90c9342e7": "meas-m6/activity",
+   "att:6a003a8416434b84": "meas-m6/kind:measurement",
+   "att:7e38a0f6b9124834": "meas-m4/reports",
+   "att:88831d7e4f1f4099": "meas-m6",
+   "att:901cbc26cb0742f4": "meas-m6/reports",
+   "att:9fd026748e824ef1": "meas-m6/produced",
+   "att:a96010b6c161460e": "meas-m4",
+   "att:ba65595c280a453b": "meas-m4/produced",
+   "att:c6bbe78097ad4aed": "meas-m5/reports",
+   "att:d89ec3b117184c7f": "meas-m5",
+   "att:f0def28e544d425b": "meas-m5/produced",
+   "att:f641d07755504f23": "meas-m5/kind:measurement",
+   "cal-m4": "cal-m4",
+   "cal-m5a": "cal-m5a",
+   "cal-m5b": "cal-m5b",
+   "cal-m6": "cal-m6",
+   "den-m6": "den-m6"
+  },
+  "recorded": [
+   "att:078341f05c8a4726",
+   "att:0eda1addfa684292",
+   "att:31f37d8f786b4da2",
+   "att:60bc36b90c9342e7",
+   "att:6a003a8416434b84",
+   "att:7e38a0f6b9124834",
+   "att:88831d7e4f1f4099",
+   "att:901cbc26cb0742f4",
+   "att:9fd026748e824ef1",
+   "att:a96010b6c161460e",
+   "att:ba65595c280a453b",
+   "att:c6bbe78097ad4aed",
+   "att:d89ec3b117184c7f",
+   "att:f0def28e544d425b",
+   "att:f641d07755504f23",
+   "cal-m4",
+   "cal-m5a",
+   "cal-m5b",
+   "cal-m6",
+   "den-m6"
+  ]
+ },
+ "e2-sup-a-spatial": {
+  "names": {
+   "den-pallet": "den-pallet",
+   "pos-arm-cell": "pos-arm-cell",
+   "pos-arm-hall": "pos-arm-hall",
+   "pos-cart-1": "pos-cart-1",
+   "pos-cart-2": "pos-cart-2",
+   "pos-pallet": "pos-pallet",
+   "pos-tote": "pos-tote",
+   "sa-tote": "sa-tote"
+  },
+  "recorded": [
+   "den-pallet",
+   "pos-arm-cell",
+   "pos-arm-hall",
+   "pos-cart-1",
+   "pos-cart-2",
+   "pos-pallet",
+   "pos-tote",
+   "sa-tote"
+  ]
+ },
+ "e2-sup-cip-line": {
+  "names": {
+   "a-rinse-2-alt": "a-rinse-2-alt",
+   "att:619cf718a2174fc0": "sanitise-1",
+   "att:781f3cec8bd045c3": "swab-b",
+   "att:929189736acd4bf8": "inspect-2",
+   "att:a0078c4ee8fb4c5e": "flush-1",
+   "att:ab7b36659c094de4": "rinse-2",
+   "att:df41f43e825e45d0": "swab-a",
+   "z-flush-1-alt": "z-flush-1-alt"
+  },
+  "recorded": [
+   "a-rinse-2-alt",
+   "att:619cf718a2174fc0",
+   "att:781f3cec8bd045c3",
+   "att:929189736acd4bf8",
+   "att:a0078c4ee8fb4c5e",
+   "att:ab7b36659c094de4",
+   "att:df41f43e825e45d0",
+   "z-flush-1-alt"
+  ]
+ },
+ "e2-sup-identity-yard": {
+  "names": {
+   "ex-b": "ex-b",
+   "id-ab": "id-ab",
+   "id-ac-deny": "id-ac-deny",
+   "id-bc": "id-bc",
+   "id-k12": "id-k12",
+   "id-k13-deny": "id-k13-deny",
+   "id-k23": "id-k23",
+   "id-n12": "id-n12",
+   "id-n13-deny": "id-n13-deny",
+   "id-n23": "id-n23",
+   "loc-n1": "loc-n1",
+   "loc-n3": "loc-n3",
+   "m-k2": "m-k2"
+  },
+  "recorded": [
+   "ex-b",
+   "id-ab",
+   "id-ac-deny",
+   "id-bc",
+   "id-k12",
+   "id-k13-deny",
+   "id-k23",
+   "id-n12",
+   "id-n13-deny",
+   "id-n23",
+   "loc-n1",
+   "loc-n3",
+   "m-k2"
+  ]
+ },
+ "e2-sup-pumphall-causes": {
+  "names": {
+   "att:03a2b68db12347a7": "d-trip",
+   "att:4943190cbbd64557": "d-surge/describes",
+   "att:842515de291f431b": "d-alarm",
+   "att:bf9646dcf9594c18": "d-surge",
+   "att:ceea4399b4d8463d": "d-relay-report",
+   "att:df3de11c9bfe4826": "d-trip/describes",
+   "c1": "c1",
+   "c2": "c2",
+   "c2-deny": "c2-deny",
+   "c4d": "c4d",
+   "c4o": "c4o",
+   "lk-alarm": "lk-alarm"
+  },
+  "recorded": [
+   "att:03a2b68db12347a7",
+   "att:4943190cbbd64557",
+   "att:842515de291f431b",
+   "att:bf9646dcf9594c18",
+   "att:ceea4399b4d8463d",
+   "att:df3de11c9bfe4826",
+   "c1",
+   "c2",
+   "c2-deny",
+   "c4d",
+   "c4o",
+   "lk-alarm"
+  ]
+ },
+ "e2-sup-substation-lifting": {
+  "names": {
+   "att:aa30afa918aa42c2": "d-spill",
+   "att:c8a2eb4edccd4038": "d-breaker",
+   "att:d000e92a91494dbb": "d-blackout",
+   "att:d502a62a5cbd4f2d": "d-blackout-2",
+   "att:f118e4442834424e": "d-crack",
+   "att:f6e1959224ac4f0c": "d-leak",
+   "att:fb4f89d5199d4832": "d-overfill",
+   "c3": "c3",
+   "c5": "c5",
+   "c6": "c6",
+   "lk-blackout": "lk-blackout",
+   "lk-blackout-2": "lk-blackout-2",
+   "lk-breaker": "lk-breaker",
+   "lk-breaker-dup": "lk-breaker-dup",
+   "lk-crack": "lk-crack",
+   "lk-crack-deny": "lk-crack-deny",
+   "lk-leak": "lk-leak",
+   "lk-overfill": "lk-overfill",
+   "lk-spill": "lk-spill"
+  },
+  "recorded": [
+   "att:aa30afa918aa42c2",
+   "att:c8a2eb4edccd4038",
+   "att:d000e92a91494dbb",
+   "att:d502a62a5cbd4f2d",
+   "att:f118e4442834424e",
+   "att:f6e1959224ac4f0c",
+   "att:fb4f89d5199d4832",
+   "c3",
+   "c5",
+   "c6",
+   "lk-blackout",
+   "lk-blackout-2",
+   "lk-breaker",
+   "lk-breaker-dup",
+   "lk-crack",
+   "lk-crack-deny",
+   "lk-leak",
+   "lk-overfill",
+   "lk-spill"
+  ]
+ },
+ "e2-sup-tank-farm": {
+  "names": {
+   "att:4499a3547be14f29": "d-topup",
+   "att:9f28d28df5e245f1": "d-fill",
+   "att:dc6d93bdf65944a5": "d-seal",
+   "att:ecfdd6718b8b49d1": "d-drain",
+   "ce-drain": "ce-drain",
+   "ce-fill": "ce-fill",
+   "ce-seal": "ce-seal",
+   "ce-topup": "ce-topup",
+   "q-quar": "q-quar",
+   "r-clear": "r-clear",
+   "x-sealed": "x-sealed",
+   "y-drained": "y-drained",
+   "z-full": "z-full"
+  },
+  "recorded": [
+   "att:4499a3547be14f29",
+   "att:9f28d28df5e245f1",
+   "att:dc6d93bdf65944a5",
+   "att:ecfdd6718b8b49d1",
+   "ce-drain",
+   "ce-fill",
+   "ce-seal",
+   "ce-topup",
+   "q-quar",
+   "r-clear",
+   "x-sealed",
+   "y-drained",
+   "z-full"
+  ]
+ }
+}
