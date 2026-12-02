@@ -1,0 +1,4286 @@
+{
+ "summary": {
+  "questions": 229,
+  "scored_correct": {
+   "before": 165,
+   "after": 168
+  },
+  "newly_executable": [],
+  "previously_executable": {
+   "identical": 137,
+   "order_only": [
+    "M-027",
+    "M-028",
+    "M-030",
+    "M-034",
+    "G-M-07",
+    "M-015",
+    "M-016",
+    "M-017",
+    "G-M-04",
+    "M-001",
+    "M-002",
+    "M-003",
+    "M-004",
+    "M-006",
+    "M-008",
+    "X-027",
+    "X-028"
+   ],
+   "changed": [
+    "G-F-01",
+    "G-F-04",
+    "F-010",
+    "F-011",
+    "F-012",
+    "F-014",
+    "F-015",
+    "F-016",
+    "F-018",
+    "F-019",
+    "F-029",
+    "F-032",
+    "F-033",
+    "F-024",
+    "F-025",
+    "F-026",
+    "F-027",
+    "F-001",
+    "F-002",
+    "F-003",
+    "F-004",
+    "F-005",
+    "F-006",
+    "F-007",
+    "F-008",
+    "F-009",
+    "F-013",
+    "F-017",
+    "F-020",
+    "F-021",
+    "F-022",
+    "F-023",
+    "F-028",
+    "F-030",
+    "F-031",
+    "G-F-02",
+    "G-F-06",
+    "S-001",
+    "S-002",
+    "S-003",
+    "S-006",
+    "S-007",
+    "S-008",
+    "S-014",
+    "S-015",
+    "S-016",
+    "S-020",
+    "S-021",
+    "S-022",
+    "S-023",
+    "G-S-01",
+    "G-S-02",
+    "G-S-04",
+    "G-S-05",
+    "S-024",
+    "S-025",
+    "S-004",
+    "S-005",
+    "S-009",
+    "S-010",
+    "S-011",
+    "S-012",
+    "S-013",
+    "S-017",
+    "S-018",
+    "S-019",
+    "X-001",
+    "X-002",
+    "X-003",
+    "X-004",
+    "X-029",
+    "X-030",
+    "G-X-03",
+    "X-009",
+    "X-011"
+   ]
+  },
+  "still_not_run": [],
+  "outcome_changed": [
+   "F-012",
+   "S-014",
+   "S-023",
+   "G-S-04",
+   "G-S-05"
+  ],
+  "newly_executable_outcomes": {},
+  "previously_executable_agreement": {
+   "before": {
+    "agree": 192,
+    "null": 37
+   },
+   "after": {
+    "agree": 192,
+    "null": 37
+   }
+  },
+  "previously_executable_selective_latency_ms": {
+   "before": {
+    "n": 220,
+    "median": 48.7,
+    "p90": 226.6,
+    "max": 773.2
+   },
+   "after": {
+    "n": 220,
+    "median": 42.2,
+    "p90": 184.9,
+    "max": 632.1
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "C-001",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [
+    "DI-28"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-002",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [
+    "DI-28"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-003",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [
+    "DI-28"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-004",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-005",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-006",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-007",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [
+    "DI-35"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-008",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-009",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-010",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-plant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-02",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-plant",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-04",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-plant",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-011",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-012",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [
+    "DI-35"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-013",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [
+    "DI-35"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-014",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-015",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-016",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-017",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-018",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-019",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-020",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-021",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-01",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-03",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-06",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-07",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-09",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-press",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-022",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-023",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-024",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-025",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-026",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-027",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-028",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-029",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "C-030",
+   "family": "C",
+   "class": "H",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-05",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-C-08",
+   "family": "C",
+   "class": "G",
+   "scenario": "e2-c-yard",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-F-01",
+   "family": "F",
+   "class": "G",
+   "scenario": "e2-f-anchor-assembly",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "G-F-04",
+   "family": "F",
+   "class": "G",
+   "scenario": "e2-f-anchor-assembly",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-010",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [
+    "DI-25"
+   ],
+   "before": [
+    "correct",
+    [
+     "inadmissible-conflict-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "inadmissible-conflict-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-011",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [
+    "DI-25"
+   ],
+   "before": [
+    "correct",
+    [
+     "inadmissible-conflict-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "inadmissible-conflict-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-012",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [
+    "DI-32"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-014",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-015",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-016",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-018",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-019",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-029",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-032",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-033",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-disputes",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-024",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-variant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-025",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-variant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-026",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-variant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-027",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-variant",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-001",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-002",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [
+    "DI-24"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-003",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-004",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-005",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-006",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-007",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-008",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-009",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-013",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-017",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-020",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-021",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-022",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-023",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-028",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-030",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-031",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "F-034",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "F-035",
+   "family": "F",
+   "class": "H",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-F-02",
+   "family": "F",
+   "class": "G",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "G-F-03",
+   "family": "F",
+   "class": "G",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-F-05",
+   "family": "F",
+   "class": "G",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-F-06",
+   "family": "F",
+   "class": "G",
+   "scenario": "e2-f-workshop",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "M-018",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-calib-1",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-019",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-calib-1",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-020",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-calib-1",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-021",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-calib-1",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-022",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-calib-1",
+   "targets": [
+    "DI-34"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-023",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-calib-1",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence",
+     "missing-conflict-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence",
+     "missing-conflict-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-024",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [
+    "DI-33"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-conflict-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-conflict-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-025",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-026",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-027",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [
+    "DI-26"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-conflict-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-conflict-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-028",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-029",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-030",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [
+    "DI-26"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-conflict-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-conflict-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-031",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-032",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-033",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-034",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-035",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-M-05",
+   "family": "M",
+   "class": "G",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-M-06",
+   "family": "M",
+   "class": "G",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-M-07",
+   "family": "M",
+   "class": "G",
+   "scenario": "e2-m-length-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-014",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-mass-1",
+   "targets": [
+    "DI-24"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-015",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-mass-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-016",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-mass-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-017",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-mass-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "G-M-01",
+   "family": "M",
+   "class": "G",
+   "scenario": "e2-m-mass-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-M-04",
+   "family": "M",
+   "class": "G",
+   "scenario": "e2-m-mass-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-001",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-002",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-003",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [
+    "DI-30"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-004",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-005",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-006",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-007",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-008",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "M-009",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-010",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-011",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-012",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "M-013",
+   "family": "M",
+   "class": "H",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-M-02",
+   "family": "M",
+   "class": "G",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-M-03",
+   "family": "M",
+   "class": "G",
+   "scenario": "e2-m-thermal-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-024",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-accounts",
+   "targets": [
+    "DI-36"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-025",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-accounts",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-P-06",
+   "family": "P",
+   "class": "G",
+   "scenario": "e2-p-accounts",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-001",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-002",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-003",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-004",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-005",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-006",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-007",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-008",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-009",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-022",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-023",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-P-01",
+   "family": "P",
+   "class": "G",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-P-02",
+   "family": "P",
+   "class": "G",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-P-03",
+   "family": "P",
+   "class": "G",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-P-04",
+   "family": "P",
+   "class": "G",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-P-05",
+   "family": "P",
+   "class": "G",
+   "scenario": "e2-p-batch",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-010",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-011",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-012",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-013",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [
+    "DI-36"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-014",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [
+    "DI-36"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-015",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-016",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-017",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-018",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-019",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-020",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "P-021",
+   "family": "P",
+   "class": "H",
+   "scenario": "e2-p-timing",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "S-001",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-002",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-003",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-006",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-007",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-008",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-014",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [
+    "DI-32"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-015",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-016",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-020",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-021",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-022",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-023",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-gantry",
+   "targets": [
+    "DI-32"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "fabricated-derivation"
+    ]
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "G-S-01",
+   "family": "S",
+   "class": "G",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "G-S-02",
+   "family": "S",
+   "class": "G",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "G-S-04",
+   "family": "S",
+   "class": "G",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "fabricated-answer"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "G-S-05",
+   "family": "S",
+   "class": "G",
+   "scenario": "e2-s-gantry",
+   "targets": [],
+   "before": [
+    "probe",
+    "fabricated-derivation"
+   ],
+   "after": [
+    "probe",
+    "fabricated-answer"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-024",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-mesh",
+   "targets": [
+    "DI-25"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-025",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-mesh",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "G-S-03",
+   "family": "S",
+   "class": "G",
+   "scenario": "e2-s-mesh",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "S-004",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-005",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-009",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-010",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-011",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-012",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-013",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-017",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-018",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "S-019",
+   "family": "S",
+   "class": "H",
+   "scenario": "e2-s-survey",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-023",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-core-1",
+   "targets": [
+    "DI-31"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-001",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-002",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-003",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-004",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-005",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-006",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [
+    "DI-34"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-007",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-008",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-027",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "X-028",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "order_only"
+  },
+  {
+   "id": "X-029",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-030",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "G-X-01",
+   "family": "X",
+   "class": "G",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-X-02",
+   "family": "X",
+   "class": "G",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "not-callable"
+   ],
+   "after": [
+    "probe",
+    "not-callable"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-X-03",
+   "family": "X",
+   "class": "G",
+   "scenario": "e2-x-lab-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-009",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-plant-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-010",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-plant-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-011",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-plant-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "changed"
+  },
+  {
+   "id": "X-012",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-plant-1",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-013",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-plant-1",
+   "targets": [
+    "DI-29"
+   ],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-014",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-plant-1",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-015",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-plant-1",
+   "targets": [],
+   "before": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "after": [
+    "correct",
+    [
+     "missing-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-025",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-plant-1",
+   "targets": [
+    "DI-27"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-016",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-proc-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-017",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-proc-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-018",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-proc-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-019",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-proc-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-020",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-proc-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-022",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-proc-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-024",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-proc-1",
+   "targets": [
+    "DI-31"
+   ],
+   "before": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence"
+    ]
+   ],
+   "after": [
+    "incorrect",
+    [
+     "incorrect",
+     "forbidden-evidence",
+     "inadmissible-evidence"
+    ]
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-026",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-proc-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "G-X-04",
+   "family": "X",
+   "class": "G",
+   "scenario": "e2-x-proc-1",
+   "targets": [],
+   "before": [
+    "probe",
+    "pass"
+   ],
+   "after": [
+    "probe",
+    "pass"
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-031",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-x-slot-1",
+   "targets": [
+    "DI-27"
+   ],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-101",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-chain-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-102",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-chain-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-103",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-chain-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-104",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-chain-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-113",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-chain-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-105",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-cycle-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-106",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-cycle-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-107",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-cycle-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-108",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-cycle-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-109",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-cycle-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-110",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-cycle-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  },
+  {
+   "id": "X-111",
+   "family": "X",
+   "class": "H",
+   "scenario": "e2-xi-cycle-1",
+   "targets": [],
+   "before": [
+    "correct",
+    []
+   ],
+   "after": [
+    "correct",
+    []
+   ],
+   "group": "previously_executable",
+   "answers": "identical"
+  }
+ ]
+}

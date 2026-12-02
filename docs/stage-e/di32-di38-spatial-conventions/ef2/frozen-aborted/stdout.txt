@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<checkout>/scripts/e2_execute.py", line 51, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<checkout>/scripts/e2_execute.py", line 44, in main
+    return run.main(args)
+           ~~~~~~~~^^^^^^
+  File "<checkout>/evaluation/e2/run.py", line 90, in main
+    results, workers = run(a.questions, read_fixtures(a.fixtures), a.budget, a.reference_limit, a.selftest)
+                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/evaluation/e2/run.py", line 65, in run
+    results.append(score(q, sel, full, w.names, w.recorded, budget, reason, fixture=fixtures[sid]))
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/scripts/e2_execute.py", line 40, in tee
+    return scored(q, sel, full, names, recorded, budget, full_reason, fixture=fixture)
+  File "<checkout>/evaluation/e2/score.py", line 252, in score
+    return probe(q, sel, names, recorded, fixture)
+  File "<checkout>/evaluation/e2/score.py", line 353, in probe
+    ok = returned in accept
+         ^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'

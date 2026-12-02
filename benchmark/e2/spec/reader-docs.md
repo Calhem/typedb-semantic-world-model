@@ -217,11 +217,20 @@ judgement and status of its part-of content: established, or disputed (DI-1: lis
 
 ```text
 How `source` frame coordinates map into `target` at t: {"status", "transform" (q, t) or None, "chain" (the
-shortest chain, each step with its direction and supporting attestations), "frames", "reason", "search"}.
+shortest chain, each step with its direction and supporting attestations), "frames", "reason", "search",
+"rule", "basis", "chain_tolerance"}.
 INFERRED from the transforms that hold for the perspective; DISPUTED when chains disagree or use a disputed
-transform (no transform is chosen); UNKNOWN when no chain exists or the search was truncated (see `search`;
-a truncated search that reached the target returns its transform as an unverified candidate, or DISPUTED with
-no transform when the chain it reached has a disputed transform: DI-25, SD-SPA-3).
+transform (no transform is chosen); UNKNOWN when no chain exists although a frame-transform involving either
+frame is visible, or when the search was truncated (see `search`; a truncated search that reached the target
+returns its transform as an unverified candidate, or DISPUTED with no transform when the chain it reached has
+a disputed transform: DI-25, SD-SPA-3); NOT_YET_KNOWN when a completed search found no chain and no
+frame-transform involving either frame is visible at `as_of` (SD-SPA-2, K4).
+A frame mapped into itself (DI-32/DI-38, SD-SPA-2): when the id names a frame with a record visible in the
+world at `as_of`, the identity transform by a declared mathematical convention, INFERRED, `basis`
+{"convention": "frame-identity"}, no rule, no chain and no supporting attestation; otherwise NOT_YET_KNOWN with
+no transform (the frame-transform rule never applies to a frame and itself, so `rule` is None in both cases).
+An id naming a stored thing that is not a frame is refused (a P-5 precondition).
+`chain_tolerance` is the fixed angular tolerance (rad) at which chains must agree (SD-SPA-1).
 ```
 
 ## `WorldModel.value_at(world, type, subject, t, as_of=None, perspective='system', key_role=None, value_role=None)`
@@ -244,4 +253,10 @@ or was truncated. Where chains disagree, the candidate has no position (none is 
 A derived candidate from a position disputed by an accepted denial is DISPUTED whatever its chain, keeps its
 mapped coordinates as a conditional computation and presents no derivation (`rule` None); such a candidate,
 or a truncated search through a disputed transform, makes the answer DISPUTED (DI-25, D-25-1).
+The `judgement` label describes geometry only (SD-SPA-4, K7): `conflicting` on a verified conflict;
+`compatible` only when every candidate has a position and a verified search, no statement is incomparable and
+every pair was compared and agrees; otherwise None; `single` and None are the conventions for one or no
+candidate. A premise-disputed candidate with mapped coordinates takes part in the comparison (D-32-2), but no
+label changes any status: geometric agreement never makes a disputed candidate or answer established.
+`chain_tolerance` is the fixed angular tolerance (rad) at which frame chains must agree (SD-SPA-1).
 ```
