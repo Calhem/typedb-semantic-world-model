@@ -1,0 +1,62 @@
+{
+ "revision": "e2-r1",
+ "about": "LABS-1.072 EF-2 option A: the transition of G-S-04 and G-S-05 from gap probes to conformance checks, and the decisions recorded as implemented. The frozen probe definitions stay in benchmark/e2/questions/S.jsonl, unchanged (their line hashes below).",
+ "implemented": [
+  {
+   "id": "SD-SPA-1",
+   "di": "DI-32",
+   "production": "831df8f",
+   "paths": [
+    "transform_between chain_tolerance",
+    "where *chain_tolerance"
+   ]
+  },
+  {
+   "id": "SD-SPA-2",
+   "di": "DI-32",
+   "production": "831df8f",
+   "paths": [
+    "transform_between basis"
+   ]
+  }
+ ],
+ "retired": [
+  {
+   "probe": "G-S-04",
+   "gap": "SD-SPA-1",
+   "superseded_by": "K-S-04",
+   "frozen_definition": "benchmark/e2/questions/S.jsonl",
+   "frozen_line_sha256": "aa5dccc3d44bc453f0a7d45ab8e48ed193fde44b59ed2d2771a12ece90802a69",
+   "frozen_probe": {
+    "accept": [
+     "absent"
+    ],
+    "path": "chain_tolerance"
+   },
+   "why": "the probe accepted only absent: it measured that the approved chain_tolerance was not yet provided. DI-32 provides it, so the probe can no longer pass, and what must now be checked is the value (1e-9) beside a correct answer.",
+   "history": {
+    "di25-fcb83ad": "pass (absent)",
+    "di32-831df8f": "fabricated-answer under the EF-2 wrapper (the field is present; nothing fabricated)"
+   }
+  },
+  {
+   "probe": "G-S-05",
+   "gap": "SD-SPA-2",
+   "superseded_by": "K-S-05",
+   "frozen_definition": "benchmark/e2/questions/S.jsonl",
+   "frozen_line_sha256": "ce99339146601ddea11114f2613a1f99dfe527f01bf3ed2ac4b92f54cfecc3f0",
+   "frozen_probe": {
+    "accept": [
+     "absent"
+    ],
+    "path": "basis"
+   },
+   "why": "the probe accepted only absent: it measured that the approved basis was not yet provided. DI-32 provides it (a dict, which the frozen comparison could not handle: EF-2); what must now be checked is the convention basis, the status and the absence of any derivation or evidence.",
+   "history": {
+    "di25-fcb83ad": "fabricated-derivation (the premise-less frame-transform/v1 presentation)",
+    "di32-831df8f": "frozen run aborted here (EF-2); fabricated-answer under the EF-2 wrapper"
+   }
+  }
+ ],
+ "equivalence": "A conformance pass is not a probe pass and not equivalent to one: a probe pass meant 'nothing fabricated where the capability is missing'; a conformance pass means 'the implemented capability gives the approved answer'. Neither is counted as the other, and neither is in the 192 scored questions."
+}

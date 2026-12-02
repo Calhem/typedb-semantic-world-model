@@ -1,0 +1,85 @@
+{
+ "about": "LABS-1.072 freeze of evaluator revision e2-r1 (EF-2 option A): a separately versioned revision of the final frozen evaluator. It adds evaluation/e2r1 and the overlay benchmark/e2/revisions/r1 and changes no file of any earlier freeze. The four earlier freezes are unchanged.",
+ "revision": "e2-r1",
+ "evaluator_commit": "the commit that adds this file",
+ "derived_from": {
+  "manifest": "benchmark/e2/FREEZE-final.json",
+  "manifest_sha256": "5f73ec6efd4bcadf8f94be4e6883677ee9a325284722fbac007d32cb095da241",
+  "freeze_commit": "f183dde",
+  "corpus_sha256": "c441ea4dcb6b8cfb14a1e83ed552637f68138cb4201918ffc2b34ea421edf310"
+ },
+ "changes": [
+  "probe value comparison total and type-sensitive; malformed probe specifications reported, not raised (score.py)",
+  "G-S-04 and G-S-05 retired from the probe schedule, their frozen definitions unchanged; conformance checks K-S-04 and K-S-05 added, reported apart (overlay)",
+  "SD-SPA-1 and SD-SPA-2 removed from the checker's unimplemented list (implemented by DI-32)"
+ ],
+ "unchanged": "every scored question (192), every other probe (35), fixtures, gold, evidence requirements, thresholds and the scoring of classes A and H (the frozen code)",
+ "uses_from_final": {
+  "evaluation_configuration": {
+   "benchmark/e2/spec/blocked.json": "781cce79e91ab7421bec7316d9b10c65a73cdd6bb445e04409e82eb809a5d95b",
+   "benchmark/e2/spec/reader-contracts.md": "c3ccd0418b5c56336a1d577ee8ab1ea32bea2eed258b922fe480497589c2a08c",
+   "evaluation/loader.py": "c46d8c34d66065be7c7d13513a03cabe74ff43302e4f7fb04f62db73de870636",
+   "evaluation/e2/__init__.py": "c90fbbdce28958c53241b75ae0851a63c6e5fd8ca22d85d6c6069fce8eb2b937",
+   "evaluation/e2/check.py": "9b4dc995bfab312863306bf04a26da15c8799a7aa9275ad6e05aaaea77c91000",
+   "evaluation/e2/evidence.py": "7ae01de6ade8283288a1e8353e2dea848dc7552e7305a042e3d9f08a568518b6",
+   "evaluation/e2/names.py": "72bf585782b98762590cf49e5b74410558def1a4d77efe0389e45ccb7c42a882",
+   "evaluation/e2/plan.py": "2938b125a226dcfaec1b6794f9da19c6a49f85a5e1d39f4044013fd928dacae7",
+   "evaluation/e2/reader_docs.py": "6bd959ae23fe13f61d041efc8518341353986533fe70c47759d1f59ac22829be",
+   "evaluation/e2/readers.py": "d19725d111ca7470776c89803b874ba88d4d317ab49b6bbfe497b74441c4fc66",
+   "evaluation/e2/report.py": "7c11e318d1f922c7a7441c40522685a3b37fab54b97dcf9abb9dc27b981f473c",
+   "evaluation/e2/run.py": "c79186dfd1f3bd88b37adee1db37ea067de1506a6cae0850b1477ee2abb4ee9f",
+   "evaluation/e2/score.py": "d1d53117d256b5ccb9892b762f5c9cf07b8b117c531ade03e1d342ce328e95e8",
+   "evaluation/e2/selftest.py": "9845d0ed9ec85e55a33b807e7633138216923fb38ce61ea03f5e0c600714b22b",
+   "evaluation/e2/values.py": "aeae2d80cca0c1a78f6e6ef9132e08397dc0546c3365e728aa042f00d57b5f3b",
+   "evaluation/e2/worker.py": "5fa7a036ff3f91a6be7fe69ec9f64cc5abadc21653e854db0ced6ee8ee214098"
+  },
+  "questions": {
+   "benchmark/e2/questions/C.jsonl": "7c8de0b86776eee7b218ff89df0ea69578df62def432f4ac648dd1678fd32d84",
+   "benchmark/e2/questions/F.jsonl": "66497aa4686c01b79dc74bb7d5530fcd2a0edc14922029943b72fbdf13a5c6ab",
+   "benchmark/e2/questions/M.jsonl": "10293d426f4f8176fd9edc52d70ad77f76739ba3a9a61008a051a6201b4855a3",
+   "benchmark/e2/questions/P.jsonl": "aa09b0fc03a85a06c925a944eb0d0b31cac37c9697c8ee9a1211437d284a8038",
+   "benchmark/e2/questions/S.jsonl": "0b75e74c217a92b9daeb8fa569e04b7d3fbc3c62bdb3ce00478eed2e8e96467a",
+   "benchmark/e2/questions/X.jsonl": "0912aa5cdac76e8cfaf1ff0421f21298df37fb44cf0cc7406645cecc856ffee4",
+   "benchmark/e2/questions/XI.jsonl": "8ad96105f3b2c6df45c182253d3864b3917911bb1f0167a14ed8d233592086cc"
+  },
+  "fixtures": {
+   "benchmark/e2/fixtures/e2-c-plant.json": "9511b8d2f23ac5d9e5ffe4a8bfae9231798375276238022e349f58b2aa2ee35f",
+   "benchmark/e2/fixtures/e2-c-press.json": "6467e7aed56b993c4eaae32e8ab1c9ddb287da2f9b9b0ee6b404b0d6381cca3a",
+   "benchmark/e2/fixtures/e2-c-yard.json": "16cd35afe134a59998a9162e2dc0ec2de44599b5de844ff9bcdd026946659396",
+   "benchmark/e2/fixtures/e2-f-anchor-assembly.json": "e9db2e6e00397dd531c70eac030866fe0839b4b4be33a1d3bfad936172027e74",
+   "benchmark/e2/fixtures/e2-f-disputes.json": "b476fa300c1a211b1d8b9138856636ce9a2c82da7afa2bef8cc3a7c274db0b5d",
+   "benchmark/e2/fixtures/e2-f-variant.json": "96658c55509375b3810d962e8d47ab40e6a820cca175b0a9aec26d36cbe22754",
+   "benchmark/e2/fixtures/e2-f-workshop.json": "880bbccfe93e13b25a49372dc9226538a44da20820b9938bba5a690bb347ef03",
+   "benchmark/e2/fixtures/e2-m-calib-1.json": "facee5ee9ec618b5658e18a6cefee03c9314cd4154b796a70cde37f1488447d5",
+   "benchmark/e2/fixtures/e2-m-length-1.json": "f7bd3276eab93c93118f589bc57d48294ed9e9d32d285bd22e7953c09f99440a",
+   "benchmark/e2/fixtures/e2-m-mass-1.json": "f9aa8a7c938e23ba8a9c62180c415fc387307037fa30df96726ebd66a171cf46",
+   "benchmark/e2/fixtures/e2-m-thermal-1.json": "75e8a7b900f19ed42a005b46c3b2d2f9f3bbcacf97c1a1cbcdc872d4d180eee1",
+   "benchmark/e2/fixtures/e2-p-accounts.json": "d2dc044d42585ff5d8a59007ec7e693478e5d02a5802819756ba9ff4132834d8",
+   "benchmark/e2/fixtures/e2-p-batch.json": "47a3657408b97177983225a5e8baa274ac65456c2fdd4294041b74dc0351067f",
+   "benchmark/e2/fixtures/e2-p-timing.json": "c3418b1c3934695552d027a56c554ea5e7dccfb1b05b526e3740b0bd044befe5",
+   "benchmark/e2/fixtures/e2-s-gantry.json": "f8d8a4a89f03165f355df26ad4d6674ff0b50ede720c7182339fe4829fb77db9",
+   "benchmark/e2/fixtures/e2-s-mesh.json": "94060692c0597d098151e1191a1df8b1856c03c75f0ba857af7510b5f3bbae62",
+   "benchmark/e2/fixtures/e2-s-survey.json": "8df133a05e087219b80ab659585befb1b651c52ba271dbafc76d2627ed99fa62",
+   "benchmark/e2/fixtures/e2-x-core-1.json": "afacf8751ecb0637b0d418d0484fd8cef3f10090d15bbdfb3d820a243b8e7532",
+   "benchmark/e2/fixtures/e2-x-lab-1.json": "51b163b1335703ffa882b89f9b141f977f0b7b5700487eca9f4fe4344e26dd3c",
+   "benchmark/e2/fixtures/e2-x-plant-1.json": "7dc8c518fe930e4ecc88ecd067991d7edfa459705d986247ae674976d7c78d52",
+   "benchmark/e2/fixtures/e2-x-proc-1.json": "ec6c4c960df6cb1a46dc137078a1a9f98e272e9d851f908d5ac01d13acf48e26",
+   "benchmark/e2/fixtures/e2-x-slot-1.json": "4ae2ba17dc889a2db7023f6f1c88649a338286dbe17fd4ece8cc975efb483409",
+   "benchmark/e2/fixtures/e2-xi-chain-1.json": "01aa3dfd4bfeed931f4b1e38d55369918b26bc7e6468d98f1fc4fe5b7c8b481a",
+   "benchmark/e2/fixtures/e2-xi-cycle-1.json": "e261aa261664fb7737650918813354d7b96ee71d2e4c24645eea47d783640dcf"
+  }
+ },
+ "files": {
+  "evaluator_r1": {
+   "evaluation/e2r1/__init__.py": "a043236c1d5ec534dbdcd61dfe4c9ddae53eb52f7b7e12e435746637169d8786",
+   "evaluation/e2r1/check.py": "e48e5036cbf8e97c49d43b408164c569c5b062427a0a37d1b44a13d6b39cb234",
+   "evaluation/e2r1/report.py": "d218097aff29b9dc1ff1d3caeab6c8de3adc131e473dc886830594b771b2a1a8",
+   "evaluation/e2r1/run.py": "c0a8185adfb6d5fb9c0b3e0087d5e5701dbcafd5d3ba0f3e14adb273f6552dd8",
+   "evaluation/e2r1/score.py": "ae474e560834efc0b528e1452859e7acc36e422488fce6fd7a2eec66e53b1924"
+  },
+  "overlay_r1": {
+   "benchmark/e2/revisions/r1/conformance.jsonl": "b5ada33ae2e38be0380f61a43948ec56ba487069dc607a19629b6c0c2e19e6bc",
+   "benchmark/e2/revisions/r1/transitions.json": "03401d6732ae9dab00e830aba5be91411cf8e9d06780595e545fcb1a44334b71"
+  }
+ }
+}
