@@ -1,0 +1,58 @@
+{
+ "run": {
+  "started_utc": "2026-12-02T11:50:46Z",
+  "ended_utc": "2026-12-02T11:51:54Z",
+  "harness_seconds": 66.5,
+  "sleep_or_wake_events_during_run": "none (pmset -g log: the last Wake entry on 2026-12-02 is 10:24:53 UTC, before these runs at 11:48-11:52 UTC; no Sleep or DarkWake entries after it). The lid was open (AppleClamshellState No)",
+  "how": "evaluator revision e2-r1 (python -m evaluation.e2r1.run, commit e490835), no wrapper: it writes raw.jsonl and names.json itself"
+ },
+ "code": {
+  "execution_checkout": "clean detached worktree at a816f7d, with only the e2-r1 files (evaluation/e2r1, benchmark/e2/revisions, benchmark/e2/FREEZE-r1.json, scripts/e2r1_freeze.py) checked out from e490835: new paths, no existing file changed (git diff against a816f7d over src, schema, ontology, evaluation/e2 and evaluation/loader.py: empty). Python 3.13 virtual environment",
+  "production_revision": "a816f7d (DI-32/DI-38 plus the compatibility gate, feature/di33-compatibility-prerequisites)",
+  "evaluator_revision": "e2-r1 (benchmark/e2/FREEZE-r1.json, evaluator commit e490835), derived from the final freeze f183dde; its evaluator files are byte-identical in the supplemental freeze f9aee19",
+  "freezes": "benchmark/e2/FREEZE-final.json, benchmark/e2s/FREEZE.json and benchmark/e2/FREEZE-r1.json verified ok in the execution checkout before and after both executions",
+  "gold_commit": "f183dde"
+ },
+ "evaluation_configuration": {
+  "budget_s": 5.0,
+  "reference_limit_s": 60.0,
+  "fixture_load_limit_s": 900.0,
+  "paths": "selective (primary, hard budget over the whole plan incl. every intermediate reader call), then full-load (reference)",
+  "selective_timeout_skips_full": true,
+  "process": "one spawned child process per scenario; killed and reloaded on a timeout"
+ },
+ "typedb": {
+  "server": "typedb/typedb:3.14.1",
+  "image_digest": "sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680",
+  "container": "wm-typedb",
+  "address": "127.0.0.1:1735",
+  "container_limits": "none (memory 0, cpus 0)",
+  "driver": "typedb-driver 3.14.0"
+ },
+ "python": "Python 3.13.17",
+ "uv": "uv 0.13.5 (46776a95d 2026-10-21 aarch64-apple-darwin)",
+ "host": {
+  "machine": "Apple M2 Pro",
+  "cpus": 10,
+  "memory_gb": 16,
+  "macos": "26.5.2"
+ },
+ "docker": {
+  "server": "29.9.2",
+  "vm_cpus": 10,
+  "vm_memory_gb": 7.75,
+  "other_running_containers": [
+   "crm-api-dev",
+   "crm-dev-idp",
+   "crm-postgres-dev",
+   "crm-web-dev",
+   "gupi-typedb",
+   "noodlelab-api",
+   "noodlelab-typedb",
+   "apex-web",
+   "apex-api",
+   "apex-typedb"
+  ],
+  "note": "other projects' containers were left running (not ours to stop)"
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "before": "benchmark/e2/results/di25-fcb83ad",
+ "after": "benchmark/e2/results/r1-di25-fcb83ad",
+ "questions": 231,
+ "identical": 196,
+ "different": 35,
+ "differences": [
+  {
+   "id": "G-M-02",
+   "raw_selective": "differs"
+  },
+  {
+   "id": "G-M-04",
+   "raw_selective": "differs"
+  },
+  {
+   "id": "G-S-04",
+   "only_in": "before"
+  },
+  {
+   "id": "G-S-05",
+   "only_in": "before"
+  },
+  {
+   "id": "G-X-03",
+   "raw_selective": "differs"
+  },
+  {
+   "id": "K-S-04",
+   "only_in": "after"
+  },
+  {
+   "id": "K-S-05",
+   "only_in": "after"
+  },
+  {
+   "id": "M-001",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-002",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-003",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-004",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-006",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-007",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-008",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-009",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-015",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-016",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-017",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-027",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-030",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-032",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-033",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "M-034",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-001",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-002",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-003",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-004",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-005",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-006",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-007",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-008",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-027",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-028",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-029",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  },
+  {
+   "id": "X-030",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  }
+ ],
+ "raw_attribution": {
+  "raw_different": 31,
+  "identical_after_renaming": 0,
+  "same_items_other_order": [
+   "G-M-02",
+   "G-M-04",
+   "G-X-03",
+   "M-001",
+   "M-002",
+   "M-003",
+   "M-004",
+   "M-006",
+   "M-007",
+   "M-008",
+   "M-009",
+   "M-015",
+   "M-016",
+   "M-017",
+   "M-027",
+   "M-030",
+   "M-032",
+   "M-033",
+   "M-034",
+   "X-001",
+   "X-002",
+   "X-003",
+   "X-004",
+   "X-005",
+   "X-006",
+   "X-007",
+   "X-008",
+   "X-027",
+   "X-028",
+   "X-029",
+   "X-030"
+  ],
+  "still_different": []
+ }
+}
