@@ -1,0 +1,1262 @@
+{
+ "wm-probe-stage-e": {
+  "equal_ended": 4,
+  "records": [
+   {
+    "attestation": "att:0a809644416342ca",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:2565e19fcc354d2a",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:574cc64d958d4390",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:716fb1d1ebb04b68",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-reference-gearbox": {
+  "equal_ended": 1,
+  "records": [
+   {
+    "attestation": "att:5817ee467a234b47",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-reference-lab": {
+  "equal_ended": 0,
+  "records": []
+ },
+ "wm-reference-organisation": {
+  "equal_ended": 3,
+  "records": [
+   {
+    "attestation": "att:33af1acacfe04ef7",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:9dd2145159764579",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:c219682cba2b470d",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-probe-pre-e-d": {
+  "equal_ended": 4,
+  "records": [
+   {
+    "attestation": "att:4763b249ea0b429c",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:47733533aa5c4da7",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:9577b6cf839241a4",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:d641818c8c624100",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-probe-pre-e-d-new": {
+  "equal_ended": 4,
+  "records": [
+   {
+    "attestation": "att:7decb882da2e4cf5",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:e60ec010691f4269",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:ebf7784916ae4215",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:f4d8f8835124433d",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-probe-pre-e-d-u": {
+  "equal_ended": 4,
+  "records": [
+   {
+    "attestation": "att:668fb496bc5e499f",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:bbabc3c383fc4c56",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:d73ddfa3297d43b2",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:e8122cb3e70a4dec",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-probe-pre-e-d-x": {
+  "equal_ended": 30,
+  "records": [
+   {
+    "attestation": "att:0278133417b245d5",
+    "world": "w",
+    "attester": "system",
+    "content_type": "RelationType(event)",
+    "content": "ev-swap-1for1-worklog",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 0,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:1f0dd94e30b444e6",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-job-cmms-b1",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:21898565d870497c",
+    "world": "w",
+    "attester": "hr",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-link-w-hr",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:2c21e99541434ee0",
+    "world": "w",
+    "attester": "insp",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-swap-plan-insp-b2",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:3ae1282f4d3c4522",
+    "world": "plan-late",
+    "attester": "system",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-plan-late-system",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "stipulation",
+    "stance": "stipulates",
+    "supersession_links": 0,
+    "acceptances": 0,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:44880ea95187482b",
+    "world": "w",
+    "attester": "hr",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-pending-w-hr",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:4b84e3653b694c5d",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-swap-plan-cmms-b1",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:57be2f5ab24c41c9",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-swap-1for1-cmms-b1",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:59768519ed714661",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-swap-cmms-b1",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:6224a426b3564605",
+    "world": "w",
+    "attester": "hr",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-alias-w-hr",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 2,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:77449c857ef44479",
+    "world": "w",
+    "attester": "hr",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-w-hr",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 2,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:827890de563548b2",
+    "world": "w",
+    "attester": "hr",
+    "content_type": "RelationType(event)",
+    "content": "ev-act-generic",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:8a1209ac74c54abb",
+    "world": "w",
+    "attester": "system",
+    "content_type": "RelationType(event)",
+    "content": "ev-swap-worklog",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 0,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:8e9b4002f34d4627",
+    "world": "w",
+    "attester": "clerk",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-pending-w-clerk",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 0,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:94e230b976394083",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-k-disputed-cmms-b1",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:9aebeeb6e0344e80",
+    "world": "w",
+    "attester": "clerk",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-link-w-clerk",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:aab249c1b5fa4e97",
+    "world": "w",
+    "attester": "insp",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-k-disputed-insp-b2",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:adda62b757d444be",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-k-pending-cmms-b1",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:b4680efe18984f86",
+    "world": "w",
+    "attester": "insp",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-k-pending-insp-b2",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:b7c86ccbbe934a5b",
+    "world": "w",
+    "attester": "insp",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-swap-1for1-insp-b2",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:ce979ee1f68b410c",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-swap-late-cmms-b1",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:d32bb2d3cf564a38",
+    "world": "plan",
+    "attester": "system",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-plan-system",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "stipulation",
+    "stance": "stipulates",
+    "supersession_links": 0,
+    "acceptances": 0,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:e6984365cd6c47c4",
+    "world": "w",
+    "attester": "insp",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-swap-insp-b2",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:e6c56c3dc0a34b8c",
+    "world": "w",
+    "attester": "insp",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-swap-late-insp-b2",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:ea78e6182d4f4aba",
+    "world": "w",
+    "attester": "insp",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-k-ended-insp-b2",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:eaa04c25f58b4c84",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-job-cmms-b2",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:ede6a74af7934b6f",
+    "world": "w",
+    "attester": "system",
+    "content_type": "RelationType(event)",
+    "content": "ev-swap-late-worklog",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 0,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:f7a547cafe3046ee",
+    "world": "w",
+    "attester": "cmms",
+    "content_type": "RelationType(replacement)",
+    "content": "rep-k-ended-cmms-b1",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:fc745f162fad4352",
+    "world": "w",
+    "attester": "clerk",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-alias-w-clerk",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 2,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:fd98ba78fb54481a",
+    "world": "w",
+    "attester": "clerk",
+    "content_type": "RelationType(official-act)",
+    "content": "act-act-w-clerk",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-probe-pre-e-mp-new": {
+  "equal_ended": 4,
+  "records": [
+   {
+    "attestation": "att:5130dcab41ff498b",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:9eb0ccab501f4ace",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:e8bfac23a7234d12",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:f4aff0a2080b49ee",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-probe-pre-e-mp-u": {
+  "equal_ended": 4,
+  "records": [
+   {
+    "attestation": "att:8d65d7063c5b4bd3",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:8e85672479194135",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:a80732fa60274a39",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:de444477d9d34bd5",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-reference-gearbox-c": {
+  "equal_ended": 1,
+  "records": [
+   {
+    "attestation": "att:93b44eefee6d46ac",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-reference-gearbox-d1": {
+  "equal_ended": 1,
+  "records": [
+   {
+    "attestation": "att:d8b0703867d44559",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "total": 60
+}
