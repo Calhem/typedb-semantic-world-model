@@ -17,6 +17,10 @@ from worldmodel.model import MODULES, PROFILE_BASE_MODULES
 from worldmodel.schema_export.export import build_export
 from worldmodel.schema_export.introspect import snapshot
 
+# the gate is tested on databases whose modules each test chooses: the core-protection run (WM_PROFILES=1) would add
+# the library profiles and three fixture profiles (user extensions) to every one
+pytestmark = pytest.mark.own_profiles
+
 WRITE, SCHEMA, READ = TransactionType.WRITE, TransactionType.SCHEMA, TransactionType.READ
 # the DI-33 module as LABS-1.071 prepared it (docs/stage-e/di33-investigation, branch feature/di33-investigation)
 INSTANT_SCHEMA = 'redefine attribute end-basis value string @values("stated", "unknown", "until-superseded", "instant");'
