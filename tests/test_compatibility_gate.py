@@ -5,6 +5,7 @@ them directly, as a newer or different implementation would, and never into a re
 """
 
 import uuid
+from pathlib import Path
 
 import pytest
 from typedb.driver import TransactionType
@@ -117,20 +118,125 @@ def test_every_supported_core_combination_opens_on_every_path(driver, modules):
         drop(driver, db)
 
 
-def test_profiles_extensions_and_profile_versions_stay_readable(made, driver):
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+
+def test_user_defined_extensions_that_leave_the_library_schema_unchanged_are_opaque(made, driver):
+    """G-3 (LABS-1.073): a user-defined extension is not refused for being unregistered: an unregistered profile and an
+    additive install_module extension (its own types, subtypes of library types, a library type playing its own role)
+    are readable on every path, and the library-managed schema was verified exactly."""
     wm = made()
-    for p in ("mechanical", "laboratory"):
-        if p not in wm.profiles():
-            wm.install_profile(p)
-    raw(driver, wm.database, WRITE,
-        'insert $m isa schema-module, has module-name "profile:ghost", has module-version "7";',
-        'insert $m isa schema-module, has module-name "test-extension", has module-version "0";',
-        'match $m isa schema-module, has module-name "profile:laboratory", has module-version $v; delete has $v of $m;',
-        'match $m isa schema-module, has module-name "profile:laboratory"; insert $m has module-version "0.0-old";')
+    wm.install_profile("mechanical")
+    wm.install_module("test-profile-a0", files=[str(FIXTURES / "profile-a0.tql")], version="0")
+    raw(driver, wm.database, WRITE, 'insert $m isa schema-module, has module-name "profile:ghost", '
+                                    'has module-version "7";')
     a = WorldModel.open(wm.database, driver=driver).compatibility()
-    assert a.state == "compatible" and "profile:ghost" in a.profiles and a.extensions == ["test-extension"]
-    assert a.modules["profile:laboratory"] == "0.0-old"
-    snapshot(driver, wm.database)                                              # the export still describes it
+    assert a.state == "compatible" and a.opaque_verified
+    assert a.library_profiles == ["profile:mechanical"] and a.user_extensions == ["profile:ghost", "test-profile-a0"]
+    for path, call in readers(driver, wm.database).items():
+        if path != "build_export":
+            call()
+
+
+def test_without_user_extensions_the_schema_text_is_not_read(made, driver):
+    wm = made()
+    wm.install_profile("laboratory")
+    read = []
+    with driver.transaction(wm.database, READ) as tx:
+        a = C.assess(tx, wm.database, schema=lambda: read.append(1) or driver.databases.get(wm.database).schema())
+    assert a.state == "compatible" and not a.opaque_verified and read == []
+
+
+@pytest.mark.parametrize("queries, fragment", [
+    (["define attribute ext-note, value string; attestation owns ext-note;"],
+     "adds to the library schema: attestation owns ext-note"),
+    (["define relation ext-link, relates a; attestation plays located-at:place;"],
+     "adds to the library schema: attestation plays located-at:place"),
+    (['redefine attribute end-basis value string @values("stated", "unknown", "until-superseded", "instant");'],
+     "removes or changes the library schema: end-basis value @values(\"stated\", \"unknown\", \"until-superseded\")"),
+    (["define relation located-at relates extra-role;"], "adds to the library schema: located-at relates extra-role"),
+], ids=["library type owns a new attribute", "library type plays a library role", "library annotation changed",
+        "library relation gets a role"])
+def test_a_user_extension_that_changes_the_library_schema_is_refused(made, driver, queries, fragment):
+    wm = made()
+    raw(driver, wm.database, SCHEMA, *queries)
+    raw(driver, wm.database, WRITE, 'insert $m isa schema-module, has module-name "my-extension", '
+                                    'has module-version "1";')
+    refused_everywhere(driver, wm.database, C.UnsupportedModuleError, "['my-extension'] cannot be treated as opaque",
+                       fragment)
+
+
+def test_without_the_schema_text_a_user_extension_is_not_assumed_opaque(made, driver):
+    wm = made()
+    raw(driver, wm.database, WRITE, 'insert $m isa schema-module, has module-name "my-extension", '
+                                    'has module-version "1";')
+    with driver.transaction(wm.database, READ) as tx:
+        a = C.assess(tx, wm.database)
+    assert a.state == "unsupported" and "schema text was not supplied" in a.problems[0]
+
+
+def test_documented_limit_a_change_outside_the_library_without_any_record_is_not_detected(made, driver):
+    wm = made()
+    raw(driver, wm.database, SCHEMA, "define attribute ext-note, value string; attestation owns ext-note;")
+    assert WorldModel.open(wm.database, driver=driver).compatibility().state == "compatible"
+
+
+def test_install_module_refuses_an_extension_that_changes_existing_types(made, driver, tmp_path):
+    wm = made()
+    f = tmp_path / "bad.tql"
+    f.write_text("define attribute ext-note, value string; attestation owns ext-note;")
+    before = wm.modules()
+    with pytest.raises(ValueError, match="adds attribute ext-note to existing type attestation"):
+        wm.install_module("bad-extension", files=[str(f)], version="1")
+    with pytest.raises(ValueError, match="install_profile"):
+        wm.install_module("profile:sneaky", files=[str(f)], version="1")
+    assert WorldModel.open(wm.database, driver=driver).modules() == before
+
+
+def test_a_library_profile_at_an_unknown_version_is_refused(made, driver):
+    wm = made()
+    wm.install_profile("laboratory")
+    raw(driver, wm.database, WRITE,
+        'match $m isa schema-module, has module-name "profile:laboratory", has module-version $v; delete has $v of $m;',
+        'match $m isa schema-module, has module-name "profile:laboratory"; insert $m has module-version "0.9";')
+    refused_everywhere(driver, wm.database, C.UnsupportedModuleError,
+                       "library profile 'profile:laboratory' version '0.9' is not supported", "'0.1', '0.2'")
+
+
+def test_a_library_profile_without_the_core_it_needs_is_refused(driver):
+    db = name()
+    WorldModel.create(db, driver=driver, modules=PROFILE_BASE_MODULES, clock=FakeClock())
+    try:
+        raw(driver, db, WRITE, 'insert $m isa schema-module, has module-name "profile:mechanical", '
+                               'has module-version "0.3";')
+        refused_everywhere(driver, db, C.UnsupportedModuleError, "needs core module(s) ['core-0.4-event-roles', "
+                                                                 "'core-0.4-event-multiplicity']")
+    finally:
+        drop(driver, db)
+
+
+def test_install_profile_refuses_a_library_profile_version_it_would_refuse(made):
+    import dataclasses
+    from worldmodel.laboratory import PROFILE
+    wm = made()
+    with pytest.raises(C.UnsupportedModuleError, match="profile:laboratory"):
+        wm.install_profile(dataclasses.replace(PROFILE, version="0.9"))
+    assert "profile:laboratory" not in wm.modules()
+
+
+def test_every_library_profile_version_is_supported_and_recorded():
+    assert C.supported_library_profiles() == {"profile:laboratory": ["0.1", "0.2"],
+                                              "profile:mechanical": ["0.1", "0.2", "0.3"],
+                                              "profile:organisation": ["0.1", "0.2", "0.3"]}
+    facts = C._library_facts()
+    for m, versions in C.supported_library_profiles().items():
+        assert all(f"{m}@{v}" in facts for v in versions)
+    assert all(f"{n}@{v}" in facts for n, v in C.supported_core_modules().items())
+
+
+def test_the_recorded_library_schema_is_what_the_modules_define(driver):
+    """compatibility_schema.json is regenerated by replay and must be identical (scripts/compat_library_facts.py)."""
+    assert C.generate_library_facts(driver, prefix="wm-test-compat-") == C._library_facts()
 
 
 def test_a_core_03_database_and_an_empty_database_are_readable(driver):
@@ -256,13 +362,39 @@ def test_malformed_records_are_refused(made, driver, query, fragment):
 
 
 def test_a_database_without_module_records_is_never_assumed_compatible(driver):
+    """G-1, and G-2's condition: a database with unrecognised data is never `empty` because it has no module metadata."""
     db = name()
     driver.databases.create(db)
     try:
         raw(driver, db, SCHEMA, "define entity widget; attribute label-text, value string; widget owns label-text;")
+        raw(driver, db, WRITE, 'insert $w isa widget, has label-text "unrecognised";')
         refused_everywhere(driver, db, C.MissingModuleMetadataError, "no schema-module type")
         with pytest.raises(C.MissingModuleMetadataError):
             WorldModel(driver, db).install_module("core")                     # nothing is built on top of it either
+    finally:
+        drop(driver, db)
+
+
+def test_a_database_with_an_attribute_type_only_is_not_empty(driver):
+    db = name()
+    driver.databases.create(db)
+    try:
+        raw(driver, db, SCHEMA, "define attribute stray, value string;")
+        raw(driver, db, WRITE, 'insert $s isa stray "data";')
+        refused_everywhere(driver, db, C.MissingModuleMetadataError, "no schema-module type")
+    finally:
+        drop(driver, db)
+
+
+def test_module_metadata_without_records_is_not_empty_either(driver):
+    db = name()
+    driver.databases.create(db)
+    try:
+        raw(driver, db, SCHEMA, "define entity schema-module, owns module-name, owns module-version; "
+                                "attribute module-name, value string; attribute module-version, value string; "
+                                "entity widget;")
+        raw(driver, db, WRITE, "insert $w isa widget;")
+        refused_everywhere(driver, db, C.MissingModuleMetadataError, "no 'core' module record")
     finally:
         drop(driver, db)
 
@@ -279,7 +411,7 @@ def test_the_records_are_read_once_per_instance_not_per_reader_call(made, driver
     wm = made()
     calls = []
     original = C.assess
-    monkeypatch.setattr(C, "assess", lambda tx, db: calls.append(db) or original(tx, db))
+    monkeypatch.setattr(C, "assess", lambda tx, db, **k: calls.append(db) or original(tx, db, **k))
     fresh = WorldModel(driver, wm.database)
     for _ in range(5):
         fresh.visible("w")

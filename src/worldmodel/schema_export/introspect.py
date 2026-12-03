@@ -104,7 +104,7 @@ def snapshot(driver, database):
     before = db.schema()
     with driver.transaction(database, READ) as tx:
         # the recorded-module gate (LABS-1.072): an export never describes a database this implementation cannot read
-        assessment = compatibility.assess(tx, database)
+        assessment = compatibility.assess(tx, database, schema=before)
         if not assessment.readable:
             raise assessment.error()
         answers = read_answers(tx)

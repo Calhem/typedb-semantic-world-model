@@ -24,7 +24,7 @@ records the three policy choices this increment made in implementing the compati
   to show the gate refuses it);
 - EF-1 stays unresolved and unchanged until DI-29.
 
-## Policy choices made by the gate (for review)
+## Policy choices made by the gate (reviewed at LABS-1.073: see the end of this file)
 
 The task said to stop and report alternatives if legacy databases could not be handled without a new policy decision.
 **No retained database needed one:** all 12 (`wm-probe-stage-e`, `wm-probe-pre-e-*`, `wm-reference-*`) record their
@@ -39,3 +39,14 @@ that no retained database is in. These are its choices:
 
 A malformed record (no version, two versions, an empty or whitespace name, an ill-formed profile name) is refused
 (`malformed`) in every case.
+
+## Decisions recorded at LABS-1.073
+
+LABS-1.072 was approved subject to the G-3 qualification. The owner's decisions:
+
+| Id | Decision | Where it applies |
+|---|---|---|
+| **G-1** | **Approved.** A non-empty database without enough recorded-module metadata to establish compatibility is refused (`no-metadata`, `incomplete-metadata`) | `compatibility.assess`; unchanged |
+| **G-2** | **Approved.** A genuinely empty database (no type at all, so no data of any kind) may be opened for initialisation. A database holding unrecognised data is never `empty` because module metadata is absent: any type makes it `no-metadata`, a `schema-module` type without a `core` record `incomplete-metadata` (tested: an entity with data, an attribute type with data, a module type without records) | `compatibility.assess`; tests in `tests/test_compatibility_gate.py` |
+| **G-3** | **Not approved as proposed** (unrestricted acceptance of any profile or extension version). **Revised** (gate 2): library-managed modules (core modules, and the profiles the library ships) are supported only at known versions; user-defined extensions are accepted as opaque only when the database shows that every library-managed type, role, attribute and function is exactly as the recorded library modules define it; anything else is refused | [compatibility-boundary.md](compatibility-boundary.md); `compatibility.py` |
+| **K-S-05** | **Approved:** the exact convention representation `basis == {"convention": "frame-identity"}` for the current contract | `benchmark/e2/revisions/r1` (unchanged) |

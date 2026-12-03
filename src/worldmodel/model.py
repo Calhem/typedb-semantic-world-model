@@ -189,7 +189,8 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
     def compatibility(self):
         """The recorded-module assessment of this database (compatibility.Assessment), without raising."""
         with self.driver.transaction(self.database, READ) as tx:
-            return compatibility.assess(tx, self.database)
+            return compatibility.assess(tx, self.database, schema=lambda: self.driver.databases.get(self.database)
+                                        .schema())
 
     def _check_compatibility(self):
         """The recorded-module gate (LABS-1.072, DI-33 step 0): before this instance's first transaction, and again
@@ -302,8 +303,20 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         version, files = (version, files) if files else MODULES[name]
         compatibility.check_installable(name, version)    # never create a database this implementation would refuse
         tx = self._op.tx
-        for f in files:
-            tx.query((Path(f) if Path(f).is_absolute() else SCHEMA_DIR / f).read_text()).resolve()
+        texts = [(Path(f) if Path(f).is_absolute() else SCHEMA_DIR / f).read_text() for f in files]
+        extension = not compatibility.is_core(name)       # a user-defined extension (G-3, LABS-1.073)
+        if extension:
+            from .profiles import _declared_labels, _violations, schema_snapshot
+            if name.startswith(compatibility.PROFILE_PREFIX):
+                raise ValueError(f"{name!r}: profiles are installed with install_profile, not install_module")
+            before = schema_snapshot(tx)
+        for text in texts:
+            tx.query(text).resolve()
+        if extension:
+            _, problems = _violations(None, _declared_labels("\n".join(texts)), before, schema_snapshot(tx))
+            if problems:
+                raise ValueError(f"extension {name!r} refused (nothing written): it must only add types of its own "
+                                 f"and let existing types play its own roles: {'; '.join(problems)}")
         q.run(tx, "insert $m isa schema-module, has module-name == $n, has module-version == $v;",
               {"n": name, "v": version})
         self._reset_caches()
