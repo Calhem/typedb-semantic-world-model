@@ -11,10 +11,11 @@ from pathlib import Path
 
 FORMAT_SCHEMAS = {"wm-schema-export/1": Path(__file__).with_name("wm-schema-export-1.schema.json"),
                   "wm-schema-export/2": Path(__file__).with_name("wm-schema-export-2.schema.json"),
-                  "wm-schema-export/3": Path(__file__).with_name("wm-schema-export-3.schema.json")}
+                  "wm-schema-export/3": Path(__file__).with_name("wm-schema-export-3.schema.json"),
+                  "wm-schema-export/4": Path(__file__).with_name("wm-schema-export-4.schema.json")}
 # what the exporter writes (LABS-1.050: format 3 adds the event-role multiplicity); formats 1 and 2 are still read, each
 # against the JSON Schema file it was written for (unchanged)
-CURRENT = "wm-schema-export/3"
+CURRENT = "wm-schema-export/4"         # LABS-1.073 (DI-33)
 FORMAT_SCHEMA = FORMAT_SCHEMAS[CURRENT]
 SUPPORTED = {"$schema", "$id", "$defs", "$ref", "title", "description", "type", "enum", "const", "properties",
              "required", "additionalProperties", "items", "minItems", "minimum", "pattern"}
@@ -86,9 +87,45 @@ def validate(doc):
     cannot say per record kind), so a record can never be read as single-valued by omission."""
     fmt = doc.get("format") if isinstance(doc, dict) else None
     out = errors(doc, format_schema(fmt if fmt in FORMAT_SCHEMAS else CURRENT))
-    if fmt == "wm-schema-export/3" and isinstance(doc.get("module_data"), dict):
+    if fmt in ("wm-schema-export/3", "wm-schema-export/4") and isinstance(doc.get("module_data"), dict):
         for i, r in enumerate(doc["module_data"].get("records", [])):
             if isinstance(r, dict) and r.get("kind") == "event-role-constraint" and "multiplicity" not in r:
                 out.append(f"$.module_data.records[{i}]: an event-role-constraint record must state its multiplicity "
-                           f"in format 3")
+                           f"in format {fmt[-1]}")
+    if fmt == "wm-schema-export/4" and not out:
+        out += _migration_problems(doc)
+    return out
+
+
+def _migration_problems(doc):
+    """Format 4: every migration run must be complete, and its run digest must be the digest of its records' digests
+    (the procedure's own definition, worldmodel.migration.run_digest)."""
+    import hashlib
+    out = []
+    for i, r in enumerate(doc["migration"]["runs"]):
+        if r["status"] != "complete":
+            out.append(f"$.migration.runs[{i}]: run {r['run']} is {r['status']}: an incomplete migration is never "
+                       f"exported as a readable database")
+            continue
+        digest = hashlib.sha256(json.dumps(sorted(m["record_digest"] for m in r["migrated"]), sort_keys=True,
+                                           separators=(",", ":")).encode()).hexdigest()
+        if digest != r["run_digest"] or r["planned"] != len(r["migrated"]):
+            out.append(f"$.migration.runs[{i}]: run {r['run']}: the run digest or count does not match its records")
+    return out
+
+
+def consumable(doc):
+    """Whether this implementation can interpret what an export describes ([] when it can): a format it reads, and,
+    for format 4, every required capability provided and every required core module supported."""
+    from .. import compatibility as C
+    fmt = doc.get("format") if isinstance(doc, dict) else None
+    if fmt not in FORMAT_SCHEMAS:
+        return [f"format {fmt!r} is not one this implementation reads ({', '.join(sorted(FORMAT_SCHEMAS))})"]
+    if fmt != "wm-schema-export/4":
+        return []
+    req = doc["requires"]
+    out = [f"capability {c!r} is not provided" for c in req["capabilities"] if c not in C.PROVIDED]
+    supported = C.supported_core_modules()
+    out += [f"core module {n!r} {v} is not supported" for n, v in sorted(req["core_modules"].items())
+            if supported.get(n) != v]
     return out

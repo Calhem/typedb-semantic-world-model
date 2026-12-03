@@ -4,8 +4,8 @@
   "provenance": "database",
   "database": "wm-schema-reference",
   "server_version": "TypeDB CE 3.14.1",
-  "schema_sha256": "60df8b1f06ecfbff769077f738f112e4f6080a71d97847758b582f35e82361bf",
-  "schema_characters": 11121,
+  "schema_sha256": "2fe8f3d16d3cb0a10fb63fbcb0b62cdc9dfe2a9b6eac6cfc0446228bc85fa2bc",
+  "schema_characters": 12486,
   "modules": {
    "core": "0.3.0",
    "core-0.4-a": "0.4.0-a1",
@@ -14,6 +14,7 @@
    "core-0.4-b": "0.4.0-b",
    "core-0.4-c": "0.4.0-c",
    "core-0.4-d": "0.4.0-d",
+   "core-0.4-e-instant": "0.4.0-e-instant",
    "core-0.4-event-multiplicity": "0.4.0-mp",
    "core-0.4-event-roles": "0.4.0-er",
    "profile:laboratory": "0.2",
@@ -23,11 +24,11 @@
  },
  "export": {
   "exporter": "worldmodel.schema_export 1.0.0",
-  "exported_at": "2026-11-19T23:00:02+00:00",
-  "code_commit": "7add8cdffc63a08f664f36b549e19e2b9435db2d",
+  "exported_at": "2026-12-03T14:35:22+00:00",
+  "code_commit": "9e9b2f26001d8b9f03ab7597071c77d16ab237e3",
   "code_dirty": true
  },
- "schema_sha256": "60df8b1f06ecfbff769077f738f112e4f6080a71d97847758b582f35e82361bf",
+ "schema_sha256": "2fe8f3d16d3cb0a10fb63fbcb0b62cdc9dfe2a9b6eac6cfc0446228bc85fa2bc",
  "verification": {
   "parse": true,
   "query_cross_check": true,
@@ -36,7 +37,7 @@
  "replay_verification": "verified",
  "replay_problems": [],
  "attribution_counts": {
-  "attributed": 519,
+  "attributed": 588,
   "shared": 0,
   "consistent_unverified": 0,
   "unresolved": 0
@@ -44,16 +45,16 @@
  "unresolved": [],
  "files": {
   "schema-explorer.html": {
-   "sha256": "d29c7ae1bf8217b8ce389ca6a96c25252be5d1839afd3b307940369713a85c7a",
-   "bytes": 380865
+   "sha256": "2323f62e3e99d9a9b0e115b4de41b6ce598ac3bb53c99ac30a241943d435ae12",
+   "bytes": 419490
   },
   "schema.json": {
-   "sha256": "f031e964754f94b681b1a01272be9f76a7f67fc9800c91e6cd801fa3efa4255b",
-   "bytes": 455208
+   "sha256": "ca59e1c673178186ebc177470a195a9ab0ac7f263aa3a7057e2ef41304715ee3",
+   "bytes": 504250
   },
   "schema.tql": {
-   "sha256": "60df8b1f06ecfbff769077f738f112e4f6080a71d97847758b582f35e82361bf",
-   "bytes": 11121
+   "sha256": "2fe8f3d16d3cb0a10fb63fbcb0b62cdc9dfe2a9b6eac6cfc0446228bc85fa2bc",
+   "bytes": 12486
   }
  },
  "module_data_verification": "verified",

@@ -26,6 +26,8 @@ class Snapshot:
     modules: dict              # module-name -> module-version, from the schema-module records (data)
     answers: dict              # the query reader's answers (see read_answers)
     data: frozenset = frozenset()   # module-data candidates: concept and functional-slot records (read_module_data)
+    assessment: object = None       # the compatibility gate's assessment (format 4: `requires`)
+    migrations: tuple = ()          # DI-33: migration runs with their records' ids and digests (read_migrations)
 
 
 def _label(row, var):
@@ -110,6 +112,30 @@ def snapshot(driver, database):
         answers = read_answers(tx)
         modules = read_modules(tx, answers["kinds"])
         data = read_module_data(tx, answers["kinds"])
+        migrations = read_migrations(tx, answers["kinds"])
     if db.schema() != before:
         raise SchemaExportError("the schema changed while it was being read; export again")
-    return Snapshot(database, str(driver.server_version()), before, modules, answers, data)
+    return Snapshot(database, str(driver.server_version()), before, modules, answers, data, assessment, migrations)
+
+
+def read_migrations(tx, kinds):
+    """DI-33: each representation-migration run (format 4 `migration`): its version, status, plan and run digests, and
+    the migrated attestation ids with their record ids and digests. The records' content stays in the database; the
+    export lets a consumer verify it. () when the module's types are absent."""
+    if kinds.get("migration-run") != "entity":
+        return ()
+    from .. import migration
+    out = []
+    versions = sorted({_label_value(r) for r in _rows(tx, "match $r isa migration-run, has migration-version $v;")})
+    for v in versions:
+        run = migration._run(tx, v)
+        recs = migration._records(tx, v)
+        out.append({"version": v, "run": run["id"], "status": run["status"], "plan_digest": run["plan_digest"],
+                    "planned": run["planned"], "run_digest": run["run_digest"], "started_at": run["started_at"],
+                    "migrated": [{"attestation": a, "record": r["id"], "record_digest": r["record_digest"],
+                                  "migrated_at": r["migrated_at"]} for a, r in sorted(recs.items())]})
+    return tuple(out)
+
+
+def _label_value(row):
+    return row.get("v").get_value()

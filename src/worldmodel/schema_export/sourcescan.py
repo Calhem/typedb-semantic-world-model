@@ -181,11 +181,14 @@ def scan(text, file, kinds=None):
     define_line = None
     merged = []                                   # (first line, last line, text), functions joined
     for first, last, body in segments:
-        if body.startswith("define"):
+        # `redefine` (DI-33: core-0.4-e-instant's changed @values) is read like `define`: its statement declares the
+        # changed constraint
+        keyword = next((k for k in ("define", "redefine") if body.startswith(k)), None)
+        if keyword:
             if define_line is None:
                 define_line = first
-            body = body[len("define"):].strip()
-            first = next((n for n in range(first, last + 1) if code[n - 1].strip() not in ("", "define")), first)
+            body = body[len(keyword):].strip()
+            first = next((n for n in range(first, last + 1) if code[n - 1].strip() not in ("", keyword)), first)
         if merged and merged[-1][2].startswith("fun ") and not merged[-1][3]:
             f, _, t, _ = merged[-1]
             merged[-1] = (f, last, f"{t}; {body}", body.startswith("return"))
