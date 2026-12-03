@@ -11,6 +11,14 @@ Categories (DI-33 only; anything else is unexpected):
   is that attestation's start: before DI-33 [s, s) held at no time;
 - `instant not carried`: changes() transitions of such an attestation, now reported at its instant only.
 
+In a fresh build the ids are masked, so two content rules apply there:
+- `instant holds at its time (fresh)`: evidence at time t gains only items that start exactly at t with no end, and
+  `support` grows by the same number. An open-ended item starting at t held at t before DI-33 too, so a newly
+  appearing one is an instant (before DI-33 the record was [t, t), which holds at no time);
+- `fresh build: pair order`: compare_measurements lists its pairs in attestation-id order, and ids are random
+  (uuid4), so two fresh builds can name a pair's operands in either order. The reason text is the same with its two
+  operands swapped. Pre-existing and independent of DI-33; never applied to retained or copied databases.
+
     uv run --offline python -I probes/di33_attribute.py BEFORE AFTER [--instants IDS.json] [--fresh] [--json OUT]
 
 --instants: a JSON list of attestation ids (or a file with {"instants": [...]}) that DI-33 represents as instants in
@@ -84,6 +92,33 @@ old = json.loads(Path(a.before).read_text())["answers"]
 new = json.loads(Path(a.after).read_text())["answers"]
 assert old.keys() == new.keys(), "the two files answer different questions"
 
+SWAP = re.compile(r"^(.*?)\((.*) vs (.*)\)$")
+
+
+def added_at(key, x, y):
+    """The evidence items y adds to x, if all of them start exactly at the answer's time with no end; else None."""
+    t = key[1]
+    before = [json.dumps(e, sort_keys=True) for e in x.get("evidence", [])]
+    added = [e for e in y.get("evidence", []) if json.dumps(e, sort_keys=True) not in before]
+    if not added or len(added) != len(y.get("evidence", [])) - len(x.get("evidence", [])):
+        return None
+    ok = all(e.get("end") is None and (e.get("start") or {}).get("earliest") == t == e["start"].get("latest")
+             for e in added)
+    return added if ok else None
+
+
+def fresh_rule(key, generic, p, q, x, y):
+    if generic.endswith(".pairs[].reason") and isinstance(p, str) and isinstance(q, str):
+        m, n = SWAP.match(p), SWAP.match(q)
+        if m and n and m.group(1) == n.group(1) and (m.group(2), m.group(3)) == (n.group(3), n.group(2)):
+            return "fresh build: pair order (random ids; pre-existing, not DI-33)"
+    if generic in (".evidence", ".support") and isinstance(x, dict) and isinstance(y, dict):
+        added = added_at(key, x, y)
+        if added and len(y.get("support", [])) - len(x.get("support", [])) == len(added):
+            return "instant holds at its time (fresh)"
+    return None
+
+
 by_reader, by_category, paths, examples = Counter(), Counter(), Counter(), defaultdict(list)
 unexpected, changed_answers, changed_fields = [], 0, 0
 for k in sorted(old):
@@ -111,6 +146,8 @@ for k in sorted(old):
                 cat = None
             else:
                 cat = "instant holds at its time (candidate: check the example)"
+        if cat is None and a.fresh:
+            cat = fresh_rule(key, generic, p, q, x, y)
         if cat is None:
             cat = "unexpected"
             if len(unexpected) < 200:
