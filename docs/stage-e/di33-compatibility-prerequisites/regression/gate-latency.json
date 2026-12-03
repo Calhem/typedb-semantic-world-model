@@ -1,0 +1,14 @@
+{
+ "database": "wm-probe-stage-e",
+ "state": "compatible",
+ "assessment_ms": {
+  "median": 3.53,
+  "p95": 4.2,
+  "reps": 50
+ },
+ "reader_operations": 200,
+ "assessments_during_first_sequence": 1,
+ "assessments_during_second_sequence": 0,
+ "first_sequence_ms": 1093.9,
+ "second_sequence_ms": 975.8
+}

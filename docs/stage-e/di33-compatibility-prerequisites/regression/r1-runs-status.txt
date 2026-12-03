@@ -1,0 +1,37 @@
+2026-12-02T11:48:00Z fcb83ad head fcb83ad src-diff-vs-fcb83ad: 
+2026-12-02T11:48:00Z fcb83ad python Python 3.13.17
+2026-12-02T11:48:00Z fcb83ad before benchmark/e2/FREEZE-final.json rc=0
+2026-12-02T11:48:00Z fcb83ad before benchmark/e2s/FREEZE.json rc=0
+2026-12-02T11:48:00Z fcb83ad before FREEZE-r1 rc=0
+2026-12-02T11:48:00Z fcb83ad e2 start
+2026-12-02T11:49:08Z fcb83ad e2 end rc=0 [e2-r1] 165/192 scored correct, 35 probes, 0/2 conformance checks pass, in 66.2 s -> <run dir>
+2026-12-02T11:49:08Z fcb83ad e2s start
+2026-12-02T11:49:19Z fcb83ad e2s end rc=0 [e2-r1] 17/29 scored correct, 2 probes, 0/0 conformance checks pass, in 11.7 s -> <run dir>
+2026-12-02T11:49:20Z fcb83ad after benchmark/e2/FREEZE-final.json rc=0
+2026-12-02T11:49:20Z fcb83ad after benchmark/e2s/FREEZE.json rc=0
+2026-12-02T11:49:20Z fcb83ad after FREEZE-r1 rc=0
+2026-12-02T11:49:21Z 831df8f head 831df8f src-diff-vs-831df8f: 
+2026-12-02T11:49:21Z 831df8f python Python 3.13.17
+2026-12-02T11:49:21Z 831df8f before benchmark/e2/FREEZE-final.json rc=0
+2026-12-02T11:49:21Z 831df8f before benchmark/e2s/FREEZE.json rc=0
+2026-12-02T11:49:21Z 831df8f before FREEZE-r1 rc=0
+2026-12-02T11:49:21Z 831df8f e2 start
+2026-12-02T11:50:33Z 831df8f e2 end rc=0 [e2-r1] 168/192 scored correct, 35 probes, 2/2 conformance checks pass, in 70.9 s -> <run dir>
+2026-12-02T11:50:33Z 831df8f e2s start
+2026-12-02T11:50:45Z 831df8f e2s end rc=0 [e2-r1] 17/29 scored correct, 2 probes, 0/0 conformance checks pass, in 11.5 s -> <run dir>
+2026-12-02T11:50:45Z 831df8f after benchmark/e2/FREEZE-final.json rc=0
+2026-12-02T11:50:45Z 831df8f after benchmark/e2s/FREEZE.json rc=0
+2026-12-02T11:50:45Z 831df8f after FREEZE-r1 rc=0
+2026-12-02T11:50:46Z a816f7d head a816f7d src-diff-vs-a816f7d: 
+2026-12-02T11:50:46Z a816f7d python Python 3.13.17
+2026-12-02T11:50:46Z a816f7d before benchmark/e2/FREEZE-final.json rc=0
+2026-12-02T11:50:46Z a816f7d before benchmark/e2s/FREEZE.json rc=0
+2026-12-02T11:50:46Z a816f7d before FREEZE-r1 rc=0
+2026-12-02T11:50:46Z a816f7d e2 start
+2026-12-02T11:51:54Z a816f7d e2 end rc=0 [e2-r1] 168/192 scored correct, 35 probes, 2/2 conformance checks pass, in 66.5 s -> <run dir>
+2026-12-02T11:51:54Z a816f7d e2s start
+2026-12-02T11:52:06Z a816f7d e2s end rc=0 [e2-r1] 17/29 scored correct, 2 probes, 0/0 conformance checks pass, in 11.8 s -> <run dir>
+2026-12-02T11:52:06Z a816f7d after benchmark/e2/FREEZE-final.json rc=0
+2026-12-02T11:52:06Z a816f7d after benchmark/e2s/FREEZE.json rc=0
+2026-12-02T11:52:06Z a816f7d after FREEZE-r1 rc=0
+2026-12-02T11:52:06Z DONE

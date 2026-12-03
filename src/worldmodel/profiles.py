@@ -304,8 +304,10 @@ class ProfileMixin:
         raise ProfileError; any failure, including at commit, leaves the database unchanged."""
         from .model import CORE_LABELS
         from .keys import check_new_id
+        from . import compatibility
         if isinstance(profile, str):
             profile = PROFILES[profile]
+        compatibility.check_installable(profile.module, profile.version)   # a library profile only at a known version
         installed = self.modules()
         if profile.module in installed:
             if installed[profile.module] == profile.version:

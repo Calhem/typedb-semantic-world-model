@@ -296,15 +296,17 @@ def test_classify():
 
 
 def test_a_version_mismatch_proves_nothing(driver):
+    """G-3 (LABS-1.073): an unknown library profile version is refused by the gate before any export, so the mismatch
+    here is a known earlier version of the chain (0.1) recorded against the code's version (0.2)."""
     wm = make_db(driver, profiles=("laboratory",))
     try:
         run(wm, WRITE, """match $m isa schema-module, has module-name "profile:laboratory", has module-version $v;
                          delete has $v of $m;""")
         run(wm, WRITE, """match $m isa schema-module, has module-name "profile:laboratory";
-                         insert $m has module-version "0.0-old";""")
+                         insert $m has module-version "0.1";""")
         snap = snapshot(driver, wm.database)
         a = attribute(driver, snap, facts(parse_schema(snap.text)), prefix=TMP)
-        assert not a.verified and any("0.0-old" in p for p in a.problems)
+        assert not a.verified and any("0.1" in p for p in a.problems)
         assert statuses(a) == {"consistent_unverified", "unresolved"}
         assert a.facts["entity particular"] == {"status": "consistent_unverified", "modules": ["core"]}
         assert a.facts["relation sampling"] == {"status": "unresolved", "modules": []}    # not replayed

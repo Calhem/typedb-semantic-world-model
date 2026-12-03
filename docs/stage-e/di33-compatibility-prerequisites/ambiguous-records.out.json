@@ -1,0 +1,182 @@
+{
+ "wm-probe-stage-e": {
+  "equal_ended": 4,
+  "records": [
+   {
+    "attestation": "att:0a809644416342ca",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:2565e19fcc354d2a",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:574cc64d958d4390",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:716fb1d1ebb04b68",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-reference-gearbox": {
+  "equal_ended": 1,
+  "records": [
+   {
+    "attestation": "att:5817ee467a234b47",
+    "world": "actual",
+    "attester": "inspector",
+    "content_type": "RelationType(event)",
+    "content": "ev-sign-off",
+    "start": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 16:00:00+00:00",
+     "2026-11-05 16:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "wm-reference-lab": {
+  "equal_ended": 0,
+  "records": []
+ },
+ "wm-reference-organisation": {
+  "equal_ended": 3,
+  "records": [
+   {
+    "attestation": "att:33af1acacfe04ef7",
+    "world": "org",
+    "attester": "acme",
+    "content_type": "RelationType(event)",
+    "content": "ev-appoint-fay",
+    "start": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-06 09:00:00+00:00",
+     "2026-11-06 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:9dd2145159764579",
+    "world": "org",
+    "attester": "cal",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-cal-signs",
+    "start": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-09 09:00:00+00:00",
+     "2026-11-09 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   },
+   {
+    "attestation": "att:c219682cba2b470d",
+    "world": "org",
+    "attester": "bea",
+    "content_type": "RelationType(official-act)",
+    "content": "ev-bea-signs",
+    "start": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "end": [
+     "2026-11-05 09:00:00+00:00",
+     "2026-11-05 09:00:00+00:00"
+    ],
+    "basis": "testimony",
+    "stance": "asserts",
+    "supersession_links": 0,
+    "acceptances": 1,
+    "classification": "ambiguous (unchanged; intent not inferred)"
+   }
+  ]
+ },
+ "total": 8
+}

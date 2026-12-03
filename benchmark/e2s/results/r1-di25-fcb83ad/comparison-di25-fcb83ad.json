@@ -1,0 +1,22 @@
+{
+ "before": "benchmark/e2s/results/di25-fcb83ad",
+ "after": "benchmark/e2s/results/r1-di25-fcb83ad",
+ "questions": 31,
+ "identical": 30,
+ "different": 1,
+ "differences": [
+  {
+   "id": "SU-M-09",
+   "raw_selective": "differs",
+   "raw_full": "differs"
+  }
+ ],
+ "raw_attribution": {
+  "raw_different": 1,
+  "identical_after_renaming": 0,
+  "same_items_other_order": [
+   "SU-M-09"
+  ],
+  "still_different": []
+ }
+}
