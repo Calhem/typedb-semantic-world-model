@@ -212,6 +212,26 @@ def test_a_measurement_without_an_end_is_an_instant_and_its_value_holds_then(dbs
     assert temporal_kind(wm._load(w, None)[explicit["content"]]) == "empty-interval"
 
 
+@pytest.mark.parametrize("selective", [True, False], ids=["selective", "full"])
+def test_measurements_at_instants_overlap_only_at_the_same_instant(dbs, selective):
+    """SD-MEA-4 with instants: two measurements at different instants have valid times that do not overlap
+    (incomparable, as their [s, s) forms were); two at the same instant are comparable (D-ME-6); an instant inside a
+    bounded measurement's interval overlaps it. E2 M-028 found the first case reading an instant's missing end as open."""
+    wm = dbs(selective=selective)
+    w = profile_world(wm)
+    def m(v, start, end=None):
+        return wm.measure(w, "box", "mass", v, "kg", 0.01, start=T(start), end=T(end) if end else None)["content"]
+    m12, m13 = m(2.0, "12:00"), m(3.0, "13:00")
+    pairs = wm.compare_measurements(w, "box", "mass")["pairs"]
+    assert [(p["relation"], p["reason"]) for p in pairs] == [("incomparable", "valid times do not overlap")]
+    m13b, m14, m1430 = m(2.0, "13:00"), m(3.0, "14:00", "15:00"), m(3.0, "14:30")
+    rel = {frozenset((p["a"], p["b"])): p["relation"] for p in wm.compare_measurements(w, "box", "mass")["pairs"]}
+    assert rel[frozenset((m13, m13b))] == "incompatible"            # the same instant: comparable, ranges disjoint
+    assert rel[frozenset((m12, m13b))] == "incomparable"            # different instants
+    assert rel[frozenset((m14, m1430))] == "possibly compatible"    # an instant inside [14:00, 15:00)
+    assert rel[frozenset((m13, m14))] == "incomparable"             # an instant before the interval
+
+
 def test_end_refuses_an_instant(dbs):
     wm = dbs()
     w = setup_world(wm)

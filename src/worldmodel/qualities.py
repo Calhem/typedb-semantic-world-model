@@ -281,11 +281,24 @@ class QualitiesMixin:
         cb = {tuple(r.get("conditions", [])) for r in b["records"]}
         if ca != cb:
             return f"different measurement conditions ({sorted(ca)} vs {sorted(cb)})"
-        (sa, ea), (sb, eb) = a["valid"], b["valid"]
-        a0 = sa.earliest if sa else None
-        b0 = sb.earliest if sb else None
-        a1 = ea.latest if ea else None
-        b1 = eb.latest if eb else None
-        if (a1 is not None and b0 is not None and a1 <= b0) or (b1 is not None and a0 is not None and b1 <= a0):
+        if not QualitiesMixin._valid_overlap(a, b):
             return "valid times do not overlap"
         return None
+
+    @staticmethod
+    def _valid_overlap(a, b):
+        """False when the two valid times certainly do not overlap. An interval is half-open [start, end); an instant
+        (DI-33) is the closed point [start.earliest, start.latest] (its start window when uncertain), so two
+        measurements at the same instant overlap and two at different instants do not. A missing end is not an instant:
+        it is open (unknown or until superseded)."""
+        def span(m):
+            (s, e), rec = m["valid"], m.get("_record")
+            lo = s.earliest if s else None
+            if rec is not None and rec.end_basis == "instant" and s is not None:
+                return lo, s.latest, True          # closed at the end
+            return lo, (e.latest if e else None), False
+        (a0, a1, ac), (b0, b1, bc) = span(a), span(b)
+
+        def ends_before(x1, x_closed, y0):
+            return x1 is not None and y0 is not None and (x1 < y0 if x_closed else x1 <= y0)
+        return not (ends_before(a1, ac, b0) or ends_before(b1, bc, a0))
