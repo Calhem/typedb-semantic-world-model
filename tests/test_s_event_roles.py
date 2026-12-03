@@ -232,12 +232,14 @@ def test_increment_d_versions_keep_working_and_upgrade_in_steps(old):
     assert old.upgrade_profile("organisation") is True and old.profiles()["organisation"] == "0.3"
 
 
-def test_upgrade_profile_refuses_another_installed_version(make):
+def test_another_version_of_a_library_profile_is_never_installed(make):
+    """G-3 (LABS-1.073): a library profile version outside its chain is refused at installation (it was installed and
+    then refused by upgrade_profile before gate 2), so a database never records it."""
+    from worldmodel.compatibility import UnsupportedModuleError
     wm = make()
-    wm.install_profile(dataclasses.replace(v01("organisation"), version="0.0-other"))
-    with pytest.raises(ProfileError, match="upgrades only from 0.2, 0.1"):
-        wm.upgrade_profile("organisation")
-    assert wm.modules()["profile:organisation"] == "0.0-other" and wm.event_role_constraints() == {}
+    with pytest.raises(UnsupportedModuleError, match="profile:organisation' 0.0-other"):
+        wm.install_profile(dataclasses.replace(v01("organisation"), version="0.0-other"))
+    assert "profile:organisation" not in wm.modules() and wm.event_role_constraints() == {}
 
 
 def test_upgrade_profile_refuses_a_schema_that_differs_from_the_files(old):
