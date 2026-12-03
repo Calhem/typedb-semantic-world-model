@@ -366,7 +366,7 @@ def test_conflicting_or_invalid_declarations_are_refused_when_declared(driver, d
 def before_mp(driver):
     """A database created before LABS-1.049 (no multiplicity module), its profiles at increment D's versions, with an
     official act described by two accounts naming different officials."""
-    wm = new_db(driver, CORE_MODULES[:-1])
+    wm = new_db(driver, tuple(m for m in CORE_MODULES if m not in ("core-0.4-event-multiplicity", "core-0.4-e-instant")))
     try:
         for p in (org.PROFILE_02, mech.PROFILE_02, lb.PROFILE_01):
             wm.install_profile(p)
@@ -374,7 +374,8 @@ def before_mp(driver):
         people(wm)
         wm.add_entity("occurrence", "o-act", id="o-act")
         for who, src in (("bea", "hr"), ("cal", "clerk")):
-            accept_account(wm, w, org.act_in_office(wm, w, who, "site-manager", "acme", T(5), occurrence="o-act",
+            # end=T(5): what act_in_office stored without an end before DI-33 (the database predates it)
+            accept_account(wm, w, org.act_in_office(wm, w, who, "site-manager", "acme", T(5), T(5), occurrence="o-act",
                                                     attester=src, id=f"act-{src}"))
         yield wm
     finally:
@@ -383,6 +384,7 @@ def before_mp(driver):
 
 def test_the_upgrade_keeps_every_answer_and_then_accepts_several_players(before_mp):
     wm = before_mp
+    wm.upgrade_to_instant()            # DI-33: new accounts without an end are instants (the database predates it)
     assert MULTIPLICITY_MODULE not in wm.modules()
     with pytest.raises(RoleCardinalityError):                       # before: one official per account
         org.act_in_office(wm, "w", ["bea", "cal"], "site-manager", "acme", T(6))
@@ -409,6 +411,7 @@ def test_the_upgrade_keeps_every_answer_and_then_accepts_several_players(before_
 
 def test_the_upgrade_is_one_way_once_used(before_mp):
     wm = before_mp
+    wm.upgrade_to_instant()            # DI-33: new accounts without an end are instants (the database predates it)
     wm.upgrade_to_event_multiplicity()
     wm.account("w", {"actor": ["dan", "eve"]}, T(6))
     with pytest.raises(Exception, match="CNT5"):                     # TypeDB refuses to narrow a role in use (C5)

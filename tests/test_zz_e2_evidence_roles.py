@@ -128,7 +128,8 @@ def test_listing_dispute_sides(roles, syn):
     ("effects_of", {"event": "ev-s2", "t": "T9"}, ["box-on-shelf", "s2-puts-box"]),
     ("explain", {"type": "located-at", "roles": {"located": "box", "place": "shelf"}, "t": "T9"},
      ["box-on-shelf", "s1-causes-s2"]),
-    ("changes", {"subject": "box", "t1": "T1", "t2": "T9"}, ["box-in-c", "box-on-shelf"]),
+    # DI-33: m1 and m2 are measurements without an end, so instants that hold at their time (before, [s, s): never)
+    ("changes", {"subject": "box", "t1": "T1", "t2": "T9"}, ["box-in-c", "box-on-shelf", "m1", "m2"]),
     ("process_steps", {"process": "o-proc", "t": "T9"}, ["s1-in-proc", "s2-in-proc"]),
     ("interval", {"description": "ev-s1"}, ["ev-s1"]),
     ("holds", {"type": "located-at", "roles": {"located": "box", "place": "shelf"}, "t": "T9"}, ["box-on-shelf"]),

@@ -34,7 +34,9 @@ Database states (`Assessment.state`): `compatible`; `empty` (no type at all: not
 be built); `unsupported`; `malformed` (a record without exactly one non-empty version, an empty or ill-formed name);
 `no-metadata` (types exist but the database has no `schema-module` type: not created by this library, or not
 interpretable, so compatibility is never assumed); `incomplete-metadata` (no `core` record: every database this library
-creates records `core`). Only `compatible` and `empty` are readable.
+creates records `core`); `migration-incomplete` (DI-33: a representation migration run is recorded `in-progress`, so
+some records may be migrated and others not: refused until the migration is resumed and completed). Only
+`compatible` and `empty` are readable.
 
 Limits, stated:
 - **Implementations released before this gate cannot be made to refuse** a newer database: they read whatever they
@@ -85,6 +87,7 @@ PROVIDED = frozenset({
     "dependency-kinds/0.4",            # D
     "event-role-constraints/0.4",      # increment D (LABS-1.043)
     "event-role-multiplicity/0.4",     # LABS-1.049
+    "instant-end-basis/0.4",           # DI-33 (LABS-1.073): the instant end basis and the X1 migration records
 })
 
 _CORE = (
@@ -99,9 +102,10 @@ _CORE = (
                "increment D (LABS-1.043)"),
     CoreModule("core-0.4-event-multiplicity", "0.4.0-mp", ("core-0.4-event-roles",),
                frozenset({"event-role-multiplicity/0.4"}), "LABS-1.049"),
-    # Known, not supported (DI-33, approved, not implemented): the explicit instant end basis. Registered so that a
-    # database recording it is refused with the capability it needs rather than as an unknown name.
-    CoreModule("core-0.4-e-instant", "0.4.0-e-instant", ("core-0.4-event-multiplicity",),
+    # DI-33 (LABS-1.073): the explicit instant end basis and the X1 migration records. It changes an attestation-level
+    # attribute of Core 0.3 and adds its own types, so it needs only the core (registered at LABS-1.072 as needing the
+    # multiplicity module: relaxed here, before any database recorded it).
+    CoreModule("core-0.4-e-instant", "0.4.0-e-instant", ("core",),
                frozenset({"attestation-core/0.3", "instant-end-basis/0.4"}),
                "DI-33: the instant end basis (requires an implementation with DI-33)"),
 )
@@ -253,7 +257,8 @@ class Assessment:
 
     def error(self):
         cls = {"unsupported": UnsupportedModuleError, "malformed": MalformedModuleRecordError,
-               "no-metadata": MissingModuleMetadataError, "incomplete-metadata": MissingModuleMetadataError}[self.state]
+               "no-metadata": MissingModuleMetadataError, "incomplete-metadata": MissingModuleMetadataError,
+               "migration-incomplete": MigrationIncompleteError}[self.state]
         return cls(self)
 
 
@@ -269,6 +274,9 @@ _ACTIONS = {
                    "was not created by this library. Nothing is assumed; recreate it with WorldModel.create.",
     "incomplete-metadata": "Every database this library creates records the 'core' module; this one does not, so its "
                            "modules cannot be determined. Nothing is assumed; recreate it with WorldModel.create.",
+    "migration-incomplete": "A representation migration was started and not completed, so some records may be "
+                            "migrated and others not. Resume it (worldmodel.migration.migrate with the same plan), "
+                            "which completes it; nothing else may read the database until then.",
 }
 
 
@@ -292,6 +300,10 @@ class UnsupportedModuleError(IncompatibleDatabase):
 
 class MalformedModuleRecordError(IncompatibleDatabase):
     """A schema-module record is not well formed."""
+
+
+class MigrationIncompleteError(IncompatibleDatabase):
+    """A representation migration run is recorded in progress (DI-33)."""
 
 
 class MissingModuleMetadataError(IncompatibleDatabase):
@@ -393,6 +405,12 @@ def assess(tx, database, schema=None):
     if problems:
         a.state, a.problems = "unsupported", problems
         return a
+    if "core-0.4-e-instant" in modules and "migration-run" in entities:
+        running = sorted(_strings(tx, 'match $r isa migration-run, has run-status "in-progress", has wm-id $i;', "i"))
+        if running:
+            a.state = "migration-incomplete"
+            a.problems = [f"representation migration run(s) {running} recorded in progress"]
+            return a
     if a.user_extensions:
         text = schema() if callable(schema) else schema
         if text is None:

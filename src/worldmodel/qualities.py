@@ -113,7 +113,8 @@ class QualitiesMixin:
         (the SI range [v - k u, v + k u] with its coverage level), linked by produced and reports, all attested by
         `attester` (basis observation). Everything (the activity and its account, the result record, the content
         attestation, rests-on, produced and reports) is written in one transaction with one transaction time, or
-        nothing is (LABS-1.020). The content is attested over the activity's interval, or from its start until
+        nothing is (LABS-1.020). The content is attested over the activity's interval (at the instant `start` when no end
+        is given, DI-33), or from its start until
         superseded when `persists` (the source asserts the value lasts). `supersedes`: the attestation id of an earlier
         reported content this corrects. The unit's dimension must be the quality kind's. Returns the ids."""
         dim = self._dimension_of(quality)
@@ -122,7 +123,6 @@ class QualitiesMixin:
             raise ValueError(f"unit {unit!r} ({udim}) does not measure {quality!r} ({dim})")
         if not (math.isfinite(value) and math.isfinite(uncertainty) and uncertainty >= 0 and k > 0):
             raise ValueError("value and uncertainty must be finite, uncertainty >= 0, k > 0")
-        end = end or start
         roles = {"patient": bearer}
         if operator:
             roles["actor"] = operator
@@ -132,7 +132,10 @@ class QualitiesMixin:
         lo, hi = sorted((self.convert(value - k * uncertainty, unit), self.convert(value + k * uncertainty, unit)))
         params = {"lower": lo, "upper": hi, "coverage-level": coverage_level(k)}
         content_roles = {"bearer": bearer, "quality": quality, "unit": self.si_unit(dim)}
-        valid = {"start": start, "until_superseded": True} if persists else {"start": start, "end": end}
+        # DI-33: without an end the activity and the reported content are instants at `start` (before DI-33 both were
+        # stored as the empty interval [start, start), which holds at no time: SD-MEA-2); an explicit end is kept
+        valid = ({"start": start, "until_superseded": True} if persists else
+                 {"start": start, "instant": True} if end is None and start is not None else {"start": start, "end": end})
         attrs = ([("raw-value", float(value)), ("standard-uncertainty", float(uncertainty)),
                   ("coverage-factor", float(k))] + [("condition", c) for c in sorted(set(conditions))]
                  + ([("calibration-ref", calibration)] if calibration else []))

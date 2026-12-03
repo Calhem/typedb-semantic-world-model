@@ -45,6 +45,9 @@ knowledge time (LABS-1.015 contract).
 
 The subject's records are loaded once. Every start and end bound of their windows is a boundary; the judged
 state is constant between boundaries, so judging at each boundary gives the whole timeline (no extra queries).
+A certain instant (DI-33) holds at its time only, so it is also judged just after its time, and the return to
+"no information" is reported at the instant itself (an instant ends at its start): it never seems to hold until
+the next boundary.
 Tracks: each functional slot whose key includes the subject (values judged as in value_at, conflicts
 included), and each other content involving the subject (holds / does not hold / UNKNOWN / DISPUTED).
 - category "world-state": between two accepted states; "judgement": into or out of UNKNOWN or DISPUTED, never

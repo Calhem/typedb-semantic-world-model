@@ -48,19 +48,28 @@ MODULES = {"core": ("0.3.0", ["core/core-0.3.tql"]),
            # pre-Stage E multiplicity increment (LABS-1.049, DI-13): actor and patient open to several players per
            # account, and a constraint's multiplicity; added to existing databases only by
            # WorldModel.upgrade_to_event_multiplicity()
-           "core-0.4-event-multiplicity": ("0.4.0-mp", ["core/core-0.4-event-multiplicity.tql"])}
-DEFAULT_MODULES = ("core", "core-0.4-a0")
-PHYSICAL_MODULES = ("core", "core-0.4-a0", "core-0.4-a", "core-0.4-a2")   # opt-in (decision D-A1-3)
-DYNAMICS_MODULES = PHYSICAL_MODULES + ("core-0.4-b",)                     # opt-in, like the physical modules
+           "core-0.4-event-multiplicity": ("0.4.0-mp", ["core/core-0.4-event-multiplicity.tql"]),
+           # DI-33 (LABS-1.073): the explicit instant end basis and the X1 migration record; needs only the core.
+           # New databases get it (DEFAULT_MODULES); an existing database gets it only by
+           # WorldModel.upgrade_to_instant() (guarded: the redefine is not repeatable)
+           "core-0.4-e-instant": ("0.4.0-e-instant", ["core/core-0.4-e-instant-basis.tql",
+                                                      "core/core-0.4-e-instant.tql"])}
+INSTANT_MODULE = "core-0.4-e-instant"
+# DI-33: every new database gets the instant end basis (a correction of how the core stores an instant, not an
+# opt-in capability), so a writer never has to choose between refusing and storing an instant as [s, s)
+DEFAULT_MODULES = ("core", "core-0.4-a0", INSTANT_MODULE)
+PHYSICAL_MODULES = ("core", "core-0.4-a0", "core-0.4-a", "core-0.4-a2", INSTANT_MODULE)   # opt-in (D-A1-3)
+DYNAMICS_MODULES = PHYSICAL_MODULES + ("core-0.4-b",)                     # opt-in; accounts are instants (DI-33)
 QUALITY_MODULES = DYNAMICS_MODULES + ("core-0.4-c",)                      # Stage C: qualities, measurement, agency
 EVENT_ROLES_MODULE = "core-0.4-event-roles"
 MULTIPLICITY_MODULE = "core-0.4-event-multiplicity"
 CORE_MODULES = ("core", "core-0.4-a0", "core-0.4-a", "core-0.4-a2", "core-0.4-b", "core-0.4-c",
-                "core-0.4-d", EVENT_ROLES_MODULE, MULTIPLICITY_MODULE)    # the core types; new databases get all of them
+                "core-0.4-d", EVENT_ROLES_MODULE, MULTIPLICITY_MODULE,
+                INSTANT_MODULE)                                           # the core types; new databases get all of them
 # the core before increment D: what a profile needs that neither declares event-role constraints nor opens a role.
 # A database created before increment D lacks the last two modules, one created before LABS-1.049 the last one; each
 # is added by its explicit upgrade (upgrade_to_event_roles, then upgrade_to_event_multiplicity)
-PROFILE_BASE_MODULES = CORE_MODULES[:-2]
+PROFILE_BASE_MODULES = CORE_MODULES[:7]                                   # (no instant module: it predates DI-33)
 ROLE_MULTIPLICITIES = ("one", "set")   # MP-3: a constraint without a declared multiplicity is "one"
 
 
@@ -168,6 +177,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         self._op = None
         self._types = None
         self._prop_ids = None
+        self._instants = None
         self._lattice = None
         self._slots = None
         self._scopes = None
@@ -179,6 +189,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         """Forget everything read from the schema or the module records (after a schema change or a rollback)."""
         self._types = None
         self._prop_ids = None
+        self._instants = None
         self._lattice = None
         self._slots = None
         self._scopes = None
@@ -350,6 +361,36 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         self.install_module("core-0.4-a0", files=files, version=version)
         self._declare_core_slots()
         return len(pending)
+
+    def has_instants(self):
+        """True when the instant end basis is installed (module core-0.4-e-instant, DI-33)."""
+        if self._instants is None:
+            self._instants = INSTANT_MODULE in self.modules()
+        return self._instants
+
+    @atomic_schema
+    def upgrade_to_instant(self):
+        """Add the instant end basis and the migration record types (DI-33, module core-0.4-e-instant) to an existing
+        database. Explicit only: nothing is upgraded when a database is opened, and no record is rewritten (every
+        existing value keeps its meaning; equal-ended `stated` intervals stay explicitly empty intervals until a
+        justified migration corrects one: worldmodel.migration). One schema operation: the redefine, the new types and
+        the module record are committed together or not at all.
+
+        **Guarded** (LABS-1.069: TypeDB 3.14.1 refuses a repeated redefine): returns False, writing nothing, when the
+        module is recorded; True after adding it. Refused (nothing written) when the four-valued end basis or the
+        migration types exist without the record (a manual change). **One-way once used:** TypeDB refuses to narrow
+        the end basis back while an instant record exists."""
+        if self.has_instants():
+            return False
+        with self._reading() as tx:
+            present = {r.get("t").get_label() for r in q.rows(tx, "match entity $t;")} & {"migration-run"}
+        text = self.driver.databases.get(self.database).schema()
+        if present or '"until-superseded", "instant"' in text:
+            raise ValueError(f"the instant end basis or the migration types exist without the {INSTANT_MODULE} module "
+                             f"record (a manual change?): refused, nothing written")
+        version, files = MODULES[INSTANT_MODULE]
+        self.install_module(INSTANT_MODULE, files=files, version=version)
+        return True
 
     @atomic_schema
     def upgrade_to_event_roles(self):
@@ -774,13 +815,16 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
 
     @atomic
     def attest(self, world, type=None, roles=None, *, event=None, params=None, start=None, end=None,
-               until_superseded=False, polarity=True, stance=None, basis=None, attester=SYSTEM, credence=None,
-               clock=None, supersedes=None, id=None, evidence=None, batch=None):
+               until_superseded=False, instant=False, polarity=True, stance=None, basis=None, attester=SYSTEM,
+               credence=None, clock=None, supersedes=None, id=None, evidence=None, batch=None):
         """Record that `attester` takes a stance on a content in `world` over a valid interval. Returns its id.
 
         Content: a proposition (`type`, `roles`, `params`; stored once) or an event description (`event` id).
         start/end: datetime, (earliest, latest) or Window; start None = from the start of the world. A missing end is
         UNKNOWN unless `until_superseded` (the attester commits that it holds until it records otherwise).
+        instant (DI-33): the content is attested at exactly its start (`start`: an exact time, or an (earliest, latest)
+        window for an uncertain instant), with no end and no extent; needs a start, no end and not until_superseded, and
+        the core-0.4-e-instant module. `end` equal to `start` stays what it says: an explicitly empty interval.
         Defaults: stance `stipulates` in hypothetical and simulated worlds, `asserts` otherwise; basis follows stance.
         supersedes: the id of an earlier attestation by the same attester that this one replaces (a correction).
         evidence (Stage C, D-C-2): functions f(tx) -> record id that create the evidence records this attestation rests
@@ -803,7 +847,16 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
             raise ValueError("a start window needs both bounds (a missing start means: from the start of the world)")
         if end is not None and until_superseded:
             raise ValueError("give either an end or until_superseded, not both")
-        end_basis = "stated" if end is not None else ("until-superseded" if until_superseded else "unknown")
+        if instant:
+            if end is not None or until_superseded:
+                raise ValueError("an instant has no end: give instant=True without an end or until_superseded")
+            if start is None:
+                raise ValueError("an instant needs a start (an exact time, or an (earliest, latest) window)")
+            if not self.has_instants():
+                raise ValueError(f"this database has no instant end basis (module {INSTANT_MODULE}): run "
+                                 f"wm.upgrade_to_instant() first (nothing written)")
+        end_basis = ("instant" if instant else "stated" if end is not None
+                     else ("until-superseded" if until_superseded else "unknown"))
         aid = check_new_id(id or self._mint("att"))
         values = {"world": world, "attester": attester, "id": aid, "st": stance, "pol": polarity, "bs": basis,
                   "eb": end_basis, "rec": self._now()}
@@ -876,13 +929,14 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
                 has stance $st, has polarity $pol, has basis $bs; $who has wm-id $wid; $c isa! $t;
                 { $c has proposition-key $ck; } or { $c isa event, has wm-id $ck; };
                 try { $a has valid-from-earliest $se; }; try { $a has valid-from-latest $sl; };
-                try { $a has credence $cr; };""", {"id": aid})
+                try { $a has credence $cr; }; try { $a has end-basis $eb; };""", {"id": aid})
         if not rows:
             raise ValueError(f"no attestation {aid!r}")
         r = rows[0]
         return {"content": q.opt(r, "ck"), "is_event": self.is_a(r.get("t").get_label(), "event"), "attester": q.opt(r, "wid"),
                 "stance": q.opt(r, "st"), "polarity": q.opt(r, "pol"), "basis": q.opt(r, "bs"),
-                "start": Window(q.opt(r, "se"), q.opt(r, "sl")) if q.opt(r, "se") else None, "credence": q.opt(r, "cr")}
+                "start": Window(q.opt(r, "se"), q.opt(r, "sl")) if q.opt(r, "se") else None, "credence": q.opt(r, "cr"),
+                "end_basis": q.opt(r, "eb")}
 
     @atomic
     def end(self, world, attestation, at, reason=None):
@@ -890,6 +944,9 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         stated end at `at`, in `world`, superseding the old one (E3). In a variant world this never affects the base,
         because the new attestation is visible only there."""
         old = self._attestation(attestation)
+        if old["end_basis"] == "instant":
+            raise ValueError(f"attestation {attestation!r} is an instant: it has no end to add (DI-33); record a new "
+                             f"attestation instead (nothing written)")
         kind = self.world_kind(world)
         stance = "stipulates" if kind in VARIANT_KINDS else old["stance"]     # variants change content by stipulation
         values = {"world": world, "content": old["content"], "attester": old["attester"], "id": self._mint("att"),
@@ -1506,16 +1563,24 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
     # ---- events, occurrences and moves -----------------------------------------------------------------------------
     @atomic
     def record_event(self, world, roles, start, end=None, kind=None, ends=(), effects=(), attester=SYSTEM, id=None,
-                     type="event"):
+                     type="event", instant=False):
         """An event description, its occurrence attested by `attester` over [start, end], and how it changed the world.
 
         kind: optional category classifying the description. ends: attestations it ended (each superseded by its
         attester with an end at the event's end). effects: dicts {type, roles} for new facts from the event's end,
-        holding until superseded. type: `event` or a profile subtype (A0.2). Returns (event id, [effect attestation ids])."""
+        holding until superseded. type: `event` or a profile subtype (A0.2). instant (DI-33): the occurrence is an
+        instant at `start` (no end; its end, for `ends` and `effects`, is its start). Without `instant` and without
+        an end, the end is the start, as before DI-33 (this writer's contract does not say that a missing end is an
+        instant). Returns (event id, [effect attestation ids])."""
         start = _window(start)
+        if instant and end is not None:
+            raise ValueError("an instant has no end: give instant=True without an end")
         end = _window(end) or start
         eid = self.describe_event(roles, id=id, type=type)
-        self.attest(world, event=eid, start=start, end=end, attester=attester)
+        if instant:
+            self.attest(world, event=eid, start=start, instant=True, attester=attester)
+        else:
+            self.attest(world, event=eid, start=start, end=end, attester=attester)
         if kind:
             self.attest(world, "classified-as", {"classified": eid, "class": kind}, start=start, until_superseded=True,
                         attester=attester)

@@ -27,7 +27,8 @@ def warehouse(wm):
 
 
 def test_schema_installed_and_introspectable(wm):
-    assert wm.modules() == {"core": "0.3.0", "core-0.4-a0": "0.4.0-a0"}      # Core 0.3 plus the additive A0 module (LABS-1.002)
+    assert wm.modules() == {"core": "0.3.0", "core-0.4-a0": "0.4.0-a0",       # Core 0.3 plus the additive A0 module (LABS-1.002)
+                            "core-0.4-e-instant": "0.4.0-e-instant"}         # and the instant end basis (DI-33)
     assert {"located-at", "part-of", "member-of", "depends-on", "classified-as", "has-quality", "same-as",
             "existence"} <= wm.proposition_types()
 

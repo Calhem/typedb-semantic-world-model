@@ -62,7 +62,7 @@ class AttestationRecord:
     basis: str
     start: Window | None               # None: from the start of the world
     end: Window | None                 # stated end window
-    end_basis: str                     # "stated", "unknown", "until-superseded"
+    end_basis: str                     # "stated", "unknown", "until-superseded", "instant" (DI-33)
     recorded_at: datetime
     credence: float | None = None
     depth: int = 0                     # 0: the asked world; n: inherited from the n-th base world
@@ -123,11 +123,19 @@ def in_interval(a, t):
     creation); None: the attestation does not decide t. Half-open [start, end). A missing start means "from the start
     of the world"; end basis "until-superseded" holds until a supersession is recorded; "unknown" decides nothing after
     the start (no invented continuity). Before its start an attestation is silent, except that an existence start is
-    a creation."""
+    a creation.
+
+    An instant (end basis "instant", DI-33) is at exactly its start and has no extent: a certain instant (an exact
+    start) is inside at that time only, and silent at every other time (never "no": an instant says nothing about any
+    other time); an uncertain instant (a start window) is never certainly inside (it is only possibly inside its
+    window: `applicability`), so it never implies validity throughout its window. An explicitly empty interval
+    [s, s) (end basis "stated") is inside at no time, as before."""
     if a.start is not None and t < a.start.latest:
         if a.kind == "existence" and a.polarity and t < a.start.earliest:
             return False
         return None
+    if a.end_basis == "instant":
+        return True if a.start is not None and a.start.earliest == a.start.latest == t else None
     if a.end is not None:
         if t < a.end.earliest:
             return True
@@ -135,6 +143,56 @@ def in_interval(a, t):
             return False
         return None
     return True if a.end_basis == "until-superseded" else None
+
+
+def occupied_end(a):
+    """Where the attested interval ends, for readers that ask whether something has finished by t: the stated end
+    window, or, for an instant (DI-33), its start (an instant ends where it starts, as its pre-DI-33 form [s, s) did);
+    None when the end is not known (unknown, until-superseded)."""
+    if a.end is not None:
+        return a.end
+    return a.start if a.end_basis == "instant" else None
+
+
+TEMPORAL_KINDS = ("certain-instant", "uncertain-instant", "empty-interval", "bounded-interval", "open-unknown",
+                  "open-until-superseded")
+
+
+def temporal_kind(a):
+    """Which case of the DI-33 temporal matrix an attestation's stored representation is (docs/stage-e/di33-instant):
+    a certain instant, an uncertain instant window, an explicitly empty interval [s, s) (a stated end equal to an exact
+    start), a bounded interval, or an open interval with an unknown or until-superseded end."""
+    if a.end_basis == "instant":
+        return "certain-instant" if a.start.earliest == a.start.latest else "uncertain-instant"
+    if a.end_basis == "stated":
+        s, e = a.start, a.end
+        if s is not None and e is not None and s.earliest == s.latest == e.earliest == e.latest:
+            return "empty-interval"
+        return "bounded-interval"
+    return "open-unknown" if a.end_basis == "unknown" else "open-until-superseded"
+
+
+def applicability(a, t):
+    """Whether the attested interval (or instant) applies at t, distinguishing what is established from what is merely
+    possible: "established" (t is certainly inside: `in_interval` is True), "possible" (t may be inside, given the
+    uncertainty of the start or end windows or of an uncertain instant's window, closed [earliest, latest]),
+    "excluded" (t is certainly outside: `in_interval` is False), or None (nothing is said about t). An uncertain
+    instant is possible throughout its window and established nowhere; an explicitly empty interval applies nowhere."""
+    inside = in_interval(a, t)
+    if inside is True:
+        return "established"
+    if inside is False:
+        return "excluded"
+    if a.end_basis == "instant":
+        return "possible" if a.start.earliest <= t <= a.start.latest else None
+    if a.start is not None and t < a.start.earliest:
+        return None
+    if a.end_basis == "stated":
+        e = a.end
+        return "possible" if e is None or e.latest is None or t < e.latest else None
+    if a.end_basis == "until-superseded":
+        return "possible"                         # inside its start window
+    return "possible" if a.start is not None and t < a.start.latest else None
 
 
 def verdict(a, t):
@@ -154,7 +212,12 @@ def verdict(a, t):
 
 
 def certainly_before(a, b):
-    """a's interval certainly ends before b's starts (windows; never a guess)."""
+    """a's interval certainly ends before b's starts (windows; never a guess).
+
+    DI-33 changes nothing here: an instant's end is its start, exactly what its pre-DI-33 representation [s, s) gave,
+    so an instant (and a migrated record) orders exactly as before, and an equal-ended interval orders as before.
+    Every ordering correction of the temporal matrix is DI-36, D-33-D included (an explicitly empty interval cannot
+    establish occurrence ordering): docs/stage-e/di33-instant/temporal-matrix.md."""
     a_end = a.end.latest if a.end is not None else (a.start.latest if a.start else None)
     return a_end is not None and b.start is not None and a_end <= b.start.earliest
 

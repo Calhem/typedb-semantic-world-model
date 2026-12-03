@@ -66,13 +66,14 @@ def _public(rows):
 def take_sample(wm, world, sampler, specimen, sample, start, end=None, occurrence=None, attester=SYSTEM, id=None,
                 kind=None):
     """A source's account of `sampler` taking `sample` (a `sample` particular) from `specimen`: a `sampling`
-    description attested over [start, end], optionally describing `occurrence`, and the effects the source claims for
+    description attested over [start, end), or at the instant `start` without an end (DI-33), optionally describing
+    `occurrence`, and the effects the source claims for
     it: it initiates existence(sample) and constitution(sample, specimen). Claims only: nothing here establishes that
     the sampling happened, that the sample exists or what it is made of. Returns the ids.
     One operation (DI-8): the account and its effect claims are written together or not at all; inside a caller's
     `wm.operation()` it joins that operation (e.g. with the creation of the sample or part)."""
     _require(wm)
-    event = wm.account(world, {"sampler": sampler, "sampled": specimen, "product": sample}, start, end or start,
+    event = wm.account(world, {"sampler": sampler, "sampled": specimen, "product": sample}, start, end,
                        type="sampling", kind=kind, occurrence=occurrence, attester=attester, id=id)
     effects = [wm.claim_effect(world, event, "initiates", "existence", {"existent": sample}, attester=attester),
                wm.claim_effect(world, event, "initiates", "constitution",

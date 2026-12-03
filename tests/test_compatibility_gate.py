@@ -13,7 +13,7 @@ from typedb.driver import TransactionType
 from conftest import T, FakeClock
 from worldmodel import CORE_MODULES, WorldModel
 from worldmodel import compatibility as C
-from worldmodel.model import MODULES, PROFILE_BASE_MODULES
+from worldmodel.model import DYNAMICS_MODULES, MODULES, PROFILE_BASE_MODULES
 from worldmodel.schema_export.export import build_export
 from worldmodel.schema_export.introspect import snapshot
 
@@ -25,6 +25,15 @@ WRITE, SCHEMA, READ = TransactionType.WRITE, TransactionType.SCHEMA, Transaction
 # the DI-33 module as LABS-1.071 prepared it (docs/stage-e/di33-investigation, branch feature/di33-investigation)
 INSTANT_SCHEMA = 'redefine attribute end-basis value string @values("stated", "unknown", "until-superseded", "instant");'
 PREFIXES = [CORE_MODULES[:i] for i in range(1, len(CORE_MODULES) + 1)]   # every supported core combination
+PREFIXES.append(("core", "core-0.4-e-instant"))                           # DI-33: the instant module needs only the core
+PREFIXES.append(DYNAMICS_MODULES)
+LEGACY = tuple(m for m in CORE_MODULES if m != "core-0.4-e-instant")      # the full core before DI-33
+
+
+@pytest.fixture
+def without_di33(monkeypatch):
+    """This implementation as one without DI-33 (gate 2 without the instant capability), to show it refuses the module."""
+    monkeypatch.setattr(C, "PROVIDED", C.PROVIDED - {"instant-end-basis/0.4"})
 
 
 def name():
@@ -100,8 +109,7 @@ def refused_everywhere(driver, db, error, *fragments):
 def test_the_registry_is_the_modules_this_code_installs():
     assert C.supported_core_modules() == {n: v for n, (v, _) in MODULES.items()}
     assert set(MODULES) <= {n for n, _ in C.CORE_REGISTRY}
-    assert ("core-0.4-e-instant", "0.4.0-e-instant") in C.CORE_REGISTRY                    # known
-    assert "core-0.4-e-instant" not in C.supported_core_modules()                            # not supported
+    assert C.supported_core_modules()["core-0.4-e-instant"] == "0.4.0-e-instant"             # DI-33: supported
 
 
 @pytest.mark.parametrize("modules", PREFIXES, ids=[m[-1] for m in PREFIXES])
@@ -156,8 +164,8 @@ def test_without_user_extensions_the_schema_text_is_not_read(made, driver):
      "adds to the library schema: attestation owns ext-note"),
     (["define relation ext-link, relates a; attestation plays located-at:place;"],
      "adds to the library schema: attestation plays located-at:place"),
-    (['redefine attribute end-basis value string @values("stated", "unknown", "until-superseded", "instant");'],
-     "removes or changes the library schema: end-basis value @values(\"stated\", \"unknown\", \"until-superseded\")"),
+    (['redefine attribute run-status value string @values("in-progress", "complete", "abandoned");'],
+     "removes or changes the library schema: run-status value @values(\"in-progress\", \"complete\")"),
     (["define relation located-at relates extra-role;"], "adds to the library schema: located-at relates extra-role"),
 ], ids=["library type owns a new attribute", "library type plays a library role", "library annotation changed",
         "library relation gets a role"])
@@ -270,16 +278,16 @@ def record_instant(driver, db):
                            'has module-version "0.4.0-e-instant";')
 
 
-def test_the_instant_module_is_refused_on_every_entry_point(made, driver):
-    wm = made()
+def test_the_instant_module_is_refused_on_every_entry_point_without_di33(made, driver, without_di33):
+    wm = made(LEGACY)
     record_instant(driver, wm.database)
     refused_everywhere(driver, wm.database, C.UnsupportedModuleError, "core-0.4-e-instant", "instant-end-basis/0.4")
     a = WorldModel(driver, wm.database).compatibility()                         # the assessment itself never raises
     assert a.state == "unsupported" and "core-0.4-e-instant" in a.core
 
 
-def test_the_refusal_comes_before_any_domain_read(made, driver):
-    wm = made()
+def test_the_refusal_comes_before_any_domain_read(made, driver, without_di33):
+    wm = made(LEGACY)
     record_instant(driver, wm.database)
     seen = []
 
@@ -305,8 +313,8 @@ def test_the_refusal_comes_before_any_domain_read(made, driver):
                         or "schema-module" in s for s in seen), seen
 
 
-def test_an_instance_cannot_install_a_module_it_would_refuse(made, driver, tmp_path):
-    wm = made()
+def test_an_instance_cannot_install_a_module_it_would_refuse(made, driver, tmp_path, without_di33):
+    wm = made(LEGACY)
     f = tmp_path / "instant.tql"
     f.write_text(INSTANT_SCHEMA)
     before = wm.modules()
@@ -317,8 +325,8 @@ def test_an_instance_cannot_install_a_module_it_would_refuse(made, driver, tmp_p
     assert wm.modules() == before
 
 
-def test_an_instance_that_already_read_the_database_refuses_after_its_own_schema_change(made, driver):
-    wm = made()
+def test_an_instance_that_already_read_the_database_refuses_after_its_own_schema_change(made, driver, without_di33):
+    wm = made(LEGACY)
     wm.visible("w")                                       # checked once
     record_instant(driver, wm.database)                   # another implementation upgrades the database
     wm.visible("w")                                       # documented limit: an already-checked instance does not re-read

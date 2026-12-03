@@ -1,0 +1,32 @@
+# Core 0.4, DI-33 (LABS-1.073): the X1 representation-migration record (decisions D-33-A, D-33-B; design
+# docs/stage-e/di33-compatibility-prerequisites/di33-design.md §2-3). A migration corrects how an attestation was
+# stored (an equal-ended `stated` interval that was an intended instant) in place, and records what it changed, why
+# and when. A record is not an attestation: no attester, stance, basis or polarity; it plays no role in acceptance,
+# supersession, rests-on or any reader's evidence. Only the migration procedure (worldmodel.migration) writes these
+# types; no library API changes or deletes them. Migration time (`migrated-at`) is never a domain knowledge time.
+define
+attribute migration-version, value string;
+attribute migrated-at, value datetime-tz;
+attribute prior-end-basis, value string;
+attribute prior-valid-to-earliest, value datetime-tz;
+attribute prior-valid-to-latest, value datetime-tz;
+attribute new-end-basis, value string;
+attribute justification, value string;
+attribute provenance-digest, value string;
+attribute record-digest, value string;
+attribute run-status, value string @values("in-progress", "complete");
+attribute plan-digest, value string;
+attribute run-digest, value string;
+attribute planned-count, value integer;
+relation representation-migration,
+  relates migrated @card(1..1),
+  relates run @card(1..1),
+  owns wm-id @key, owns migration-version @card(1..1), owns migrated-at @card(1..1),
+  owns prior-end-basis @card(1..1), owns prior-valid-to-earliest @card(1..1), owns prior-valid-to-latest @card(0..1),
+  owns new-end-basis @card(1..1), owns justification @card(1..1), owns provenance-digest @card(1..1),
+  owns record-digest @card(1..1);
+entity migration-run,
+  plays representation-migration:run,
+  owns wm-id @key, owns migration-version @card(1..1), owns run-status @card(1..1), owns plan-digest @card(1..1),
+  owns migrated-at @card(1..1), owns planned-count @card(1..1), owns run-digest @card(0..1);
+attestation plays representation-migration:migrated;
