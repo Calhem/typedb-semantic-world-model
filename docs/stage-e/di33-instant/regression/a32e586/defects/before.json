@@ -1,0 +1,25 @@
+{
+ "checkout_modules": [
+  "core",
+  "core-0.4-a0",
+  "core-0.4-a",
+  "core-0.4-a2",
+  "core-0.4-b",
+  "core-0.4-c",
+  "core-0.4-d",
+  "core-0.4-event-roles",
+  "core-0.4-event-multiplicity"
+ ],
+ "account without an end: stored end basis": "stated",
+ "account without an end: stored end": "2026-11-09 10:00:00+00:00",
+ "account without an end: in_interval at its start": false,
+ "measurement without an end: values at 11:59, 12:00, 12:01": [
+  0,
+  0,
+  0
+ ],
+ "explicit end = start: stored end basis and end": [
+  "stated",
+  "2026-11-09 13:00:00+00:00"
+ ]
+}

@@ -1,0 +1,831 @@
+{
+ "before": "snap-fresh.json",
+ "after": "snap-fresh.json",
+ "fresh": true,
+ "answers": 106752,
+ "changed_answers": 18,
+ "changed_fields": 21,
+ "instants": 8,
+ "changed_by_reader": {
+  "compare_measurements": 4,
+  "ev-cal-signs": 4,
+  "ev-sign-off": 3,
+  "exists": 3,
+  "ev-appoint-fay": 2,
+  "ev-bea-signs": 2
+ },
+ "fields_by_category": {
+  "instant representation: end -> none": 11,
+  "instant holds at its time (fresh)": 6,
+  "fresh build: pair order (random ids; pre-existing, not DI-33)": 4
+ },
+ "changed_paths": [
+  {
+   "reader": "compare_measurements",
+   "path": ".pairs[].reason",
+   "fields": 4
+  },
+  {
+   "reader": "ev-cal-signs",
+   "path": ".end",
+   "fields": 4
+  },
+  {
+   "reader": "ev-sign-off",
+   "path": ".end",
+   "fields": 3
+  },
+  {
+   "reader": "exists",
+   "path": ".evidence",
+   "fields": 3
+  },
+  {
+   "reader": "exists",
+   "path": ".support",
+   "fields": 3
+  },
+  {
+   "reader": "ev-appoint-fay",
+   "path": ".end",
+   "fields": 2
+  },
+  {
+   "reader": "ev-bea-signs",
+   "path": ".end",
+   "fields": 2
+  }
+ ],
+ "examples": {
+  "instant representation: end -> none": [
+   {
+    "answer": "[\"actual\", \"check_action\", \"ev-sign-off\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-05T16:00:00+00:00",
+     "latest": "2026-11-05T16:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-sign-off"
+    ]
+   },
+   {
+    "answer": "[\"org\", \"check_action\", \"ev-appoint-fay\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-06T09:00:00+00:00",
+     "latest": "2026-11-06T09:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-appoint-fay"
+    ]
+   },
+   {
+    "answer": "[\"org\", \"check_action\", \"ev-bea-signs\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-05T09:00:00+00:00",
+     "latest": "2026-11-05T09:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-bea-signs"
+    ]
+   },
+   {
+    "answer": "[\"org\", \"check_action\", \"ev-cal-signs\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-09T09:00:00+00:00",
+     "latest": "2026-11-09T09:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-cal-signs"
+    ]
+   },
+   {
+    "answer": "[\"org\", \"official_act\", \"ev-cal-signs\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-09T09:00:00+00:00",
+     "latest": "2026-11-09T09:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-cal-signs"
+    ]
+   }
+  ],
+  "fresh build: pair order (random ids; pre-existing, not DI-33)": [
+   {
+    "answer": "[\"lab\", \"2026-11-10T14:04:59+00:00\", \"compare_measurements\", \"sample-12\", \"q-mass\"]",
+    "path": ".pairs[0].reason",
+    "before": "different coverage levels (0.9973002039367398 vs 0.9544997361036416)",
+    "after": "different coverage levels (0.9544997361036416 vs 0.9973002039367398)",
+    "instants_involved": []
+   },
+   {
+    "answer": "[\"lab\", \"2026-11-10T15:40:00+00:00\", \"compare_measurements\", \"sample-12\", \"q-mass\"]",
+    "path": ".pairs[5].reason",
+    "before": "different measurement conditions ([('humidity=40%', 'temperature=20C')] vs [('humidity=40%', 'temperature=35C')])",
+    "after": "different measurement conditions ([('humidity=40%', 'temperature=35C')] vs [('humidity=40%', 'temperature=20C')])",
+    "instants_involved": []
+   },
+   {
+    "answer": "[\"lab-plan-recal\", \"2026-11-10T13:59:59+00:00\", \"compare_measurements\", \"sample-12\", \"q-mass\"]",
+    "path": ".pairs[0].reason",
+    "before": "different coverage levels (0.9973002039367398 vs 0.9544997361036416)",
+    "after": "different coverage levels (0.9544997361036416 vs 0.9973002039367398)",
+    "instants_involved": []
+   },
+   {
+    "answer": "[\"lab-plan-recal\", \"2026-11-10T15:30:00+00:00\", \"compare_measurements\", \"sample-12\", \"q-mass\"]",
+    "path": ".pairs[5].reason",
+    "before": "different measurement conditions ([('humidity=40%', 'temperature=20C')] vs [('humidity=40%', 'temperature=35C')])",
+    "after": "different measurement conditions ([('humidity=40%', 'temperature=35C')] vs [('humidity=40%', 'temperature=20C')])",
+    "instants_involved": []
+   }
+  ],
+  "instant holds at its time (fresh)": [
+   {
+    "answer": "[\"org\", \"2026-11-09T09:00:00+00:00\", \"exists\", \"cal\"]",
+    "path": ".evidence",
+    "before": [
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-08T09:00:00+00:00",
+       "latest": "2026-11-08T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "hr",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     }
+    ],
+    "after": [
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-08T09:00:00+00:00",
+       "latest": "2026-11-08T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "cal",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-09T09:00:00+00:00",
+       "latest": "2026-11-09T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "hr",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     }
+    ],
+    "instants_involved": []
+   },
+   {
+    "answer": "[\"org\", \"2026-11-09T09:00:00+00:00\", \"exists\", \"cal\"]",
+    "path": ".support",
+    "before": [
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*"
+    ],
+    "after": [
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*"
+    ],
+    "instants_involved": []
+   },
+   {
+    "answer": "[\"org\", \"2026-11-09T09:00:00+00:00\", \"exists\", \"depot-7\"]",
+    "path": ".evidence",
+    "before": [
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-03T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-08T09:00:00+00:00",
+       "latest": "2026-11-08T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": {
+       "earliest": "2026-11-10T09:00:00+00:00",
+       "latest": "2026-11-10T09:00:00+00:00"
+      },
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "hr",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "hr",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     }
+    ],
+    "after": [
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-03T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-08T09:00:00+00:00",
+       "latest": "2026-11-08T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": {
+       "earliest": "2026-11-10T09:00:00+00:00",
+       "latest": "2026-11-10T09:00:00+00:00"
+      },
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "cal",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-09T09:00:00+00:00",
+       "latest": "2026-11-09T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "hr",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "hr",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     }
+    ],
+    "instants_involved": []
+   },
+   {
+    "answer": "[\"org\", \"2026-11-09T09:00:00+00:00\", \"exists\", \"depot-7\"]",
+    "path": ".support",
+    "before": [
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*"
+    ],
+    "after": [
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*",
+     "att:*"
+    ],
+    "instants_involved": []
+   },
+   {
+    "answer": "[\"org\", \"2026-11-09T09:00:00+00:00\", \"exists\", \"site-manager\"]",
+    "path": ".evidence",
+    "before": [
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-08T09:00:00+00:00",
+       "latest": "2026-11-08T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": {
+       "earliest": "2026-11-10T09:00:00+00:00",
+       "latest": "2026-11-10T09:00:00+00:00"
+      },
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     }
+    ],
+    "after": [
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-08T09:00:00+00:00",
+       "latest": "2026-11-08T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "acme",
+      "basis": "testimony",
+      "end": {
+       "earliest": "2026-11-10T09:00:00+00:00",
+       "latest": "2026-11-10T09:00:00+00:00"
+      },
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     },
+     {
+      "attestation": "att:*",
+      "attester": "cal",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "*",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-09T09:00:00+00:00",
+       "latest": "2026-11-09T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "org"
+     }
+    ],
+    "instants_involved": []
+   }
+  ]
+ },
+ "unexpected_total": 0,
+ "unexpected": []
+}
