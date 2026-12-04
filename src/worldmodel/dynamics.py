@@ -180,9 +180,6 @@ class DynamicsMixin:
 
         The subject's records are loaded once. Every start and end bound of their windows is a boundary; the judged
         state is constant between boundaries, so judging at each boundary gives the whole timeline (no extra queries).
-        A certain instant (DI-33) holds at its time only, so it is also judged just after its time, and the return to
-        "no information" is reported at the instant itself (an instant ends at its start): it never seems to hold until
-        the next boundary.
         Tracks: each functional slot whose key includes the subject (values judged as in value_at, conflicts
         included), and each other content involving the subject (holds / does not hold / UNKNOWN / DISPUTED).
         - category "world-state": between two accepted states; "judgement": into or out of UNKNOWN or DISPUTED, never
@@ -229,6 +226,9 @@ class DynamicsMixin:
         bounds = sorted({x for a in recs + slot_rivals for w in (a.start, a.end) if w is not None
                          for x in (w.earliest, w.latest) if x is not None})
         # DI-33: just after each certain instant, so that the state it gives is not carried to the next boundary
+        # DI-33: a certain instant holds at its time only, so it is also judged just after its time, and the return to
+        # "no information" is reported at the instant itself (an instant ends at its start): it never seems to hold
+        # until the next boundary. (Kept out of the docstring: the docstring renders the frozen E2 reader docs.)
         after_instant = {a.start.latest + EPS: a.start.latest for a in recs + slot_rivals
                          if a.end_basis == "instant" and a.start is not None and a.start.earliest == a.start.latest}
         samples = sorted(set(([bounds[0] - EPS] if bounds else []) + bounds) | set(after_instant))
