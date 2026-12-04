@@ -1,0 +1,31 @@
+2026-12-04T12:34:29Z new=3826195 base=a74f71f clean: 0 / 0
+2026-12-04T12:34:29Z suite worktree at 3826195, 0 changes
+2026-12-04T12:48:31Z suite sel1-prof0 rc=0 1344 passed, 1 warning in 840.78s (0:14:00)
+2026-12-04T13:05:16Z suite sel1-prof1 rc=0 1344 passed, 1 warning in 1004.30s (0:16:44)
+2026-12-04T13:19:20Z suite sel0-prof0 rc=0 1344 passed, 1 warning in 843.71s (0:14:03)
+2026-12-04T13:34:13Z suite sel0-prof1 rc=0 1344 passed, 1 warning in 892.07s (0:14:52)
+2026-12-04T14:08:47Z snap wm-probe-stage-e rc=0
+2026-12-04T14:08:48Z attr snap wm-probe-stage-e rc=0  "unexpected_total": 0
+2026-12-04T14:09:34Z views wm-probe-stage-e rc=0
+2026-12-04T14:46:46Z snap wm-probe-pre-e-mp-u rc=0
+2026-12-04T14:46:47Z attr snap wm-probe-pre-e-mp-u rc=0  "unexpected_total": 0
+2026-12-04T14:47:36Z views wm-probe-pre-e-mp-u rc=0
+2026-12-04T14:47:42Z build fresh rc=0
+2026-12-04T15:24:16Z snap fresh (baseline code) rc=0
+2026-12-04T15:57:19Z snap fresh (DI-28 code) rc=0
+2026-12-04T15:57:20Z attr snap fresh rc=0  "unexpected_total": 0
+2026-12-04T15:58:11Z views fresh rc=0
+2026-12-04T15:58:12Z dropped wm-probe-di28-fresh rc=0
+2026-12-04T15:58:15Z copy+migrate mp-u rc=0
+2026-12-04T16:31:27Z snap copy rc=0
+2026-12-04T16:31:29Z attr snap copy rc=0  "unexpected_total": 0
+2026-12-04T16:32:21Z views copy rc=0
+2026-12-04T16:32:21Z dropped wm-copy-pre-e-mp-u-migrated rc=0
+2026-12-04T16:38:00Z causal sweep baseline rc=0 5388 answers, path agreement 5388/5388, 339 s
+2026-12-04T16:46:41Z causal sweep DI-28 rc=0 5388 answers, path agreement 5388/5388, 521 s
+2026-12-04T16:46:42Z attr causal sweep rc=0  "unexpected_total": 0
+2026-12-04T16:47:44Z e1 original rc=0 267/272 correct in 62.4 s -> <scratch>/l1074/regress/e1-original
+2026-12-04T16:48:58Z e1 revised rc=0 272/272 correct in 73.4 s -> <scratch>/l1074/regress/e1-revised
+2026-12-04T16:49:15Z dx rc=0
+2026-12-04T16:51:05Z e2 runs done: 2026-12-04T16:50:50Z 3826195 e2 end rc=0 [e2-r1] 178/192 scored correct, 35 probes, 2/2 conformance checks pass, in 92.0 s ->  2026-12-04T16:51:04Z 3826195 e2s end rc=0 [e2-r1] 19/29 scored correct, 2 probes, 0/0 conformance checks pass, in 14.1 s ->  
+2026-12-04T16:51:05Z DONE
