@@ -15,7 +15,7 @@ Intervals are half-open `[s, e)`. A window `[e₁, l₁]` is the possible values
 |---|---|---|---|
 | certain instant at s (`certain-instant`) | exact start s, no end, end basis `instant` | t = s: **yes**. Any other t: silent (never "no") | t = s: established. Otherwise: silent |
 | uncertain instant in [e₁, l₁] (`uncertain-instant`) | start window [e₁, l₁], no end, `instant` | **never yes** (silent everywhere): an uncertain instant never implies validity throughout its window | inside [e₁, l₁]: **possible**. Outside: silent |
-| explicitly empty interval [s, s) (`empty-interval`) | start = end = s, `stated`. Written only by an explicit end equal to the start. The 8 ambiguous records, and every record not migrated, stay in this form | at no time: silent before s, "no longer holds" from s (as before) | silent before s, excluded from s |
+| explicitly empty interval [s, s) (`empty-interval`) | start = end = s, `stated`. Written only by an explicit end equal to the start. The 40 ambiguous and 4 owner-decided records, and every record not migrated, stay in this form | at no time: silent before s, "no longer holds" from s (as before) | silent before s, excluded from s |
 | bounded interval [s, e) (`bounded-interval`) | start, end, `stated` | s ≤ t < e: yes. t ≥ e: no. t < s: silent | established, or possible inside an uncertain start or end window |
 | unknown end (`open-unknown`) | start, no end, `unknown` | silent from s | possible only inside the start window |
 | until-superseded end (`open-until-superseded`) | start, no end, `until-superseded` | yes from s until superseded | established from s |
@@ -54,3 +54,13 @@ ordering behaviour was found that cannot be separated from DI-36, so no scope de
 On a database without the instant module, a writer that would write an instant **refuses** and names
 `upgrade_to_instant()`. It never falls back to [s, s). The contradictory-argument refusals are kept: an end together with
 until_superseded, an instant with an end, and an instant without a start.
+
+## Readers that look at extents
+
+| Reader | An instant is read as |
+|---|---|
+| `explain` (has an initiating event finished by t?) | ending at its start (`occupied_end`), as its [s, s) form did |
+| `changes()` | judged at its time and just after it; the change is reported at the instant, never carried to the next boundary |
+| `compare_measurements` (SD-MEA-4, do two valid times overlap?) | the closed point [start.earliest, start.latest]: the same instant overlaps, different instants do not, and an instant inside [x, y) overlaps it |
+
+Every other reader goes through `in_interval` / `applicability` (the table above), or is unchanged.
