@@ -298,7 +298,8 @@ def test_a_database_not_upgraded_reads_as_before_until_upgraded(old):
     old.add_entity("social-role", "site-manager", id="site-manager")
     old.add_entity("occurrence", "o-act", id="o-act")
     for official, attester in (("bea", "hr"), ("cal", "clerk")):
-        e = org.act_in_office(old, w, official, "site-manager", "depot", T5, occurrence="o-act", attester=attester,
+        # end=T5: what act_in_office stored without an end before DI-33 (the database predates it)
+        e = org.act_in_office(old, w, official, "site-manager", "depot", T5, T5, occurrence="o-act", attester=attester,
                               id=f"act-{attester}")
         for a in old.account_attestations(w, e):
             old.accept(a)

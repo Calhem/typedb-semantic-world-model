@@ -1,9 +1,10 @@
 """Export the schema of a TypeDB database (LABS-1.024): schema.tql, schema.json, schema-explorer.html, manifest.json.
 
-    uv run python scripts/export_schema.py <database> [--out DIR] [--require-verified] [--format 3|2]
+    uv run python scripts/export_schema.py <database> [--out DIR] [--require-verified] [--format 4|3|2]
     uv run python scripts/export_schema.py --reference [--out docs/schema]
 
---format (LABS-1.050): `wm-schema-export/3` by default. Format 2 is written only where it can represent the database;
+--format (LABS-1.050, LABS-1.073): `wm-schema-export/4` by default. Formats 3 and 2 are written only where they can
+represent the database;
 a database with a set-valued event-role constraint is refused (exit 1, nothing written), never downgraded.
 
 --reference builds a temporary database with the full core and every registered profile, in their canonical order,
@@ -42,8 +43,8 @@ def main(argv=None):
     ap.add_argument("--reference", action="store_true", help="export a fresh reference database (core + profiles)")
     ap.add_argument("--out", type=Path, help="output directory (default: exports/<database>, or docs/schema)")
     ap.add_argument("--require-verified", action="store_true", help="exit 2 unless the attribution is verified")
-    ap.add_argument("--format", choices=("3", "2"), default="3",
-                    help="export format (default 3). 2 only where it can represent the database: refused, nothing "
+    ap.add_argument("--format", choices=("4", "3", "2"), default="4",
+                    help="export format (default 4). 3 and 2 only where it can represent the database: refused, nothing "
                          "written, if an event-role constraint is set-valued (LABS-1.050)")
     args = ap.parse_args(argv)
     if bool(args.database) == args.reference:

@@ -1,0 +1,1262 @@
+{
+ "wm-probe-pre-e-d": {
+  "candidates": [
+   {
+    "builder": "probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-d",
+    "commit": "bf8bb34",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {
+     "category": [
+      50,
+      49
+     ],
+     "constrained-event-type": [
+      2,
+      null
+     ],
+     "constrained-role": [
+      5,
+      null
+     ],
+     "constraint-kind": [
+      1,
+      null
+     ],
+     "declaring-module": [
+      2,
+      null
+     ],
+     "event-role-constraint": [
+      5,
+      null
+     ],
+     "event-role-constraint-id": [
+      5,
+      null
+     ],
+     "module-name": [
+      11,
+      10
+     ],
+     "module-version": [
+      10,
+      8
+     ],
+     "name": [
+      172,
+      171
+     ],
+     "schema-module": [
+      11,
+      10
+     ],
+     "wm-id": [
+      963,
+      962
+     ]
+    },
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r09-wm-probe-pre-e-d",
+    "replayed_attestations": 322,
+    "replayed_attestations_logged_by_instrumentation": 322,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 322,
+    "replayed_recorded_at": [
+     "2026-12-03T13:05:54.657121000+00:00",
+     "2026-12-03T13:06:05.002449000+00:00"
+    ],
+    "retained_attestations": 322,
+    "retained_distinct_signatures": 322,
+    "retained_recorded_at": [
+     "2026-11-16T18:33:26.885711000+00:00",
+     "2026-11-16T18:33:32.532991000+00:00"
+    ],
+    "run": "r09",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "bf8bb34",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build --db wm-probe-pre-e-d",
+   "recorded_at": "2026-11-16 18:33:26-32 UTC",
+   "sources": "docs/core-0.4/pre-e-increment-c.md (rebuilt from merged main bf8bb34); recorded-at (after bf8bb34 17:39); replay",
+   "timing_note": "Library identical at bf8bb34 and 348f45a (no src change). Non-attestation records differ from the replay (event-role constraints, module records, one category): upgrade artefacts added after the build; they include no attestation."
+  },
+  "reproduced_by": [
+   "r09 (bf8bb34: probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-d)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-probe-pre-e-d-new": {
+  "candidates": [
+   {
+    "builder": "probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-d-new",
+    "commit": "2c1874d",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r10-wm-probe-pre-e-d-new",
+    "replayed_attestations": 322,
+    "replayed_attestations_logged_by_instrumentation": 322,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 322,
+    "replayed_recorded_at": [
+     "2026-12-03T13:06:07.251349000+00:00",
+     "2026-12-03T13:06:16.050238000+00:00"
+    ],
+    "retained_attestations": 322,
+    "retained_distinct_signatures": 322,
+    "retained_recorded_at": [
+     "2026-11-17T12:34:49.437903000+00:00",
+     "2026-11-17T12:34:53.889554000+00:00"
+    ],
+    "run": "r10",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "2c1874d",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-17 12:34:49-53 UTC",
+   "sources": "docs/core-0.4/pre-e-increment-d.md section 3 (new code 2c1874d); recorded-at; replay",
+   "timing_note": "Library identical at 2c1874d, 87f8310 and 9464403 (no src change)."
+  },
+  "reproduced_by": [
+   "r10 (2c1874d: probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-d-new)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-probe-pre-e-d-u": {
+  "candidates": [
+   {
+    "builder": "probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-d",
+    "commit": "bf8bb34",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {
+     "category": [
+      50,
+      49
+     ],
+     "constrained-event-type": [
+      2,
+      null
+     ],
+     "constrained-role": [
+      5,
+      null
+     ],
+     "constraint-kind": [
+      1,
+      null
+     ],
+     "declaring-module": [
+      2,
+      null
+     ],
+     "event-role-constraint": [
+      5,
+      null
+     ],
+     "event-role-constraint-id": [
+      5,
+      null
+     ],
+     "module-name": [
+      11,
+      10
+     ],
+     "module-version": [
+      10,
+      8
+     ],
+     "name": [
+      172,
+      171
+     ],
+     "schema-module": [
+      11,
+      10
+     ],
+     "wm-id": [
+      963,
+      962
+     ]
+    },
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r09-wm-probe-pre-e-d",
+    "replayed_attestations": 322,
+    "replayed_attestations_logged_by_instrumentation": 322,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 322,
+    "replayed_recorded_at": [
+     "2026-12-03T13:05:54.657121000+00:00",
+     "2026-12-03T13:06:05.002449000+00:00"
+    ],
+    "retained_attestations": 322,
+    "retained_distinct_signatures": 322,
+    "retained_recorded_at": [
+     "2026-11-17T10:01:52.057320000+00:00",
+     "2026-11-17T10:01:56.098947000+00:00"
+    ],
+    "run": "r09",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "bf8bb34",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-17 10:01:52-56 UTC",
+   "sources": "docs/core-0.4/pre-e-increment-d.md section 3 (built by bf8bb34, then upgraded); recorded-at; replay",
+   "timing_note": "Upgraded after the build (documented); the upgrade's module and constraint records differ from the replay, no attestation does."
+  },
+  "reproduced_by": [
+   "r09 (bf8bb34: probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-d)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-probe-pre-e-d-x": {
+  "candidates": [
+   {
+    "builder": "probes/pre_e_d_examples.py <worktree> wm-probe-pre-e-d-x",
+    "commit": "87f8310",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r14-wm-probe-pre-e-d-x",
+    "replayed_attestations": 102,
+    "replayed_attestations_logged_by_instrumentation": 102,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 102,
+    "replayed_recorded_at": [
+     "2030-01-01T00:00:01.000000000+00:00",
+     "2030-01-01T00:01:42.000000000+00:00"
+    ],
+    "retained_attestations": 102,
+    "retained_distinct_signatures": 102,
+    "retained_recorded_at": [
+     "2030-01-01T00:00:01.000000000+00:00",
+     "2030-01-01T00:01:42.000000000+00:00"
+    ],
+    "run": "r14",
+    "signature_and_recorded_at_multisets_equal": true,
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "87f8310",
+   "builder": "probes/pre_e_d_examples.py <checkout> wm-probe-pre-e-d-x",
+   "recorded_at": "2030-01-01 00:00:01 .. 00:01:42 UTC (the probe's fixed clock)",
+   "sources": "probes/pre_e_d_occurrence_bench.py docstring; the KEEP argument first appears at 87f8310 and the probe is unchanged since; replay",
+   "timing_note": "The fixed clock makes recorded-at deterministic: the replay reproduces signatures AND recorded-at exactly. The checkout's library could be any with increment D (87f8310 = 2c1874d = 9464403 in src); only 87f8310 was replayed."
+  },
+  "reproduced_by": [
+   "r14 (87f8310: probes/pre_e_d_examples.py <worktree> wm-probe-pre-e-d-x)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-probe-pre-e-mp-new": {
+  "candidates": [
+   {
+    "builder": "probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-mp-new",
+    "commit": "ef230d4",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r12-wm-probe-pre-e-mp-new",
+    "replayed_attestations": 322,
+    "replayed_attestations_logged_by_instrumentation": 322,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 322,
+    "replayed_recorded_at": [
+     "2026-12-03T13:06:28.559112000+00:00",
+     "2026-12-03T13:06:37.939236000+00:00"
+    ],
+    "retained_attestations": 322,
+    "retained_distinct_signatures": 322,
+    "retained_recorded_at": [
+     "2026-11-19T16:40:07.119327000+00:00",
+     "2026-11-19T16:40:21.343774000+00:00"
+    ],
+    "run": "r12",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "ef230d4",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-19 16:40:07-21 UTC",
+   "sources": "docs/core-0.4/pre-e-multiplicity-increment.md section 6 (new code ef230d4); recorded-at; replay",
+   "timing_note": ""
+  },
+  "reproduced_by": [
+   "r12 (ef230d4: probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-mp-new)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-probe-pre-e-mp-u": {
+  "candidates": [
+   {
+    "builder": "probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-mp-u",
+    "commit": "dd58b25",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {
+     "category": [
+      51,
+      50
+     ],
+     "constraint-kind": [
+      2,
+      1
+     ],
+     "event-role-constraint": [
+      6,
+      5
+     ],
+     "event-role-constraint-id": [
+      6,
+      5
+     ],
+     "module-name": [
+      12,
+      11
+     ],
+     "module-version": [
+      11,
+      10
+     ],
+     "name": [
+      173,
+      172
+     ],
+     "role-multiplicity": [
+      1,
+      null
+     ],
+     "schema-module": [
+      12,
+      11
+     ],
+     "wm-id": [
+      964,
+      963
+     ]
+    },
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r11-wm-probe-pre-e-mp-u",
+    "replayed_attestations": 322,
+    "replayed_attestations_logged_by_instrumentation": 322,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 322,
+    "replayed_recorded_at": [
+     "2026-12-03T13:06:18.118255000+00:00",
+     "2026-12-03T13:06:25.965338000+00:00"
+    ],
+    "retained_attestations": 322,
+    "retained_distinct_signatures": 322,
+    "retained_recorded_at": [
+     "2026-11-19T14:25:24.006164000+00:00",
+     "2026-11-19T14:25:36.412136000+00:00"
+    ],
+    "run": "r11",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "dd58b25",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-19 14:25:24-36 UTC",
+   "sources": "docs/core-0.4/pre-e-multiplicity-increment.md section 6 (old code main dd58b25, then upgraded); recorded-at; replay",
+   "timing_note": "Upgraded after the build (documented); upgrade records differ from the replay, no attestation does. Library identical at dd58b25 and ba4ac21."
+  },
+  "reproduced_by": [
+   "r11 (dd58b25: probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-pre-e-mp-u)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-probe-stage-e": {
+  "candidates": [
+   {
+    "builder": "probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-stage-e",
+    "commit": "8663cb2",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r13-wm-probe-stage-e",
+    "replayed_attestations": 322,
+    "replayed_attestations_logged_by_instrumentation": 322,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 322,
+    "replayed_recorded_at": [
+     "2026-12-03T13:06:40.497443000+00:00",
+     "2026-12-03T13:06:51.183738000+00:00"
+    ],
+    "retained_attestations": 322,
+    "retained_distinct_signatures": 322,
+    "retained_recorded_at": [
+     "2026-11-20T12:22:24.867839000+00:00",
+     "2026-11-20T12:22:35.733134000+00:00"
+    ],
+    "run": "r13",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "8663cb2",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-20 12:22:24-35 UTC",
+   "sources": "docs/stage-e/stage-e-entry-report.md section 2 (S8: main, detached worktree at 8663cb2); recorded-at; replay",
+   "timing_note": "Library identical at 8663cb2 and e54eb7a."
+  },
+  "reproduced_by": [
+   "r13 (8663cb2: probes/pre_e_b_snapshot.py <worktree> --build --db wm-probe-stage-e)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-reference-gearbox": {
+  "candidates": [
+   {
+    "builder": "scripts/show_reference_world.py",
+    "commit": "568ff8c",
+    "differences": {
+     "only_in_replay": [
+      "[\"actual\",\"system\",\"frame-transform\",\"frame-transform|child=f-bench|parent=f-workshop|qw=0.707106781187|qx=0|qy=0|qz=0.707106781187|tx=4|ty=2.5|tz=0\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"]],[]]",
+      "[\"actual\",\"system\",\"positioned-in\",\"positioned-in|frame=f-workshop|positioned=bench-1|qw=0.707106781187|qx=0|qy=0|qz=0.707106781187|x-max=4.05|x-min=3.95|y-max=2.55|y-min=2.45|z-max=0|z-min=0\",[[\"basis\",\"observation\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"]],[]]"
+     ],
+     "only_in_retained": [
+      "[\"actual\",\"apprentice\",\"causes\",\"causes|cause=o-inspection|effect=o-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"cam-2\",\"positioned-in\",\"positioned-in|frame=f-cam-2|positioned=gear-in|x-max=0.43|x-min=0.41|y-max=0.24|y-min=0.22|z-max=3.1|z-min=2.9\",[[\"basis\",\"observation\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-06T11:00:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"cam-2\",\"positioned-in\",\"positioned-in|frame=f-workshop|positioned=gbx-100|x-max=3.65|x-min=3.55|y-max=3.15|y-min=3.05|z-max=0.94|z-min=0.9\",[[\"basis\",\"observation\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-06T13:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-06T13:00:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"cm-1\",\"causes\",\"causes|cause=o-reassembly|effect=o-test-run\",[[\"basis\",\"inference\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[]]",
+      "[\"actual\",\"cm-1\",\"causes\",\"causes|cause=o-relubrication|effect=o-test-run\",[[\"basis\",\"inference\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"False\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"causes\",\"causes|cause=o-relubrication|effect=o-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"classified-as\",\"classified-as|class=action|classified=ev-inspection-report\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"classified-as\",\"classified-as|class=inspection|classified=ev-inspection-report\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"classified-as\",\"classified-as|class=sign-off|classified=ev-sign-off\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"describes\",\"describes|description=ev-inspection-report|occurrence=o-inspection\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"describes\",\"describes|description=ev-sign-off|occurrence=o-sign-off\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"event\",\"ev-inspection-report\",[[\"basis\",\"testimony\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-04T09:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-04T09:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-04T09:30:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"event\",\"ev-sign-off\",[[\"basis\",\"testimony\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-05T16:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-05T16:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-05T16:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-05T16:00:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"has-quality\",\"has-quality|bearer=gbx-100|quality=condition|value=faulty\",[[\"basis\",\"observation\"],[\"description\",\"signed off after the test run\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-05T16:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-05T16:00:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"],[\"supersession\",\"supersession:new\"]]]",
+      "[\"actual\",\"inspector\",\"has-quality\",\"has-quality|bearer=gbx-100|quality=condition|value=faulty\",[[\"basis\",\"observation\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-04T09:30:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"],[\"supersession\",\"supersession:old\"]]]",
+      "[\"actual\",\"system\",\"classified-as\",\"classified-as|class=replacement|classified=ev-maintenance-record\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[]]",
+      "[\"actual\",\"system\",\"describes\",\"describes|description=ev-maintenance-record|occurrence=o-bearing-replacement\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[]]",
+      "[\"actual\",\"system\",\"event\",\"ev-maintenance-record\",[[\"basis\",\"testimony\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-05T13:50:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-05T13:50:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-05T14:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-05T14:00:00.000000000+00:00\"]],[]]",
+      "[\"actual\",\"system\",\"frame-transform\",\"frame-transform|child=f-bench|parent=f-workshop|qw=0.707106781187|qx=0|qy=0|qz=0.707106781187|tx=4|ty=2.5|tz=0\",[[\"basis\",\"testimony\"],[\"description\",\"bench moved\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-08T10:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-08T10:00:00.000000000+00:00\"]],[[\"supersession\",\"supersession:new\"]]]",
+      "[\"actual\",\"system\",\"frame-transform\",\"frame-transform|child=f-bench|parent=f-workshop|qw=0.707106781187|qx=0|qy=0|qz=0.707106781187|tx=4|ty=2.5|tz=0\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"]],[[\"supersession\",\"supersession:old\"]]]",
+      "[\"actual\",\"system\",\"frame-transform\",\"frame-transform|child=f-bench|parent=f-workshop|qw=1|qx=0|qy=0|qz=0|tx=6|ty=1|tz=0\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-08T10:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-08T10:00:00.000000000+00:00\"]],[]]",
+      "[\"actual\",\"system\",\"has-quality\",\"has-quality|bearer=gbx-100|quality=condition|value=operational\",[[\"basis\",\"testimony\"],[\"description\",\"fault recorded by the inspection\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-04T09:30:00.000000000+00:00\"]],[[\"supersession\",\"supersession:new\"]]]",
+      "[\"actual\",\"system\",\"has-quality\",\"has-quality|bearer=gbx-100|quality=condition|value=operational\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"]],[[\"supersession\",\"supersession:old\"]]]",
+      "[\"actual\",\"system\",\"positioned-in\",\"positioned-in|frame=f-workshop|positioned=bench-1|qw=0.707106781187|qx=0|qy=0|qz=0.707106781187|x-max=4.05|x-min=3.95|y-max=2.55|y-min=2.45|z-max=0|z-min=0\",[[\"basis\",\"observation\"],[\"description\",\"bench moved\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-08T10:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-08T10:00:00.000000000+00:00\"]],[[\"supersession\",\"supersession:new\"]]]",
+      "[\"actual\",\"system\",\"positioned-in\",\"positioned-in|frame=f-workshop|positioned=bench-1|qw=0.707106781187|qx=0|qy=0|qz=0.707106781187|x-max=4.05|x-min=3.95|y-max=2.55|y-min=2.45|z-max=0|z-min=0\",[[\"basis\",\"observation\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"]],[[\"supersession\",\"supersession:old\"]]]",
+      "[\"actual\",\"system\",\"positioned-in\",\"positioned-in|frame=f-workshop|positioned=bench-1|x-max=6.05|x-min=5.95|y-max=1.05|y-min=0.95|z-max=0|z-min=0\",[[\"basis\",\"observation\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-08T10:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-08T10:00:00.000000000+00:00\"]],[]]",
+      "[\"actual\",\"tag-reader\",\"positioned-in\",\"positioned-in|frame=f-workshop|positioned=gbx-100|x-max=5.2|x-min=5|y-max=3.2|y-min=3|z-max=1|z-min=0.8\",[[\"basis\",\"observation\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-06T13:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-06T13:00:00.000000000+00:00\"]],[]]",
+      "[\"actual\",\"technician\",\"causes\",\"causes|cause=ev-worklog-replacement|effect=ev-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"causes\",\"causes|cause=o-bearing-replacement|effect=o-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"causes\",\"causes|cause=o-disassembly|effect=o-bearing-replacement\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-disassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-reassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-relubrication\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-worklog-replacement\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=disassembly|classified=ev-disassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=lubrication|classified=ev-relubrication\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=process|classified=ev-repair\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=reassembly|classified=ev-reassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=repair|classified=ev-repair\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]"
+     ]
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {
+     "acceptance": [
+      58,
+      7
+     ],
+     "attestation": [
+      159,
+      92
+     ],
+     "basis": [
+      4,
+      3
+     ],
+     "branch-at": [
+      3,
+      1
+     ],
+     "branching": [
+      4,
+      1
+     ],
+     "category": [
+      30,
+      17
+     ],
+     "causes": [
+      6,
+      null
+     ],
+     "classified-as": [
+      58,
+      42
+     ],
+     "describes": [
+      9,
+      null
+     ],
+     "description": [
+      27,
+      22
+     ],
+     "event": [
+      9,
+      null
+     ],
+     "frame-transform": [
+      4,
+      2
+     ],
+     "functional-slot": [
+      5,
+      4
+     ],
+     "has-quality": [
+      5,
+      2
+     ],
+     "initiates": [
+      3,
+      null
+     ],
+     "knowledge-at": [
+      4,
+      1
+     ],
+     "module-name": [
+      5,
+      4
+     ],
+     "module-version": [
+      5,
+      4
+     ],
+     "name": [
+      84,
+      49
+     ],
+     "occurrence": [
+      8,
+      null
+     ],
+     "part-of": [
+      22,
+      17
+     ],
+     "physical-object": [
+      28,
+      19
+     ],
+     "positioned-in": [
+      20,
+      16
+     ],
+     "proposition-key": [
+      138,
+      88
+     ],
+     "quality-kind": [
+      3,
+      1
+     ],
+     "qw": [
+      3,
+      2
+     ],
+     "qz": [
+      3,
+      2
+     ],
+     "reason": [
+      1,
+      null
+     ],
+     "recorded-at": [
+      221,
+      100
+     ],
+     "schema-module": [
+      5,
+      4
+     ],
+     "slot-id": [
+      5,
+      4
+     ],
+     "slot-predicate": [
+      5,
+      4
+     ],
+     "slot-role": [
+      7,
+      5
+     ],
+     "social-object": [
+      4,
+      3
+     ],
+     "spatial-frame": [
+      4,
+      3
+     ],
+     "supersession": [
+      7,
+      3
+     ],
+     "terminates": [
+      2,
+      null
+     ],
+     "tx": [
+      4,
+      2
+     ],
+     "ty": [
+      3,
+      2
+     ],
+     "valid-from-earliest": [
+      13,
+      3
+     ],
+     "valid-from-latest": [
+      13,
+      3
+     ],
+     "valid-to-earliest": [
+      8,
+      1
+     ],
+     "valid-to-latest": [
+      8,
+      1
+     ],
+     "value-role": [
+      4,
+      3
+     ],
+     "verdict": [
+      2,
+      1
+     ],
+     "wm-id": [
+      450,
+      236
+     ],
+     "world": [
+      5,
+      2
+     ],
+     "x-max": [
+      11,
+      7
+     ],
+     "x-min": [
+      11,
+      7
+     ],
+     "y-max": [
+      11,
+      7
+     ],
+     "y-min": [
+      11,
+      7
+     ],
+     "z-max": [
+      8,
+      5
+     ],
+     "z-min": [
+      8,
+      5
+     ]
+    },
+    "only_in_replay": 2,
+    "only_in_retained": 69,
+    "replay_database": "wm-replay-r01-wm-reference-gearbox",
+    "replayed_attestations": 92,
+    "replayed_attestations_logged_by_instrumentation": 92,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 92,
+    "replayed_recorded_at": [
+     "2026-12-03T13:04:26.319457000+00:00",
+     "2026-12-03T13:04:28.219987000+00:00"
+    ],
+    "retained_attestations": 159,
+    "retained_distinct_signatures": 159,
+    "retained_recorded_at": [
+     "2026-11-11T15:06:56.071324000+00:00",
+     "2026-11-11T15:06:59.269121000+00:00"
+    ],
+    "run": "r01",
+    "signature_multisets_equal": false
+   },
+   {
+    "builder": "scripts/show_spatial_reasoning.py",
+    "commit": "568ff8c",
+    "differences": {
+     "only_in_replay": [
+      "[\"actual\",\"tag-reader\",\"positioned-in\",\"positioned-in|frame=f-workshop|positioned=gbx-100|x-max=5.2|x-min=5|y-max=3.2|y-min=3|z-max=1|z-min=0.8\",[[\"basis\",\"observation\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-06T13:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-06T13:00:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"]]]"
+     ],
+     "only_in_retained": [
+      "[\"actual\",\"apprentice\",\"causes\",\"causes|cause=o-inspection|effect=o-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"cm-1\",\"causes\",\"causes|cause=o-reassembly|effect=o-test-run\",[[\"basis\",\"inference\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[]]",
+      "[\"actual\",\"cm-1\",\"causes\",\"causes|cause=o-relubrication|effect=o-test-run\",[[\"basis\",\"inference\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"False\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"causes\",\"causes|cause=o-relubrication|effect=o-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"classified-as\",\"classified-as|class=action|classified=ev-inspection-report\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"classified-as\",\"classified-as|class=inspection|classified=ev-inspection-report\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"classified-as\",\"classified-as|class=sign-off|classified=ev-sign-off\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"describes\",\"describes|description=ev-inspection-report|occurrence=o-inspection\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"describes\",\"describes|description=ev-sign-off|occurrence=o-sign-off\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"event\",\"ev-inspection-report\",[[\"basis\",\"testimony\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-04T09:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-04T09:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-04T09:30:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"event\",\"ev-sign-off\",[[\"basis\",\"testimony\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-05T16:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-05T16:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-05T16:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-05T16:00:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"inspector\",\"has-quality\",\"has-quality|bearer=gbx-100|quality=condition|value=faulty\",[[\"basis\",\"observation\"],[\"description\",\"signed off after the test run\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-05T16:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-05T16:00:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"],[\"supersession\",\"supersession:new\"]]]",
+      "[\"actual\",\"inspector\",\"has-quality\",\"has-quality|bearer=gbx-100|quality=condition|value=faulty\",[[\"basis\",\"observation\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-04T09:30:00.000000000+00:00\"]],[[\"acceptance\",\"acceptance:accepted\"],[\"supersession\",\"supersession:old\"]]]",
+      "[\"actual\",\"system\",\"classified-as\",\"classified-as|class=replacement|classified=ev-maintenance-record\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[]]",
+      "[\"actual\",\"system\",\"describes\",\"describes|description=ev-maintenance-record|occurrence=o-bearing-replacement\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[]]",
+      "[\"actual\",\"system\",\"event\",\"ev-maintenance-record\",[[\"basis\",\"testimony\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-05T13:50:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-05T13:50:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-05T14:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-05T14:00:00.000000000+00:00\"]],[]]",
+      "[\"actual\",\"system\",\"has-quality\",\"has-quality|bearer=gbx-100|quality=condition|value=operational\",[[\"basis\",\"testimony\"],[\"description\",\"fault recorded by the inspection\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-04T09:30:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-04T09:30:00.000000000+00:00\"]],[[\"supersession\",\"supersession:new\"]]]",
+      "[\"actual\",\"system\",\"has-quality\",\"has-quality|bearer=gbx-100|quality=condition|value=operational\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-02T08:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-02T08:00:00.000000000+00:00\"]],[[\"supersession\",\"supersession:old\"]]]",
+      "[\"actual\",\"tag-reader\",\"positioned-in\",\"positioned-in|frame=f-workshop|positioned=gbx-100|x-max=5.2|x-min=5|y-max=3.2|y-min=3|z-max=1|z-min=0.8\",[[\"basis\",\"observation\"],[\"end-basis\",\"stated\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"],[\"valid-from-earliest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-from-latest\",\"2026-11-06T11:00:00.000000000+00:00\"],[\"valid-to-earliest\",\"2026-11-06T13:00:00.000000000+00:00\"],[\"valid-to-latest\",\"2026-11-06T13:00:00.000000000+00:00\"]],[]]",
+      "[\"actual\",\"technician\",\"causes\",\"causes|cause=ev-worklog-replacement|effect=ev-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"causes\",\"causes|cause=o-bearing-replacement|effect=o-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"causes\",\"causes|cause=o-disassembly|effect=o-bearing-replacement\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-disassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-reassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-relubrication\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=action|classified=ev-worklog-replacement\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=disassembly|classified=ev-disassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=lubrication|classified=ev-relubrication\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=process|classified=ev-repair\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=reassembly|classified=ev-reassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=repair|classified=ev-repair\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=replacement|classified=ev-worklog-replacement\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"classified-as\",\"classified-as|class=test|classified=ev-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"describes\",\"describes|description=ev-disassembly|occurrence=o-disassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"describes\",\"describes|description=ev-reassembly|occurrence=o-reassembly\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"describes\",\"describes|description=ev-relubrication|occurrence=o-relubrication\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"describes\",\"describes|description=ev-repair|occurrence=o-repair\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"describes\",\"describes|description=ev-test-run|occurrence=o-test-run\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]",
+      "[\"actual\",\"technician\",\"describes\",\"describes|description=ev-worklog-replacement|occurrence=o-bearing-replacement\",[[\"basis\",\"testimony\"],[\"end-basis\",\"until-superseded\"],[\"polarity\",\"True\"],[\"stance\",\"asserts\"]],[[\"acceptance\",\"acceptance:accepted\"]]]"
+     ]
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {
+     "acceptance": [
+      58,
+      10
+     ],
+     "attestation": [
+      159,
+      100
+     ],
+     "basis": [
+      4,
+      3
+     ],
+     "branch-at": [
+      3,
+      1
+     ],
+     "branching": [
+      4,
+      2
+     ],
+     "category": [
+      30,
+      17
+     ],
+     "causes": [
+      6,
+      null
+     ],
+     "classified-as": [
+      58,
+      42
+     ],
+     "describes": [
+      9,
+      null
+     ],
+     "description": [
+      27,
+      25
+     ],
+     "event": [
+      9,
+      null
+     ],
+     "functional-slot": [
+      5,
+      4
+     ],
+     "has-quality": [
+      5,
+      2
+     ],
+     "initiates": [
+      3,
+      null
+     ],
+     "knowledge-at": [
+      4,
+      2
+     ],
+     "module-name": [
+      5,
+      4
+     ],
+     "module-version": [
+      5,
+      4
+     ],
+     "name": [
+      84,
+      53
+     ],
+     "occurrence": [
+      8,
+      null
+     ],
+     "part-of": [
+      22,
+      17
+     ],
+     "physical-object": [
+      28,
+      21
+     ],
+     "proposition-key": [
+      138,
+      94
+     ],
+     "quality-kind": [
+      3,
+      1
+     ],
+     "reason": [
+      1,
+      null
+     ],
+     "recorded-at": [
+      221,
+      112
+     ],
+     "schema-module": [
+      5,
+      4
+     ],
+     "slot-id": [
+      5,
+      4
+     ],
+     "slot-predicate": [
+      5,
+      4
+     ],
+     "slot-role": [
+      7,
+      5
+     ],
+     "social-object": [
+      4,
+      3
+     ],
+     "supersession": [
+      7,
+      5
+     ],
+     "terminates": [
+      2,
+      null
+     ],
+     "valid-from-earliest": [
+      13,
+      5
+     ],
+     "valid-from-latest": [
+      13,
+      5
+     ],
+     "valid-to-earliest": [
+      8,
+      3
+     ],
+     "valid-to-latest": [
+      8,
+      3
+     ],
+     "value-role": [
+      4,
+      3
+     ],
+     "verdict": [
+      2,
+      1
+     ],
+     "wm-id": [
+      450,
+      257
+     ],
+     "world": [
+      5,
+      3
+     ]
+    },
+    "only_in_replay": 1,
+    "only_in_retained": 60,
+    "replay_database": "wm-replay-r02-wm-reference-gearbox",
+    "replayed_attestations": 100,
+    "replayed_attestations_logged_by_instrumentation": 100,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 100,
+    "replayed_recorded_at": [
+     "2026-12-03T13:04:33.043553000+00:00",
+     "2026-12-03T13:04:35.764952000+00:00"
+    ],
+    "retained_attestations": 159,
+    "retained_distinct_signatures": 159,
+    "retained_recorded_at": [
+     "2026-11-11T15:06:56.071324000+00:00",
+     "2026-11-11T15:06:59.269121000+00:00"
+    ],
+    "run": "r02",
+    "signature_multisets_equal": false
+   },
+   {
+    "builder": "scripts/show_dynamics.py",
+    "commit": "568ff8c",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r03-wm-reference-gearbox",
+    "replayed_attestations": 159,
+    "replayed_attestations_logged_by_instrumentation": 159,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 159,
+    "replayed_recorded_at": [
+     "2026-12-03T13:04:41.273122000+00:00",
+     "2026-12-03T13:04:47.244289000+00:00"
+    ],
+    "retained_attestations": 159,
+    "retained_distinct_signatures": 159,
+    "retained_recorded_at": [
+     "2026-11-11T15:06:56.071324000+00:00",
+     "2026-11-11T15:06:59.269121000+00:00"
+    ],
+    "run": "r03",
+    "signature_multisets_equal": true
+   },
+   {
+    "builder": "scripts/show_dynamics.py",
+    "commit": "8c60f04",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r04-wm-reference-gearbox",
+    "replayed_attestations": 159,
+    "replayed_attestations_logged_by_instrumentation": 159,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 159,
+    "replayed_recorded_at": [
+     "2026-12-03T13:04:58.454878000+00:00",
+     "2026-12-03T13:05:03.858335000+00:00"
+    ],
+    "retained_attestations": 159,
+    "retained_distinct_signatures": 159,
+    "retained_recorded_at": [
+     "2026-11-11T15:06:56.071324000+00:00",
+     "2026-11-11T15:06:59.269121000+00:00"
+    ],
+    "run": "r04",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "568ff8c (8c60f04 reproduces too)",
+   "builder": "scripts/show_dynamics.py (default --database)",
+   "recorded_at": "2026-11-11 15:06:56-59 UTC",
+   "sources": "docs/core-0.4/stage-d1.md (Demonstration: the existing show_* scripts were re-run at D-1); recorded-at; replay",
+   "timing_note": "Built from the working tree between 8c60f04 (D0 merge, 14:38) and 568ff8c (D-1 commit, 15:55): before the build commit was made. Replays at both commits reproduce the database; the builder call statement for ev-sign-off (src/worldmodel/examples/gearbox.py:262-263) is identical at both. show_reference_world and show_spatial_reasoning (same default database) were replayed and do not reproduce it."
+  },
+  "reproduced_by": [
+   "r03 (568ff8c: scripts/show_dynamics.py)",
+   "r04 (8c60f04: scripts/show_dynamics.py)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-reference-gearbox-c": {
+  "candidates": [
+   {
+    "builder": "scripts/show_qualities_agency.py",
+    "commit": "568ff8c",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r05-wm-reference-gearbox-c",
+    "replayed_attestations": 143,
+    "replayed_attestations_logged_by_instrumentation": 143,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 143,
+    "replayed_recorded_at": [
+     "2026-12-03T13:05:13.794827000+00:00",
+     "2026-12-03T13:05:17.380628000+00:00"
+    ],
+    "retained_attestations": 143,
+    "retained_distinct_signatures": 143,
+    "retained_recorded_at": [
+     "2026-11-11T15:07:08.716884000+00:00",
+     "2026-11-11T15:07:11.106102000+00:00"
+    ],
+    "run": "r05",
+    "signature_multisets_equal": true
+   },
+   {
+    "builder": "scripts/show_qualities_agency.py",
+    "commit": "8c60f04",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r06-wm-reference-gearbox-c",
+    "replayed_attestations": 143,
+    "replayed_attestations_logged_by_instrumentation": 143,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 143,
+    "replayed_recorded_at": [
+     "2026-12-03T13:05:26.270179000+00:00",
+     "2026-12-03T13:05:30.369257000+00:00"
+    ],
+    "retained_attestations": 143,
+    "retained_distinct_signatures": 143,
+    "retained_recorded_at": [
+     "2026-11-11T15:07:08.716884000+00:00",
+     "2026-11-11T15:07:11.106102000+00:00"
+    ],
+    "run": "r06",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "568ff8c (8c60f04 reproduces too)",
+   "builder": "scripts/show_qualities_agency.py (hard-coded database names)",
+   "recorded_at": "2026-11-11 15:07:08-11 UTC",
+   "sources": "docs/core-0.4/stage-d1.md; scripts/show_qualities_agency.py; recorded-at; replay",
+   "timing_note": "As wm-reference-gearbox: built between 8c60f04 and 568ff8c; both replays reproduce it; the ev-sign-off call statement is identical at both."
+  },
+  "reproduced_by": [
+   "r05 (568ff8c: scripts/show_qualities_agency.py)",
+   "r06 (8c60f04: scripts/show_qualities_agency.py)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-reference-gearbox-d1": {
+  "candidates": [
+   {
+    "builder": "scripts/show_mechanical.py",
+    "commit": "568ff8c",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r07-wm-reference-gearbox-d1",
+    "replayed_attestations": 145,
+    "replayed_attestations_logged_by_instrumentation": 145,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 145,
+    "replayed_recorded_at": [
+     "2026-12-03T13:05:39.566780000+00:00",
+     "2026-12-03T13:05:42.890827000+00:00"
+    ],
+    "retained_attestations": 145,
+    "retained_distinct_signatures": 145,
+    "retained_recorded_at": [
+     "2026-11-11T15:07:44.161384000+00:00",
+     "2026-11-11T15:07:47.101489000+00:00"
+    ],
+    "run": "r07",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "568ff8c",
+   "builder": "scripts/show_mechanical.py (default --database)",
+   "recorded_at": "2026-11-11 15:07:44-47 UTC",
+   "sources": "docs/core-0.4/stage-d1.md; recorded-at; replay",
+   "timing_note": "Built about 48 minutes before 568ff8c was committed (the script does not exist at 8c60f04, so only 568ff8c can be replayed). The ev-sign-off call statement (gearbox.py:262-263, extend_dynamics) is identical at 8c60f04 and 568ff8c."
+  },
+  "reproduced_by": [
+   "r07 (568ff8c: scripts/show_mechanical.py)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-reference-lab": {
+  "candidates": [
+   {
+    "builder": "scripts/show_qualities_agency.py",
+    "commit": "568ff8c",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r05-wm-reference-lab",
+    "replayed_attestations": 45,
+    "replayed_attestations_logged_by_instrumentation": 45,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 45,
+    "replayed_recorded_at": [
+     "2026-12-03T13:05:17.912314000+00:00",
+     "2026-12-03T13:05:19.391467000+00:00"
+    ],
+    "retained_attestations": 45,
+    "retained_distinct_signatures": 45,
+    "retained_recorded_at": [
+     "2026-11-11T15:07:12.397906000+00:00",
+     "2026-11-11T15:07:13.833492000+00:00"
+    ],
+    "run": "r05",
+    "signature_multisets_equal": true
+   },
+   {
+    "builder": "scripts/show_qualities_agency.py",
+    "commit": "8c60f04",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r06-wm-reference-lab",
+    "replayed_attestations": 45,
+    "replayed_attestations_logged_by_instrumentation": 45,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 45,
+    "replayed_recorded_at": [
+     "2026-12-03T13:05:31.158001000+00:00",
+     "2026-12-03T13:05:33.063488000+00:00"
+    ],
+    "retained_attestations": 45,
+    "retained_distinct_signatures": 45,
+    "retained_recorded_at": [
+     "2026-11-11T15:07:12.397906000+00:00",
+     "2026-11-11T15:07:13.833492000+00:00"
+    ],
+    "run": "r06",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "568ff8c (8c60f04 reproduces too)",
+   "builder": "scripts/show_qualities_agency.py",
+   "recorded_at": "2026-11-11 15:07:12-13 UTC",
+   "sources": "as wm-reference-gearbox-c",
+   "timing_note": "As wm-reference-gearbox-c. Holds no equal-ended record."
+  },
+  "reproduced_by": [
+   "r05 (568ff8c: scripts/show_qualities_agency.py)",
+   "r06 (8c60f04: scripts/show_qualities_agency.py)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ },
+ "wm-reference-organisation": {
+  "candidates": [
+   {
+    "builder": "scripts/show_organisation.py",
+    "commit": "6a7bc56",
+    "differences": {
+     "only_in_replay": [],
+     "only_in_retained": []
+    },
+    "instance_count_differences_other_than_attestation_signatures (retained, replay)": {},
+    "only_in_replay": 0,
+    "only_in_retained": 0,
+    "replay_database": "wm-replay-r08-wm-reference-organisation",
+    "replayed_attestations": 33,
+    "replayed_attestations_logged_by_instrumentation": 33,
+    "replayed_attestations_not_logged": 0,
+    "replayed_distinct_signatures": 33,
+    "replayed_recorded_at": [
+     "2026-12-03T13:05:47.896121000+00:00",
+     "2026-12-03T13:05:48.976865000+00:00"
+    ],
+    "retained_attestations": 33,
+    "retained_distinct_signatures": 33,
+    "retained_recorded_at": [
+     "2026-11-11T16:53:24.566076000+00:00",
+     "2026-11-11T16:53:26.089644000+00:00"
+    ],
+    "run": "r08",
+    "signature_multisets_equal": true
+   }
+  ],
+  "provenance": {
+   "build_commit": "6a7bc56",
+   "builder": "scripts/show_organisation.py (default --database)",
+   "recorded_at": "2026-11-11 16:53:24-26 UTC",
+   "sources": "docs/core-0.4/stage-d2.md; recorded-at; replay",
+   "timing_note": "Built about 13 minutes before 6a7bc56 (which adds the organisation profile, example and script) was committed; no earlier commit contains the builder, so the build-time code cannot be bracketed from both sides. The replay at 6a7bc56 reproduces the database exactly."
+  },
+  "reproduced_by": [
+   "r08 (6a7bc56: scripts/show_organisation.py)"
+  ],
+  "result": "exact: the replay's attestation signature multiset equals the retained database's"
+ }
+}

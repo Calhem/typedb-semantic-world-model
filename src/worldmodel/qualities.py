@@ -113,7 +113,8 @@ class QualitiesMixin:
         (the SI range [v - k u, v + k u] with its coverage level), linked by produced and reports, all attested by
         `attester` (basis observation). Everything (the activity and its account, the result record, the content
         attestation, rests-on, produced and reports) is written in one transaction with one transaction time, or
-        nothing is (LABS-1.020). The content is attested over the activity's interval, or from its start until
+        nothing is (LABS-1.020). The content is attested over the activity's interval (at the instant `start` when no end
+        is given, DI-33), or from its start until
         superseded when `persists` (the source asserts the value lasts). `supersedes`: the attestation id of an earlier
         reported content this corrects. The unit's dimension must be the quality kind's. Returns the ids."""
         dim = self._dimension_of(quality)
@@ -122,7 +123,6 @@ class QualitiesMixin:
             raise ValueError(f"unit {unit!r} ({udim}) does not measure {quality!r} ({dim})")
         if not (math.isfinite(value) and math.isfinite(uncertainty) and uncertainty >= 0 and k > 0):
             raise ValueError("value and uncertainty must be finite, uncertainty >= 0, k > 0")
-        end = end or start
         roles = {"patient": bearer}
         if operator:
             roles["actor"] = operator
@@ -132,7 +132,10 @@ class QualitiesMixin:
         lo, hi = sorted((self.convert(value - k * uncertainty, unit), self.convert(value + k * uncertainty, unit)))
         params = {"lower": lo, "upper": hi, "coverage-level": coverage_level(k)}
         content_roles = {"bearer": bearer, "quality": quality, "unit": self.si_unit(dim)}
-        valid = {"start": start, "until_superseded": True} if persists else {"start": start, "end": end}
+        # DI-33: without an end the activity and the reported content are instants at `start` (before DI-33 both were
+        # stored as the empty interval [start, start), which holds at no time: SD-MEA-2); an explicit end is kept
+        valid = ({"start": start, "until_superseded": True} if persists else
+                 {"start": start, "instant": True} if end is None and start is not None else {"start": start, "end": end})
         attrs = ([("raw-value", float(value)), ("standard-uncertainty", float(uncertainty)),
                   ("coverage-factor", float(k))] + [("condition", c) for c in sorted(set(conditions))]
                  + ([("calibration-ref", calibration)] if calibration else []))
@@ -278,11 +281,24 @@ class QualitiesMixin:
         cb = {tuple(r.get("conditions", [])) for r in b["records"]}
         if ca != cb:
             return f"different measurement conditions ({sorted(ca)} vs {sorted(cb)})"
-        (sa, ea), (sb, eb) = a["valid"], b["valid"]
-        a0 = sa.earliest if sa else None
-        b0 = sb.earliest if sb else None
-        a1 = ea.latest if ea else None
-        b1 = eb.latest if eb else None
-        if (a1 is not None and b0 is not None and a1 <= b0) or (b1 is not None and a0 is not None and b1 <= a0):
+        if not QualitiesMixin._valid_overlap(a, b):
             return "valid times do not overlap"
         return None
+
+    @staticmethod
+    def _valid_overlap(a, b):
+        """False when the two valid times certainly do not overlap. An interval is half-open [start, end); an instant
+        (DI-33) is the closed point [start.earliest, start.latest] (its start window when uncertain), so two
+        measurements at the same instant overlap and two at different instants do not. A missing end is not an instant:
+        it is open (unknown or until superseded)."""
+        def span(m):
+            (s, e), rec = m["valid"], m.get("_record")
+            lo = s.earliest if s else None
+            if rec is not None and rec.end_basis == "instant" and s is not None:
+                return lo, s.latest, True          # closed at the end
+            return lo, (e.latest if e else None), False
+        (a0, a1, ac), (b0, b1, bc) = span(a), span(b)
+
+        def ends_before(x1, x_closed, y0):
+            return x1 is not None and y0 is not None and (x1 < y0 if x_closed else x1 <= y0)
+        return not (ends_before(a1, ac, b0) or ends_before(b1, bc, a0))

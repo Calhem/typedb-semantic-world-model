@@ -1,0 +1,13 @@
+2026-12-03T18:22:28Z a32e586 head a32e586 clean: 0 changes
+2026-12-03T18:22:28Z a32e586 python Python 3.13.17
+2026-12-03T18:22:28Z a32e586 before benchmark/e2/FREEZE-final.json rc=0
+2026-12-03T18:22:28Z a32e586 before benchmark/e2s/FREEZE.json rc=0
+2026-12-03T18:22:29Z a32e586 before FREEZE-r1 rc=0
+2026-12-03T18:22:29Z a32e586 e2 start
+2026-12-03T18:23:42Z a32e586 e2 end rc=0 [e2-r1] 174/192 scored correct, 35 probes, 2/2 conformance checks pass, in 72.4 s -> <scratch>/l1073/r1/a32e586/e2
+2026-12-03T18:23:42Z a32e586 e2s start
+2026-12-03T18:23:55Z a32e586 e2s end rc=0 [e2-r1] 17/29 scored correct, 2 probes, 0/0 conformance checks pass, in 12.7 s -> <scratch>/l1073/r1/a32e586/e2s
+2026-12-03T18:23:55Z a32e586 after benchmark/e2/FREEZE-final.json rc=0
+2026-12-03T18:23:55Z a32e586 after benchmark/e2s/FREEZE.json rc=0
+2026-12-03T18:23:56Z a32e586 after FREEZE-r1 rc=0
+2026-12-03T18:23:56Z DONE

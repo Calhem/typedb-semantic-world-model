@@ -1,0 +1,94 @@
+{
+ "before": "snap-wm-probe-pre-e-mp-u.json",
+ "after": "snap-copy-mp-u.json",
+ "fresh": false,
+ "answers": 106752,
+ "changed_answers": 5,
+ "changed_fields": 5,
+ "instants": 4,
+ "changed_by_reader": {
+  "ev-sign-off": 3,
+  "ev-appoint-fay": 2
+ },
+ "fields_by_category": {
+  "instant representation: end -> none": 5
+ },
+ "changed_paths": [
+  {
+   "reader": "ev-sign-off",
+   "path": ".end",
+   "fields": 3
+  },
+  {
+   "reader": "ev-appoint-fay",
+   "path": ".end",
+   "fields": 2
+  }
+ ],
+ "examples": {
+  "instant representation: end -> none": [
+   {
+    "answer": "[\"actual\", \"check_action\", \"ev-sign-off\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-05T16:00:00+00:00",
+     "latest": "2026-11-05T16:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-sign-off"
+    ]
+   },
+   {
+    "answer": "[\"org\", \"check_action\", \"ev-appoint-fay\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-06T09:00:00+00:00",
+     "latest": "2026-11-06T09:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-appoint-fay"
+    ]
+   },
+   {
+    "answer": "[\"org-plan-reorg\", \"check_action\", \"ev-appoint-fay\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-06T09:00:00+00:00",
+     "latest": "2026-11-06T09:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-appoint-fay"
+    ]
+   },
+   {
+    "answer": "[\"plan-apprentice\", \"check_action\", \"ev-sign-off\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-05T16:00:00+00:00",
+     "latest": "2026-11-05T16:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-sign-off"
+    ]
+   },
+   {
+    "answer": "[\"plan-rig-control\", \"check_action\", \"ev-sign-off\"]",
+    "path": ".end",
+    "before": {
+     "earliest": "2026-11-05T16:00:00+00:00",
+     "latest": "2026-11-05T16:00:00+00:00"
+    },
+    "after": null,
+    "instants_involved": [
+     "ev-sign-off"
+    ]
+   }
+  ]
+ },
+ "unexpected_total": 0,
+ "unexpected": []
+}

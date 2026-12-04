@@ -1,5 +1,5 @@
 {
- "format": "wm-schema-export/3",
+ "format": "wm-schema-export/4",
  "provenance": {
   "database": "Read from the TypeDB database (schema() text, query answers, records), or computed by the exporter from those reads alone.",
   "reconstructed": "Needs this repository's code as well as the database: core and profile attribution by replaying the recorded modules into temporary databases and comparing with the database. Checked against the database, not stored in it. It shows how the schema is reproduced from the recorded modules, not how this database was actually built: TypeDB keeps no installation history.",
@@ -9,8 +9,8 @@
   "provenance": "database",
   "database": "wm-schema-reference",
   "server_version": "TypeDB CE 3.14.1",
-  "schema_sha256": "60df8b1f06ecfbff769077f738f112e4f6080a71d97847758b582f35e82361bf",
-  "schema_characters": 11121,
+  "schema_sha256": "2fe8f3d16d3cb0a10fb63fbcb0b62cdc9dfe2a9b6eac6cfc0446228bc85fa2bc",
+  "schema_characters": 12486,
   "modules": {
    "core": "0.3.0",
    "core-0.4-a": "0.4.0-a1",
@@ -19,6 +19,7 @@
    "core-0.4-b": "0.4.0-b",
    "core-0.4-c": "0.4.0-c",
    "core-0.4-d": "0.4.0-d",
+   "core-0.4-e-instant": "0.4.0-e-instant",
    "core-0.4-event-multiplicity": "0.4.0-mp",
    "core-0.4-event-roles": "0.4.0-er",
    "profile:laboratory": "0.2",
@@ -28,8 +29,8 @@
  },
  "export": {
   "exporter": "worldmodel.schema_export 1.0.0",
-  "exported_at": "2026-11-19T23:00:02+00:00",
-  "code_commit": "7add8cdffc63a08f664f36b549e19e2b9435db2d",
+  "exported_at": "2026-12-03T14:35:22+00:00",
+  "code_commit": "9e9b2f26001d8b9f03ab7597071c77d16ab237e3",
   "code_dirty": true
  },
  "verification": {
@@ -37,24 +38,24 @@
   "parse": {
    "passed": true,
    "exact": true,
-   "facts": 519
+   "facts": 588
   },
   "query_cross_check": {
    "passed": true,
    "compared": {
-    "kinds": 114,
+    "kinds": 129,
     "sub": 49,
-    "owns": 186,
-    "plays": 460,
-    "relates": 99,
+    "owns": 203,
+    "plays": 462,
+    "relates": 101,
     "role_parents": 5,
-    "value_types": 57
+    "value_types": 70
    }
   },
   "round_trip": {
    "passed": true,
    "identical_schema_text": true,
-   "characters": 11121
+   "characters": 12486
   },
   "single_source": {
    "annotations": "From the schema() text only: TypeDB 3.14.1 cannot query annotations (REP254). Checked by the exact parse and the round trip, not by a query.",
@@ -88,13 +89,13 @@
    "functions": "From the schema() text only: TypeDB 3.14.1 has no query that lists functions. Checked by the exact parse and the round trip; signatures are parsed, bodies are kept as text."
   },
   "counts": {
-   "types": 114,
-   "entity": 22,
-   "relation": 35,
-   "attribute": 57,
-   "roles": 78,
+   "types": 129,
+   "entity": 23,
+   "relation": 36,
+   "attribute": 70,
+   "roles": 80,
    "functions": 2,
-   "facts": 519
+   "facts": 588
   },
   "types": {
    "acceptance": {
@@ -371,6 +372,12 @@
       "declared": true
      },
      {
+      "role": "representation-migration:migrated",
+      "annotations": [],
+      "from": "attestation",
+      "declared": true
+     },
+     {
       "role": "rests-on:attestation",
       "annotations": [],
       "from": "attestation",
@@ -431,7 +438,7 @@
       "declared": true
      }
     ],
-    "statement": "relation attestation,\n  relates attester @card(1..1),\n  relates clock @card(0..1),\n  relates content @card(1..1),\n  relates context @card(1..1),\n  owns basis,\n  owns credence,\n  owns description,\n  owns end-basis,\n  owns polarity,\n  owns recorded-at,\n  owns stance,\n  owns valid-from-earliest,\n  owns valid-from-latest,\n  owns valid-to-earliest,\n  owns valid-to-latest,\n  owns wm-id @key,\n  plays acceptance:accepted,\n  plays rests-on:attestation,\n  plays supersession:new,\n  plays supersession:old;",
+    "statement": "relation attestation,\n  relates attester @card(1..1),\n  relates clock @card(0..1),\n  relates content @card(1..1),\n  relates context @card(1..1),\n  owns basis,\n  owns credence,\n  owns description,\n  owns end-basis,\n  owns polarity,\n  owns recorded-at,\n  owns stance,\n  owns valid-from-earliest,\n  owns valid-from-latest,\n  owns valid-to-earliest,\n  owns valid-to-latest,\n  owns wm-id @key,\n  plays acceptance:accepted,\n  plays representation-migration:migrated,\n  plays rests-on:attestation,\n  plays supersession:new,\n  plays supersession:old;",
     "facts": [
      "attestation owns basis",
      "attestation owns credence",
@@ -447,6 +454,7 @@
      "attestation owns wm-id",
      "attestation owns wm-id @key",
      "attestation plays acceptance:accepted",
+     "attestation plays representation-migration:migrated",
      "attestation plays rests-on:attestation",
      "attestation plays supersession:new",
      "attestation plays supersession:old",
@@ -1911,16 +1919,16 @@
      "from": "end-basis",
      "declared": true,
      "annotations": [
-      "@values(\"stated\", \"unknown\", \"until-superseded\")"
+      "@values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")"
      ]
     },
     "owns": [],
     "plays": [],
     "relates": [],
-    "statement": "attribute end-basis,\n value string @values(\"stated\", \"unknown\", \"until-superseded\");",
+    "statement": "attribute end-basis,\n value string @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\");",
     "facts": [
      "attribute end-basis",
-     "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\")",
+     "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")",
      "end-basis value string"
     ],
     "functions": []
@@ -3069,6 +3077,30 @@
     ],
     "functions": []
    },
+   "justification": {
+    "label": "justification",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "justification",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute justification,\n value string;",
+    "facts": [
+     "attribute justification",
+     "justification value string"
+    ],
+    "functions": []
+   },
    "knowledge-at": {
     "label": "knowledge-at",
     "kind": "attribute",
@@ -3283,6 +3315,151 @@
     ],
     "functions": []
    },
+   "migrated-at": {
+    "label": "migrated-at",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "datetime-tz",
+     "from": "migrated-at",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute migrated-at,\n value datetime-tz;",
+    "facts": [
+     "attribute migrated-at",
+     "migrated-at value datetime-tz"
+    ],
+    "functions": []
+   },
+   "migration-run": {
+    "label": "migration-run",
+    "kind": "entity",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": null,
+    "owns": [
+     {
+      "attribute": "migrated-at",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "migration-run",
+      "declared": true
+     },
+     {
+      "attribute": "migration-version",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "migration-run",
+      "declared": true
+     },
+     {
+      "attribute": "plan-digest",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "migration-run",
+      "declared": true
+     },
+     {
+      "attribute": "planned-count",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "migration-run",
+      "declared": true
+     },
+     {
+      "attribute": "run-digest",
+      "annotations": [
+       "@card(0..1)"
+      ],
+      "from": "migration-run",
+      "declared": true
+     },
+     {
+      "attribute": "run-status",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "migration-run",
+      "declared": true
+     },
+     {
+      "attribute": "wm-id",
+      "annotations": [
+       "@key"
+      ],
+      "from": "migration-run",
+      "declared": true
+     }
+    ],
+    "plays": [
+     {
+      "role": "representation-migration:run",
+      "annotations": [],
+      "from": "migration-run",
+      "declared": true
+     }
+    ],
+    "relates": [],
+    "statement": "entity migration-run,\n  owns migrated-at @card(1..1),\n  owns migration-version @card(1..1),\n  owns plan-digest @card(1..1),\n  owns planned-count @card(1..1),\n  owns run-digest @card(0..1),\n  owns run-status @card(1..1),\n  owns wm-id @key,\n  plays representation-migration:run;",
+    "facts": [
+     "entity migration-run",
+     "migration-run owns migrated-at",
+     "migration-run owns migrated-at @card(1..1)",
+     "migration-run owns migration-version",
+     "migration-run owns migration-version @card(1..1)",
+     "migration-run owns plan-digest",
+     "migration-run owns plan-digest @card(1..1)",
+     "migration-run owns planned-count",
+     "migration-run owns planned-count @card(1..1)",
+     "migration-run owns run-digest",
+     "migration-run owns run-digest @card(0..1)",
+     "migration-run owns run-status",
+     "migration-run owns run-status @card(1..1)",
+     "migration-run owns wm-id",
+     "migration-run owns wm-id @key",
+     "migration-run plays representation-migration:run"
+    ],
+    "functions": []
+   },
+   "migration-version": {
+    "label": "migration-version",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "migration-version",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute migration-version,\n value string;",
+    "facts": [
+     "attribute migration-version",
+     "migration-version value string"
+    ],
+    "functions": []
+   },
    "module-name": {
     "label": "module-name",
     "kind": "attribute",
@@ -3352,6 +3529,30 @@
     "facts": [
      "attribute name",
      "name value string"
+    ],
+    "functions": []
+   },
+   "new-end-basis": {
+    "label": "new-end-basis",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "new-end-basis",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute new-end-basis,\n value string;",
+    "facts": [
+     "attribute new-end-basis",
+     "new-end-basis value string"
     ],
     "functions": []
    },
@@ -5210,6 +5411,54 @@
     ],
     "functions": []
    },
+   "plan-digest": {
+    "label": "plan-digest",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "plan-digest",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute plan-digest,\n value string;",
+    "facts": [
+     "attribute plan-digest",
+     "plan-digest value string"
+    ],
+    "functions": []
+   },
+   "planned-count": {
+    "label": "planned-count",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "integer",
+     "from": "planned-count",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute planned-count,\n value integer;",
+    "facts": [
+     "attribute planned-count",
+     "planned-count value integer"
+    ],
+    "functions": []
+   },
    "polarity": {
     "label": "polarity",
     "kind": "attribute",
@@ -5383,6 +5632,78 @@
      "positioned-in relates positioned",
      "positioned-in sub proposition",
      "relation positioned-in"
+    ],
+    "functions": []
+   },
+   "prior-end-basis": {
+    "label": "prior-end-basis",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "prior-end-basis",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute prior-end-basis,\n value string;",
+    "facts": [
+     "attribute prior-end-basis",
+     "prior-end-basis value string"
+    ],
+    "functions": []
+   },
+   "prior-valid-to-earliest": {
+    "label": "prior-valid-to-earliest",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "datetime-tz",
+     "from": "prior-valid-to-earliest",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute prior-valid-to-earliest,\n value datetime-tz;",
+    "facts": [
+     "attribute prior-valid-to-earliest",
+     "prior-valid-to-earliest value datetime-tz"
+    ],
+    "functions": []
+   },
+   "prior-valid-to-latest": {
+    "label": "prior-valid-to-latest",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "datetime-tz",
+     "from": "prior-valid-to-latest",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute prior-valid-to-latest,\n value datetime-tz;",
+    "facts": [
+     "attribute prior-valid-to-latest",
+     "prior-valid-to-latest value datetime-tz"
     ],
     "functions": []
    },
@@ -5584,6 +5905,30 @@
     "facts": [
      "attribute proposition-key",
      "proposition-key value string"
+    ],
+    "functions": []
+   },
+   "provenance-digest": {
+    "label": "provenance-digest",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "provenance-digest",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute provenance-digest,\n value string;",
+    "facts": [
+     "attribute provenance-digest",
+     "provenance-digest value string"
     ],
     "functions": []
    },
@@ -5803,6 +6148,30 @@
     "facts": [
      "attribute reason",
      "reason value string"
+    ],
+    "functions": []
+   },
+   "record-digest": {
+    "label": "record-digest",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "record-digest",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute record-digest,\n value string;",
+    "facts": [
+     "attribute record-digest",
+     "record-digest value string"
     ],
     "functions": []
    },
@@ -6127,6 +6496,150 @@
     ],
     "functions": []
    },
+   "representation-migration": {
+    "label": "representation-migration",
+    "kind": "relation",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": null,
+    "owns": [
+     {
+      "attribute": "justification",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "migrated-at",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "migration-version",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "new-end-basis",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "prior-end-basis",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "prior-valid-to-earliest",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "prior-valid-to-latest",
+      "annotations": [
+       "@card(0..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "provenance-digest",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "record-digest",
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "attribute": "wm-id",
+      "annotations": [
+       "@key"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     }
+    ],
+    "plays": [],
+    "relates": [
+     {
+      "role": "representation-migration:migrated",
+      "name": "migrated",
+      "specialises": null,
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     },
+     {
+      "role": "representation-migration:run",
+      "name": "run",
+      "specialises": null,
+      "annotations": [
+       "@card(1..1)"
+      ],
+      "from": "representation-migration",
+      "declared": true
+     }
+    ],
+    "statement": "relation representation-migration,\n  relates migrated @card(1..1),\n  relates run @card(1..1),\n  owns justification @card(1..1),\n  owns migrated-at @card(1..1),\n  owns migration-version @card(1..1),\n  owns new-end-basis @card(1..1),\n  owns prior-end-basis @card(1..1),\n  owns prior-valid-to-earliest @card(1..1),\n  owns prior-valid-to-latest @card(0..1),\n  owns provenance-digest @card(1..1),\n  owns record-digest @card(1..1),\n  owns wm-id @key;",
+    "facts": [
+     "relation representation-migration",
+     "representation-migration owns justification",
+     "representation-migration owns justification @card(1..1)",
+     "representation-migration owns migrated-at",
+     "representation-migration owns migrated-at @card(1..1)",
+     "representation-migration owns migration-version",
+     "representation-migration owns migration-version @card(1..1)",
+     "representation-migration owns new-end-basis",
+     "representation-migration owns new-end-basis @card(1..1)",
+     "representation-migration owns prior-end-basis",
+     "representation-migration owns prior-end-basis @card(1..1)",
+     "representation-migration owns prior-valid-to-earliest",
+     "representation-migration owns prior-valid-to-earliest @card(1..1)",
+     "representation-migration owns prior-valid-to-latest",
+     "representation-migration owns prior-valid-to-latest @card(0..1)",
+     "representation-migration owns provenance-digest",
+     "representation-migration owns provenance-digest @card(1..1)",
+     "representation-migration owns record-digest",
+     "representation-migration owns record-digest @card(1..1)",
+     "representation-migration owns wm-id",
+     "representation-migration owns wm-id @key",
+     "representation-migration relates migrated",
+     "representation-migration relates migrated @card(1..1)",
+     "representation-migration relates run",
+     "representation-migration relates run @card(1..1)"
+    ],
+    "functions": []
+   },
    "rests-on": {
     "label": "rests-on",
     "kind": "relation",
@@ -6194,6 +6707,57 @@
      "attribute role-multiplicity",
      "role-multiplicity value @values(\"one\", \"set\")",
      "role-multiplicity value string"
+    ],
+    "functions": []
+   },
+   "run-digest": {
+    "label": "run-digest",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "run-digest",
+     "declared": true,
+     "annotations": []
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute run-digest,\n value string;",
+    "facts": [
+     "attribute run-digest",
+     "run-digest value string"
+    ],
+    "functions": []
+   },
+   "run-status": {
+    "label": "run-status",
+    "kind": "attribute",
+    "annotations": [],
+    "abstract": false,
+    "supertype": null,
+    "supertypes": [],
+    "subtypes": [],
+    "value_type": {
+     "type": "string",
+     "from": "run-status",
+     "declared": true,
+     "annotations": [
+      "@values(\"in-progress\", \"complete\")"
+     ]
+    },
+    "owns": [],
+    "plays": [],
+    "relates": [],
+    "statement": "attribute run-status,\n value string @values(\"in-progress\", \"complete\");",
+    "facts": [
+     "attribute run-status",
+     "run-status value @values(\"in-progress\", \"complete\")",
+     "run-status value string"
     ],
     "functions": []
    },
@@ -9637,6 +10201,44 @@
      "information-object"
     ]
    },
+   "representation-migration:migrated": {
+    "role": "representation-migration:migrated",
+    "relation": "representation-migration",
+    "name": "migrated",
+    "specialises": null,
+    "annotations": [
+     "@card(1..1)"
+    ],
+    "specialised_by": [],
+    "related_by": [
+     "representation-migration"
+    ],
+    "played_by_declared": [
+     "attestation"
+    ],
+    "played_by": [
+     "attestation"
+    ]
+   },
+   "representation-migration:run": {
+    "role": "representation-migration:run",
+    "relation": "representation-migration",
+    "name": "run",
+    "specialises": null,
+    "annotations": [
+     "@card(1..1)"
+    ],
+    "specialised_by": [],
+    "related_by": [
+     "representation-migration"
+    ],
+    "played_by_declared": [
+     "migration-run"
+    ],
+    "played_by": [
+     "migration-run"
+    ]
+   },
    "rests-on:attestation": {
     "role": "rests-on:attestation",
     "relation": "rests-on",
@@ -9946,11 +10548,22 @@
    "event-role-constraint-id": [
     "event-role-constraint"
    ],
+   "justification": [
+    "representation-migration"
+   ],
    "knowledge-at": [
     "branching"
    ],
    "lower": [
     "has-quality"
+   ],
+   "migrated-at": [
+    "migration-run",
+    "representation-migration"
+   ],
+   "migration-version": [
+    "migration-run",
+    "representation-migration"
    ],
    "module-name": [
     "schema-module"
@@ -9979,8 +10592,26 @@
     "unit",
     "world"
    ],
+   "new-end-basis": [
+    "representation-migration"
+   ],
+   "plan-digest": [
+    "migration-run"
+   ],
+   "planned-count": [
+    "migration-run"
+   ],
    "polarity": [
     "attestation"
+   ],
+   "prior-end-basis": [
+    "representation-migration"
+   ],
+   "prior-valid-to-earliest": [
+    "representation-migration"
+   ],
+   "prior-valid-to-latest": [
+    "representation-migration"
    ],
    "proposition-key": [
     "anchored-to",
@@ -10009,6 +10640,9 @@
     "same-as",
     "terminates"
    ],
+   "provenance-digest": [
+    "representation-migration"
+   ],
    "qw": [
     "frame-transform",
     "positioned-in"
@@ -10031,6 +10665,9 @@
    "reason": [
     "acceptance"
    ],
+   "record-digest": [
+    "representation-migration"
+   ],
    "recorded-at": [
     "acceptance",
     "attestation",
@@ -10039,6 +10676,12 @@
    ],
    "role-multiplicity": [
     "event-role-constraint"
+   ],
+   "run-digest": [
+    "migration-run"
+   ],
+   "run-status": [
+    "migration-run"
    ],
    "si-factor": [
     "unit"
@@ -10117,6 +10760,7 @@
     "initiates",
     "located-at",
     "member-of",
+    "migration-run",
     "occurrence",
     "office-holding",
     "official-act",
@@ -10133,6 +10777,7 @@
     "reference-system",
     "replacement",
     "reports",
+    "representation-migration",
     "same-as",
     "sample",
     "sampling",
@@ -10357,6 +11002,11 @@
     "kind": "plays",
     "target": "acceptance:accepted"
    },
+   "attestation plays representation-migration:migrated": {
+    "subject": "attestation",
+    "kind": "plays",
+    "target": "representation-migration:migrated"
+   },
    "attestation plays rests-on:attestation": {
     "subject": "attestation",
     "kind": "plays",
@@ -10496,6 +11146,11 @@
     "kind": "type",
     "type_kind": "attribute"
    },
+   "attribute justification": {
+    "subject": "justification",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
    "attribute knowledge-at": {
     "subject": "knowledge-at",
     "kind": "type",
@@ -10503,6 +11158,16 @@
    },
    "attribute lower": {
     "subject": "lower",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute migrated-at": {
+    "subject": "migrated-at",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute migration-version": {
+    "subject": "migration-version",
     "kind": "type",
     "type_kind": "attribute"
    },
@@ -10521,13 +11186,48 @@
     "kind": "type",
     "type_kind": "attribute"
    },
+   "attribute new-end-basis": {
+    "subject": "new-end-basis",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute plan-digest": {
+    "subject": "plan-digest",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute planned-count": {
+    "subject": "planned-count",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
    "attribute polarity": {
     "subject": "polarity",
     "kind": "type",
     "type_kind": "attribute"
    },
+   "attribute prior-end-basis": {
+    "subject": "prior-end-basis",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute prior-valid-to-earliest": {
+    "subject": "prior-valid-to-earliest",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute prior-valid-to-latest": {
+    "subject": "prior-valid-to-latest",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
    "attribute proposition-key": {
     "subject": "proposition-key",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute provenance-digest": {
+    "subject": "provenance-digest",
     "kind": "type",
     "type_kind": "attribute"
    },
@@ -10561,6 +11261,11 @@
     "kind": "type",
     "type_kind": "attribute"
    },
+   "attribute record-digest": {
+    "subject": "record-digest",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
    "attribute recorded-at": {
     "subject": "recorded-at",
     "kind": "type",
@@ -10568,6 +11273,16 @@
    },
    "attribute role-multiplicity": {
     "subject": "role-multiplicity",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute run-digest": {
+    "subject": "run-digest",
+    "kind": "type",
+    "type_kind": "attribute"
+   },
+   "attribute run-status": {
+    "subject": "run-status",
     "kind": "type",
     "type_kind": "attribute"
    },
@@ -11059,11 +11774,11 @@
     "kind": "sub",
     "target": "proposition"
    },
-   "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\")": {
+   "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")": {
     "subject": "end-basis",
     "kind": "annotation",
     "of": "end-basis value string",
-    "annotation": "@values(\"stated\", \"unknown\", \"until-superseded\")"
+    "annotation": "@values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")"
    },
    "end-basis value string": {
     "subject": "end-basis",
@@ -11108,6 +11823,11 @@
    },
    "entity information-object": {
     "subject": "information-object",
+    "kind": "type",
+    "type_kind": "entity"
+   },
+   "entity migration-run": {
+    "subject": "migration-run",
     "kind": "type",
     "type_kind": "entity"
    },
@@ -11632,6 +12352,11 @@
     "kind": "sub",
     "target": "proposition"
    },
+   "justification value string": {
+    "subject": "justification",
+    "kind": "value",
+    "target": "string"
+   },
    "knowledge-at sub time-point": {
     "subject": "knowledge-at",
     "kind": "sub",
@@ -11672,6 +12397,98 @@
     "kind": "sub",
     "target": "proposition"
    },
+   "migrated-at value datetime-tz": {
+    "subject": "migrated-at",
+    "kind": "value",
+    "target": "datetime-tz"
+   },
+   "migration-run owns migrated-at": {
+    "subject": "migration-run",
+    "kind": "owns",
+    "target": "migrated-at"
+   },
+   "migration-run owns migrated-at @card(1..1)": {
+    "subject": "migration-run",
+    "kind": "annotation",
+    "of": "migration-run owns migrated-at",
+    "annotation": "@card(1..1)"
+   },
+   "migration-run owns migration-version": {
+    "subject": "migration-run",
+    "kind": "owns",
+    "target": "migration-version"
+   },
+   "migration-run owns migration-version @card(1..1)": {
+    "subject": "migration-run",
+    "kind": "annotation",
+    "of": "migration-run owns migration-version",
+    "annotation": "@card(1..1)"
+   },
+   "migration-run owns plan-digest": {
+    "subject": "migration-run",
+    "kind": "owns",
+    "target": "plan-digest"
+   },
+   "migration-run owns plan-digest @card(1..1)": {
+    "subject": "migration-run",
+    "kind": "annotation",
+    "of": "migration-run owns plan-digest",
+    "annotation": "@card(1..1)"
+   },
+   "migration-run owns planned-count": {
+    "subject": "migration-run",
+    "kind": "owns",
+    "target": "planned-count"
+   },
+   "migration-run owns planned-count @card(1..1)": {
+    "subject": "migration-run",
+    "kind": "annotation",
+    "of": "migration-run owns planned-count",
+    "annotation": "@card(1..1)"
+   },
+   "migration-run owns run-digest": {
+    "subject": "migration-run",
+    "kind": "owns",
+    "target": "run-digest"
+   },
+   "migration-run owns run-digest @card(0..1)": {
+    "subject": "migration-run",
+    "kind": "annotation",
+    "of": "migration-run owns run-digest",
+    "annotation": "@card(0..1)"
+   },
+   "migration-run owns run-status": {
+    "subject": "migration-run",
+    "kind": "owns",
+    "target": "run-status"
+   },
+   "migration-run owns run-status @card(1..1)": {
+    "subject": "migration-run",
+    "kind": "annotation",
+    "of": "migration-run owns run-status",
+    "annotation": "@card(1..1)"
+   },
+   "migration-run owns wm-id": {
+    "subject": "migration-run",
+    "kind": "owns",
+    "target": "wm-id"
+   },
+   "migration-run owns wm-id @key": {
+    "subject": "migration-run",
+    "kind": "annotation",
+    "of": "migration-run owns wm-id",
+    "annotation": "@key"
+   },
+   "migration-run plays representation-migration:run": {
+    "subject": "migration-run",
+    "kind": "plays",
+    "target": "representation-migration:run"
+   },
+   "migration-version value string": {
+    "subject": "migration-version",
+    "kind": "value",
+    "target": "string"
+   },
    "module-name value string": {
     "subject": "module-name",
     "kind": "value",
@@ -11684,6 +12501,11 @@
    },
    "name value string": {
     "subject": "name",
+    "kind": "value",
+    "target": "string"
+   },
+   "new-end-basis value string": {
+    "subject": "new-end-basis",
     "kind": "value",
     "target": "string"
    },
@@ -12006,6 +12828,16 @@
     "kind": "sub",
     "target": "particular"
    },
+   "plan-digest value string": {
+    "subject": "plan-digest",
+    "kind": "value",
+    "target": "string"
+   },
+   "planned-count value integer": {
+    "subject": "planned-count",
+    "kind": "value",
+    "target": "integer"
+   },
    "polarity value boolean": {
     "subject": "polarity",
     "kind": "value",
@@ -12076,6 +12908,21 @@
     "kind": "sub",
     "target": "proposition"
    },
+   "prior-end-basis value string": {
+    "subject": "prior-end-basis",
+    "kind": "value",
+    "target": "string"
+   },
+   "prior-valid-to-earliest value datetime-tz": {
+    "subject": "prior-valid-to-earliest",
+    "kind": "value",
+    "target": "datetime-tz"
+   },
+   "prior-valid-to-latest value datetime-tz": {
+    "subject": "prior-valid-to-latest",
+    "kind": "value",
+    "target": "datetime-tz"
+   },
    "produced relates activity": {
     "subject": "produced",
     "kind": "relates",
@@ -12138,6 +12985,11 @@
     "kind": "value",
     "target": "string"
    },
+   "provenance-digest value string": {
+    "subject": "provenance-digest",
+    "kind": "value",
+    "target": "string"
+   },
    "quality-kind owns dimension": {
     "subject": "quality-kind",
     "kind": "owns",
@@ -12180,6 +13032,11 @@
    },
    "reason value string": {
     "subject": "reason",
+    "kind": "value",
+    "target": "string"
+   },
+   "record-digest value string": {
+    "subject": "record-digest",
     "kind": "value",
     "target": "string"
    },
@@ -12365,6 +13222,11 @@
     "kind": "type",
     "type_kind": "relation"
    },
+   "relation representation-migration": {
+    "subject": "representation-migration",
+    "kind": "type",
+    "type_kind": "relation"
+   },
    "relation rests-on": {
     "subject": "rests-on",
     "kind": "type",
@@ -12439,6 +13301,138 @@
     "kind": "sub",
     "target": "proposition"
    },
+   "representation-migration owns justification": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "justification"
+   },
+   "representation-migration owns justification @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns justification",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration owns migrated-at": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "migrated-at"
+   },
+   "representation-migration owns migrated-at @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns migrated-at",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration owns migration-version": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "migration-version"
+   },
+   "representation-migration owns migration-version @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns migration-version",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration owns new-end-basis": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "new-end-basis"
+   },
+   "representation-migration owns new-end-basis @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns new-end-basis",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration owns prior-end-basis": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "prior-end-basis"
+   },
+   "representation-migration owns prior-end-basis @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns prior-end-basis",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration owns prior-valid-to-earliest": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "prior-valid-to-earliest"
+   },
+   "representation-migration owns prior-valid-to-earliest @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns prior-valid-to-earliest",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration owns prior-valid-to-latest": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "prior-valid-to-latest"
+   },
+   "representation-migration owns prior-valid-to-latest @card(0..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns prior-valid-to-latest",
+    "annotation": "@card(0..1)"
+   },
+   "representation-migration owns provenance-digest": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "provenance-digest"
+   },
+   "representation-migration owns provenance-digest @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns provenance-digest",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration owns record-digest": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "record-digest"
+   },
+   "representation-migration owns record-digest @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns record-digest",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration owns wm-id": {
+    "subject": "representation-migration",
+    "kind": "owns",
+    "target": "wm-id"
+   },
+   "representation-migration owns wm-id @key": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration owns wm-id",
+    "annotation": "@key"
+   },
+   "representation-migration relates migrated": {
+    "subject": "representation-migration",
+    "kind": "relates",
+    "target": "migrated"
+   },
+   "representation-migration relates migrated @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration relates migrated",
+    "annotation": "@card(1..1)"
+   },
+   "representation-migration relates run": {
+    "subject": "representation-migration",
+    "kind": "relates",
+    "target": "run"
+   },
+   "representation-migration relates run @card(1..1)": {
+    "subject": "representation-migration",
+    "kind": "annotation",
+    "of": "representation-migration relates run",
+    "annotation": "@card(1..1)"
+   },
    "rests-on relates attestation": {
     "subject": "rests-on",
     "kind": "relates",
@@ -12469,6 +13463,22 @@
    },
    "role-multiplicity value string": {
     "subject": "role-multiplicity",
+    "kind": "value",
+    "target": "string"
+   },
+   "run-digest value string": {
+    "subject": "run-digest",
+    "kind": "value",
+    "target": "string"
+   },
+   "run-status value @values(\"in-progress\", \"complete\")": {
+    "subject": "run-status",
+    "kind": "annotation",
+    "of": "run-status value string",
+    "annotation": "@values(\"in-progress\", \"complete\")"
+   },
+   "run-status value string": {
+    "subject": "run-status",
     "kind": "value",
     "target": "string"
    },
@@ -12878,7 +13888,7 @@
     "target": "double"
    }
   },
-  "typeql": "define\n\nattribute wm-id,\n value string;\nattribute name,\n value string;\nattribute alt-name,\n value string;\nattribute description,\n value string;\nattribute module-name,\n value string;\nattribute module-version,\n value string;\nattribute proposition-key,\n value string;\nattribute time-point @abstract,\n value datetime-tz;\nattribute valid-from-earliest,\n  sub time-point;\nattribute valid-from-latest,\n  sub time-point;\nattribute valid-to-earliest,\n  sub time-point;\nattribute valid-to-latest,\n  sub time-point;\nattribute recorded-at,\n  sub time-point;\nattribute branch-at,\n  sub time-point;\nattribute knowledge-at,\n  sub time-point;\nattribute end-basis,\n value string @values(\"stated\", \"unknown\", \"until-superseded\");\nattribute stance,\n value string @values(\"asserts\", \"believes\", \"doubts\", \"hypothesises\", \"stipulates\");\nattribute polarity,\n value boolean;\nattribute basis,\n value string @values(\"observation\", \"testimony\", \"inference\", \"stipulation\");\nattribute credence,\n value double @range(0.0..1.0);\nattribute verdict,\n value string @values(\"accepted\", \"rejected\", \"retracted\");\nattribute reason,\n value string;\nattribute world-kind,\n value string @values(\"actual\", \"hypothetical\", \"simulated\");\nattribute lower,\n value double;\nattribute upper,\n value double;\nattribute coverage-level,\n value double @range(0.0..1.0);\nattribute slot-id,\n value string;\nattribute slot-predicate,\n value string;\nattribute slot-role,\n value string;\nattribute value-role,\n value string;\nattribute x-min,\n value double;\nattribute x-max,\n value double;\nattribute y-min,\n value double;\nattribute y-max,\n value double;\nattribute z-min,\n value double;\nattribute z-max,\n value double;\nattribute qw,\n value double;\nattribute qx,\n value double;\nattribute qy,\n value double;\nattribute qz,\n value double;\nattribute tx,\n value double;\nattribute ty,\n value double;\nattribute tz,\n value double;\nattribute dimension,\n value string;\nattribute si-factor,\n value double;\nattribute si-offset,\n value double;\nattribute raw-value,\n value double;\nattribute standard-uncertainty,\n value double;\nattribute coverage-factor,\n value double;\nattribute condition,\n value string;\nattribute calibration-ref,\n value string;\nattribute event-role-constraint-id,\n value string;\nattribute constrained-event-type,\n value string;\nattribute constrained-role,\n value string;\nattribute constraint-kind,\n value string;\nattribute declaring-module,\n value string;\nattribute role-multiplicity,\n value string @values(\"one\", \"set\");\nentity schema-module,\n  owns module-name @key,\n  owns module-version;\nentity particular @abstract,\n  owns alt-name,\n  owns description,\n  owns name,\n  owns wm-id @key,\n  plays anchored-to:anchor,\n  plays authorisation:grantor,\n  plays authorisation:holder,\n  plays authorisation:scope,\n  plays classified-as:classified,\n  plays classified-as:context,\n  plays constitution:constituent,\n  plays constitution:constituted,\n  plays depends-on:dependee,\n  plays depends-on:dependent,\n  plays event:actor,\n  plays event:destination,\n  plays event:instrument,\n  plays event:location,\n  plays event:origin,\n  plays event:patient,\n  plays exclusive-office:context,\n  plays existence:existent,\n  plays has-quality:bearer,\n  plays member-of:group,\n  plays member-of:member,\n  plays official-act:office-context,\n  plays official-act:official,\n  plays part-of:part,\n  plays part-of:whole,\n  plays positioned-in:positioned,\n  plays same-as:same,\n  plays sampling:sampler;\nentity physical-object,\n  sub particular,\n  plays acceptance:holder,\n  plays attestation:attester,\n  plays calibration-of:calibrated,\n  plays connected-to:endpoint,\n  plays located-at:located,\n  plays replacement:fitted,\n  plays replacement:removed,\n  plays sampling:sampled;\nentity social-object,\n  sub particular,\n  plays acceptance:holder,\n  plays attestation:attester;\nentity place,\n  sub particular,\n  plays located-at:located,\n  plays located-at:place;\nentity information-object,\n  sub particular,\n  owns calibration-ref,\n  owns condition @card(0..),\n  owns coverage-factor,\n  owns raw-value,\n  owns standard-uncertainty,\n  plays calibration-of:certificate,\n  plays expressed-in:record,\n  plays produced:result,\n  plays reports:result,\n  plays rests-on:record;\nentity occurrence,\n  sub particular,\n  plays causes:cause,\n  plays causes:effect,\n  plays describes:occurrence;\nentity concept @abstract,\n  owns description,\n  owns name,\n  owns wm-id @key,\n  plays classified-as:class,\n  plays classified-as:classified,\n  plays has-quality:value;\nentity category,\n  sub concept,\n  plays connected-to:joint-kind,\n  plays depends-on:kind;\nentity social-role,\n  sub concept,\n  plays exclusive-office:office,\n  plays official-act:office;\nentity quality-kind,\n  sub concept,\n  owns dimension,\n  plays has-quality:quality;\nentity reference-system @abstract,\n  owns description,\n  owns name,\n  owns wm-id @key;\nentity clock,\n  sub reference-system,\n  plays attestation:clock;\nentity spatial-frame,\n  sub reference-system,\n  plays anchored-to:frame,\n  plays frame-transform:child,\n  plays frame-transform:parent,\n  plays positioned-in:frame;\nentity unit,\n  sub reference-system,\n  owns dimension,\n  owns si-factor,\n  owns si-offset,\n  plays expressed-in:unit,\n  plays has-quality:unit;\nentity world,\n  owns description,\n  owns name,\n  owns wm-id @key,\n  owns world-kind,\n  plays attestation:context,\n  plays branching:base,\n  plays branching:variant;\nentity functional-slot,\n  owns slot-id @key,\n  owns slot-predicate @card(1..1),\n  owns slot-role @card(1..),\n  owns value-role @card(1..1);\nentity capability,\n  sub concept,\n  plays authorisation:power;\nentity event-role-constraint,\n  owns constrained-event-type @card(1..1),\n  owns constrained-role @card(1..1),\n  owns constraint-kind @card(0..1),\n  owns declaring-module @card(1..1),\n  owns event-role-constraint-id @key,\n  owns role-multiplicity @card(0..1);\nentity person,\n  sub physical-object,\n  plays employment:employee;\nentity organisation,\n  sub social-object,\n  plays employment:employer;\nentity sample,\n  sub physical-object,\n  plays sampling:product;\nrelation branching,\n  relates base,\n  relates variant,\n  owns branch-at,\n  owns knowledge-at,\n  owns recorded-at;\nrelation proposition @abstract,\n  owns proposition-key @key,\n  owns wm-id @key,\n  plays attestation:content,\n  plays initiates:outcome,\n  plays reports:content,\n  plays terminates:outcome;\nrelation existence,\n  sub proposition,\n  relates existent;\nrelation located-at,\n  sub proposition,\n  relates located,\n  relates place;\nrelation part-of,\n  sub proposition,\n  relates part,\n  relates whole;\nrelation member-of,\n  sub proposition,\n  relates group,\n  relates member;\nrelation depends-on,\n  sub proposition,\n  relates dependee,\n  relates dependent,\n  relates kind @card(0..1);\nrelation classified-as,\n  sub proposition,\n  relates class,\n  relates classified,\n  relates context;\nrelation has-quality,\n  sub proposition,\n  relates bearer,\n  relates quality,\n  relates unit,\n  relates value,\n  owns coverage-level,\n  owns lower,\n  owns upper;\nrelation same-as,\n  sub proposition,\n  relates same @card(2..2);\nrelation describes,\n  sub proposition,\n  relates description,\n  relates occurrence;\nrelation initiates,\n  sub proposition,\n  relates event,\n  relates outcome;\nrelation terminates,\n  sub proposition,\n  relates event,\n  relates outcome;\nrelation event,\n  relates actor @card(0..),\n  relates destination,\n  relates instrument,\n  relates location,\n  relates origin,\n  relates patient @card(0..),\n  owns description,\n  owns wm-id @key,\n  plays attestation:content,\n  plays causes:cause,\n  plays causes:effect,\n  plays classified-as:classified,\n  plays describes:description,\n  plays initiates:event,\n  plays produced:activity,\n  plays terminates:event;\nrelation attestation,\n  relates attester @card(1..1),\n  relates clock @card(0..1),\n  relates content @card(1..1),\n  relates context @card(1..1),\n  owns basis,\n  owns credence,\n  owns description,\n  owns end-basis,\n  owns polarity,\n  owns recorded-at,\n  owns stance,\n  owns valid-from-earliest,\n  owns valid-from-latest,\n  owns valid-to-earliest,\n  owns valid-to-latest,\n  owns wm-id @key,\n  plays acceptance:accepted,\n  plays rests-on:attestation,\n  plays supersession:new,\n  plays supersession:old;\nrelation supersession,\n  relates new @card(1..1),\n  relates old @card(1..1),\n  owns recorded-at;\nrelation acceptance,\n  relates accepted @card(1..1),\n  relates holder @card(1..1),\n  owns reason,\n  owns recorded-at,\n  owns verdict,\n  owns wm-id @key;\nrelation constitution,\n  sub proposition,\n  relates constituent,\n  relates constituted;\nrelation positioned-in,\n  sub proposition,\n  relates frame,\n  relates positioned,\n  owns qw,\n  owns qx,\n  owns qy,\n  owns qz,\n  owns x-max,\n  owns x-min,\n  owns y-max,\n  owns y-min,\n  owns z-max,\n  owns z-min;\nrelation anchored-to,\n  sub proposition,\n  relates anchor,\n  relates frame;\nrelation frame-transform,\n  sub proposition,\n  relates child,\n  relates parent,\n  owns qw,\n  owns qx,\n  owns qy,\n  owns qz,\n  owns tx,\n  owns ty,\n  owns tz;\nrelation causes,\n  sub proposition,\n  relates cause,\n  relates effect;\nrelation expressed-in,\n  relates record @card(1..1),\n  relates unit @card(1..1);\nrelation rests-on,\n  relates attestation @card(1..1),\n  relates record @card(1..1);\nrelation produced,\n  sub proposition,\n  relates activity,\n  relates result;\nrelation reports,\n  sub proposition,\n  relates content,\n  relates result;\nrelation connected-to,\n  sub proposition,\n  relates endpoint @card(2..2),\n  relates joint-kind @card(0..1);\nrelation replacement,\n  sub event,\n  relates fitted @card(0..),\n  relates removed as patient @card(0..);\nrelation employment,\n  sub proposition,\n  relates employee,\n  relates employer;\nrelation office-holding,\n  sub classified-as;\nrelation exclusive-office,\n  sub proposition,\n  relates context,\n  relates office;\nrelation authorisation,\n  sub proposition,\n  relates grantor,\n  relates holder,\n  relates power,\n  relates scope;\nrelation official-act,\n  sub event,\n  relates office,\n  relates office-context,\n  relates official as actor @card(0..);\nrelation sampling,\n  sub event,\n  relates product as destination,\n  relates sampled as origin,\n  relates sampler as actor @card(0..);\nrelation calibration-of,\n  sub proposition,\n  relates calibrated,\n  relates certificate;\nfun parts_in($whole: particular, $w: world) -> { particular }:\n  match\n    { $c isa part-of (whole: $whole, part: $p); attestation (content: $c, context: $w); } or\n    { $c isa part-of (whole: $whole, part: $m); attestation (content: $c, context: $w); let $p in parts_in($m, $w); };\n  return { $p };\nfun frames_linked($f: spatial-frame, $w: world) -> { spatial-frame }:\n  match\n    { $c1 isa frame-transform (parent: $f, child: $g); attestation (content: $c1, context: $w); } or\n    { $c2 isa frame-transform (child: $f, parent: $g); attestation (content: $c2, context: $w); } or\n    { $c3 isa frame-transform (parent: $f, child: $m3); attestation (content: $c3, context: $w);\n      let $g in frames_linked($m3, $w); } or\n    { $c4 isa frame-transform (child: $f, parent: $m4); attestation (content: $c4, context: $w);\n      let $g in frames_linked($m4, $w); };\n  return { $g };"
+  "typeql": "define\n\nattribute wm-id,\n value string;\nattribute name,\n value string;\nattribute alt-name,\n value string;\nattribute description,\n value string;\nattribute module-name,\n value string;\nattribute module-version,\n value string;\nattribute proposition-key,\n value string;\nattribute time-point @abstract,\n value datetime-tz;\nattribute valid-from-earliest,\n  sub time-point;\nattribute valid-from-latest,\n  sub time-point;\nattribute valid-to-earliest,\n  sub time-point;\nattribute valid-to-latest,\n  sub time-point;\nattribute recorded-at,\n  sub time-point;\nattribute branch-at,\n  sub time-point;\nattribute knowledge-at,\n  sub time-point;\nattribute end-basis,\n value string @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\");\nattribute stance,\n value string @values(\"asserts\", \"believes\", \"doubts\", \"hypothesises\", \"stipulates\");\nattribute polarity,\n value boolean;\nattribute basis,\n value string @values(\"observation\", \"testimony\", \"inference\", \"stipulation\");\nattribute credence,\n value double @range(0.0..1.0);\nattribute verdict,\n value string @values(\"accepted\", \"rejected\", \"retracted\");\nattribute reason,\n value string;\nattribute world-kind,\n value string @values(\"actual\", \"hypothetical\", \"simulated\");\nattribute lower,\n value double;\nattribute upper,\n value double;\nattribute coverage-level,\n value double @range(0.0..1.0);\nattribute slot-id,\n value string;\nattribute slot-predicate,\n value string;\nattribute slot-role,\n value string;\nattribute value-role,\n value string;\nattribute x-min,\n value double;\nattribute x-max,\n value double;\nattribute y-min,\n value double;\nattribute y-max,\n value double;\nattribute z-min,\n value double;\nattribute z-max,\n value double;\nattribute qw,\n value double;\nattribute qx,\n value double;\nattribute qy,\n value double;\nattribute qz,\n value double;\nattribute tx,\n value double;\nattribute ty,\n value double;\nattribute tz,\n value double;\nattribute dimension,\n value string;\nattribute si-factor,\n value double;\nattribute si-offset,\n value double;\nattribute raw-value,\n value double;\nattribute standard-uncertainty,\n value double;\nattribute coverage-factor,\n value double;\nattribute condition,\n value string;\nattribute calibration-ref,\n value string;\nattribute event-role-constraint-id,\n value string;\nattribute constrained-event-type,\n value string;\nattribute constrained-role,\n value string;\nattribute constraint-kind,\n value string;\nattribute declaring-module,\n value string;\nattribute role-multiplicity,\n value string @values(\"one\", \"set\");\nattribute migration-version,\n value string;\nattribute migrated-at,\n value datetime-tz;\nattribute prior-end-basis,\n value string;\nattribute prior-valid-to-earliest,\n value datetime-tz;\nattribute prior-valid-to-latest,\n value datetime-tz;\nattribute new-end-basis,\n value string;\nattribute justification,\n value string;\nattribute provenance-digest,\n value string;\nattribute record-digest,\n value string;\nattribute run-status,\n value string @values(\"in-progress\", \"complete\");\nattribute plan-digest,\n value string;\nattribute run-digest,\n value string;\nattribute planned-count,\n value integer;\nentity schema-module,\n  owns module-name @key,\n  owns module-version;\nentity particular @abstract,\n  owns alt-name,\n  owns description,\n  owns name,\n  owns wm-id @key,\n  plays anchored-to:anchor,\n  plays authorisation:grantor,\n  plays authorisation:holder,\n  plays authorisation:scope,\n  plays classified-as:classified,\n  plays classified-as:context,\n  plays constitution:constituent,\n  plays constitution:constituted,\n  plays depends-on:dependee,\n  plays depends-on:dependent,\n  plays event:actor,\n  plays event:destination,\n  plays event:instrument,\n  plays event:location,\n  plays event:origin,\n  plays event:patient,\n  plays exclusive-office:context,\n  plays existence:existent,\n  plays has-quality:bearer,\n  plays member-of:group,\n  plays member-of:member,\n  plays official-act:office-context,\n  plays official-act:official,\n  plays part-of:part,\n  plays part-of:whole,\n  plays positioned-in:positioned,\n  plays same-as:same,\n  plays sampling:sampler;\nentity physical-object,\n  sub particular,\n  plays acceptance:holder,\n  plays attestation:attester,\n  plays calibration-of:calibrated,\n  plays connected-to:endpoint,\n  plays located-at:located,\n  plays replacement:fitted,\n  plays replacement:removed,\n  plays sampling:sampled;\nentity social-object,\n  sub particular,\n  plays acceptance:holder,\n  plays attestation:attester;\nentity place,\n  sub particular,\n  plays located-at:located,\n  plays located-at:place;\nentity information-object,\n  sub particular,\n  owns calibration-ref,\n  owns condition @card(0..),\n  owns coverage-factor,\n  owns raw-value,\n  owns standard-uncertainty,\n  plays calibration-of:certificate,\n  plays expressed-in:record,\n  plays produced:result,\n  plays reports:result,\n  plays rests-on:record;\nentity occurrence,\n  sub particular,\n  plays causes:cause,\n  plays causes:effect,\n  plays describes:occurrence;\nentity concept @abstract,\n  owns description,\n  owns name,\n  owns wm-id @key,\n  plays classified-as:class,\n  plays classified-as:classified,\n  plays has-quality:value;\nentity category,\n  sub concept,\n  plays connected-to:joint-kind,\n  plays depends-on:kind;\nentity social-role,\n  sub concept,\n  plays exclusive-office:office,\n  plays official-act:office;\nentity quality-kind,\n  sub concept,\n  owns dimension,\n  plays has-quality:quality;\nentity reference-system @abstract,\n  owns description,\n  owns name,\n  owns wm-id @key;\nentity clock,\n  sub reference-system,\n  plays attestation:clock;\nentity spatial-frame,\n  sub reference-system,\n  plays anchored-to:frame,\n  plays frame-transform:child,\n  plays frame-transform:parent,\n  plays positioned-in:frame;\nentity unit,\n  sub reference-system,\n  owns dimension,\n  owns si-factor,\n  owns si-offset,\n  plays expressed-in:unit,\n  plays has-quality:unit;\nentity world,\n  owns description,\n  owns name,\n  owns wm-id @key,\n  owns world-kind,\n  plays attestation:context,\n  plays branching:base,\n  plays branching:variant;\nentity functional-slot,\n  owns slot-id @key,\n  owns slot-predicate @card(1..1),\n  owns slot-role @card(1..),\n  owns value-role @card(1..1);\nentity capability,\n  sub concept,\n  plays authorisation:power;\nentity event-role-constraint,\n  owns constrained-event-type @card(1..1),\n  owns constrained-role @card(1..1),\n  owns constraint-kind @card(0..1),\n  owns declaring-module @card(1..1),\n  owns event-role-constraint-id @key,\n  owns role-multiplicity @card(0..1);\nentity migration-run,\n  owns migrated-at @card(1..1),\n  owns migration-version @card(1..1),\n  owns plan-digest @card(1..1),\n  owns planned-count @card(1..1),\n  owns run-digest @card(0..1),\n  owns run-status @card(1..1),\n  owns wm-id @key,\n  plays representation-migration:run;\nentity person,\n  sub physical-object,\n  plays employment:employee;\nentity organisation,\n  sub social-object,\n  plays employment:employer;\nentity sample,\n  sub physical-object,\n  plays sampling:product;\nrelation branching,\n  relates base,\n  relates variant,\n  owns branch-at,\n  owns knowledge-at,\n  owns recorded-at;\nrelation proposition @abstract,\n  owns proposition-key @key,\n  owns wm-id @key,\n  plays attestation:content,\n  plays initiates:outcome,\n  plays reports:content,\n  plays terminates:outcome;\nrelation existence,\n  sub proposition,\n  relates existent;\nrelation located-at,\n  sub proposition,\n  relates located,\n  relates place;\nrelation part-of,\n  sub proposition,\n  relates part,\n  relates whole;\nrelation member-of,\n  sub proposition,\n  relates group,\n  relates member;\nrelation depends-on,\n  sub proposition,\n  relates dependee,\n  relates dependent,\n  relates kind @card(0..1);\nrelation classified-as,\n  sub proposition,\n  relates class,\n  relates classified,\n  relates context;\nrelation has-quality,\n  sub proposition,\n  relates bearer,\n  relates quality,\n  relates unit,\n  relates value,\n  owns coverage-level,\n  owns lower,\n  owns upper;\nrelation same-as,\n  sub proposition,\n  relates same @card(2..2);\nrelation describes,\n  sub proposition,\n  relates description,\n  relates occurrence;\nrelation initiates,\n  sub proposition,\n  relates event,\n  relates outcome;\nrelation terminates,\n  sub proposition,\n  relates event,\n  relates outcome;\nrelation event,\n  relates actor @card(0..),\n  relates destination,\n  relates instrument,\n  relates location,\n  relates origin,\n  relates patient @card(0..),\n  owns description,\n  owns wm-id @key,\n  plays attestation:content,\n  plays causes:cause,\n  plays causes:effect,\n  plays classified-as:classified,\n  plays describes:description,\n  plays initiates:event,\n  plays produced:activity,\n  plays terminates:event;\nrelation attestation,\n  relates attester @card(1..1),\n  relates clock @card(0..1),\n  relates content @card(1..1),\n  relates context @card(1..1),\n  owns basis,\n  owns credence,\n  owns description,\n  owns end-basis,\n  owns polarity,\n  owns recorded-at,\n  owns stance,\n  owns valid-from-earliest,\n  owns valid-from-latest,\n  owns valid-to-earliest,\n  owns valid-to-latest,\n  owns wm-id @key,\n  plays acceptance:accepted,\n  plays representation-migration:migrated,\n  plays rests-on:attestation,\n  plays supersession:new,\n  plays supersession:old;\nrelation supersession,\n  relates new @card(1..1),\n  relates old @card(1..1),\n  owns recorded-at;\nrelation acceptance,\n  relates accepted @card(1..1),\n  relates holder @card(1..1),\n  owns reason,\n  owns recorded-at,\n  owns verdict,\n  owns wm-id @key;\nrelation constitution,\n  sub proposition,\n  relates constituent,\n  relates constituted;\nrelation positioned-in,\n  sub proposition,\n  relates frame,\n  relates positioned,\n  owns qw,\n  owns qx,\n  owns qy,\n  owns qz,\n  owns x-max,\n  owns x-min,\n  owns y-max,\n  owns y-min,\n  owns z-max,\n  owns z-min;\nrelation anchored-to,\n  sub proposition,\n  relates anchor,\n  relates frame;\nrelation frame-transform,\n  sub proposition,\n  relates child,\n  relates parent,\n  owns qw,\n  owns qx,\n  owns qy,\n  owns qz,\n  owns tx,\n  owns ty,\n  owns tz;\nrelation causes,\n  sub proposition,\n  relates cause,\n  relates effect;\nrelation expressed-in,\n  relates record @card(1..1),\n  relates unit @card(1..1);\nrelation rests-on,\n  relates attestation @card(1..1),\n  relates record @card(1..1);\nrelation produced,\n  sub proposition,\n  relates activity,\n  relates result;\nrelation reports,\n  sub proposition,\n  relates content,\n  relates result;\nrelation representation-migration,\n  relates migrated @card(1..1),\n  relates run @card(1..1),\n  owns justification @card(1..1),\n  owns migrated-at @card(1..1),\n  owns migration-version @card(1..1),\n  owns new-end-basis @card(1..1),\n  owns prior-end-basis @card(1..1),\n  owns prior-valid-to-earliest @card(1..1),\n  owns prior-valid-to-latest @card(0..1),\n  owns provenance-digest @card(1..1),\n  owns record-digest @card(1..1),\n  owns wm-id @key;\nrelation connected-to,\n  sub proposition,\n  relates endpoint @card(2..2),\n  relates joint-kind @card(0..1);\nrelation replacement,\n  sub event,\n  relates fitted @card(0..),\n  relates removed as patient @card(0..);\nrelation employment,\n  sub proposition,\n  relates employee,\n  relates employer;\nrelation office-holding,\n  sub classified-as;\nrelation exclusive-office,\n  sub proposition,\n  relates context,\n  relates office;\nrelation authorisation,\n  sub proposition,\n  relates grantor,\n  relates holder,\n  relates power,\n  relates scope;\nrelation official-act,\n  sub event,\n  relates office,\n  relates office-context,\n  relates official as actor @card(0..);\nrelation sampling,\n  sub event,\n  relates product as destination,\n  relates sampled as origin,\n  relates sampler as actor @card(0..);\nrelation calibration-of,\n  sub proposition,\n  relates calibrated,\n  relates certificate;\nfun parts_in($whole: particular, $w: world) -> { particular }:\n  match\n    { $c isa part-of (whole: $whole, part: $p); attestation (content: $c, context: $w); } or\n    { $c isa part-of (whole: $whole, part: $m); attestation (content: $c, context: $w); let $p in parts_in($m, $w); };\n  return { $p };\nfun frames_linked($f: spatial-frame, $w: world) -> { spatial-frame }:\n  match\n    { $c1 isa frame-transform (parent: $f, child: $g); attestation (content: $c1, context: $w); } or\n    { $c2 isa frame-transform (child: $f, parent: $g); attestation (content: $c2, context: $w); } or\n    { $c3 isa frame-transform (parent: $f, child: $m3); attestation (content: $c3, context: $w);\n      let $g in frames_linked($m3, $w); } or\n    { $c4 isa frame-transform (child: $f, parent: $m4); attestation (content: $c4, context: $w);\n      let $g in frames_linked($m4, $w); };\n  return { $g };"
  },
  "attribution": {
   "provenance": "reconstructed",
@@ -12892,7 +13902,7 @@
    "unresolved": "Attribution cannot be established: no replay step adds it."
   },
   "counts": {
-   "attributed": 519,
+   "attributed": 588,
    "shared": 0,
    "consistent_unverified": 0,
    "unresolved": 0
@@ -12905,7 +13915,7 @@
     "code_version": "0.3.0",
     "replay": "replayable",
     "facts": {
-     "attributed": 263
+     "attributed": 262
     }
    },
    {
@@ -12986,6 +13996,16 @@
     "replay": "replayable",
     "facts": {
      "attributed": 7
+    }
+   },
+   {
+    "name": "core-0.4-e-instant",
+    "kind": "core",
+    "recorded_version": "0.4.0-e-instant",
+    "code_version": "0.4.0-e-instant",
+    "replay": "replayable",
+    "facts": {
+     "attributed": 70
     }
    },
    {
@@ -13190,6 +14210,12 @@
      "core"
     ]
    },
+   "attestation plays representation-migration:migrated": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "attestation plays rests-on:attestation": {
     "status": "attributed",
     "modules": [
@@ -13352,6 +14378,12 @@
      "core-0.4-event-roles"
     ]
    },
+   "attribute justification": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "attribute knowledge-at": {
     "status": "attributed",
     "modules": [
@@ -13362,6 +14394,18 @@
     "status": "attributed",
     "modules": [
      "core"
+    ]
+   },
+   "attribute migrated-at": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "attribute migration-version": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
     ]
    },
    "attribute module-name": {
@@ -13382,16 +14426,58 @@
      "core"
     ]
    },
+   "attribute new-end-basis": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "attribute plan-digest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "attribute planned-count": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "attribute polarity": {
     "status": "attributed",
     "modules": [
      "core"
     ]
    },
+   "attribute prior-end-basis": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "attribute prior-valid-to-earliest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "attribute prior-valid-to-latest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "attribute proposition-key": {
     "status": "attributed",
     "modules": [
      "core"
+    ]
+   },
+   "attribute provenance-digest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
     ]
    },
    "attribute qw": {
@@ -13430,6 +14516,12 @@
      "core"
     ]
    },
+   "attribute record-digest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "attribute recorded-at": {
     "status": "attributed",
     "modules": [
@@ -13440,6 +14532,18 @@
     "status": "attributed",
     "modules": [
      "core-0.4-event-multiplicity"
+    ]
+   },
+   "attribute run-digest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "attribute run-status": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
     ]
    },
    "attribute si-factor": {
@@ -14018,10 +15122,10 @@
      "profile:organisation"
     ]
    },
-   "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\")": {
+   "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")": {
     "status": "attributed",
     "modules": [
-     "core"
+     "core-0.4-e-instant"
     ]
    },
    "end-basis value string": {
@@ -14076,6 +15180,12 @@
     "status": "attributed",
     "modules": [
      "core"
+    ]
+   },
+   "entity migration-run": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
     ]
    },
    "entity occurrence": {
@@ -14684,6 +15794,12 @@
      "core"
     ]
    },
+   "justification value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "knowledge-at sub time-point": {
     "status": "attributed",
     "modules": [
@@ -14732,6 +15848,108 @@
      "core"
     ]
    },
+   "migrated-at value datetime-tz": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns migrated-at": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns migrated-at @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns migration-version": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns migration-version @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns plan-digest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns plan-digest @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns planned-count": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns planned-count @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns run-digest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns run-digest @card(0..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns run-status": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns run-status @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns wm-id": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run owns wm-id @key": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-run plays representation-migration:run": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "migration-version value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "module-name value string": {
     "status": "attributed",
     "modules": [
@@ -14748,6 +15966,12 @@
     "status": "attributed",
     "modules": [
      "core"
+    ]
+   },
+   "new-end-basis value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
     ]
    },
    "occurrence plays causes:cause": {
@@ -15128,6 +16352,18 @@
      "core"
     ]
    },
+   "plan-digest value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "planned-count value integer": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "polarity value boolean": {
     "status": "attributed",
     "modules": [
@@ -15212,6 +16448,24 @@
      "core-0.4-a"
     ]
    },
+   "prior-end-basis value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "prior-valid-to-earliest value datetime-tz": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "prior-valid-to-latest value datetime-tz": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "produced relates activity": {
     "status": "attributed",
     "modules": [
@@ -15284,6 +16538,12 @@
      "core"
     ]
    },
+   "provenance-digest value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "quality-kind owns dimension": {
     "status": "attributed",
     "modules": [
@@ -15336,6 +16596,12 @@
     "status": "attributed",
     "modules": [
      "core"
+    ]
+   },
+   "record-digest value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
     ]
    },
    "recorded-at sub time-point": {
@@ -15554,6 +16820,12 @@
      "core-0.4-c"
     ]
    },
+   "relation representation-migration": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "relation rests-on": {
     "status": "attributed",
     "modules": [
@@ -15638,6 +16910,150 @@
      "core-0.4-c"
     ]
    },
+   "representation-migration owns justification": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns justification @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns migrated-at": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns migrated-at @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns migration-version": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns migration-version @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns new-end-basis": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns new-end-basis @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns prior-end-basis": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns prior-end-basis @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns prior-valid-to-earliest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns prior-valid-to-earliest @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns prior-valid-to-latest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns prior-valid-to-latest @card(0..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns provenance-digest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns provenance-digest @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns record-digest": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns record-digest @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns wm-id": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration owns wm-id @key": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration relates migrated": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration relates migrated @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration relates run": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "representation-migration relates run @card(1..1)": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
    "rests-on relates attestation": {
     "status": "attributed",
     "modules": [
@@ -15672,6 +17088,24 @@
     "status": "attributed",
     "modules": [
      "core-0.4-event-multiplicity"
+    ]
+   },
+   "run-digest value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "run-status value @values(\"in-progress\", \"complete\")": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
+    ]
+   },
+   "run-status value string": {
+    "status": "attributed",
+    "modules": [
+     "core-0.4-e-instant"
     ]
    },
    "same-as relates same": {
@@ -16210,7 +17644,8 @@
      ]
     },
     "extended_by": [
-     "core-0.4-c"
+     "core-0.4-c",
+     "core-0.4-e-instant"
     ],
     "contributions": {
      "core": [
@@ -16242,6 +17677,9 @@
      ],
      "core-0.4-c": [
       "attestation plays rests-on:attestation"
+     ],
+     "core-0.4-e-instant": [
+      "attestation plays representation-migration:migrated"
      ]
     },
     "unresolved": []
@@ -16747,12 +18185,16 @@
       "core"
      ]
     },
-    "extended_by": [],
+    "extended_by": [
+     "core-0.4-e-instant"
+    ],
     "contributions": {
      "core": [
       "attribute end-basis",
-      "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\")",
       "end-basis value string"
+     ],
+     "core-0.4-e-instant": [
+      "end-basis value @values(\"stated\", \"unknown\", \"until-superseded\", \"instant\")"
      ]
     },
     "unresolved": []
@@ -17025,6 +18467,22 @@
     },
     "unresolved": []
    },
+   "justification": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute justification",
+      "justification value string"
+     ]
+    },
+    "unresolved": []
+   },
    "knowledge-at": {
     "introduced_by": {
      "status": "attributed",
@@ -17093,6 +18551,68 @@
     },
     "unresolved": []
    },
+   "migrated-at": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute migrated-at",
+      "migrated-at value datetime-tz"
+     ]
+    },
+    "unresolved": []
+   },
+   "migration-run": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "entity migration-run",
+      "migration-run owns migrated-at",
+      "migration-run owns migrated-at @card(1..1)",
+      "migration-run owns migration-version",
+      "migration-run owns migration-version @card(1..1)",
+      "migration-run owns plan-digest",
+      "migration-run owns plan-digest @card(1..1)",
+      "migration-run owns planned-count",
+      "migration-run owns planned-count @card(1..1)",
+      "migration-run owns run-digest",
+      "migration-run owns run-digest @card(0..1)",
+      "migration-run owns run-status",
+      "migration-run owns run-status @card(1..1)",
+      "migration-run owns wm-id",
+      "migration-run owns wm-id @key",
+      "migration-run plays representation-migration:run"
+     ]
+    },
+    "unresolved": []
+   },
+   "migration-version": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute migration-version",
+      "migration-version value string"
+     ]
+    },
+    "unresolved": []
+   },
    "module-name": {
     "introduced_by": {
      "status": "attributed",
@@ -17137,6 +18657,22 @@
      "core": [
       "attribute name",
       "name value string"
+     ]
+    },
+    "unresolved": []
+   },
+   "new-end-basis": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute new-end-basis",
+      "new-end-basis value string"
      ]
     },
     "unresolved": []
@@ -17361,6 +18897,38 @@
     },
     "unresolved": []
    },
+   "plan-digest": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute plan-digest",
+      "plan-digest value string"
+     ]
+    },
+    "unresolved": []
+   },
+   "planned-count": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute planned-count",
+      "planned-count value integer"
+     ]
+    },
+    "unresolved": []
+   },
    "polarity": {
     "introduced_by": {
      "status": "attributed",
@@ -17401,6 +18969,54 @@
       "positioned-in relates positioned",
       "positioned-in sub proposition",
       "relation positioned-in"
+     ]
+    },
+    "unresolved": []
+   },
+   "prior-end-basis": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute prior-end-basis",
+      "prior-end-basis value string"
+     ]
+    },
+    "unresolved": []
+   },
+   "prior-valid-to-earliest": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute prior-valid-to-earliest",
+      "prior-valid-to-earliest value datetime-tz"
+     ]
+    },
+    "unresolved": []
+   },
+   "prior-valid-to-latest": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute prior-valid-to-latest",
+      "prior-valid-to-latest value datetime-tz"
      ]
     },
     "unresolved": []
@@ -17466,6 +19082,22 @@
      "core": [
       "attribute proposition-key",
       "proposition-key value string"
+     ]
+    },
+    "unresolved": []
+   },
+   "provenance-digest": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute provenance-digest",
+      "provenance-digest value string"
      ]
     },
     "unresolved": []
@@ -17588,6 +19220,22 @@
     },
     "unresolved": []
    },
+   "record-digest": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute record-digest",
+      "record-digest value string"
+     ]
+    },
+    "unresolved": []
+   },
    "recorded-at": {
     "introduced_by": {
      "status": "attributed",
@@ -17663,6 +19311,45 @@
     },
     "unresolved": []
    },
+   "representation-migration": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "relation representation-migration",
+      "representation-migration owns justification",
+      "representation-migration owns justification @card(1..1)",
+      "representation-migration owns migrated-at",
+      "representation-migration owns migrated-at @card(1..1)",
+      "representation-migration owns migration-version",
+      "representation-migration owns migration-version @card(1..1)",
+      "representation-migration owns new-end-basis",
+      "representation-migration owns new-end-basis @card(1..1)",
+      "representation-migration owns prior-end-basis",
+      "representation-migration owns prior-end-basis @card(1..1)",
+      "representation-migration owns prior-valid-to-earliest",
+      "representation-migration owns prior-valid-to-earliest @card(1..1)",
+      "representation-migration owns prior-valid-to-latest",
+      "representation-migration owns prior-valid-to-latest @card(0..1)",
+      "representation-migration owns provenance-digest",
+      "representation-migration owns provenance-digest @card(1..1)",
+      "representation-migration owns record-digest",
+      "representation-migration owns record-digest @card(1..1)",
+      "representation-migration owns wm-id",
+      "representation-migration owns wm-id @key",
+      "representation-migration relates migrated",
+      "representation-migration relates migrated @card(1..1)",
+      "representation-migration relates run",
+      "representation-migration relates run @card(1..1)"
+     ]
+    },
+    "unresolved": []
+   },
    "rests-on": {
     "introduced_by": {
      "status": "attributed",
@@ -17695,6 +19382,39 @@
       "attribute role-multiplicity",
       "role-multiplicity value @values(\"one\", \"set\")",
       "role-multiplicity value string"
+     ]
+    },
+    "unresolved": []
+   },
+   "run-digest": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute run-digest",
+      "run-digest value string"
+     ]
+    },
+    "unresolved": []
+   },
+   "run-status": {
+    "introduced_by": {
+     "status": "attributed",
+     "modules": [
+      "core-0.4-e-instant"
+     ]
+    },
+    "extended_by": [],
+    "contributions": {
+     "core-0.4-e-instant": [
+      "attribute run-status",
+      "run-status value @values(\"in-progress\", \"complete\")",
+      "run-status value string"
      ]
     },
     "unresolved": []
@@ -18370,6 +20090,12 @@
   "repository_notes": {
    "provenance": "repository",
    "also_declared_in_source": {
+    "attribute end-basis": [
+     "core-0.4-e-instant"
+    ],
+    "end-basis value string": [
+     "core-0.4-e-instant"
+    ],
     "event relates actor": [
      "core-0.4-event-multiplicity"
     ],
@@ -18455,6 +20181,15 @@
       "schema/core/core-0.4-event-multiplicity.tql"
      ],
      "statements": 3,
+     "unread": [],
+     "missing_from_scan": []
+    },
+    "core-0.4-e-instant": {
+     "files": [
+      "schema/core/core-0.4-e-instant-basis.tql",
+      "schema/core/core-0.4-e-instant.tql"
+     ],
+     "statements": 17,
      "unread": [],
      "missing_from_scan": []
     },
@@ -18556,6 +20291,13 @@
      "schema/core/core-0.4-d.tql"
     ],
     "header": "Core 0.4 Stage D (LABS-1.023; decision D-D-2): the dependency kind of World Ontology v0.2 §3.4 (\"depends-on with a dependency-kind concept\"). Core conformance, not a profile: profiles never modify core types. Additive: a depends-on without a kind keeps its canonical key and its provenance, and is read as \"kind unspecified\", never as any particular kind. A typed dependency is a different proposition from the untyped one for the same pair. The kinds are categories; the core seeds physical, functional, informational and control (model.MODULE_CONCEPTS), and profiles may add their own."
+   },
+   "core-0.4-e-instant": {
+    "files": [
+     "schema/core/core-0.4-e-instant-basis.tql",
+     "schema/core/core-0.4-e-instant.tql"
+    ],
+    "header": "Core 0.4, DI-33 (LABS-1.073): the explicit instant end basis. Applied by `redefine`, the only form TypeDB 3.14.1 accepts for a changed @values constraint (LABS-1.069: define and annotation-only forms are refused). Not repeatable (REX25): installed only through the recorded module core-0.4-e-instant (WorldModel.create, upgrade_to_instant), which is guarded by its module record. Existing values keep their meaning: stated            a stated end (valid-to-*); start = end is an explicitly empty interval [s, s) unknown           no end known: nothing is said after the start until-superseded  holds from the start until the attester records otherwise instant           at exactly its start, an exact instant or an uncertain instant window, with no end and no extent: never a continuous validity throughout the window Core 0.4, DI-33 (LABS-1.073): the X1 representation-migration record (decisions D-33-A, D-33-B; design docs/stage-e/di33-compatibility-prerequisites/di33-design.md §2-3). A migration corrects how an attestation was stored (an equal-ended `stated` interval that was an intended instant) in place, and records what it changed, why and when. A record is not an attestation: no attester, stance, basis or polarity; it plays no role in acceptance, supersession, rests-on or any reader's evidence. Only the migration procedure (worldmodel.migration) writes these types; no library API changes or deletes them. Migration time (`migrated-at`) is never a domain knowledge time."
    },
    "core-0.4-event-roles": {
     "files": [
@@ -19236,16 +20978,27 @@
    "has-quality",
    "information-object",
    "initiates",
+   "justification",
    "located-at",
    "member-of",
+   "migrated-at",
+   "migration-run",
+   "migration-version",
    "module-name",
    "module-version",
    "name",
+   "new-end-basis",
    "organisation",
    "part-of",
    "place",
+   "plan-digest",
+   "planned-count",
    "positioned-in",
+   "prior-end-basis",
+   "prior-valid-to-earliest",
+   "prior-valid-to-latest",
    "produced",
+   "provenance-digest",
    "quality-kind",
    "qw",
    "qx",
@@ -19253,9 +21006,13 @@
    "qz",
    "raw-value",
    "reason",
+   "record-digest",
    "reference-system",
    "reports",
+   "representation-migration",
    "role-multiplicity",
+   "run-digest",
+   "run-status",
    "same-as",
    "schema-module",
    "si-factor",
@@ -19665,5 +21422,55 @@
    }
   ],
   "unresolved": []
+ },
+ "requires": {
+  "provenance": "database",
+  "core_modules": {
+   "core": "0.3.0",
+   "core-0.4-a": "0.4.0-a1",
+   "core-0.4-a0": "0.4.0-a0",
+   "core-0.4-a2": "0.4.0-a2",
+   "core-0.4-b": "0.4.0-b",
+   "core-0.4-c": "0.4.0-c",
+   "core-0.4-d": "0.4.0-d",
+   "core-0.4-e-instant": "0.4.0-e-instant",
+   "core-0.4-event-multiplicity": "0.4.0-mp",
+   "core-0.4-event-roles": "0.4.0-er"
+  },
+  "library_profiles": {
+   "profile:laboratory": "0.2",
+   "profile:mechanical": "0.3",
+   "profile:organisation": "0.3"
+  },
+  "user_extensions": {},
+  "capabilities": [
+   "attestation-core/0.3",
+   "dependency-kinds/0.4",
+   "dynamics-causality/0.4",
+   "event-role-constraints/0.4",
+   "event-role-multiplicity/0.4",
+   "instant-end-basis/0.4",
+   "physical-structure/0.4",
+   "proposition-ids/0.4",
+   "qualities-agency/0.4",
+   "spatial-frames/0.4"
+  ],
+  "minimum_implementation": "compatibility gate 2, with DI-33 (instant-end-basis/0.4)",
+  "exported_by": "worldmodel 0.1.0 (compatibility gate 2)"
+ },
+ "temporal": {
+  "provenance": "database",
+  "end_basis_values": [
+   "stated",
+   "unknown",
+   "until-superseded",
+   "instant"
+  ],
+  "instant": "end basis 'instant' (DI-33): the content is attested at exactly its start, an exact time or an uncertain instant window [earliest, latest], with no end and no extent. It holds at its time when the start is exact, and is only possibly applicable throughout an uncertain window (never continuously valid). A 'stated' end equal to the start is an explicitly empty interval, which holds at no time."
+ },
+ "migration": {
+  "provenance": "database",
+  "scope": "Schema and module metadata only. Domain data is not exported and not replayed: migrated attestations are referenced by id only, with their migration records' digests, so that a consumer can verify the migration provenance against the database.",
+  "runs": []
  }
 }

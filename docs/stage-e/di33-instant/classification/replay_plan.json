@@ -1,0 +1,270 @@
+{
+ "note": "Each run: the builder invocation replayed at a commit, and the retained databases it is a candidate for (retained name -> the name the builder used, which the runner maps to wm-replay-<tag>-<name>). Worktrees live at <worktrees>/wm-replay-<commit>.",
+ "runs": [
+  {
+   "tag": "r01",
+   "commit": "568ff8c",
+   "argv": [
+    "script",
+    "scripts/show_reference_world.py"
+   ],
+   "targets": {
+    "wm-reference-gearbox": "wm-reference-gearbox"
+   }
+  },
+  {
+   "tag": "r02",
+   "commit": "568ff8c",
+   "argv": [
+    "script",
+    "scripts/show_spatial_reasoning.py"
+   ],
+   "targets": {
+    "wm-reference-gearbox": "wm-reference-gearbox"
+   }
+  },
+  {
+   "tag": "r03",
+   "commit": "568ff8c",
+   "argv": [
+    "script",
+    "scripts/show_dynamics.py"
+   ],
+   "targets": {
+    "wm-reference-gearbox": "wm-reference-gearbox"
+   }
+  },
+  {
+   "tag": "r04",
+   "commit": "8c60f04",
+   "argv": [
+    "script",
+    "scripts/show_dynamics.py"
+   ],
+   "targets": {
+    "wm-reference-gearbox": "wm-reference-gearbox"
+   }
+  },
+  {
+   "tag": "r05",
+   "commit": "568ff8c",
+   "argv": [
+    "script",
+    "scripts/show_qualities_agency.py"
+   ],
+   "targets": {
+    "wm-reference-gearbox-c": "wm-reference-gearbox-c",
+    "wm-reference-lab": "wm-reference-lab"
+   }
+  },
+  {
+   "tag": "r06",
+   "commit": "8c60f04",
+   "argv": [
+    "script",
+    "scripts/show_qualities_agency.py"
+   ],
+   "targets": {
+    "wm-reference-gearbox-c": "wm-reference-gearbox-c",
+    "wm-reference-lab": "wm-reference-lab"
+   }
+  },
+  {
+   "tag": "r07",
+   "commit": "568ff8c",
+   "argv": [
+    "script",
+    "scripts/show_mechanical.py"
+   ],
+   "targets": {
+    "wm-reference-gearbox-d1": "wm-reference-gearbox-d1"
+   }
+  },
+  {
+   "tag": "r08",
+   "commit": "6a7bc56",
+   "argv": [
+    "script",
+    "scripts/show_organisation.py"
+   ],
+   "targets": {
+    "wm-reference-organisation": "wm-reference-organisation"
+   }
+  },
+  {
+   "tag": "r09",
+   "commit": "bf8bb34",
+   "argv": [
+    "script",
+    "probes/pre_e_b_snapshot.py",
+    "<worktree>",
+    "--build",
+    "--db",
+    "wm-probe-pre-e-d"
+   ],
+   "targets": {
+    "wm-probe-pre-e-d": "wm-probe-pre-e-d",
+    "wm-probe-pre-e-d-u": "wm-probe-pre-e-d"
+   }
+  },
+  {
+   "tag": "r10",
+   "commit": "2c1874d",
+   "argv": [
+    "script",
+    "probes/pre_e_b_snapshot.py",
+    "<worktree>",
+    "--build",
+    "--db",
+    "wm-probe-pre-e-d-new"
+   ],
+   "targets": {
+    "wm-probe-pre-e-d-new": "wm-probe-pre-e-d-new"
+   }
+  },
+  {
+   "tag": "r11",
+   "commit": "dd58b25",
+   "argv": [
+    "script",
+    "probes/pre_e_b_snapshot.py",
+    "<worktree>",
+    "--build",
+    "--db",
+    "wm-probe-pre-e-mp-u"
+   ],
+   "targets": {
+    "wm-probe-pre-e-mp-u": "wm-probe-pre-e-mp-u"
+   }
+  },
+  {
+   "tag": "r12",
+   "commit": "ef230d4",
+   "argv": [
+    "script",
+    "probes/pre_e_b_snapshot.py",
+    "<worktree>",
+    "--build",
+    "--db",
+    "wm-probe-pre-e-mp-new"
+   ],
+   "targets": {
+    "wm-probe-pre-e-mp-new": "wm-probe-pre-e-mp-new"
+   }
+  },
+  {
+   "tag": "r13",
+   "commit": "8663cb2",
+   "argv": [
+    "script",
+    "probes/pre_e_b_snapshot.py",
+    "<worktree>",
+    "--build",
+    "--db",
+    "wm-probe-stage-e"
+   ],
+   "targets": {
+    "wm-probe-stage-e": "wm-probe-stage-e"
+   }
+  },
+  {
+   "tag": "r14",
+   "commit": "87f8310",
+   "argv": [
+    "script",
+    "probes/pre_e_d_examples.py",
+    "<worktree>",
+    "wm-probe-pre-e-d-x"
+   ],
+   "targets": {
+    "wm-probe-pre-e-d-x": "wm-probe-pre-e-d-x"
+   }
+  }
+ ],
+ "provenance": {
+  "wm-reference-gearbox": {
+   "build_commit": "568ff8c (8c60f04 reproduces too)",
+   "builder": "scripts/show_dynamics.py (default --database)",
+   "recorded_at": "2026-11-11 15:06:56-59 UTC",
+   "sources": "docs/core-0.4/stage-d1.md (Demonstration: the existing show_* scripts were re-run at D-1); recorded-at; replay",
+   "timing_note": "Built from the working tree between 8c60f04 (D0 merge, 14:38) and 568ff8c (D-1 commit, 15:55): before the build commit was made. Replays at both commits reproduce the database; the builder call statement for ev-sign-off (src/worldmodel/examples/gearbox.py:262-263) is identical at both. show_reference_world and show_spatial_reasoning (same default database) were replayed and do not reproduce it."
+  },
+  "wm-reference-gearbox-c": {
+   "build_commit": "568ff8c (8c60f04 reproduces too)",
+   "builder": "scripts/show_qualities_agency.py (hard-coded database names)",
+   "recorded_at": "2026-11-11 15:07:08-11 UTC",
+   "sources": "docs/core-0.4/stage-d1.md; scripts/show_qualities_agency.py; recorded-at; replay",
+   "timing_note": "As wm-reference-gearbox: built between 8c60f04 and 568ff8c; both replays reproduce it; the ev-sign-off call statement is identical at both."
+  },
+  "wm-reference-lab": {
+   "build_commit": "568ff8c (8c60f04 reproduces too)",
+   "builder": "scripts/show_qualities_agency.py",
+   "recorded_at": "2026-11-11 15:07:12-13 UTC",
+   "sources": "as wm-reference-gearbox-c",
+   "timing_note": "As wm-reference-gearbox-c. Holds no equal-ended record."
+  },
+  "wm-reference-gearbox-d1": {
+   "build_commit": "568ff8c",
+   "builder": "scripts/show_mechanical.py (default --database)",
+   "recorded_at": "2026-11-11 15:07:44-47 UTC",
+   "sources": "docs/core-0.4/stage-d1.md; recorded-at; replay",
+   "timing_note": "Built about 48 minutes before 568ff8c was committed (the script does not exist at 8c60f04, so only 568ff8c can be replayed). The ev-sign-off call statement (gearbox.py:262-263, extend_dynamics) is identical at 8c60f04 and 568ff8c."
+  },
+  "wm-reference-organisation": {
+   "build_commit": "6a7bc56",
+   "builder": "scripts/show_organisation.py (default --database)",
+   "recorded_at": "2026-11-11 16:53:24-26 UTC",
+   "sources": "docs/core-0.4/stage-d2.md; recorded-at; replay",
+   "timing_note": "Built about 13 minutes before 6a7bc56 (which adds the organisation profile, example and script) was committed; no earlier commit contains the builder, so the build-time code cannot be bracketed from both sides. The replay at 6a7bc56 reproduces the database exactly."
+  },
+  "wm-probe-pre-e-d": {
+   "build_commit": "bf8bb34",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build --db wm-probe-pre-e-d",
+   "recorded_at": "2026-11-16 18:33:26-32 UTC",
+   "sources": "docs/core-0.4/pre-e-increment-c.md (rebuilt from merged main bf8bb34); recorded-at (after bf8bb34 17:39); replay",
+   "timing_note": "Library identical at bf8bb34 and 348f45a (no src change). Non-attestation records differ from the replay (event-role constraints, module records, one category): upgrade artefacts added after the build; they include no attestation."
+  },
+  "wm-probe-pre-e-d-u": {
+   "build_commit": "bf8bb34",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-17 10:01:52-56 UTC",
+   "sources": "docs/core-0.4/pre-e-increment-d.md section 3 (built by bf8bb34, then upgraded); recorded-at; replay",
+   "timing_note": "Upgraded after the build (documented); the upgrade's module and constraint records differ from the replay, no attestation does."
+  },
+  "wm-probe-pre-e-d-new": {
+   "build_commit": "2c1874d",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-17 12:34:49-53 UTC",
+   "sources": "docs/core-0.4/pre-e-increment-d.md section 3 (new code 2c1874d); recorded-at; replay",
+   "timing_note": "Library identical at 2c1874d, 87f8310 and 9464403 (no src change)."
+  },
+  "wm-probe-pre-e-mp-u": {
+   "build_commit": "dd58b25",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-19 14:25:24-36 UTC",
+   "sources": "docs/core-0.4/pre-e-multiplicity-increment.md section 6 (old code main dd58b25, then upgraded); recorded-at; replay",
+   "timing_note": "Upgraded after the build (documented); upgrade records differ from the replay, no attestation does. Library identical at dd58b25 and ba4ac21."
+  },
+  "wm-probe-pre-e-mp-new": {
+   "build_commit": "ef230d4",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-19 16:40:07-21 UTC",
+   "sources": "docs/core-0.4/pre-e-multiplicity-increment.md section 6 (new code ef230d4); recorded-at; replay",
+   "timing_note": ""
+  },
+  "wm-probe-stage-e": {
+   "build_commit": "8663cb2",
+   "builder": "probes/pre_e_b_snapshot.py <checkout> --build",
+   "recorded_at": "2026-11-20 12:22:24-35 UTC",
+   "sources": "docs/stage-e/stage-e-entry-report.md section 2 (S8: main, detached worktree at 8663cb2); recorded-at; replay",
+   "timing_note": "Library identical at 8663cb2 and e54eb7a."
+  },
+  "wm-probe-pre-e-d-x": {
+   "build_commit": "87f8310",
+   "builder": "probes/pre_e_d_examples.py <checkout> wm-probe-pre-e-d-x",
+   "recorded_at": "2030-01-01 00:00:01 .. 00:01:42 UTC (the probe's fixed clock)",
+   "sources": "probes/pre_e_d_occurrence_bench.py docstring; the KEEP argument first appears at 87f8310 and the probe is unchanged since; replay",
+   "timing_note": "The fixed clock makes recorded-at deterministic: the replay reproduces signatures AND recorded-at exactly. The checkout's library could be any with increment D (87f8310 = 2c1874d = 9464403 in src); only 87f8310 was replayed."
+  }
+ }
+}

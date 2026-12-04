@@ -32,9 +32,19 @@ from .explorer import render_explorer
 from .introspect import snapshot
 from .parse import SchemaExportError, facts, parse_schema, render_type
 
-FORMAT = "wm-schema-export/3"      # 3 (LABS-1.050): every event-role-constraint record states its multiplicity
+FORMAT = "wm-schema-export/4"      # 4 (LABS-1.073, DI-33): required compatibility, the instant end basis, migrations
+#                                   3 (LABS-1.050): every event-role-constraint record states its multiplicity
 #                                   2 (LABS-1.043): module data may hold event-role-constraint records
-FORMATS = ("wm-schema-export/2", FORMAT)   # what build_export can write
+FORMAT_3 = "wm-schema-export/3"
+FORMATS = ("wm-schema-export/2", FORMAT_3, FORMAT)   # what build_export can write
+INSTANT_DEFINITION = ("end basis 'instant' (DI-33): the content is attested at exactly its start, an exact time or an "
+                      "uncertain instant window [earliest, latest], with no end and no extent. It holds at its time "
+                      "when the start is exact, and is only possibly applicable throughout an uncertain window (never "
+                      "continuously valid). A 'stated' end equal to the start is an explicitly empty interval, which "
+                      "holds at no time.")
+SCOPE = ("Schema and module metadata only. Domain data is not exported and not replayed: migrated attestations are "
+         "referenced by id only, with their migration records' digests, so that a consumer can verify the migration "
+         "provenance against the database.")
 EXPORTER = "worldmodel.schema_export 1.0.0"
 PROVENANCE = {
     "database": "Read from the TypeDB database (schema() text, query answers, records), or computed by the exporter "
@@ -240,8 +250,22 @@ def as_format(doc, fmt, database_records=()):
     set-valued constraint the replay does not reproduce (and module_data therefore does not list) still refuses."""
     if fmt == FORMAT:
         return doc
-    if fmt != "wm-schema-export/2":
+    if fmt not in FORMATS:
         raise SchemaExportError(f"cannot write format {fmt!r}: this exporter writes {', '.join(FORMATS)}")
+    # format 3 (and 2) cannot represent the instant end basis or migration records (D-33-C): refused, never lost
+    modules = doc["source"]["modules"]
+    lost = [f"module {m} {v}: needs format 4" for m, v in sorted(modules.items()) if m == "core-0.4-e-instant"] + \
+        [f"migration run {r['run']} ({r['version']}): needs format 4" for r in doc.get("migration", {}).get("runs", [])]
+    if lost:
+        raise SchemaExportError(
+            f"refused: {fmt} cannot represent this database's instant end basis or its migration records, so their "
+            f"meaning would be lost (D-33-C). Export in {FORMAT} instead (nothing written)", lost)
+    doc = json.loads(json.dumps(doc))
+    for section in ("requires", "temporal", "migration"):
+        doc.pop(section, None)
+    doc["format"] = FORMAT_3
+    if fmt == FORMAT_3:
+        return doc
     records = doc["module_data"]["records"]
     lost = sorted({r["id"] for r in records if r["kind"] == "event-role-constraint" and r.get("multiplicity") not in
                    (None, "one")} |
@@ -250,7 +274,7 @@ def as_format(doc, fmt, database_records=()):
         raise SchemaExportError(
             f"refused: format 2 cannot represent {len(lost)} set-valued event-role constraint(s), listed below: it has "
             f"no multiplicity, so every constraint in it means one player, and these would be read as single-valued. "
-            f"Export in {FORMAT} instead (nothing written)", [f"{i}: multiplicity 'set'" for i in lost])
+            f"Export in {FORMAT_3} instead (nothing written)", [f"{i}: multiplicity 'set'" for i in lost])
     out = json.loads(json.dumps(doc))
     out["format"] = "wm-schema-export/2"
     for r in out["module_data"]["records"]:
@@ -258,9 +282,37 @@ def as_format(doc, fmt, database_records=()):
     return out
 
 
+def _requires(snap):
+    """Format 4: what an implementation needs to interpret the database (from the gate's assessment)."""
+    from .. import compatibility as C
+    a = snap.assessment
+    caps = sorted(set().union(*(C.CORE_REGISTRY[(n, a.modules[n])].capabilities for n in a.core)))
+    return {"provenance": "database",
+            "core_modules": {n: a.modules[n] for n in a.core},
+            "library_profiles": {n: a.modules[n] for n in a.library_profiles},
+            "user_extensions": {n: a.modules[n] for n in a.user_extensions},
+            "capabilities": caps,
+            "minimum_implementation": "compatibility gate 2" + (", with DI-33 (instant-end-basis/0.4)"
+                                                                 if "instant-end-basis/0.4" in caps else ""),
+            "exported_by": C.IMPLEMENTATION}
+
+
+def _temporal(parsed):
+    values = None
+    t = parsed.types.get("end-basis")
+    if t is not None:
+        for d in t.declarations:
+            if d.keyword == "value":
+                for ann in d.annotations:
+                    if ann.startswith("@values("):
+                        values = re.findall(r'"([^"]*)"', ann)
+    return {"provenance": "database", "end_basis_values": values,
+            "instant": INSTANT_DEFINITION if values and "instant" in values else None}
+
+
 def build_export(driver, database, profiles=None, prefix="wm-export-tmp-", now=None, format=FORMAT):
     """Read, check, attribute and model the schema of `database`. Returns (document, schema text, timings). `format`:
-    FORMAT, or "wm-schema-export/2" where it can represent the database (`as_format`)."""
+    FORMAT, or format 3 or 2 where it can represent the database (`as_format`)."""
     if format not in FORMATS:
         raise SchemaExportError(f"cannot write format {format!r}: this exporter writes {', '.join(FORMATS)}")
     import time
@@ -295,6 +347,9 @@ def build_export(driver, database, profiles=None, prefix="wm-export-tmp-", now=N
         "documentation": documentation(list(snap.modules), {t.label: t.kind for t in parsed.types.values()},
                                        set(parsed.functions), profiles=profiles),
         "module_data": module_data(attr),
+        "requires": _requires(snap),
+        "temporal": _temporal(parsed),
+        "migration": {"provenance": "database", "scope": SCOPE, "runs": list(snap.migrations)},
     }
     timings = {"read": t1 - t0, "parse_and_cross_check": t2 - t1, "round_trip": t3 - t2, "replay": t4 - t3,
                "model": time.perf_counter() - t4}

@@ -1,0 +1,10 @@
+# Core 0.4, DI-33 (LABS-1.073): the explicit instant end basis. Applied by `redefine`, the only form TypeDB 3.14.1
+# accepts for a changed @values constraint (LABS-1.069: define and annotation-only forms are refused). Not repeatable
+# (REX25): installed only through the recorded module core-0.4-e-instant (WorldModel.create, upgrade_to_instant), which
+# is guarded by its module record. Existing values keep their meaning:
+#   stated            a stated end (valid-to-*); start = end is an explicitly empty interval [s, s)
+#   unknown           no end known: nothing is said after the start
+#   until-superseded  holds from the start until the attester records otherwise
+#   instant           at exactly its start, an exact instant or an uncertain instant window, with no end and no
+#                     extent: never a continuous validity throughout the window
+redefine attribute end-basis value string @values("stated", "unknown", "until-superseded", "instant");

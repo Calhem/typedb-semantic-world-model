@@ -73,8 +73,8 @@ def connections(wm, world, part, t, as_of=None, perspective=SYSTEM):
 def replace_part(wm, world, assembly, removed, fitted, start, end=None, actor=None, instrument=None, location=None,
                  occurrence=None, attester=SYSTEM, id=None):
     """A source's account of replacing `removed` by `fitted` in `assembly`: a `replacement` description (attested
-    over [start, end], optionally describing `occurrence`) and the effects the source claims for it: it terminates
-    part-of(removed, assembly) and initiates part-of(fitted, assembly). Claims only: nothing here establishes that
+    over [start, end), or at the instant `start` without an end (DI-33), optionally describing `occurrence`) and the
+    effects the source claims for it: it terminates part-of(removed, assembly) and initiates part-of(fitted, assembly). Claims only: nothing here establishes that
     the replacement happened or that the parts changed. Returns the ids.
     One operation (DI-8): the account and its effect claims are written together or not at all; inside a caller's
     `wm.operation()` it joins that operation (e.g. with the creation of the sample or part).
@@ -85,7 +85,7 @@ def replace_part(wm, world, assembly, removed, fitted, start, end=None, actor=No
     for role, who in (("actor", actor), ("instrument", instrument), ("location", location)):
         if who is not None:
             roles[role] = who
-    event = wm.account(world, roles, start, end or start, type="replacement", occurrence=occurrence,
+    event = wm.account(world, roles, start, end, type="replacement", occurrence=occurrence,
                        attester=attester, id=id)
     def parts(x):
         return [x] if isinstance(x, str) else list(x)

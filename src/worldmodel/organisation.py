@@ -216,7 +216,7 @@ def act_in_office(wm, world, official, office, context, start, end=None, occurre
                   kind=None):
     """A source's account of `official` acting in `office` within `context` (an `official-act` description)."""
     _require(wm)
-    return wm.account(world, {"official": official, "office": office, "office-context": context}, start, end or start,
+    return wm.account(world, {"official": official, "office": office, "office-context": context}, start, end,
                       type="official-act", kind=kind, occurrence=occurrence, attester=attester, id=id)
 
 

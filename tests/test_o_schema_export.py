@@ -35,6 +35,8 @@ pytestmark = pytest.mark.own_profiles
 PROFILES3 = ("mechanical", "organisation", "laboratory")
 TMP = "wm-test-xtmp-"         # temporary databases of these tests (the session teardown removes any left over)
 
+LEGACY = tuple(m for m in CORE_MODULES if m != "core-0.4-e-instant")   # a database created before DI-33
+
 
 def make_db(driver, modules=CORE_MODULES, profiles=PROFILES3):
     """A database with exactly these modules and profiles (the core-protection run's automatic profiles are off)."""
@@ -408,7 +410,7 @@ def exported(reference):
 def test_export_validates_against_its_json_schema(exported):
     doc, _, _ = exported
     assert validate(doc) == []
-    assert doc["format"] == "wm-schema-export/3"
+    assert doc["format"] == "wm-schema-export/4"            # DI-33: a database with the instant module (every new one)
 
 
 def test_every_section_states_its_source(exported):
@@ -429,7 +431,7 @@ def test_every_section_states_its_source(exported):
     (lambda d: d["attribution"]["facts"]["entity sample"].pop("status"), "$.attribution.facts.entity sample: missing 'status'"),
     (lambda d: d["schema"]["types"]["sample"].update(owner="profile:laboratory"), "$.schema.types.sample: unexpected 'owner'"),
     (lambda d: d["verification"]["round_trip"].update(passed=False), "$.verification.round_trip.passed: must be True"),
-    (lambda d: d.update(format="wm-schema-export/4"), "$.format: must be 'wm-schema-export/3'"),
+    (lambda d: d.update(format="wm-schema-export/5"), "$.format: must be 'wm-schema-export/4'"),
     (lambda d: d["module_data"]["records"][0].update(kind="event-role"), "$.module_data.records[0].kind: 'event-role' is not one of"),
 ])
 def test_json_schema_rejects_an_unlabelled_or_unknown_export(exported, mutate, expected):
@@ -442,7 +444,8 @@ def test_the_checker_refuses_keywords_it_does_not_support():
     assert errors(1, {"type": "integer", "multipleOf": 2}) == ["$: the checker does not support ['multipleOf']"]
     assert errors([1, "x"], {"type": "array", "items": {"type": "integer"}}) == ["$[1]: expected integer, found str"]
     assert errors(True, {"type": "integer"}) == ["$: expected integer, found bool"]
-    assert format_schema()["title"] == "wm-schema-export/3"
+    assert format_schema()["title"] == "wm-schema-export/4"
+    assert format_schema("wm-schema-export/3")["title"] == "wm-schema-export/3"
     assert format_schema("wm-schema-export/2")["title"] == "wm-schema-export/2"
     assert format_schema("wm-schema-export/1")["title"] == "wm-schema-export/1"
 
@@ -765,7 +768,7 @@ def records(doc):
     return {r["id"]: r for r in doc["module_data"]["records"] if r["kind"] == "event-role-constraint"}
 
 
-def test_format_3_states_every_constraint_s_multiplicity(exported):
+def test_formats_3_and_4_state_every_constraint_s_multiplicity(exported):
     doc, _, _ = exported
     rows = records(doc)
     assert all("multiplicity" in r for r in rows.values())
@@ -774,7 +777,7 @@ def test_format_3_states_every_constraint_s_multiplicity(exported):
     for r in silent["module_data"]["records"]:
         if r["id"] == CO_SIGNED_ID:
             del r["multiplicity"]
-    assert any("must state its multiplicity in format 3" in e for e in validate(silent))
+    assert any("must state its multiplicity in format 4" in e for e in validate(silent))     # the same rule as 3
     wrong = copy.deepcopy(doc)
     next(r for r in wrong["module_data"]["records"] if r["id"] == CO_SIGNED_ID)["multiplicity"] = "many"
     assert any("'many' is not one of" in e for e in validate(wrong))
@@ -803,9 +806,9 @@ def test_format_2_exports_are_still_read_against_their_own_schema():
 def test_format_2_is_written_where_it_can_represent_the_database(driver):
     """No set-valued constraint (mechanical's constraints are `one`; no organisation 0.3): format 2 is written, valid
     against format 2's schema, and equal to the format-3 export but for the format and the multiplicity fields."""
-    wm = make_db(driver, profiles=("mechanical", "laboratory"))
+    wm = make_db(driver, modules=LEGACY, profiles=("mechanical", "laboratory"))   # format 2 predates the instant
     try:
-        v3 = ex.build_export(driver, wm.database, prefix=TMP)[0]
+        v3 = ex.build_export(driver, wm.database, prefix=TMP, format="wm-schema-export/3")[0]   # 4 is the default
         v2 = ex.build_export(driver, wm.database, prefix=TMP, format="wm-schema-export/2")[0]
         assert v2["format"] == "wm-schema-export/2" and validate(v2) == []
         assert records(v2) and not any("multiplicity" in r for r in records(v2).values())
@@ -815,8 +818,15 @@ def test_format_2_is_written_where_it_can_represent_the_database(driver):
         drop(wm)
 
 
-def test_format_2_refuses_set_valued_constraints_and_writes_nothing(reference, tmp_path):
-    wm, _ = reference
+def test_format_2_refuses_set_valued_constraints_and_writes_nothing(driver, tmp_path):
+    wm = make_db(driver, modules=LEGACY)              # the reference set-up without the instant module (DI-33)
+    try:
+        _format_2_refuses_set_valued_constraints(wm, tmp_path)
+    finally:
+        drop(wm)
+
+
+def _format_2_refuses_set_valued_constraints(wm, tmp_path):
     with pytest.raises(SchemaExportError, match="format 2 cannot represent 1 set-valued event-role constraint") as e:
         ex.build_export(wm.driver, wm.database, prefix=TMP, format="wm-schema-export/2")
     assert e.value.problems == [f"{CO_SIGNED_ID}: multiplicity 'set'"]
@@ -833,7 +843,7 @@ def test_format_2_refuses_a_set_valued_constraint_the_replay_does_not_list(drive
     """A constraint the replay cannot reproduce (here: written by hand, as by a profile version this code does not
     have) is not listed in module_data, but it is still in the database: format 2 is refused all the same."""
     from worldmodel import typeql as q
-    wm = make_db(driver, profiles=("mechanical",))
+    wm = make_db(driver, modules=LEGACY, profiles=("mechanical",))
     try:
         with wm.operation():
             q.run(wm._op.tx, """insert $c isa event-role-constraint, has event-role-constraint-id == "replacement|actor|*",
@@ -853,16 +863,22 @@ def test_a_fresh_and_an_upgraded_database_export_the_same_schema(driver):
     schema text, schema section, attribution and module data (multiplicities included), apart from its name."""
     from worldmodel import laboratory as lb, mechanical as mech, organisation as org
     from worldmodel.model import MULTIPLICITY_MODULE
-    old = make_db(driver, modules=tuple(m for m in CORE_MODULES if m != MULTIPLICITY_MODULE),
+    old = make_db(driver, modules=tuple(m for m in LEGACY if m != MULTIPLICITY_MODULE),   # before LABS-1.049 and DI-33
                   profiles=(mech.PROFILE_02, org.PROFILE_02, lb.PROFILE_01))     # the fresh database's order
     fresh = make_db(driver)
     try:
         assert old.upgrade_to_event_multiplicity() is True
+        assert old.upgrade_to_instant() is True
         for p in PROFILES3:
             assert old.upgrade_profile(p) is True
         (a, text_a, _, _), (b, text_b, _, _) = (ex.build_export(driver, x.database, prefix=TMP) for x in (old, fresh))
-        assert text_a == text_b
-        assert ex.masked(a) == ex.masked(b)
+        # TypeDB lists types in creation order: the upgraded database creates the instant module's types after its
+        # profiles' types (a fresh one before), so the same statements appear in another order (DI-33)
+        statements = lambda text: sorted(text.split(";\n"))
+        assert statements(text_a) == statements(text_b)
+        unordered = lambda d: {**ex.masked(d), "schema": {**d["schema"], "typeql": statements(d["schema"]["typeql"])},
+                               "source": {**ex.masked(d)["source"], "schema_sha256": None}}   # the text's hash
+        assert unordered(a) == unordered(b)
         assert a["attribution"]["verification"] == "verified" and records(a)[CO_SIGNED_ID]["multiplicity"] == "set"
     finally:
         drop(old)

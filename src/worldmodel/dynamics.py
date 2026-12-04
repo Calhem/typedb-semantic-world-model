@@ -18,7 +18,8 @@ from datetime import timedelta
 
 from .operations import atomic
 from .judgement import Judgement, claim_label
-from .semantics import Status, acceptance_state, answer_status, certainly_before, superseded, usable
+from .semantics import (Status, acceptance_state, answer_status, certainly_before, occupied_end, superseded,
+                        usable)
 
 SYSTEM = "system"
 EPS = timedelta(microseconds=1)
@@ -77,11 +78,14 @@ class DynamicsMixin:
     def account(self, world, roles, start, end=None, kind=None, occurrence=None, attester=SYSTEM, id=None,
                 type="event", **attest):
         """A source's account of a happening: an event description with its participants, attested by `attester`
-        over [start, end] (an instant when end is None), optionally classified (`kind`: a category or list) and
-        linked to an `occurrence` by a describes claim of the same source. Returns the description id."""
+        over [start, end), or at the instant `start` when end is None (DI-33: an explicit instant, written with the
+        instant end basis; before DI-33 it was stored as the empty interval [start, start)), optionally classified
+        (`kind`: a category or list) and linked to an `occurrence` by a describes claim of the same source. An explicit
+        end is kept as given: end equal to start is an explicitly empty interval. Returns the description id."""
         batch = attest.get("batch")              # measure(): one transaction for the whole measurement
         eid = self.describe_event(roles, id=id, type=type, batch=batch)
-        self.attest(world, event=eid, start=start, end=end or start, attester=attester, **attest)
+        self.attest(world, event=eid, start=start, end=end, instant=end is None and start is not None,
+                    attester=attester, **attest)
         for k in ([kind] if isinstance(kind, str) else kind or []):
             self.attest(world, "classified-as", {"classified": eid, "class": k}, until_superseded=True,
                         attester=attester, batch=batch)
@@ -221,7 +225,13 @@ class DynamicsMixin:
             member[cls] = keys_
         bounds = sorted({x for a in recs + slot_rivals for w in (a.start, a.end) if w is not None
                          for x in (w.earliest, w.latest) if x is not None})
-        samples = ([bounds[0] - EPS] if bounds else []) + bounds
+        # DI-33: just after each certain instant, so that the state it gives is not carried to the next boundary
+        # DI-33: a certain instant holds at its time only, so it is also judged just after its time, and the return to
+        # "no information" is reported at the instant itself (an instant ends at its start): it never seems to hold
+        # until the next boundary. (Kept out of the docstring: the docstring renders the frozen E2 reader docs.)
+        after_instant = {a.start.latest + EPS: a.start.latest for a in recs + slot_rivals
+                         if a.end_basis == "instant" and a.start is not None and a.start.earliest == a.start.latest}
+        samples = sorted(set(([bounds[0] - EPS] if bounds else []) + bounds) | set(after_instant))
 
         memo_c = {}
 
@@ -263,7 +273,7 @@ class DynamicsMixin:
                 out[key] = (sig, {**state, "support": support, "conflicts": rivals}, held)
             return out
 
-        timeline = [(s, state_at(s)) for s in samples]
+        timeline = [(after_instant.get(s, s), state_at(s)) for s in samples]   # reported at the instant itself
         found = []                                          # every transition on the whole timeline
         for key, info in tracks.items():
             segs = []
@@ -727,7 +737,9 @@ class DynamicsMixin:
         memo = _Memo(self, world, as_of, perspective)            # events and describes loaded once (LABS-1.012)
         initiators = []
         for ev in (self._events_claiming(world, pid, "initiates", t, as_of, perspective, memo) if pid else []):
-            if ev["end"] is None or ev["end"].latest > t:
+            span = self.interval(world, ev["event"], as_of, perspective, _memo=memo)
+            until = occupied_end(span[2]) if span else None      # DI-33: an instant ends at its start
+            if until is None or until.latest > t:
                 continue
             causes, seen = [], set()
             for subject in [ev["event"], *ev["occurrences"]]:

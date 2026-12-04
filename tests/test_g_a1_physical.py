@@ -221,7 +221,8 @@ def test_the_physical_module_is_opt_in_and_installs_on_an_existing_database(driv
     name = f"wm-test-{uuid.uuid4().hex[:10]}"
     wm = WorldModel.create(name, driver=driver, clock=FakeClock())
     try:
-        assert DEFAULT_MODULES == ("core", "core-0.4-a0") and "positioned-in" not in wm.proposition_types()
+        assert DEFAULT_MODULES == ("core", "core-0.4-a0", "core-0.4-e-instant")         # the instant basis: DI-33
+        assert "positioned-in" not in wm.proposition_types()
         wm.install_module("core-0.4-a")
         assert {"positioned-in", "frame-transform", "anchored-to", "constitution"} <= wm.proposition_types()
         assert wm.slots()["anchored-to"] == [(("frame",), "anchor")]

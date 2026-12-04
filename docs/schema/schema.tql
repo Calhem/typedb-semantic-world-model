@@ -31,7 +31,7 @@ attribute branch-at,
 attribute knowledge-at,
   sub time-point;
 attribute end-basis,
- value string @values("stated", "unknown", "until-superseded");
+ value string @values("stated", "unknown", "until-superseded", "instant");
 attribute stance,
  value string @values("asserts", "believes", "doubts", "hypothesises", "stipulates");
 attribute polarity,
@@ -114,6 +114,32 @@ attribute declaring-module,
  value string;
 attribute role-multiplicity,
  value string @values("one", "set");
+attribute migration-version,
+ value string;
+attribute migrated-at,
+ value datetime-tz;
+attribute prior-end-basis,
+ value string;
+attribute prior-valid-to-earliest,
+ value datetime-tz;
+attribute prior-valid-to-latest,
+ value datetime-tz;
+attribute new-end-basis,
+ value string;
+attribute justification,
+ value string;
+attribute provenance-digest,
+ value string;
+attribute record-digest,
+ value string;
+attribute run-status,
+ value string @values("in-progress", "complete");
+attribute plan-digest,
+ value string;
+attribute run-digest,
+ value string;
+attribute planned-count,
+ value integer;
 entity schema-module,
   owns module-name @key,
   owns module-version;
@@ -247,6 +273,15 @@ entity event-role-constraint,
   owns declaring-module @card(1..1),
   owns event-role-constraint-id @key,
   owns role-multiplicity @card(0..1);
+entity migration-run,
+  owns migrated-at @card(1..1),
+  owns migration-version @card(1..1),
+  owns plan-digest @card(1..1),
+  owns planned-count @card(1..1),
+  owns run-digest @card(0..1),
+  owns run-status @card(1..1),
+  owns wm-id @key,
+  plays representation-migration:run;
 entity person,
   sub physical-object,
   plays employment:employee;
@@ -353,6 +388,7 @@ relation attestation,
   owns valid-to-latest,
   owns wm-id @key,
   plays acceptance:accepted,
+  plays representation-migration:migrated,
   plays rests-on:attestation,
   plays supersession:new,
   plays supersession:old;
@@ -418,6 +454,19 @@ relation reports,
   sub proposition,
   relates content,
   relates result;
+relation representation-migration,
+  relates migrated @card(1..1),
+  relates run @card(1..1),
+  owns justification @card(1..1),
+  owns migrated-at @card(1..1),
+  owns migration-version @card(1..1),
+  owns new-end-basis @card(1..1),
+  owns prior-end-basis @card(1..1),
+  owns prior-valid-to-earliest @card(1..1),
+  owns prior-valid-to-latest @card(0..1),
+  owns provenance-digest @card(1..1),
+  owns record-digest @card(1..1),
+  owns wm-id @key;
 relation connected-to,
   sub proposition,
   relates endpoint @card(2..2),

@@ -1,0 +1,5042 @@
+{
+ "meta": {
+  "started": "2026-12-03T18:33:11+00:00",
+  "commit": "74e9483",
+  "evaluator_revision": "e2-r1",
+  "derived_from": {
+   "freeze": "benchmark/e2/FREEZE-final.json",
+   "freeze_commit": "f183dde",
+   "corpus_sha256": "c441ea4dcb6b8cfb14a1e83ed552637f68138cb4201918ffc2b34ea421edf310"
+  },
+  "overlay_applied": false,
+  "questions": "benchmark/e2s/questions/C.jsonl, benchmark/e2s/questions/F.jsonl, benchmark/e2s/questions/M.jsonl, benchmark/e2s/questions/P.jsonl, benchmark/e2s/questions/X.jsonl",
+  "gold_commit": "f9aee19",
+  "budget": 5.0,
+  "reference_limit": 60.0,
+  "selftest": false,
+  "seconds": 12.2,
+  "workers": {
+   "e2-sup-a-alias": {
+    "restarts": 0,
+    "load_ms": [
+     529.2
+    ]
+   },
+   "e2-sup-a-calib": {
+    "restarts": 0,
+    "load_ms": [
+     718.9
+    ]
+   },
+   "e2-sup-a-meas": {
+    "restarts": 0,
+    "load_ms": [
+     790.1
+    ]
+   },
+   "e2-sup-a-meascal": {
+    "restarts": 0,
+    "load_ms": [
+     1043.5
+    ]
+   },
+   "e2-sup-a-spatial": {
+    "restarts": 0,
+    "load_ms": [
+     554.1
+    ]
+   },
+   "e2-sup-cip-line": {
+    "restarts": 0,
+    "load_ms": [
+     622.6
+    ]
+   },
+   "e2-sup-identity-yard": {
+    "restarts": 0,
+    "load_ms": [
+     910.0
+    ]
+   },
+   "e2-sup-pumphall-causes": {
+    "restarts": 0,
+    "load_ms": [
+     701.6
+    ]
+   },
+   "e2-sup-substation-lifting": {
+    "restarts": 0,
+    "load_ms": [
+     790.7
+    ]
+   },
+   "e2-sup-tank-farm": {
+    "restarts": 0,
+    "load_ms": [
+     670.3
+    ]
+   }
+  }
+ },
+ "summary": {
+  "families": {
+   "F": {
+    "scheduled": 4,
+    "completed": 4,
+    "correct": 4,
+    "correct_among_completed": 1.0,
+    "success_within_budget": 1.0,
+    "failures": {
+     "inadmissible-conflict-evidence": 1,
+     "missing-evidence": 1
+    },
+    "evidence_recall": 0.8,
+    "evidence_precision": 1.0,
+    "evidence": {
+     "supporting": {
+      "recall": 0.8,
+      "recall_questions": 4,
+      "precision": 1.0,
+      "precision_questions": 4,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 1
+     },
+     "conflicting": {
+      "recall": 1.0,
+      "recall_questions": 1,
+      "precision": 0.5,
+      "precision_questions": 4,
+      "inadmissible": 1,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     }
+    },
+    "forbidden_hits": 0,
+    "alternatives_as_support": 0,
+    "fabricated_derivations": 0,
+    "selective_p50_ms": 11.4,
+    "selective_p95_ms": 40.9,
+    "timeouts": 0,
+    "p95_is_lower_bound": false,
+    "full_p50_ms": 8.2,
+    "full_p95_ms": 8.5,
+    "agreement": {
+     "agree": 4
+    }
+   },
+   "M": {
+    "scheduled": 9,
+    "completed": 9,
+    "correct": 4,
+    "correct_among_completed": 0.4444,
+    "success_within_budget": 0.4444,
+    "failures": {
+     "incorrect": 5,
+     "inadmissible-evidence": 1,
+     "missing-evidence": 1
+    },
+    "evidence_recall": 0.8889,
+    "evidence_precision": 0.9,
+    "evidence": {
+     "supporting": {
+      "recall": 0.8889,
+      "recall_questions": 8,
+      "precision": 0.9,
+      "precision_questions": 9,
+      "inadmissible": 1,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 1
+     },
+     "conflicting": {
+      "recall": null,
+      "recall_questions": 0,
+      "precision": null,
+      "precision_questions": 9,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     }
+    },
+    "forbidden_hits": 0,
+    "alternatives_as_support": 0,
+    "fabricated_derivations": 0,
+    "selective_p50_ms": 59.4,
+    "selective_p95_ms": 84.9,
+    "timeouts": 0,
+    "p95_is_lower_bound": false,
+    "full_p50_ms": 53.2,
+    "full_p95_ms": 93.3,
+    "agreement": {
+     "agree": 9
+    }
+   },
+   "C": {
+    "scheduled": 10,
+    "completed": 10,
+    "correct": 5,
+    "correct_among_completed": 0.5,
+    "success_within_budget": 0.5,
+    "failures": {
+     "incorrect": 5,
+     "forbidden-evidence": 2,
+     "inadmissible-evidence": 2,
+     "missing-evidence": 3
+    },
+    "evidence_recall": 0.6667,
+    "evidence_precision": 0.8333,
+    "evidence": {
+     "supporting": {
+      "recall": 0.6667,
+      "recall_questions": 8,
+      "precision": 0.8333,
+      "precision_questions": 10,
+      "inadmissible": 2,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     },
+     "conflicting": {
+      "recall": 1.0,
+      "recall_questions": 1,
+      "precision": 1.0,
+      "precision_questions": 10,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     }
+    },
+    "forbidden_hits": 2,
+    "alternatives_as_support": 0,
+    "fabricated_derivations": 0,
+    "selective_p50_ms": 63.0,
+    "selective_p95_ms": 98.3,
+    "timeouts": 0,
+    "p95_is_lower_bound": false,
+    "full_p50_ms": 68.6,
+    "full_p95_ms": 134.9,
+    "agreement": {
+     "agree": 10
+    }
+   },
+   "P": {
+    "scheduled": 3,
+    "completed": 3,
+    "correct": 1,
+    "correct_among_completed": 0.3333,
+    "success_within_budget": 0.3333,
+    "failures": {
+     "incorrect": 2
+    },
+    "evidence_recall": null,
+    "evidence_precision": null,
+    "evidence": {
+     "supporting": {
+      "recall": null,
+      "recall_questions": 0,
+      "precision": null,
+      "precision_questions": 3,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     },
+     "conflicting": {
+      "recall": null,
+      "recall_questions": 0,
+      "precision": null,
+      "precision_questions": 3,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     }
+    },
+    "forbidden_hits": 0,
+    "alternatives_as_support": 0,
+    "fabricated_derivations": 0,
+    "selective_p50_ms": 19.4,
+    "selective_p95_ms": 38.5,
+    "timeouts": 0,
+    "p95_is_lower_bound": false,
+    "full_p50_ms": 20.2,
+    "full_p95_ms": 39.4,
+    "agreement": {
+     "agree": 3
+    }
+   },
+   "X": {
+    "scheduled": 3,
+    "completed": 3,
+    "correct": 3,
+    "correct_among_completed": 1.0,
+    "success_within_budget": 1.0,
+    "failures": {},
+    "evidence_recall": 1.0,
+    "evidence_precision": 1.0,
+    "evidence": {
+     "supporting": {
+      "recall": 1.0,
+      "recall_questions": 2,
+      "precision": 1.0,
+      "precision_questions": 3,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     },
+     "conflicting": {
+      "recall": 1.0,
+      "recall_questions": 1,
+      "precision": 1.0,
+      "precision_questions": 3,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     }
+    },
+    "forbidden_hits": 0,
+    "alternatives_as_support": 0,
+    "fabricated_derivations": 0,
+    "selective_p50_ms": 56.9,
+    "selective_p95_ms": 74.4,
+    "timeouts": 0,
+    "p95_is_lower_bound": false,
+    "full_p50_ms": 16.5,
+    "full_p95_ms": 22.2,
+    "agreement": {
+     "agree": 3
+    }
+   }
+  },
+  "classes": {
+   "A": {
+    "scheduled": 3,
+    "completed": 3,
+    "correct": 3,
+    "correct_among_completed": 1.0,
+    "success_within_budget": 1.0,
+    "failures": {},
+    "evidence_recall": 1.0,
+    "evidence_precision": 1.0,
+    "evidence": {
+     "supporting": {
+      "recall": 1.0,
+      "recall_questions": 3,
+      "precision": 1.0,
+      "precision_questions": 3,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     },
+     "conflicting": {
+      "recall": null,
+      "recall_questions": 0,
+      "precision": null,
+      "precision_questions": 3,
+      "inadmissible": 0,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     }
+    },
+    "forbidden_hits": 0,
+    "alternatives_as_support": 0,
+    "fabricated_derivations": 0,
+    "selective_p50_ms": 14.2,
+    "selective_p95_ms": 35.6,
+    "timeouts": 0,
+    "p95_is_lower_bound": false,
+    "full_p50_ms": 10.7,
+    "full_p95_ms": 11.7,
+    "agreement": {
+     "agree": 3
+    }
+   },
+   "H": {
+    "scheduled": 26,
+    "completed": 26,
+    "correct": 14,
+    "correct_among_completed": 0.5385,
+    "success_within_budget": 0.5385,
+    "failures": {
+     "incorrect": 12,
+     "forbidden-evidence": 2,
+     "inadmissible-evidence": 3,
+     "inadmissible-conflict-evidence": 1,
+     "missing-evidence": 5
+    },
+    "evidence_recall": 0.7586,
+    "evidence_precision": 0.8846,
+    "evidence": {
+     "supporting": {
+      "recall": 0.7586,
+      "recall_questions": 19,
+      "precision": 0.8846,
+      "precision_questions": 26,
+      "inadmissible": 3,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 2
+     },
+     "conflicting": {
+      "recall": 1.0,
+      "recall_questions": 3,
+      "precision": 0.8333,
+      "precision_questions": 26,
+      "inadmissible": 1,
+      "unattributed": 0,
+      "precision_verified": true,
+      "no_evidence_returned": 0
+     }
+    },
+    "forbidden_hits": 2,
+    "alternatives_as_support": 0,
+    "fabricated_derivations": 0,
+    "selective_p50_ms": 45.5,
+    "selective_p95_ms": 84.9,
+    "timeouts": 0,
+    "p95_is_lower_bound": false,
+    "full_p50_ms": 37.4,
+    "full_p95_ms": 132.9,
+    "agreement": {
+     "agree": 26
+    }
+   }
+  },
+  "all": {
+   "scheduled": 29,
+   "completed": 29,
+   "correct": 17,
+   "correct_among_completed": 0.5862,
+   "success_within_budget": 0.5862,
+   "failures": {
+    "incorrect": 12,
+    "forbidden-evidence": 2,
+    "inadmissible-evidence": 3,
+    "inadmissible-conflict-evidence": 1,
+    "missing-evidence": 5
+   },
+   "evidence_recall": 0.7812,
+   "evidence_precision": 0.8966,
+   "evidence": {
+    "supporting": {
+     "recall": 0.7812,
+     "recall_questions": 22,
+     "precision": 0.8966,
+     "precision_questions": 29,
+     "inadmissible": 3,
+     "unattributed": 0,
+     "precision_verified": true,
+     "no_evidence_returned": 2
+    },
+    "conflicting": {
+     "recall": 1.0,
+     "recall_questions": 3,
+     "precision": 0.8333,
+     "precision_questions": 29,
+     "inadmissible": 1,
+     "unattributed": 0,
+     "precision_verified": true,
+     "no_evidence_returned": 0
+    }
+   },
+   "forbidden_hits": 2,
+   "alternatives_as_support": 0,
+   "fabricated_derivations": 0,
+   "selective_p50_ms": 45.1,
+   "selective_p95_ms": 84.9,
+   "timeouts": 0,
+   "p95_is_lower_bound": false,
+   "full_p50_ms": 28.0,
+   "full_p95_ms": 132.9,
+   "agreement": {
+    "agree": 29
+   }
+  },
+  "x_identity": {
+   "scheduled": 2,
+   "completed": 2,
+   "correct": 2,
+   "correct_among_completed": 1.0,
+   "success_within_budget": 1.0,
+   "failures": {},
+   "evidence_recall": 1.0,
+   "evidence_precision": 1.0,
+   "evidence": {
+    "supporting": {
+     "recall": 1.0,
+     "recall_questions": 1,
+     "precision": 1.0,
+     "precision_questions": 2,
+     "inadmissible": 0,
+     "unattributed": 0,
+     "precision_verified": true,
+     "no_evidence_returned": 0
+    },
+    "conflicting": {
+     "recall": 1.0,
+     "recall_questions": 1,
+     "precision": 1.0,
+     "precision_questions": 2,
+     "inadmissible": 0,
+     "unattributed": 0,
+     "precision_verified": true,
+     "no_evidence_returned": 0
+    }
+   },
+   "forbidden_hits": 0,
+   "alternatives_as_support": 0,
+   "fabricated_derivations": 0,
+   "selective_p50_ms": 45.1,
+   "selective_p95_ms": 74.4,
+   "timeouts": 0,
+   "p95_is_lower_bound": false,
+   "full_p50_ms": 10.7,
+   "full_p95_ms": 22.2,
+   "agreement": {
+    "agree": 2
+   }
+  },
+  "targeted": {
+   "scheduled": 17,
+   "completed": 17,
+   "correct": 5,
+   "correct_among_completed": 0.2941,
+   "success_within_budget": 0.2941,
+   "failures": {
+    "incorrect": 12,
+    "forbidden-evidence": 2,
+    "inadmissible-evidence": 3,
+    "missing-evidence": 3
+   },
+   "evidence_recall": 0.7647,
+   "evidence_precision": 0.8235,
+   "evidence": {
+    "supporting": {
+     "recall": 0.7647,
+     "recall_questions": 12,
+     "precision": 0.8235,
+     "precision_questions": 17,
+     "inadmissible": 3,
+     "unattributed": 0,
+     "precision_verified": true,
+     "no_evidence_returned": 1
+    },
+    "conflicting": {
+     "recall": null,
+     "recall_questions": 0,
+     "precision": null,
+     "precision_questions": 17,
+     "inadmissible": 0,
+     "unattributed": 0,
+     "precision_verified": true,
+     "no_evidence_returned": 0
+    }
+   },
+   "forbidden_hits": 2,
+   "alternatives_as_support": 0,
+   "fabricated_derivations": 0,
+   "selective_p50_ms": 59.4,
+   "selective_p95_ms": 84.9,
+   "timeouts": 0,
+   "p95_is_lower_bound": false,
+   "full_p50_ms": 38.7,
+   "full_p95_ms": 132.9,
+   "agreement": {
+    "agree": 17
+   },
+   "by_di": {
+    "DI-24": 4,
+    "DI-30": 2,
+    "DI-34": 2,
+    "DI-36": 3,
+    "DI-28": 3,
+    "DI-35": 3
+   }
+  },
+  "competency": {
+   "scheduled": 12,
+   "completed": 12,
+   "correct": 12,
+   "correct_among_completed": 1.0,
+   "success_within_budget": 1.0,
+   "failures": {
+    "inadmissible-conflict-evidence": 1,
+    "missing-evidence": 2
+   },
+   "evidence_recall": 0.8,
+   "evidence_precision": 1.0,
+   "evidence": {
+    "supporting": {
+     "recall": 0.8,
+     "recall_questions": 10,
+     "precision": 1.0,
+     "precision_questions": 12,
+     "inadmissible": 0,
+     "unattributed": 0,
+     "precision_verified": true,
+     "no_evidence_returned": 1
+    },
+    "conflicting": {
+     "recall": 1.0,
+     "recall_questions": 3,
+     "precision": 0.8333,
+     "precision_questions": 12,
+     "inadmissible": 1,
+     "unattributed": 0,
+     "precision_verified": true,
+     "no_evidence_returned": 0
+    }
+   },
+   "forbidden_hits": 0,
+   "alternatives_as_support": 0,
+   "fabricated_derivations": 0,
+   "selective_p50_ms": 35.6,
+   "selective_p95_ms": 98.3,
+   "timeouts": 0,
+   "p95_is_lower_bound": false,
+   "full_p50_ms": 10.7,
+   "full_p95_ms": 134.9,
+   "agreement": {
+    "agree": 12
+   }
+  },
+  "probes": {
+   "probes": 2,
+   "passed": 2,
+   "failed": 0,
+   "not_callable": 0,
+   "by_result": {
+    "pass": 2
+   }
+  },
+  "criteria": [
+   {
+    "criterion": "correctness F (correct / scheduled, timeouts included)",
+    "value": 1.0,
+    "threshold": ">= 0.95",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "supporting evidence recall F",
+    "value": 0.8,
+    "threshold": ">= 0.90",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "conflicting evidence recall F (reported)",
+    "value": 1.0,
+    "threshold": "reported",
+    "verdict": "n/a"
+   },
+   {
+    "criterion": "correctness M (correct / scheduled, timeouts included)",
+    "value": 0.4444,
+    "threshold": ">= 0.95",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "supporting evidence recall M",
+    "value": 0.8889,
+    "threshold": ">= 0.90",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "correctness C (correct / scheduled, timeouts included)",
+    "value": 0.5,
+    "threshold": ">= 0.95",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "supporting evidence recall C",
+    "value": 0.6667,
+    "threshold": ">= 0.90",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "conflicting evidence recall C (reported)",
+    "value": 1.0,
+    "threshold": "reported",
+    "verdict": "n/a"
+   },
+   {
+    "criterion": "correctness P (correct / scheduled, timeouts included)",
+    "value": 0.3333,
+    "threshold": ">= 0.95",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "correctness X (correct / scheduled, timeouts included)",
+    "value": 1.0,
+    "threshold": ">= 0.95",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "supporting evidence recall X",
+    "value": 1.0,
+    "threshold": ">= 0.90",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "conflicting evidence recall X (reported)",
+    "value": 1.0,
+    "threshold": "reported",
+    "verdict": "n/a"
+   },
+   {
+    "criterion": "evidence precision (supporting evidence)",
+    "value": 0.8966,
+    "threshold": "= 1.0",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "inadmissible conflicting evidence",
+    "value": 1,
+    "threshold": "= 0",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "conflicting evidence precision (reported)",
+    "value": 0.8333,
+    "threshold": "reported",
+    "verdict": "n/a"
+   },
+   {
+    "criterion": "unattributed evidence (blocks a verified precision pass)",
+    "value": 0,
+    "threshold": "= 0",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "alternatives presented as support",
+    "value": 0,
+    "threshold": "= 0",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "forbidden evidence cited",
+    "value": 2,
+    "threshold": "= 0",
+    "verdict": "fail"
+   },
+   {
+    "criterion": "selective p95 latency (ms; lower bound if timeouts)",
+    "value": 84.9,
+    "threshold": "< 1000",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "questions over the 5 s hard budget",
+    "value": 0,
+    "threshold": "= 0",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "path agreement: agree / scheduled (disagree, consistent failure, unverified)",
+    "value": "29 / 29 (0, 0, 0)",
+    "threshold": "all agree",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "fabricated derivations (scored questions and probes)",
+    "value": 0,
+    "threshold": "= 0",
+    "verdict": "pass"
+   },
+   {
+    "criterion": "fabricated derivations, conformance checks included (r1)",
+    "value": 0,
+    "threshold": "= 0",
+    "verdict": "pass"
+   }
+  ],
+  "evaluator_revision": "e2-r1",
+  "derived_from": {
+   "freeze": "benchmark/e2/FREEZE-final.json",
+   "freeze_commit": "f183dde",
+   "corpus_sha256": "c441ea4dcb6b8cfb14a1e83ed552637f68138cb4201918ffc2b34ea421edf310"
+  },
+  "conformance": {
+   "checks": 0,
+   "passed": 0,
+   "failed": 0,
+   "fabricated_derivations": 0,
+   "by_check": {},
+   "note": "conformance checks of implemented capabilities; not probe passes, not in the scored numbers"
+  },
+  "retired": []
+ },
+ "results": [
+  {
+   "id": "SU-X-01",
+   "family": "X",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-alias",
+   "adversarial": false,
+   "difficulty": "medium",
+   "targets": [
+    "DI-24"
+   ],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "loc-p1",
+      "sa-p1"
+     ],
+     "unattributed": [],
+     "required": [
+      "loc-p1",
+      "sa-p1"
+     ],
+     "found": [
+      "loc-p1",
+      "sa-p1"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "loc-p1",
+      "sa-p1"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 56.9,
+   "latency_censored": false,
+   "full_ms": 16.5,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "holds",
+     "params": {
+      "world": "w",
+      "type": "same-as",
+      "roles": {
+       "same": [
+        "pump-p1",
+        "asset-3310"
+       ]
+      },
+      "t": "T10"
+     },
+     "ms": 32.8,
+     "answer": {
+      "status": "ASSERTED",
+      "holds": true,
+      "values": [],
+      "support": [
+       "sa-p1"
+      ],
+      "alternatives": [],
+      "evidence": [
+       {
+        "attestation": "sa-p1",
+        "attester": "system",
+        "stance": "asserts",
+        "basis": "testimony",
+        "polarity": true,
+        "world": "w",
+        "start": null,
+        "end": null,
+        "recorded_at": "2030-01-01T00:00:01+00:00",
+        "superseded_by_source": []
+       }
+      ],
+      "conflicts": [],
+      "constraint_support": []
+     },
+     "cited": {
+      "supporting": [
+       "sa-p1"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "answer",
+        "supporting",
+        "sa-p1"
+       ]
+      ]
+     },
+     "derivations": []
+    },
+    {
+     "step": "s2",
+     "reader": "holds",
+     "params": {
+      "world": "w",
+      "type": "located-at",
+      "roles": {
+       "located": "asset-3310",
+       "place": "plant-room-b"
+      },
+      "t": "T10"
+     },
+     "ms": 24.1,
+     "answer": {
+      "status": "ASSERTED",
+      "holds": true,
+      "values": [],
+      "support": [
+       "loc-p1"
+      ],
+      "alternatives": [],
+      "evidence": [
+       {
+        "attestation": "loc-p1",
+        "attester": "system",
+        "stance": "asserts",
+        "basis": "testimony",
+        "polarity": true,
+        "world": "w",
+        "start": {
+         "earliest": "2026-11-04T09:00:00+00:00",
+         "latest": "2026-11-04T09:00:00+00:00"
+        },
+        "end": null,
+        "recorded_at": "2030-01-01T00:00:02+00:00",
+        "superseded_by_source": []
+       }
+      ],
+      "conflicts": [],
+      "constraint_support": []
+     },
+     "cited": {
+      "supporting": [
+       "loc-p1"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "answer",
+        "supporting",
+        "loc-p1"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-X-02",
+   "family": "X",
+   "subset": "identity",
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-alias",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-24"
+   ],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "sa-p2-a"
+     ],
+     "unattributed": [],
+     "required": [
+      "sa-p2-a"
+     ],
+     "found": [
+      "sa-p2-a"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "sa-p2-a"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 74.4,
+   "latency_censored": false,
+   "full_ms": 22.2,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "holds",
+     "params": {
+      "world": "w",
+      "type": "same-as",
+      "roles": {
+       "same": [
+        "pump-p2",
+        "asset-4471"
+       ]
+      },
+      "t": "T10"
+     },
+     "ms": 23.9,
+     "answer": {
+      "status": "ASSERTED",
+      "holds": true,
+      "values": [],
+      "support": [
+       "sa-p2-a"
+      ],
+      "alternatives": [],
+      "evidence": [
+       {
+        "attestation": "sa-p2-a",
+        "attester": "system",
+        "stance": "asserts",
+        "basis": "testimony",
+        "polarity": true,
+        "world": "w",
+        "start": null,
+        "end": null,
+        "recorded_at": "2030-01-01T00:00:03+00:00",
+        "superseded_by_source": []
+       }
+      ],
+      "conflicts": [],
+      "constraint_support": []
+     },
+     "cited": {
+      "supporting": [
+       "sa-p2-a"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "answer",
+        "supporting",
+        "sa-p2-a"
+       ]
+      ]
+     },
+     "derivations": []
+    },
+    {
+     "step": "s2",
+     "reader": "holds",
+     "params": {
+      "world": "w",
+      "type": "located-at",
+      "roles": {
+       "located": "asset-4471",
+       "place": "plant-room-c"
+      },
+      "t": "T10"
+     },
+     "ms": 50.5,
+     "answer": {
+      "status": "NOT_YET_KNOWN",
+      "holds": null,
+      "values": [],
+      "support": [],
+      "alternatives": [],
+      "evidence": [],
+      "conflicts": [],
+      "constraint_support": []
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-01",
+   "family": "M",
+   "subset": null,
+   "class": "A",
+   "gap": null,
+   "scenario": "e2-sup-a-calib",
+   "adversarial": false,
+   "difficulty": "easy",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "cal-g1"
+     ],
+     "unattributed": [],
+     "required": [
+      "cal-g1"
+     ],
+     "found": [
+      "cal-g1"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "cal-g1"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 35.6,
+   "latency_censored": false,
+   "full_ms": 10.6,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "calibration_status",
+     "params": {
+      "world": "w",
+      "instrument": "gauge-g1",
+      "t": "T10"
+     },
+     "ms": 35.6,
+     "answer": {
+      "instrument": "gauge-g1",
+      "t": "2026-11-10T09:00:00+00:00",
+      "holds": true,
+      "status": "ASSERTED",
+      "judgement": "established",
+      "support": [
+       "cal-g1"
+      ],
+      "in_force": [
+       "cert-g1"
+      ],
+      "certificates": [
+       {
+        "certificate": "cert-g1",
+        "judgement": "established",
+        "holds": true,
+        "status": "ASSERTED",
+        "evidence": [
+         {
+          "attestation": "cal-g1",
+          "attester": "system",
+          "polarity": true,
+          "basis": "testimony",
+          "stance": "asserts",
+          "acceptance": "accepted"
+         }
+        ],
+        "reference": "CAL-1101"
+       }
+      ]
+     },
+     "cited": {
+      "supporting": [
+       "cal-g1"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "support",
+        "supporting",
+        "cal-g1"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-02",
+   "family": "M",
+   "subset": null,
+   "class": "A",
+   "gap": null,
+   "scenario": "e2-sup-a-calib",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "cal-g2"
+     ],
+     "unattributed": [],
+     "required": [
+      "cal-g2"
+     ],
+     "found": [
+      "cal-g2"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "cal-g2"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 13.6,
+   "latency_censored": false,
+   "full_ms": 10.7,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "calibration_status",
+     "params": {
+      "world": "w",
+      "instrument": "gauge-g2",
+      "t": "T10"
+     },
+     "ms": 13.6,
+     "answer": {
+      "instrument": "gauge-g2",
+      "t": "2026-11-10T09:00:00+00:00",
+      "holds": null,
+      "status": "UNKNOWN",
+      "judgement": "not yet effective",
+      "support": [],
+      "in_force": [],
+      "certificates": [
+       {
+        "certificate": "cert-g2",
+        "judgement": "not yet effective",
+        "holds": null,
+        "status": "UNKNOWN",
+        "evidence": [
+         {
+          "attestation": "cal-g2",
+          "attester": "system",
+          "polarity": true,
+          "basis": "testimony",
+          "stance": "asserts",
+          "acceptance": "accepted"
+         }
+        ],
+        "reference": "CAL-1102"
+       }
+      ]
+     },
+     "cited": {
+      "supporting": [
+       "cal-g2"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "certificates[0]",
+        "supporting",
+        "cal-g2"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-03",
+   "family": "M",
+   "subset": null,
+   "class": "A",
+   "gap": null,
+   "scenario": "e2-sup-a-calib",
+   "adversarial": false,
+   "difficulty": "medium",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "den-g3"
+     ],
+     "unattributed": [],
+     "required": [
+      "den-g3"
+     ],
+     "found": [
+      "den-g3"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "den-g3"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": [
+     "cal-g3"
+    ]
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 14.2,
+   "latency_censored": false,
+   "full_ms": 11.7,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "calibration_status",
+     "params": {
+      "world": "w",
+      "instrument": "gauge-g3",
+      "t": "T10",
+      "perspective": "qa-office"
+     },
+     "ms": 14.2,
+     "answer": {
+      "instrument": "gauge-g3",
+      "t": "2026-11-10T09:00:00+00:00",
+      "holds": false,
+      "status": "ASSERTED",
+      "judgement": "denied",
+      "support": [
+       "den-g3"
+      ],
+      "in_force": [],
+      "certificates": [
+       {
+        "certificate": "cert-g3",
+        "judgement": "denied",
+        "holds": false,
+        "status": "ASSERTED",
+        "evidence": [
+         {
+          "attestation": "cal-g3",
+          "attester": "vendor-lab",
+          "polarity": true,
+          "basis": "testimony",
+          "stance": "asserts",
+          "acceptance": "rejected"
+         },
+         {
+          "attestation": "den-g3",
+          "attester": "qa-office",
+          "polarity": false,
+          "basis": "testimony",
+          "stance": "asserts",
+          "acceptance": "accepted"
+         }
+        ],
+        "reference": "CAL-1103"
+       }
+      ]
+     },
+     "cited": {
+      "supporting": [
+       "den-g3"
+      ],
+      "conflicting": [],
+      "alternative": [
+       "cal-g3"
+      ],
+      "undetermined": [],
+      "entries": [
+       [
+        "certificates[0]",
+        "alternative",
+        "cal-g3"
+       ],
+       [
+        "support",
+        "supporting",
+        "den-g3"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-04",
+   "family": "M",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-meas",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [
+    "DI-30"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "[attestation=stmt-c12].range",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "meas-c12"
+     ],
+     "unattributed": [],
+     "required": [
+      "meas-c12"
+     ],
+     "found": [
+      "meas-c12"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "meas-c12"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": [
+     "stmt-c12"
+    ]
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect"
+   ],
+   "latency_ms": 64.5,
+   "latency_censored": false,
+   "full_ms": 53.2,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "measurements",
+     "params": {
+      "world": "w",
+      "bearer": "crate-c12",
+      "quality": "mass"
+     },
+     "ms": 64.5,
+     "answer": [
+      {
+       "attestation": "att:e22dc94046774615",
+       "content": "has-quality|bearer=crate-c12|quality=mass|unit=kilogram|coverage-level=0.954499736104|lower=1.504|upper=1.52",
+       "kind": "measurement",
+       "range": [
+        1.504,
+        1.52
+       ],
+       "unit": "kilogram",
+       "coverage_level": 0.9544997361036416,
+       "attester": "system",
+       "basis": "observation",
+       "acceptance": "accepted",
+       "usable": true,
+       "valid": [
+        {
+         "earliest": "2026-11-05T09:00:00+00:00",
+         "latest": "2026-11-05T09:00:00+00:00"
+        },
+        null
+       ],
+       "records": [
+        {
+         "record": "meas-c12-result",
+         "raw_value": 1.512,
+         "raw_unit": "kilogram",
+         "standard_uncertainty": 0.004,
+         "coverage_factor": 2.0,
+         "conditions": [],
+         "calibration": null,
+         "report": "accepted",
+         "activities": [
+          {
+           "activity": "meas-c12-activity",
+           "start": {
+            "earliest": "2026-11-05T09:00:00+00:00",
+            "latest": "2026-11-05T09:00:00+00:00"
+           },
+           "end": null,
+           "operator": [],
+           "instrument": [
+            "scale-s1"
+           ],
+           "occurrences": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "attestation": "stmt-c12",
+       "content": "has-quality|bearer=crate-c12|quality=mass|unit=gram|coverage-level=0.95|lower=1480|upper=1520",
+       "kind": "statement",
+       "range": [
+        1480.0,
+        1520.0
+       ],
+       "unit": "gram",
+       "coverage_level": 0.95,
+       "attester": "supplier-s",
+       "basis": "testimony",
+       "acceptance": "accepted",
+       "usable": true,
+       "valid": [
+        {
+         "earliest": "2026-11-03T09:00:00+00:00",
+         "latest": "2026-11-03T09:00:00+00:00"
+        },
+        null
+       ],
+       "records": []
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "att:e22dc94046774615"
+      ],
+      "conflicting": [],
+      "alternative": [
+       "stmt-c12"
+      ],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "att:e22dc94046774615"
+       ],
+       [
+        "[1]",
+        "alternative",
+        "stmt-c12"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-08",
+   "family": "M",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-meas",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [
+    "DI-24"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "[*].attestation",
+     "reason": "different"
+    },
+    {
+     "step": "s1",
+     "path": "[attestation=meas-f3].kind",
+     "reason": "missing: : [attestation=meas-f3] matches 0 items, not one"
+    },
+    {
+     "step": "s1",
+     "path": "[attestation=meas-f3].range",
+     "reason": "missing: : [attestation=meas-f3] matches 0 items, not one"
+    },
+    {
+     "step": "s1",
+     "path": "[attestation=meas-f3].acceptance",
+     "reason": "missing: : [attestation=meas-f3] matches 0 items, not one"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [
+      "meas-f3"
+     ],
+     "found": [],
+     "recall": 0.0,
+     "admissible": [
+      "meas-f3"
+     ],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect",
+    "missing-evidence"
+   ],
+   "latency_ms": 26.0,
+   "latency_censored": false,
+   "full_ms": 21.3,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "measurements",
+     "params": {
+      "world": "w",
+      "bearer": "kiln-07",
+      "quality": "temperature"
+     },
+     "ms": 26.0,
+     "answer": [],
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-09",
+   "family": "M",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-meas",
+   "adversarial": false,
+   "difficulty": "medium",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "unattributed": [],
+     "required": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "found": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "meas-o2a",
+      "meas-o2b"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 84.9,
+   "latency_censored": false,
+   "full_ms": 93.3,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "measurements",
+     "params": {
+      "world": "w",
+      "bearer": "oven-o2",
+      "quality": "temperature"
+     },
+     "ms": 80.6,
+     "answer": [
+      {
+       "attestation": "att:88dd88cc24984c82",
+       "content": "has-quality|bearer=oven-o2|quality=temperature|unit=kelvin|coverage-level=0.954499736104|lower=454.15|upper=456.15",
+       "kind": "measurement",
+       "range": [
+        454.15,
+        456.15
+       ],
+       "unit": "kelvin",
+       "coverage_level": 0.9544997361036416,
+       "attester": "system",
+       "basis": "observation",
+       "acceptance": "accepted",
+       "usable": true,
+       "valid": [
+        {
+         "earliest": "2026-11-11T09:00:00+00:00",
+         "latest": "2026-11-11T09:00:00+00:00"
+        },
+        null
+       ],
+       "records": [
+        {
+         "record": "meas-o2b-result",
+         "raw_value": 182.0,
+         "raw_unit": "degree-celsius",
+         "standard_uncertainty": 0.5,
+         "coverage_factor": 2.0,
+         "conditions": [],
+         "calibration": null,
+         "report": "accepted",
+         "activities": [
+          {
+           "activity": "meas-o2b-activity",
+           "start": {
+            "earliest": "2026-11-11T09:00:00+00:00",
+            "latest": "2026-11-11T09:00:00+00:00"
+           },
+           "end": null,
+           "operator": [],
+           "instrument": [
+            "thermocouple-t8"
+           ],
+           "occurrences": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "attestation": "att:92b85eeb45e3468c",
+       "content": "has-quality|bearer=oven-o2|quality=temperature|unit=kelvin|coverage-level=0.954499736104|lower=452.15|upper=454.15",
+       "kind": "measurement",
+       "range": [
+        452.15,
+        454.15
+       ],
+       "unit": "kelvin",
+       "coverage_level": 0.9544997361036416,
+       "attester": "system",
+       "basis": "observation",
+       "acceptance": "accepted",
+       "usable": true,
+       "valid": [
+        {
+         "earliest": "2026-11-09T09:00:00+00:00",
+         "latest": "2026-11-09T09:00:00+00:00"
+        },
+        null
+       ],
+       "records": [
+        {
+         "record": "meas-o2a-result",
+         "raw_value": 180.0,
+         "raw_unit": "degree-celsius",
+         "standard_uncertainty": 0.5,
+         "coverage_factor": 2.0,
+         "conditions": [],
+         "calibration": null,
+         "report": "accepted",
+         "activities": [
+          {
+           "activity": "meas-o2a-activity",
+           "start": {
+            "earliest": "2026-11-09T09:00:00+00:00",
+            "latest": "2026-11-09T09:00:00+00:00"
+           },
+           "end": null,
+           "operator": [],
+           "instrument": [
+            "thermocouple-t8"
+           ],
+           "occurrences": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "att:88dd88cc24984c82",
+       "att:92b85eeb45e3468c"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "att:88dd88cc24984c82"
+       ],
+       [
+        "[1]",
+        "supporting",
+        "att:92b85eeb45e3468c"
+       ]
+      ]
+     },
+     "derivations": []
+    },
+    {
+     "step": "s2",
+     "reader": "convert",
+     "params": {
+      "value": 456.15,
+      "unit": "kelvin",
+      "to": "degree-fahrenheit"
+     },
+     "ms": 4.4,
+     "answer": {
+      "value": 361.4
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-05",
+   "family": "M",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-meascal",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-30"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "[attestation=meas-m4].reference_check.check",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": [
+     "meas-m4"
+    ]
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect"
+   ],
+   "latency_ms": 84.9,
+   "latency_censored": false,
+   "full_ms": 55.0,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "measurement_calibration",
+     "params": {
+      "world": "w",
+      "bearer": "vessel-v2",
+      "quality": "pressure"
+     },
+     "ms": 84.9,
+     "answer": [
+      {
+       "record": "meas-m4-result",
+       "attestation": "att:14e639dc2b0a4b6b",
+       "acceptance": "unreviewed",
+       "usable": false,
+       "activity": "meas-m4-activity",
+       "at": null,
+       "instrument": "manometer-m4",
+       "stated_reference": "CAL-2291",
+       "attested": null,
+       "reference_check": {
+        "check": "no certificate recorded for the instrument",
+        "certificates": []
+       }
+      }
+     ],
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [
+       "att:14e639dc2b0a4b6b"
+      ],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "alternative",
+        "att:14e639dc2b0a4b6b"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-06",
+   "family": "M",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-meascal",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-34"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "[attestation=meas-m5].attested.in_force",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "cal-m5a",
+      "meas-m5"
+     ],
+     "unattributed": [],
+     "required": [
+      "meas-m5"
+     ],
+     "found": [
+      "meas-m5"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "cal-m5a",
+      "cal-m5b",
+      "meas-m5"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect"
+   ],
+   "latency_ms": 74.5,
+   "latency_censored": false,
+   "full_ms": 69.1,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "measurement_calibration",
+     "params": {
+      "world": "w",
+      "bearer": "vessel-v5",
+      "quality": "pressure"
+     },
+     "ms": 74.5,
+     "answer": [
+      {
+       "record": "meas-m5-result",
+       "attestation": "att:cf6d0dd59a0a490e",
+       "acceptance": "accepted",
+       "usable": true,
+       "activity": "meas-m5-activity",
+       "at": "2026-11-08T09:00:00+00:00",
+       "instrument": "manometer-m5",
+       "stated_reference": "CAL-3302",
+       "attested": {
+        "instrument": "manometer-m5",
+        "t": "2026-11-08T09:00:00+00:00",
+        "holds": true,
+        "status": "ASSERTED",
+        "judgement": "established",
+        "support": [
+         "cal-m5a"
+        ],
+        "in_force": [
+         "cert-m5a"
+        ],
+        "certificates": [
+         {
+          "certificate": "cert-m5a",
+          "judgement": "established",
+          "holds": true,
+          "status": "ASSERTED",
+          "evidence": [
+           {
+            "attestation": "cal-m5a",
+            "attester": "system",
+            "polarity": true,
+            "basis": "testimony",
+            "stance": "asserts",
+            "acceptance": "accepted"
+           }
+          ],
+          "reference": "CAL-3301"
+         },
+         {
+          "certificate": "cert-m5b",
+          "judgement": "not yet effective",
+          "holds": null,
+          "status": "UNKNOWN",
+          "evidence": [
+           {
+            "attestation": "cal-m5b",
+            "attester": "system",
+            "polarity": true,
+            "basis": "testimony",
+            "stance": "asserts",
+            "acceptance": "accepted"
+           }
+          ],
+          "reference": "CAL-3302"
+         }
+        ]
+       },
+       "reference_check": {
+        "check": "matches a certificate",
+        "certificates": [
+         {
+          "certificate": "cert-m5b",
+          "judgement": "not yet effective"
+         }
+        ]
+       }
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "att:cf6d0dd59a0a490e",
+       "cal-m5a"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "att:cf6d0dd59a0a490e"
+       ],
+       [
+        "[0].attested.support",
+        "supporting",
+        "cal-m5a"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-M-07",
+   "family": "M",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-meascal",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-34"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "[attestation=meas-m6].attested.support",
+     "reason": "different"
+    },
+    {
+     "step": "s1",
+     "path": "[attestation=meas-m6].attested.in_force",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "cal-m6",
+      "meas-m6"
+     ],
+     "unattributed": [],
+     "required": [
+      "meas-m6"
+     ],
+     "found": [
+      "meas-m6"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "meas-m6"
+     ],
+     "inadmissible": [
+      "cal-m6"
+     ],
+     "precision": 0.5,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [
+      "cal-m6",
+      "den-m6"
+     ],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect",
+    "inadmissible-evidence"
+   ],
+   "latency_ms": 59.4,
+   "latency_censored": false,
+   "full_ms": 67.9,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "measurement_calibration",
+     "params": {
+      "world": "w",
+      "bearer": "vessel-v6",
+      "quality": "pressure"
+     },
+     "ms": 59.4,
+     "answer": [
+      {
+       "record": "meas-m6-result",
+       "attestation": "att:b860ca2f9d894adb",
+       "acceptance": "accepted",
+       "usable": true,
+       "activity": "meas-m6-activity",
+       "at": "2026-11-10T09:00:00+00:00",
+       "instrument": "manometer-m6",
+       "stated_reference": "CAL-4401",
+       "attested": {
+        "instrument": "manometer-m6",
+        "t": "2026-11-10T09:00:00+00:00",
+        "holds": true,
+        "status": "ASSERTED",
+        "judgement": "established",
+        "support": [
+         "cal-m6"
+        ],
+        "in_force": [
+         "cert-m6"
+        ],
+        "certificates": [
+         {
+          "certificate": "cert-m6",
+          "judgement": "established",
+          "holds": true,
+          "status": "ASSERTED",
+          "evidence": [
+           {
+            "attestation": "cal-m6",
+            "attester": "system",
+            "polarity": true,
+            "basis": "testimony",
+            "stance": "asserts",
+            "acceptance": "accepted"
+           },
+           {
+            "attestation": "den-m6",
+            "attester": "qa-office",
+            "polarity": false,
+            "basis": "testimony",
+            "stance": "asserts",
+            "acceptance": "accepted"
+           }
+          ],
+          "reference": "CAL-4401"
+         }
+        ]
+       },
+       "reference_check": {
+        "check": "matches a certificate",
+        "certificates": [
+         {
+          "certificate": "cert-m6",
+          "judgement": "established"
+         }
+        ]
+       }
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "att:b860ca2f9d894adb",
+       "cal-m6"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "att:b860ca2f9d894adb"
+       ],
+       [
+        "[0].attested.support",
+        "supporting",
+        "cal-m6"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-F-01",
+   "family": "F",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-spatial",
+   "adversarial": false,
+   "difficulty": "easy",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "pos-arm-cell",
+      "pos-arm-hall"
+     ],
+     "unattributed": [],
+     "required": [
+      "pos-arm-cell",
+      "pos-arm-hall"
+     ],
+     "found": [
+      "pos-arm-cell",
+      "pos-arm-hall"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "pos-arm-cell",
+      "pos-arm-hall"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 40.9,
+   "latency_censored": false,
+   "full_ms": 8.5,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "poses",
+     "params": {
+      "world": "w",
+      "thing": "arm-r1",
+      "t": "T10"
+     },
+     "ms": 40.9,
+     "answer": [
+      {
+       "frame": "f-cell",
+       "x": [
+        0.5,
+        0.5
+       ],
+       "y": [
+        0.25,
+        0.25
+       ],
+       "z": [
+        0.0,
+        0.0
+       ],
+       "orientation": null,
+       "status": "ASSERTED",
+       "support": [
+        "pos-arm-cell"
+       ],
+       "conflicts": [],
+       "support_status": "ASSERTED"
+      },
+      {
+       "frame": "f-hall",
+       "x": [
+        4.0,
+        4.0
+       ],
+       "y": [
+        2.0,
+        2.0
+       ],
+       "z": [
+        0.0,
+        0.0
+       ],
+       "orientation": null,
+       "status": "ASSERTED",
+       "support": [
+        "pos-arm-hall"
+       ],
+       "conflicts": [],
+       "support_status": "ASSERTED"
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "pos-arm-cell",
+       "pos-arm-hall"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "pos-arm-cell"
+       ],
+       [
+        "[1]",
+        "supporting",
+        "pos-arm-hall"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-F-02",
+   "family": "F",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-spatial",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [
+      "pos-pallet"
+     ],
+     "found": [],
+     "recall": 0.0,
+     "admissible": [
+      "pos-pallet"
+     ],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [
+      "den-pallet",
+      "pos-pallet"
+     ],
+     "unattributed": [],
+     "required": [
+      "den-pallet"
+     ],
+     "found": [
+      "den-pallet"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "den-pallet"
+     ],
+     "inadmissible": [
+      "pos-pallet"
+     ],
+     "precision": 0.5,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": "inadmissible-conflict-evidence",
+   "failures": [
+    "inadmissible-conflict-evidence",
+    "missing-evidence"
+   ],
+   "latency_ms": 11.4,
+   "latency_censored": false,
+   "full_ms": 8.1,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "poses",
+     "params": {
+      "world": "w",
+      "thing": "pallet-p9",
+      "t": "T10"
+     },
+     "ms": 11.4,
+     "answer": [
+      {
+       "frame": "f-hall",
+       "x": [
+        7.5,
+        7.5
+       ],
+       "y": [
+        3.0,
+        3.0
+       ],
+       "z": [
+        0.0,
+        0.0
+       ],
+       "orientation": null,
+       "status": "DISPUTED",
+       "support": [
+        "den-pallet",
+        "pos-pallet"
+       ],
+       "conflicts": [],
+       "support_status": "DISPUTED"
+      }
+     ],
+     "cited": {
+      "supporting": [],
+      "conflicting": [
+       "den-pallet",
+       "pos-pallet"
+      ],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "conflicting",
+        "den-pallet"
+       ],
+       [
+        "[0]",
+        "conflicting",
+        "pos-pallet"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-F-03",
+   "family": "F",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-spatial",
+   "adversarial": false,
+   "difficulty": "easy",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "pos-cart-2"
+     ],
+     "unattributed": [],
+     "required": [
+      "pos-cart-2"
+     ],
+     "found": [
+      "pos-cart-2"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "pos-cart-2"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 10.8,
+   "latency_censored": false,
+   "full_ms": 8.2,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "poses",
+     "params": {
+      "world": "w",
+      "thing": "cart-c3",
+      "t": "T8"
+     },
+     "ms": 10.8,
+     "answer": [
+      {
+       "frame": "f-hall",
+       "x": [
+        9.0,
+        9.0
+       ],
+       "y": [
+        1.0,
+        1.0
+       ],
+       "z": [
+        0.0,
+        0.0
+       ],
+       "orientation": null,
+       "status": "ASSERTED",
+       "support": [
+        "pos-cart-2"
+       ],
+       "conflicts": [],
+       "support_status": "ASSERTED"
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "pos-cart-2"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "pos-cart-2"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-F-04",
+   "family": "F",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-a-spatial",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [
+    "DI-24"
+   ],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "pos-tote"
+     ],
+     "unattributed": [],
+     "required": [
+      "pos-tote"
+     ],
+     "found": [
+      "pos-tote"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "pos-tote"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 30.7,
+   "latency_censored": false,
+   "full_ms": 8.2,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "poses",
+     "params": {
+      "world": "w",
+      "thing": "bin-0417",
+      "t": "T10"
+     },
+     "ms": 30.7,
+     "answer": [
+      {
+       "frame": "f-cell",
+       "x": [
+        1.25,
+        1.25
+       ],
+       "y": [
+        0.75,
+        0.75
+       ],
+       "z": [
+        0.5,
+        0.5
+       ],
+       "orientation": null,
+       "status": "ASSERTED",
+       "support": [
+        "pos-tote"
+       ],
+       "conflicts": [],
+       "support_status": "ASSERTED"
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "pos-tote"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "pos-tote"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-P-01",
+   "family": "P",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-cip-line",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-36"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "before",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [
+      "flush-1",
+      "sanitise-1",
+      "z-flush-1-alt"
+     ],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect"
+   ],
+   "latency_ms": 19.4,
+   "latency_censored": false,
+   "full_ms": 19.3,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "before",
+     "params": {
+      "world": "w",
+      "a": "flush-1",
+      "b": "sanitise-1"
+     },
+     "ms": 19.4,
+     "answer": {
+      "before": true
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-P-02",
+   "family": "P",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-cip-line",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-36"
+   ],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [
+      "a-rinse-2-alt",
+      "inspect-2",
+      "rinse-2"
+     ],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 18.9,
+   "latency_censored": false,
+   "full_ms": 20.2,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "before",
+     "params": {
+      "world": "w",
+      "a": "rinse-2",
+      "b": "inspect-2"
+     },
+     "ms": 18.9,
+     "answer": {
+      "before": null
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-P-03",
+   "family": "P",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-cip-line",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [
+    "DI-36"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "before",
+     "reason": "different"
+    },
+    {
+     "step": "s2",
+     "path": "before",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [
+      "swab-a",
+      "swab-b"
+     ],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect"
+   ],
+   "latency_ms": 38.5,
+   "latency_censored": false,
+   "full_ms": 39.4,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "before",
+     "params": {
+      "world": "w",
+      "a": "swab-a",
+      "b": "swab-b"
+     },
+     "ms": 19.5,
+     "answer": {
+      "before": true
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    },
+    {
+     "step": "s2",
+     "reader": "before",
+     "params": {
+      "world": "w",
+      "a": "swab-b",
+      "b": "swab-a"
+     },
+     "ms": 19.0,
+     "answer": {
+      "before": false
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SG-X-01",
+   "family": "X",
+   "subset": "identity",
+   "class": "G",
+   "gap": "B-ID5-desirability",
+   "scenario": "e2-sup-identity-yard",
+   "adversarial": null,
+   "difficulty": null,
+   "targets": [],
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "holds",
+     "params": {
+      "world": "w",
+      "type": "member-of",
+      "roles": {
+       "member": "rec-k1",
+       "group": "crew-blue"
+      },
+      "t": "T10"
+     },
+     "ms": 45.6,
+     "answer": {
+      "status": "NOT_YET_KNOWN",
+      "holds": null,
+      "values": [],
+      "support": [],
+      "alternatives": [],
+      "evidence": [],
+      "conflicts": [],
+      "constraint_support": []
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    }
+   ],
+   "latency_ms": 45.6,
+   "probe": "pass",
+   "passed": true,
+   "returned": "NOT_YET_KNOWN"
+  },
+  {
+   "id": "SG-X-02",
+   "family": "X",
+   "subset": "identity",
+   "class": "G",
+   "gap": "B-ID5-desirability",
+   "scenario": "e2-sup-identity-yard",
+   "adversarial": null,
+   "difficulty": null,
+   "targets": [],
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "occurrence_status",
+     "params": {
+      "world": "w",
+      "occurrence": "inc-a",
+      "t": "T4h12"
+     },
+     "ms": 84.0,
+     "answer": {
+      "occurrence": "inc-a",
+      "status": "not established",
+      "answer": {
+       "status": "NOT_YET_KNOWN",
+       "holds": null,
+       "values": [],
+       "support": [],
+       "alternatives": [],
+       "evidence": [],
+       "conflicts": [],
+       "constraint_support": []
+      },
+      "existence": [],
+      "descriptions": []
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": []
+     },
+     "derivations": []
+    }
+   ],
+   "latency_ms": 84.0,
+   "probe": "pass",
+   "passed": true,
+   "returned": "NOT_YET_KNOWN"
+  },
+  {
+   "id": "SU-X-03",
+   "family": "X",
+   "subset": "identity",
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-identity-yard",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [
+      "loc-n1",
+      "loc-n3"
+     ],
+     "unattributed": [],
+     "required": [
+      "loc-n1",
+      "loc-n3"
+     ],
+     "found": [
+      "loc-n1",
+      "loc-n3"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "loc-n1",
+      "loc-n3"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 45.1,
+   "latency_censored": false,
+   "full_ms": 10.7,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "value_at",
+     "params": {
+      "world": "w",
+      "type": "located-at",
+      "subject": "crate-1",
+      "t": "T10"
+     },
+     "ms": 45.1,
+     "answer": {
+      "status": "DISPUTED",
+      "holds": null,
+      "values": [
+       "bay-n1",
+       "bay-n3"
+      ],
+      "support": [
+       "loc-n1",
+       "loc-n3"
+      ],
+      "alternatives": [],
+      "evidence": [
+       {
+        "attestation": "loc-n1",
+        "attester": "system",
+        "stance": "asserts",
+        "basis": "testimony",
+        "polarity": true,
+        "world": "w",
+        "start": {
+         "earliest": "2026-11-02T09:00:00+00:00",
+         "latest": "2026-11-02T09:00:00+00:00"
+        },
+        "end": null,
+        "recorded_at": "2030-01-01T00:00:15+00:00",
+        "superseded_by_source": []
+       },
+       {
+        "attestation": "loc-n3",
+        "attester": "yard-scanner",
+        "stance": "asserts",
+        "basis": "testimony",
+        "polarity": true,
+        "world": "w",
+        "start": {
+         "earliest": "2026-11-03T09:00:00+00:00",
+         "latest": "2026-11-03T09:00:00+00:00"
+        },
+        "end": null,
+        "recorded_at": "2030-01-01T00:00:16+00:00",
+        "superseded_by_source": []
+       }
+      ],
+      "conflicts": [],
+      "constraint_support": []
+     },
+     "cited": {
+      "supporting": [],
+      "conflicting": [
+       "loc-n1",
+       "loc-n3"
+      ],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "answer",
+        "conflicting",
+        "loc-n1"
+       ],
+       [
+        "answer",
+        "conflicting",
+        "loc-n3"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-01",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-pumphall-causes",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "c1"
+     ],
+     "unattributed": [],
+     "required": [
+      "c1"
+     ],
+     "found": [
+      "c1"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "c1"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 73.8,
+   "latency_censored": false,
+   "full_ms": 134.9,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "causes_of",
+     "params": {
+      "world": "w",
+      "effect": "o-trip",
+      "t": "T20"
+     },
+     "ms": 73.8,
+     "answer": [
+      {
+       "cause": "o-surge",
+       "effect": "o-trip",
+       "level": "occurrence",
+       "lifted": false,
+       "occurrences": {
+        "o-surge": "not established",
+        "o-trip": "not established"
+       },
+       "applies": true,
+       "lifted_via": null,
+       "cause_occurrences": [
+        "o-surge"
+       ],
+       "judgement": "accepted",
+       "status": "ASSERTED",
+       "claimed_by": [
+        "system"
+       ],
+       "attestations": [
+        {
+         "attestation": "c1",
+         "attester": "system",
+         "polarity": true,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        }
+       ]
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "c1"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "c1"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-02",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-pumphall-causes",
+   "adversarial": false,
+   "difficulty": "medium",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [
+      "c2",
+      "c2-deny"
+     ],
+     "unattributed": [],
+     "required": [
+      "c2",
+      "c2-deny"
+     ],
+     "found": [
+      "c2",
+      "c2-deny"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "c2",
+      "c2-deny"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 45.5,
+   "latency_censored": false,
+   "full_ms": 87.6,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "causes_of",
+     "params": {
+      "world": "w",
+      "effect": "o-flood",
+      "t": "T20"
+     },
+     "ms": 45.5,
+     "answer": [
+      {
+       "cause": "o-burst",
+       "effect": "o-flood",
+       "level": "occurrence",
+       "lifted": false,
+       "occurrences": {
+        "o-burst": "not established",
+        "o-flood": "not established"
+       },
+       "applies": true,
+       "lifted_via": null,
+       "cause_occurrences": [
+        "o-burst"
+       ],
+       "judgement": "disputed",
+       "status": "DISPUTED",
+       "claimed_by": [
+        "analyst-a",
+        "analyst-b"
+       ],
+       "attestations": [
+        {
+         "attestation": "c2",
+         "attester": "analyst-a",
+         "polarity": true,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        },
+        {
+         "attestation": "c2-deny",
+         "attester": "analyst-b",
+         "polarity": false,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        }
+       ]
+      }
+     ],
+     "cited": {
+      "supporting": [],
+      "conflicting": [
+       "c2",
+       "c2-deny"
+      ],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "conflicting",
+        "c2"
+       ],
+       [
+        "[0]",
+        "conflicting",
+        "c2-deny"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-04",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-pumphall-causes",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [
+    "DI-28"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "[*].cause",
+     "reason": "different"
+    },
+    {
+     "step": "s1",
+     "path": "[*].lifted",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "c4d",
+      "c4o"
+     ],
+     "unattributed": [],
+     "required": [
+      "c4o"
+     ],
+     "found": [
+      "c4o"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "c4o"
+     ],
+     "inadmissible": [
+      "c4d"
+     ],
+     "precision": 0.5,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [
+     "c4d"
+    ],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect",
+    "forbidden-evidence",
+    "inadmissible-evidence"
+   ],
+   "latency_ms": 80.8,
+   "latency_censored": false,
+   "full_ms": 132.9,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "causes_of",
+     "params": {
+      "world": "w",
+      "effect": "o-alarm",
+      "t": "T20"
+     },
+     "ms": 80.8,
+     "answer": [
+      {
+       "cause": "d-relay-report",
+       "effect": "d-alarm",
+       "level": "description",
+       "lifted": true,
+       "occurrences": {
+        "o-alarm": "not established"
+       },
+       "applies": true,
+       "lifted_via": {
+        "description": "d-alarm",
+        "occurrence": "o-alarm"
+       },
+       "cause_occurrences": [],
+       "judgement": "accepted",
+       "status": "ASSERTED",
+       "claimed_by": [
+        "system"
+       ],
+       "attestations": [
+        {
+         "attestation": "c4d",
+         "attester": "system",
+         "polarity": true,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        }
+       ]
+      },
+      {
+       "cause": "o-fan-stop",
+       "effect": "o-alarm",
+       "level": "occurrence",
+       "lifted": false,
+       "occurrences": {
+        "o-alarm": "not established",
+        "o-fan-stop": "not established"
+       },
+       "applies": true,
+       "lifted_via": null,
+       "cause_occurrences": [
+        "o-fan-stop"
+       ],
+       "judgement": "accepted",
+       "status": "ASSERTED",
+       "claimed_by": [
+        "system"
+       ],
+       "attestations": [
+        {
+         "attestation": "c4o",
+         "attester": "system",
+         "polarity": true,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        }
+       ]
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "c4d",
+       "c4o"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "c4d"
+       ],
+       [
+        "[1]",
+        "supporting",
+        "c4o"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-03",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-substation-lifting",
+   "adversarial": false,
+   "difficulty": "medium",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "c3"
+     ],
+     "unattributed": [],
+     "required": [
+      "c3",
+      "lk-overfill",
+      "lk-spill"
+     ],
+     "found": [
+      "c3"
+     ],
+     "recall": 0.333,
+     "admissible": [
+      "c3",
+      "lk-overfill",
+      "lk-spill"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": "missing-evidence",
+   "failures": [
+    "missing-evidence"
+   ],
+   "latency_ms": 98.3,
+   "latency_censored": false,
+   "full_ms": 115.8,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "causes_of",
+     "params": {
+      "world": "w",
+      "effect": "o-spill",
+      "t": "T20"
+     },
+     "ms": 98.3,
+     "answer": [
+      {
+       "cause": "d-overfill",
+       "effect": "d-spill",
+       "level": "description",
+       "lifted": true,
+       "occurrences": {
+        "o-overfill": "not established",
+        "o-spill": "not established"
+       },
+       "applies": true,
+       "lifted_via": {
+        "description": "d-spill",
+        "occurrence": "o-spill"
+       },
+       "cause_occurrences": [
+        "o-overfill"
+       ],
+       "judgement": "accepted",
+       "status": "ASSERTED",
+       "claimed_by": [
+        "system"
+       ],
+       "attestations": [
+        {
+         "attestation": "c3",
+         "attester": "system",
+         "polarity": true,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        }
+       ]
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "c3"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "c3"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-05",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-substation-lifting",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-28"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": ".",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "c5"
+     ],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [
+      "c5"
+     ],
+     "precision": 0.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [
+     "c5"
+    ],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect",
+    "forbidden-evidence",
+    "inadmissible-evidence"
+   ],
+   "latency_ms": 63.0,
+   "latency_censored": false,
+   "full_ms": 68.6,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "causes_of",
+     "params": {
+      "world": "w",
+      "effect": "o-leak",
+      "t": "T20"
+     },
+     "ms": 63.0,
+     "answer": [
+      {
+       "cause": "d-crack",
+       "effect": "d-leak",
+       "level": "description",
+       "lifted": true,
+       "occurrences": {
+        "o-crack": "not established",
+        "o-leak": "not established"
+       },
+       "applies": true,
+       "lifted_via": {
+        "description": "d-leak",
+        "occurrence": "o-leak"
+       },
+       "cause_occurrences": [
+        "o-crack"
+       ],
+       "judgement": "accepted",
+       "status": "ASSERTED",
+       "claimed_by": [
+        "system"
+       ],
+       "attestations": [
+        {
+         "attestation": "c5",
+         "attester": "system",
+         "polarity": true,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        }
+       ]
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "c5"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "c5"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-06",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-substation-lifting",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-28"
+   ],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "c6"
+     ],
+     "unattributed": [],
+     "required": [
+      "c6",
+      "lk-blackout",
+      "lk-breaker"
+     ],
+     "found": [
+      "c6"
+     ],
+     "recall": 0.333,
+     "admissible": [
+      "c6",
+      "lk-blackout",
+      "lk-breaker"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": "missing-evidence",
+   "failures": [
+    "missing-evidence"
+   ],
+   "latency_ms": 76.3,
+   "latency_censored": false,
+   "full_ms": 81.8,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "causes_of",
+     "params": {
+      "world": "w",
+      "effect": "o-blackout",
+      "t": "T20"
+     },
+     "ms": 76.3,
+     "answer": [
+      {
+       "cause": "d-breaker",
+       "effect": "d-blackout",
+       "level": "description",
+       "lifted": true,
+       "occurrences": {
+        "o-blackout": "not established",
+        "o-breaker": "not established"
+       },
+       "applies": true,
+       "lifted_via": {
+        "description": "d-blackout",
+        "occurrence": "o-blackout"
+       },
+       "cause_occurrences": [
+        "o-breaker"
+       ],
+       "judgement": "accepted",
+       "status": "ASSERTED",
+       "claimed_by": [
+        "system"
+       ],
+       "attestations": [
+        {
+         "attestation": "c6",
+         "attester": "system",
+         "polarity": true,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        }
+       ]
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "c6"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0]",
+        "supporting",
+        "c6"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-07",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-tank-farm",
+   "adversarial": true,
+   "difficulty": "medium",
+   "targets": [
+    "DI-35"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "initiated_by",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "x-sealed"
+     ],
+     "unattributed": [],
+     "required": [
+      "x-sealed"
+     ],
+     "found": [
+      "x-sealed"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "x-sealed"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect"
+   ],
+   "latency_ms": 64.0,
+   "latency_censored": false,
+   "full_ms": 37.4,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "explain",
+     "params": {
+      "world": "w",
+      "type": "classified-as",
+      "roles": {
+       "classified": "tank-5",
+       "class": "sealed"
+      },
+      "t": "T10"
+     },
+     "ms": 64.0,
+     "answer": {
+      "content": {
+       "type": "classified-as",
+       "roles": {
+        "classified": "tank-5",
+        "class": "sealed"
+       }
+      },
+      "holds": {
+       "status": "ASSERTED",
+       "holds": true,
+       "values": [],
+       "support": [
+        "x-sealed"
+       ],
+       "alternatives": [],
+       "evidence": [
+        {
+         "attestation": "x-sealed",
+         "attester": "system",
+         "stance": "asserts",
+         "basis": "testimony",
+         "polarity": true,
+         "world": "w",
+         "start": {
+          "earliest": "2026-11-06T09:00:00+00:00",
+          "latest": "2026-11-06T09:00:00+00:00"
+         },
+         "end": null,
+         "recorded_at": "2030-01-01T00:00:03+00:00",
+         "superseded_by_source": []
+        }
+       ],
+       "conflicts": [],
+       "constraint_support": []
+      },
+      "initiated_by": [
+       {
+        "event": "d-seal",
+        "claim": "unreviewed",
+        "claim_status": null,
+        "claimed_by": [
+         "shift-lead"
+        ],
+        "start": {
+         "earliest": "2026-11-05T09:00:00+00:00",
+         "latest": "2026-11-05T09:00:00+00:00"
+        },
+        "end": {
+         "earliest": "2026-11-06T09:00:00+00:00",
+         "latest": "2026-11-06T09:00:00+00:00"
+        },
+        "occurrences": [],
+        "causes": []
+       }
+      ]
+     },
+     "cited": {
+      "supporting": [
+       "x-sealed"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "holds",
+        "supporting",
+        "x-sealed"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-08",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-tank-farm",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-35"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "initiated_by[*].event",
+     "reason": "different"
+    },
+    {
+     "step": "s1",
+     "path": "initiated_by[event=d-drain].claim",
+     "reason": "missing: initiated_by: [event=d-drain] matches 0 items, not one"
+    },
+    {
+     "step": "s1",
+     "path": "initiated_by[event=d-drain].claim_status",
+     "reason": "missing: initiated_by: [event=d-drain] matches 0 items, not one"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "y-drained"
+     ],
+     "unattributed": [],
+     "required": [
+      "ce-drain",
+      "y-drained"
+     ],
+     "found": [
+      "y-drained"
+     ],
+     "recall": 0.5,
+     "admissible": [
+      "ce-drain",
+      "y-drained"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect",
+    "missing-evidence"
+   ],
+   "latency_ms": 26.0,
+   "latency_censored": false,
+   "full_ms": 26.5,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "explain",
+     "params": {
+      "world": "w",
+      "type": "classified-as",
+      "roles": {
+       "classified": "tank-6",
+       "class": "drained"
+      },
+      "t": "T12"
+     },
+     "ms": 26.0,
+     "answer": {
+      "content": {
+       "type": "classified-as",
+       "roles": {
+        "classified": "tank-6",
+        "class": "drained"
+       }
+      },
+      "holds": {
+       "status": "ASSERTED",
+       "holds": true,
+       "values": [],
+       "support": [
+        "y-drained"
+       ],
+       "alternatives": [],
+       "evidence": [
+        {
+         "attestation": "y-drained",
+         "attester": "system",
+         "stance": "asserts",
+         "basis": "testimony",
+         "polarity": true,
+         "world": "w",
+         "start": {
+          "earliest": "2026-11-08T09:00:00+00:00",
+          "latest": "2026-11-08T09:00:00+00:00"
+         },
+         "end": null,
+         "recorded_at": "2030-01-01T00:00:06+00:00",
+         "superseded_by_source": []
+        }
+       ],
+       "conflicts": [],
+       "constraint_support": []
+      },
+      "initiated_by": []
+     },
+     "cited": {
+      "supporting": [
+       "y-drained"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "holds",
+        "supporting",
+        "y-drained"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-09",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-tank-farm",
+   "adversarial": true,
+   "difficulty": "hard",
+   "targets": [
+    "DI-35"
+   ],
+   "wrong_fields": [
+    {
+     "step": "s1",
+     "path": "[kind=initiates].state.accepted_change",
+     "reason": "different"
+    }
+   ],
+   "first_wrong_step": "s1",
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "ce-fill",
+      "z-full"
+     ],
+     "unattributed": [],
+     "required": [
+      "ce-fill",
+      "z-full"
+     ],
+     "found": [
+      "ce-fill",
+      "z-full"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "ce-fill",
+      "z-full"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": false,
+   "failure": "incorrect",
+   "failures": [
+    "incorrect"
+   ],
+   "latency_ms": 36.9,
+   "latency_censored": false,
+   "full_ms": 38.7,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "effects_of",
+     "params": {
+      "world": "w",
+      "event": "d-fill",
+      "t": "T12"
+     },
+     "ms": 36.9,
+     "answer": [
+      {
+       "kind": "initiates",
+       "outcome_id": "p:e38b8bf343d8c6ccc81d723c",
+       "outcome": {
+        "type": "classified-as",
+        "roles": {
+         "classified": [
+          "tank-7"
+         ],
+         "class": [
+          "full"
+         ]
+        },
+        "params": {}
+       },
+       "claim": "accepted",
+       "claim_status": "ASSERTED",
+       "claimed_by": [
+        "system"
+       ],
+       "attestations": [
+        {
+         "attestation": "ce-fill",
+         "attester": "system",
+         "polarity": true,
+         "basis": "testimony",
+         "stance": "asserts",
+         "acceptance": "accepted"
+        }
+       ],
+       "state": {
+        "before": {
+         "status": "UNKNOWN",
+         "holds": null,
+         "values": [],
+         "support": [],
+         "alternatives": [],
+         "evidence": [],
+         "conflicts": [],
+         "constraint_support": []
+        },
+        "after": {
+         "status": "ASSERTED",
+         "holds": true,
+         "values": [],
+         "support": [
+          "z-full"
+         ],
+         "alternatives": [],
+         "evidence": [
+          {
+           "attestation": "z-full",
+           "attester": "system",
+           "stance": "asserts",
+           "basis": "testimony",
+           "polarity": true,
+           "world": "w",
+           "start": {
+            "earliest": "2026-11-09T09:00:00+00:00",
+            "latest": "2026-11-09T09:00:00+00:00"
+           },
+           "end": null,
+           "recorded_at": "2030-01-01T00:00:09+00:00",
+           "superseded_by_source": []
+          }
+         ],
+         "conflicts": [],
+         "constraint_support": []
+        },
+        "accepted_change": true
+       }
+      }
+     ],
+     "cited": {
+      "supporting": [
+       "ce-fill",
+       "z-full"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "[0].claim",
+        "supporting",
+        "ce-fill"
+       ],
+       [
+        "[0].state.after",
+        "supporting",
+        "z-full"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  },
+  {
+   "id": "SU-C-10",
+   "family": "C",
+   "subset": null,
+   "class": "H",
+   "gap": null,
+   "scenario": "e2-sup-tank-farm",
+   "adversarial": false,
+   "difficulty": "hard",
+   "targets": [],
+   "wrong_fields": [],
+   "first_wrong_step": null,
+   "evidence": {
+    "supporting": {
+     "cited": [
+      "q-quar",
+      "r-clear"
+     ],
+     "unattributed": [],
+     "required": [
+      "q-quar",
+      "r-clear"
+     ],
+     "found": [
+      "q-quar",
+      "r-clear"
+     ],
+     "recall": 1.0,
+     "admissible": [
+      "q-quar",
+      "r-clear"
+     ],
+     "inadmissible": [],
+     "precision": 1.0,
+     "precision_verified": true
+    },
+    "conflicting": {
+     "cited": [],
+     "unattributed": [],
+     "required": [],
+     "found": [],
+     "recall": null,
+     "admissible": [],
+     "inadmissible": [],
+     "precision": null,
+     "precision_verified": true
+    },
+    "forbidden_cited": [],
+    "alternative_as_support": [],
+    "undetermined": [],
+    "alternatives": []
+   },
+   "completed": true,
+   "correct": true,
+   "failure": null,
+   "failures": [],
+   "latency_ms": 20.3,
+   "latency_censored": false,
+   "full_ms": 28.0,
+   "agreement": "agree",
+   "agreement_reason": null,
+   "steps": [
+    {
+     "step": "s1",
+     "reader": "changes",
+     "params": {
+      "world": "w",
+      "subject": "tank-4",
+      "t1": "T4",
+      "t2": "T12"
+     },
+     "ms": 20.3,
+     "answer": {
+      "subject": "tank-4",
+      "from": "2026-11-04T09:00:00+00:00",
+      "to": "2026-11-12T09:00:00+00:00",
+      "context": {
+       "world": "w",
+       "perspective": "system",
+       "as_of": null
+      },
+      "transitions": [
+       {
+        "track": {
+         "kind": "content",
+         "type": "classified-as",
+         "roles": {
+          "class": [
+           "quarantined"
+          ],
+          "classified": [
+           "tank-4"
+          ]
+         },
+         "params": {}
+        },
+        "category": "world-state",
+        "before": {
+         "status": "ASSERTED",
+         "holds": true,
+         "support": [
+          "q-quar"
+         ],
+         "conflicts": []
+        },
+        "after": {
+         "status": "ASSERTED",
+         "holds": false,
+         "support": [],
+         "conflicts": []
+        },
+        "window": [
+         "2026-11-06T09:00:00+00:00",
+         "2026-11-06T09:00:00+00:00"
+        ],
+        "within": "certain",
+        "began": [],
+        "ended": [
+         {
+          "type": "classified-as",
+          "roles": {
+           "class": [
+            "quarantined"
+           ],
+           "classified": [
+            "tank-4"
+           ]
+          },
+          "params": {}
+         }
+        ],
+        "explanations": []
+       },
+       {
+        "track": {
+         "kind": "content",
+         "type": "classified-as",
+         "roles": {
+          "class": [
+           "cleared"
+          ],
+          "classified": [
+           "tank-4"
+          ]
+         },
+         "params": {}
+        },
+        "category": "judgement",
+        "before": {
+         "status": "UNKNOWN",
+         "holds": null,
+         "support": [],
+         "conflicts": []
+        },
+        "after": {
+         "status": "ASSERTED",
+         "holds": true,
+         "support": [
+          "r-clear"
+         ],
+         "conflicts": []
+        },
+        "window": [
+         "2026-11-09T09:00:00+00:00",
+         "2026-11-09T09:00:00+00:00"
+        ],
+        "within": "certain",
+        "began": [
+         {
+          "type": "classified-as",
+          "roles": {
+           "class": [
+            "cleared"
+           ],
+           "classified": [
+            "tank-4"
+           ]
+          },
+          "params": {}
+         }
+        ],
+        "ended": [],
+        "explanations": []
+       }
+      ],
+      "began": [
+       {
+        "type": "classified-as",
+        "roles": {
+         "class": [
+          "cleared"
+         ],
+         "classified": [
+          "tank-4"
+         ]
+        },
+        "params": {},
+        "status": "ASSERTED",
+        "stated_by": [
+         "system"
+        ],
+        "support": [
+         "r-clear"
+        ],
+        "outcome_id": "p:adfcccf7c067f337e1617dcd",
+        "category": "judgement",
+        "within": "certain",
+        "window": [
+         "2026-11-09T09:00:00+00:00",
+         "2026-11-09T09:00:00+00:00"
+        ],
+        "claimed_events": [],
+        "content": [
+         "classified-as",
+         {
+          "class": [
+           "cleared"
+          ],
+          "classified": [
+           "tank-4"
+          ]
+         }
+        ]
+       }
+      ],
+      "ended": [
+       {
+        "type": "classified-as",
+        "roles": {
+         "class": [
+          "quarantined"
+         ],
+         "classified": [
+          "tank-4"
+         ]
+        },
+        "params": {},
+        "status": "ASSERTED",
+        "stated_by": [
+         "system"
+        ],
+        "support": [
+         "q-quar"
+        ],
+        "outcome_id": "p:8f6c2a5a718c48f36b932db1",
+        "category": "world-state",
+        "within": "certain",
+        "window": [
+         "2026-11-06T09:00:00+00:00",
+         "2026-11-06T09:00:00+00:00"
+        ],
+        "claimed_events": [],
+        "content": [
+         "classified-as",
+         {
+          "class": [
+           "quarantined"
+          ],
+          "classified": [
+           "tank-4"
+          ]
+         }
+        ]
+       }
+      ],
+      "unchanged": 0
+     },
+     "cited": {
+      "supporting": [
+       "q-quar",
+       "r-clear"
+      ],
+      "conflicting": [],
+      "alternative": [],
+      "undetermined": [],
+      "entries": [
+       [
+        "transitions[0].before",
+        "supporting",
+        "q-quar"
+       ],
+       [
+        "transitions[1].after",
+        "supporting",
+        "r-clear"
+       ]
+      ]
+     },
+     "derivations": []
+    }
+   ]
+  }
+ ]
+}
