@@ -227,7 +227,10 @@ def dx9(L):
     link = L.written["ev-b"]
     cited = any(a in json.dumps(lifted) for a in link if a not in json.dumps([x["attestations"] for x in lifted]))
     return ({"lifted_via": [x["lifted_via"] for x in lifted], "describes ids of ev-b": len(link)},
-            bool(lifted) and all(set(x["lifted_via"] or {}) <= {"description", "occurrence"} for x in lifted))
+            # reproduced: a lifted entry names the link's two ids only (before DI-28), or cites no link attestation
+            bool(lifted) and all(set(x["lifted_via"] or {}) <= {"description", "occurrence"}
+                                 if not isinstance(x["lifted_via"], list) else
+                                 not all(v.get("support") for v in x["lifted_via"]) for x in lifted))
 
 
 dx9.fixture = fx("lift-cite", EV + [

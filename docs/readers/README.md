@@ -11,3 +11,4 @@ When a reader's behaviour changes, update the page here, not the frozen spec.
 | Page | Covers | Since |
 |---|---|---|
 | [temporal.md](temporal.md) | instants, empty intervals and open ends: what each says at a time t, and ordering | DI-33 (LABS-1.073) |
+| [causal.md](causal.md) | when a causal claim crosses between a description and an occurrence (describes links), and the occurrence fields of effect claims and explanations | DI-28 (LABS-1.074) |
