@@ -23,7 +23,7 @@ is expanded only when a reader asks for it. An attested constraint is judged onl
 import enum
 from dataclasses import dataclass, field
 
-from .semantics import Status, acceptance_state, answer_status, superseded, usable, verdict
+from .semantics import TIMELESS, Status, acceptance_state, answer_status, superseded, usable, verdict
 
 
 class Judgement(enum.Enum):
@@ -169,7 +169,8 @@ def undecided(key, its, context, t, perspective, as_of):
     """The record of a content that nothing decides at t: why (DI-5). An accepted claim's reason comes first; pending
     counter-claims never outrank it and are listed in `pending`."""
     accepted = [a for a in its if usable(a, perspective, as_of)]
-    begun = [a for a in accepted if a.start is None or a.start.latest <= t]
+    begun = (accepted if t is TIMELESS else      # timeless (SD-CAU-7): every accepted claim has begun
+             [a for a in accepted if a.start is None or a.start.latest <= t])
     if begun:            # an accepted claim has begun, and nothing says whether it continues to t
         return ContentJudgement(key, context, Judgement.UNKNOWN, (END_UNKNOWN,),
                                 attestations=tuple(its))

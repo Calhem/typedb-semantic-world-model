@@ -195,6 +195,24 @@ def applicability(a, t):
     return "possible" if a.start is not None and t < a.start.latest else None
 
 
+class _Timeless:
+    """The marker for a timeless judgement (SD-CAU-7, DI-35 part 35-A). It is not a time: passed where a reader would
+    pass its valid time t, it makes `verdict` skip valid-time selection entirely (no interval is consulted, so no
+    timestamp can fall inside or outside one). Everything else still applies: world precedence, acceptance,
+    supersession, knowledge time (`as_of`) and perspective. Any comparison with a time raises TypeError, so a code path
+    that would still filter by valid time fails loudly instead of silently picking an instant."""
+    __slots__ = ()
+
+    def __repr__(self):
+        return "TIMELESS"
+
+    def __reduce__(self):
+        return "TIMELESS"
+
+
+TIMELESS = _Timeless()
+
+
 def verdict(a, t):
     """What the attestation says about its content at t: True (holds), False (does not hold), None (nothing).
 
@@ -202,8 +220,9 @@ def verdict(a, t):
     A denial says the content does not hold inside its interval and nothing outside it.
 
     Identity is timeless (ID-3, LABS-1.048): a same-as attestation says its polarity at every t; any interval stated
-    on it (written before the increment) is ignored."""
-    if a.kind == "same-as":
+    on it (written before the increment) is ignored. Asked with t = TIMELESS (causal claims, SD-CAU-7), every
+    attestation says its polarity: the stated interval is ignored in the same way."""
+    if a.kind == "same-as" or t is TIMELESS:
         return a.polarity
     inside = in_interval(a, t)
     if a.polarity:

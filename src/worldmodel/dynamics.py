@@ -18,8 +18,8 @@ from datetime import timedelta
 
 from .operations import atomic
 from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
-from .semantics import (Status, acceptance_state, answer_status, certainly_before, occupied_end, superseded,
-                        usable)
+from .semantics import (TIMELESS, Status, acceptance_state, answer_status, certainly_before, occupied_end,
+                        superseded, usable)
 
 SYSTEM = "system"
 EPS = timedelta(microseconds=1)
@@ -211,7 +211,8 @@ class DynamicsMixin:
             world, self._established_occurrences(world, event, t, as_of, perspective, memo), t, as_of, perspective,
             memo)
         out = []
-        for entry in self._contents(world, event, ("initiates", "terminates"), t, as_of, perspective):
+        # DI-35 35-A (SD-CAU-7): effect claims are judged timelessly; t still selects the links and occurrence statuses
+        for entry in self._contents(world, event, ("initiates", "terminates"), TIMELESS, as_of, perspective):
             if not entry.about("event"):
                 continue
             pid = entry.stated_roles["outcome"][0]
@@ -253,6 +254,14 @@ class DynamicsMixin:
         from .keys import proposition_id
         from .model import PARAMS_VALUE
         from .semantics import answer_status
+        # DI-35 35-A (SD-CAU-8; kept out of the docstring, which renders the frozen E2 reader docs): an inverted window
+        # (t1 > t2) is malformed and refused; an empty window (t1 = t2) contains no instant, so no transition
+        if t1 > t2:
+            raise ValueError(f"changes: t1 ({t1}) is after t2 ({t2}); the window (t1, t2] must not be inverted")
+        empty = t1 == t2                      # (t, t] contains no instant: nothing is returned (`outside` below)
+
+        def outside(early, late):
+            return empty or late <= t1 or early > t2
         atts, ident = self._view(world, as_of, perspective, None, [subject])
         me = set(ident.members(subject))
         mine = {ident.canonical(x) for x in me}
@@ -384,7 +393,7 @@ class DynamicsMixin:
                 activations.setdefault((cls, "terminates"), []).append((n, early, late))
         # Claims are looked up only for contents that change in a returned transition; attribution still counts every
         # activation of the content on the whole timeline.
-        returned = {n for n, (key, before, after, early, late, cat) in enumerate(found) if not (late <= t1 or early > t2)}
+        returned = {n for n, (key, before, after, early, late, cat) in enumerate(found) if not outside(early, late)}
         explained = {}
         for (cls, kind), acts in activations.items():
             if not any(n in returned for n, _, _ in acts):
@@ -408,7 +417,7 @@ class DynamicsMixin:
 
         transitions, began, ended = [], [], []
         for n, (key, before, after, early, late, cat) in enumerate(found):
-            if late <= t1 or early > t2:
+            if outside(early, late):
                 continue
             within = "certain" if early > t1 and late <= t2 else "possible"
             exps = sorted(explained.get(n, []), key=lambda e: (e["effect"], e["event"]))
@@ -491,7 +500,8 @@ class DynamicsMixin:
         the occurrences each description is accepted as describing (DI-28: an ESTABLISHED describes link at t)."""
         memo = _memo or _Memo(self, world, as_of, perspective)
         out = []
-        for entry in self._contents(world, pid, (kind,), t, as_of, perspective):
+        # DI-35 35-A (SD-CAU-7): the effect claim is judged timelessly; the describes links stay judged at t (D-OS-3)
+        for entry in self._contents(world, pid, (kind,), TIMELESS, as_of, perspective):
             if not entry.about("outcome"):
                 continue
             for ev in entry.stated_roles.get("event", []):
@@ -825,7 +835,8 @@ class DynamicsMixin:
                     bridges[o] = link_report(d, o, rec, side="effect")
         out, seen = [], set()
         for target in [effect, *sorted(t_ for t_ in bridges if t_ != effect)]:
-            for entry in self._contents(world, target, ("causes",), t, as_of, perspective):
+            # DI-35 35-A (SD-CAU-7): the claim itself is judged timelessly; links and occurrences stay judged at t
+            for entry in self._contents(world, target, ("causes",), TIMELESS, as_of, perspective):
                 if not entry.about("effect"):
                     continue
                 cause = entry.stated_roles["cause"][0]
