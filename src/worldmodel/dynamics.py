@@ -244,7 +244,11 @@ class DynamicsMixin:
                         "claimed_by": sorted({x["attester"] for x in entry.claims()}),
                         "attestations": entry.claims(), "state": change,
                         "occurrence_status": dict(occ_status), "applies": applies,
-                        "transitions": [{k: v for k, v in tr.items() if k != "established"} for tr in transitions]})
+                        "transitions": [{k: v for k, v in tr.items() if k != "established"} for tr in transitions],
+                        # SD-CAU-1's reserved entry field (gaps.md): how this event's accepted claim is attributed
+                        # by changes(): "unique" if it fits one activation of the outcome, "ambiguous" if several,
+                        # None if it explains no reported transition (not accepted, or no transition fits)
+                        "attribution": _entry_attribution(transitions)})
         return out
 
     def _outcome_transitions(self, world, pid, outcome, kind, event, start, t, as_of, perspective):
@@ -985,3 +989,9 @@ class DynamicsMixin:
                  "occurrences": self.occurrences_of(world, e["event"], as_of, perspective), "attester": e["attester"]}
                 for e in self.events(world, participant=agent, as_of=as_of, perspective=perspective)
                 if "action" in e["kinds"] and agent in e["roles"].get("actor", [])]
+
+
+def _entry_attribution(transitions):
+    """DI-35 35-B: the effects_of entry's `attribution` (SD-CAU-1) from its transitions' attributions."""
+    seen = {tr["attribution"] for tr in transitions} - {None}
+    return "ambiguous" if "ambiguous" in seen else "unique" if seen else None

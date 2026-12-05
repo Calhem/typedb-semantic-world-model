@@ -63,6 +63,9 @@ explanation of it) and `explained_by` (every event with an accepted claim that e
 independent: the outcome changed (`accepted_change`), the claim is accepted (`claim`), and this event caused the change
 (never concluded; with competing initiators each sees the same transition and `explained_by` lists both).
 
+Each entry also carries `attribution` (additive; SD-CAU-1's reserved entry field): `unique` if this event's accepted
+claim fits one activation of the outcome, `ambiguous` if it fits several, null if it explains no reported transition.
+
 `state.before` and `state.after` (the judged states at the event's start and end) are unchanged.
 
 **35-C: which events `explain` lists** (SD-CAU-2 (c)). `initiated_by` lists only **accepted** initiates claims. B-time

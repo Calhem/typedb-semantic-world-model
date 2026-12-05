@@ -182,3 +182,13 @@ def test_defect_an_unknown_gap_between_different_accepted_states_is_one_world_st
     assert e["state"]["accepted_change"] is True
     (tr,) = e["transitions"]
     assert tr["category"] == "world-state" and tr["window"] == (T("T5"), T("T8"))
+
+
+# ---- SD-CAU-1's reserved entry field `attribution` (gaps.md) ---------------------------------------------------------
+def test_entry_attribution_summarises_this_events_claim(wm):
+    assert one(wm, "e-del", "T15")["attribution"] == "unique"
+    assert one(wm, "e-amb", "T10")["attribution"] == "ambiguous"
+    assert one(wm, "e-den", "T10")["attribution"] is None        # a denied claim explains nothing
+    assert one(wm, "e-pre", "T15")["attribution"] is None        # no transition after the event
+    for ev in ("e-c1", "e-c2"):                                  # competing initiators: each attributed, neither caused
+        assert one(wm, ev, "T10")["attribution"] == "unique"
