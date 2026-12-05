@@ -118,7 +118,11 @@ def test_lifted_claims_keep_their_status_and_apply_only_to_occurrences_not_denie
     lifted = {(c["cause"], c["effect"]): c for c in wm.causes_of(w, "o-test-run", g.AFTER)}[
         ("ev-worklog-replacement", "ev-test-run")]
     assert (lifted["lifted"], lifted["status"], lifted["applies"]) == (True, Status.ASSERTED, True)
-    assert lifted["lifted_via"] == {"description": "ev-test-run", "occurrence": "o-test-run"}
+    # DI-28 (D-CO-2): the lifted entry cites both established links it used (effect side, then cause side)
+    assert [(v["side"], v["description"], v["occurrence"], v["state"]) for v in lifted["lifted_via"]] == [
+        ("effect", "ev-test-run", "o-test-run", "established"),
+        ("cause", "ev-worklog-replacement", "o-bearing-replacement", "established")]
+    assert all(v["support"] for v in lifted["lifted_via"])
     wm.accept(wm.deny(w, "existence", {"existent": "o-test-run"}, until_superseded=True, attester="cm-1"))
     after = {(c["cause"], c["effect"]): c for c in wm.causes_of(w, "o-test-run", g.AFTER)}
     assert all(c["applies"] is False for c in after.values())          # no applicable explanation of a denied one

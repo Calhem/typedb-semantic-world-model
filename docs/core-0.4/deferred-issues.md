@@ -835,6 +835,15 @@ knowledge time, acceptance, perspective, world and supersession still applied; a
 admissible account and combination; every usable account reported with its attestation. Touching durative intervals
 stay "before" and B-time touching stays "consistent" (current behaviour conforms there).
 
+**Added at LABS-1.074 (owner decisions on DI-33):**
+- **D-33-D is deferred here** (approved): an explicitly empty interval [s, s) cannot establish occurrence ordering; its
+  endpoints may be compared only where a reader contract explicitly asks about boundaries. The LABS-1.073 §6
+  acceptance criterion "empty intervals establish no ordering" is **outstanding** until DI-36 meets it. DI-36 must
+  decide it together with the records that are [s, s) only because their provenance is ambiguous (40 ambiguous, 4
+  owner-decided, and every unmigrated retained record) and the frozen E2 loader, which writes [s, s) explicitly.
+- **`record_event`'s no-end default** (end = start, [s, s)) is **temporarily accepted** and registered here for
+  explicit architectural resolution. It must not be changed silently before then.
+
 ## DI-37 and DI-38: writer and reader defects found by the E2 baseline (LABS-1.067)
 
 **Registered LABS-1.067**, from the LABS-1.066 baseline adjudication (NEW-1, NEW-2). **Neither is implemented.** Each

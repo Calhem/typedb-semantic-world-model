@@ -17,12 +17,61 @@ full-load answers are the same.
 from datetime import timedelta
 
 from .operations import atomic
-from .judgement import Judgement, claim_label
+from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
 from .semantics import (Status, acceptance_state, answer_status, certainly_before, occupied_end, superseded,
                         usable)
 
 SYSTEM = "system"
 EPS = timedelta(microseconds=1)
+
+
+def link_state(rec):
+    """DI-28 (LABS-1.074): the state of one describes link, from the canonical record of its content
+    describes(description, occurrence) in the context (world, t, as_of, perspective). `rec` is None when nothing
+    about the pair is visible in that context.
+
+    - established: the canonical judgement is ESTABLISHED. The only state that lifts.
+    - missing: no visible attestation. A link recorded after `as_of`, in another world or not visible to the
+      perspective is "missing" in this context by design: reporting it would leak knowledge the context does not have.
+    - denied: an accepted denial decides it.
+    - disputed: an accepted assertion against an accepted denial.
+    - unreviewed: only unreviewed attestations bear on it.
+    - not accepted: only rejected, retracted or superseded attestations bear on it.
+    - not in effect: accepted, but its valid time does not cover t (not yet effective, ended, or only a denial that
+      begins after t). An explicitly empty interval [s, s) is in effect at no time, and an instant only at its instant.
+    - not established: anything else that does not decide t (an unknown end, a doubt or hypothesis, an exclusion).
+    No state other than "established" says anything about whether a causal relationship holds."""
+    if rec is None:
+        return "missing"
+    j, reason = rec.judgement, (rec.reasons[0] if rec.reasons else None)
+    if j is Judgement.ESTABLISHED:
+        return "established"
+    if j is Judgement.DISPUTED:
+        return "disputed"
+    if j is Judgement.NOT_HOLDING:
+        return "denied" if reason == DENIED else "not in effect" if reason == ENDED else "not established"
+    if j is Judgement.PENDING:
+        return "unreviewed"
+    if reason == UNACCEPTED:
+        return "unreviewed" if claim_label(rec) == "unreviewed" else "not accepted"
+    if reason in (NOT_YET_EFFECTIVE, SILENT):
+        return "not in effect"
+    return "not established"
+
+
+def link_report(description, occurrence, rec, side=None):
+    """One describes link as a causal reader reports it (DI-28):
+    - `state` (link_state) and `judgement` (the claims vocabulary);
+    - `support`: the attestations that decide it. For an established link, these are the accepted assertions it rests
+      on;
+    - `attestations`: every attestation of it with its acceptance, as `claims()`.
+    Reporting a link never establishes it."""
+    out = {"description": description, "occurrence": occurrence, "state": link_state(rec),
+           "judgement": claim_label(rec) if rec is not None else None,
+           "status": rec.status if rec is not None else None,
+           "support": rec.support_ids if rec is not None else [],
+           "attestations": rec.claims() if rec is not None else []}
+    return out if side is None else {"side": side, **out}
 
 
 class _Memo:
@@ -40,6 +89,8 @@ class _Memo:
         self.wm, self.world, self.as_of, self.perspective = wm, world, as_of, perspective
         self._events = self._occurrences = None
         self._scope = None if descriptions is None else sorted(set(descriptions))
+        self.links = {}          # DI-28: (subject, side, t) -> [(description, occurrence, record)]
+        self.statuses = {}       # DI-28: (occurrence, t) -> occurrence status label
 
     def events(self):
         """{description id: [attestation records of it]} for every event description visible in the world (or, when
@@ -152,6 +203,13 @@ class DynamicsMixin:
         judged state of the outcome just before the event starts and when it ends: the accepted world-state change.
         A claim can be accepted while the state change is not (and the reverse); neither implies the other."""
         span = self.interval(world, event, as_of, perspective)
+        # DI-28 / SD-CAU-9 (additive; kept out of the docstring, which renders the frozen E2 reader docs): each entry
+        # carries `occurrence_status` ({occurrence: status} for the occurrences `event` has an ESTABLISHED describes
+        # link to at t) and `applies` (False if one is denied, None if one is disputed, True otherwise).
+        memo = _Memo(self, world, as_of, perspective)
+        occ_status, applies = self._applicability(
+            world, self._established_occurrences(world, event, t, as_of, perspective, memo), t, as_of, perspective,
+            memo)
         out = []
         for entry in self._contents(world, event, ("initiates", "terminates"), t, as_of, perspective):
             if not entry.about("event"):
@@ -171,7 +229,8 @@ class DynamicsMixin:
                         "outcome": {k: outcome[k] for k in ("type", "roles", "params")},
                         "claim": claim_label(entry), "claim_status": entry.status,
                         "claimed_by": sorted({x["attester"] for x in entry.claims()}),
-                        "attestations": entry.claims(), "state": change})
+                        "attestations": entry.claims(), "state": change,
+                        "occurrence_status": dict(occ_status), "applies": applies})
         return out
 
     def changes(self, world, subject, t1, t2, as_of=None, perspective=SYSTEM):
@@ -333,13 +392,16 @@ class DynamicsMixin:
             for ev in claims_for(cls, kind):
                 fits = {n: timing(ev, early, late) for n, early, late in acts}
                 fits = {n: tm for n, tm in fits.items() if tm is not None}
+                # DI-28 / SD-CAU-9 (additive): the status at t2 of each occurrence the event has an established link
+                # to (ev["occurrences"]), and `applies` by the causes_of rule
+                occ_status, applies = self._applicability(world, ev["occurrences"], t2, as_of, perspective, memo)
                 for n, tm in fits.items():
                     explained.setdefault(n, []).append({
                         "event": ev["event"], "effect": kind, "content": {"type": cls[0], "roles": dict(cls[1])},
                         "class": cls, "claim": ev["claim"], "claim_status": ev["claim_status"],
                         "claimed_by": ev["claimed_by"], "start": ev["start"], "end": ev["end"],
                         "occurrences": ev["occurrences"], "attribution": "unique" if len(fits) == 1 else "ambiguous",
-                        "timing": tm})
+                        "timing": tm, "occurrence_status": dict(occ_status), "applies": applies})
 
         def describe(cls):
             return {"type": cls[0], "roles": {r: list(i) for r, i in cls[1]}, "params": dict(cls[2])}
@@ -378,9 +440,55 @@ class DynamicsMixin:
         from .keys import proposition_key
         return proposition_key(fact["type"], fact["roles"], fact["params"] or None)
 
+    # ---- DI-28 (LABS-1.074): describes links as the causal readers use them ------------------------------------------
+    def _links(self, world, subject, side, t, as_of, perspective, memo):
+        """[(description, occurrence, record)]: every describes content visible in the context with `subject` (or
+        anything its identity class names) in role `side` ("description" or "occurrence"), with its canonical record
+        at t. Loaded once per question (memo)."""
+        key = (subject, side, t)
+        if key not in memo.links:
+            out = []
+            for rec in self._contents(world, subject, ("describes",), t, as_of, perspective):
+                if rec.about(side):
+                    roles = rec.stated_roles
+                    out += [(d, o, rec) for d in roles.get("description", []) for o in roles.get("occurrence", [])]
+            memo.links[key] = out
+        return memo.links[key]
+
+    def describes_link(self, world, description, occurrence, t, as_of=None, perspective=SYSTEM):
+        """The state of the link "`description` describes `occurrence`" for the perspective at t and `as_of` (DI-28):
+        a link report (`link_report`): state (established, missing, denied, disputed, unreviewed, not accepted, not in
+        effect, not established), judgement, the deciding attestations (`support`) and every attestation with its
+        acceptance. Only an established link lets a causal claim cross between a description and an occurrence."""
+        memo = _Memo(self, world, as_of, perspective)
+        ident = self.identity(world, as_of, perspective, ids=[occurrence])
+        occs = set(ident.members(occurrence))
+        recs = [rec for d, o, rec in self._links(world, description, "description", t, as_of, perspective, memo)
+                if o in occs]
+        rec = next((r for r in recs if r.judgement is Judgement.ESTABLISHED), recs[0] if recs else None)
+        return link_report(description, occurrence, rec)
+
+    def _established_occurrences(self, world, description, t, as_of, perspective, memo):
+        """{occurrence: record} for the occurrences `description` has an ESTABLISHED describes link to at t."""
+        return {o: rec for d, o, rec in self._links(world, description, "description", t, as_of, perspective, memo)
+                if rec.judgement is Judgement.ESTABLISHED}
+
+    def _status_at(self, world, occurrence, t, as_of, perspective, memo):
+        key = (occurrence, t)
+        if key not in memo.statuses:
+            memo.statuses[key] = self.occurrence_status(world, occurrence, t, as_of, perspective,
+                                                         details=False)["status"]
+        return memo.statuses[key]
+
+    def _applicability(self, world, occurrences, t, as_of, perspective, memo):
+        """SD-CAU-9 / LABS-1.011: ({occurrence: status}, applies). applies is False when one is denied, None when
+        one is disputed, True otherwise (the causes_of rule)."""
+        st = {o: self._status_at(world, o, t, as_of, perspective, memo) for o in sorted(set(occurrences))}
+        return st, (False if "denied" in st.values() else None if "disputed" in st.values() else True)
+
     def _events_claiming(self, world, pid, kind, t, as_of, perspective, _memo=None):
         """Event descriptions claimed to have initiated / terminated the proposition `pid`, with claim judgements and
-        the occurrences each description is accepted as describing."""
+        the occurrences each description is accepted as describing (DI-28: an ESTABLISHED describes link at t)."""
         memo = _memo or _Memo(self, world, as_of, perspective)
         out = []
         for entry in self._contents(world, pid, (kind,), t, as_of, perspective):
@@ -391,7 +499,8 @@ class DynamicsMixin:
                 out.append({"event": ev, "claim": claim_label(entry), "claim_status": entry.status,
                             "claimed_by": sorted({x["attester"] for x in entry.claims()}),
                             "start": span[0] if span else None, "end": span[1] if span else None,
-                            "occurrences": self.occurrences_of(world, ev, as_of, perspective, _memo=memo)})
+                            "occurrences": sorted(self._established_occurrences(world, ev, t, as_of, perspective,
+                                                                                memo))})
         return out
 
     def occurrences_of(self, world, description, as_of=None, perspective=SYSTEM, _memo=None):
@@ -685,40 +794,63 @@ class DynamicsMixin:
         involves, and `applies`: False when one of them is denied, None when one is disputed, True otherwise. A claim
         about a denied occurrence stays visible as its source's account (its own judgement is unchanged), but it does
         not answer what caused the happening, and a lifted claim never makes a denied occurrence accepted."""
+        # DI-28 (LABS-1.074; kept out of the docstring, which renders the frozen E2 reader docs):
+        # - a describes link counts only when its canonical judgement at t is ESTABLISHED (D-CO-3); a missing, denied,
+        #   disputed, unreviewed, unaccepted or not-in-effect link lifts nothing, and its absence implies nothing about
+        #   causation;
+        # - a lifted entry needs an established link for the bridge between the queried id and the claim's effect, and,
+        #   when the claim's cause is a description, an established link for the cause too (D-CO-1). Otherwise the claim
+        #   gives no entry here; it stays, unchanged, in the answer about its own effect description;
+        # - `lifted_via` cites every link used: [{side, description, occurrence, state, judgement, status, support,
+        #   attestations}], the effect side first (D-CO-2). A link's attestations are never the claim's;
+        # - `cause_occurrences` and `occurrences` use established links only, so `applies` never rests on an
+        #   unestablished link.
         occurrence = self.is_a(self._kind_of_id(effect), "occurrence")
         memo = _memo or _Memo(self, world, as_of, perspective)
-        statuses = {}
+        kinds = {}
 
-        def status_of(o):
-            if o not in statuses:
-                statuses[o] = self.occurrence_status(world, o, t, as_of, perspective, details=False)["status"]
-            return statuses[o]
-        lifted = (self.descriptions(world, effect, as_of, perspective) if occurrence
-                  else self.occurrences_of(world, effect, as_of, perspective, _memo=memo))
+        def is_occ(i):
+            if i not in kinds:
+                kinds[i] = self.is_a(self._kind_of_id(i), "occurrence")
+            return kinds[i]
+
+        bridges = {}          # target the claim is stated about -> the established effect-side link report
+        if occurrence:
+            for d, o, rec in self._links(world, effect, "occurrence", t, as_of, perspective, memo):
+                if rec.judgement is Judgement.ESTABLISHED and d not in bridges:
+                    bridges[d] = link_report(d, o, rec, side="effect")
+        else:
+            for d, o, rec in self._links(world, effect, "description", t, as_of, perspective, memo):
+                if rec.judgement is Judgement.ESTABLISHED and o not in bridges:
+                    bridges[o] = link_report(d, o, rec, side="effect")
         out, seen = [], set()
-        for target in [effect, *lifted]:
+        for target in [effect, *sorted(t_ for t_ in bridges if t_ != effect)]:
             for entry in self._contents(world, target, ("causes",), t, as_of, perspective):
                 if not entry.about("effect"):
                     continue
                 cause = entry.stated_roles["cause"][0]
                 if (cause, target) in seen:
                     continue
+                cause_is_occ, effect_is_occ = is_occ(cause), is_occ(target)
+                cause_links = ({} if cause_is_occ else
+                               self._established_occurrences(world, cause, t, as_of, perspective, memo))
+                lifted = target != effect
+                if lifted and not cause_is_occ and not cause_links:
+                    continue                   # D-CO-1: a description cause with no established link does not lift
                 seen.add((cause, target))
-                cause_is_occ = self.is_a(self._kind_of_id(cause), "occurrence")
-                effect_is_occ = self.is_a(self._kind_of_id(target), "occurrence")
                 level = ("occurrence" if cause_is_occ and effect_is_occ else
                          "description" if not cause_is_occ and not effect_is_occ else "mixed")
-                cause_occs = [cause] if cause_is_occ else self.occurrences_of(world, cause, as_of, perspective, _memo=memo)
-                effect_occs = [target] if effect_is_occ else self.occurrences_of(world, target, as_of, perspective,
-                                                                                 _memo=memo)
-                involved = {o: status_of(o) for o in sorted(set(cause_occs) | set(effect_occs))}
-                applies = (False if "denied" in involved.values() else None if "disputed" in involved.values()
-                           else True)
-                out.append({"cause": cause, "effect": target, "level": level, "lifted": target != effect,
-                            "occurrences": involved, "applies": applies,
-                            "lifted_via": None if target == effect else
-                            ({"description": target, "occurrence": effect} if occurrence
-                             else {"description": effect, "occurrence": target}),
+                cause_occs = [cause] if cause_is_occ else sorted(cause_links)
+                effect_occs = [target] if effect_is_occ else sorted(
+                    self._established_occurrences(world, target, t, as_of, perspective, memo))
+                involved, applies = self._applicability(world, set(cause_occs) | set(effect_occs), t, as_of,
+                                                        perspective, memo)
+                via = None
+                if lifted:
+                    via = [bridges[target]] + [link_report(cause, o, rec, side="cause")
+                                               for o, rec in sorted(cause_links.items())]
+                out.append({"cause": cause, "effect": target, "level": level, "lifted": lifted,
+                            "occurrences": involved, "applies": applies, "lifted_via": via,
                             "cause_occurrences": cause_occs,
                             "judgement": claim_label(entry), "status": entry.status,
                             "claimed_by": sorted({x["attester"] for x in entry.claims()}),

@@ -1,0 +1,14 @@
+DX-1 D-WH-3: not reproduced paths agree: True | {"poses_status": ["DISPUTED"], "where_status": "DISPUTED", "candidate_status": ["DISPUTED"]}
+DX-2 D-WH-5,D-PO-3: REPRODUCED paths agree: True | {"canonical": "box", "same group": true, "where(box).candidates": 1, "poses(box)": 1, "where(box-alias).candidates": 0, "poses(box-alias)": 0}
+DX-3 D-ME-5: REPRODUCED paths agree: True | {"canonical": "box", "measurements(box)": 0, "measurements(box-alias)": 1}
+DX-4 D-CM-6: REPRODUCED paths agree: True | {"compare.status": "ASSERTED", "compare(t).status": "NOT_YET_KNOWN", "denial listed as alternative": false, "denial visible with t": false, "measurements": 2, "denied content == measured content": true}
+DX-5 D-ME-6: not reproduced paths agree: True | {"measurements(t=T3)": 2, "measurements(no t)": 2, "valid": [[{"earliest": "2026-11-03T09:00:00+00:00", "latest": "2026-11-03T09:00:00+00:00"}, null]], "pairs": [["possibly compatible", null]]}
+DX-6 D-VA-3: REPRODUCED paths agree: True | {"value_at.status": "ASSERTED", "values": ["bea", "cal"], "office_holders.conflict": true}
+DX-7 D-FA-1: REPRODUCED paths agree: True | {"facts_about.status": ["DISPUTED"], "facts_about cites x-sm": false, "holds.constraint_support": [["x-sm"]]}
+DX-8 D-CO-1: not reproduced paths agree: True | {"claims": []}
+DX-9 D-CO-2: not reproduced paths agree: True | {"lifted_via": [[{"side": "effect", "description": "ev-b", "occurrence": "o-b", "state": "established", "judgement": "accepted", "status": "ASSERTED", "support": ["att:549da3ea2bc44b63"], "attestations": [{"attestation": "att:549da3ea2bc44b63", "attester": "system", "polarity": true, "basis": "testi
+DX-10 D-CO-3: not reproduced paths agree: True | {"claims": []}
+DX-11 D-EX-1,D-EX-4: REPRODUCED paths agree: True | {"initiated_by": [["ev-ok", "accepted"], ["ev-rumour", "unreviewed"]], "fields": ["causes", "claim", "claim_status", "claimed_by", "end", "event", "occurrences", "start"]}
+DX-12 D-EX-3: REPRODUCED paths agree: True | {"initiated_by": []}
+DX-13 D-CH-1: REPRODUCED paths agree: True | {"transitions (track, category, before.holds, before.support, after.holds, after.support)": [["content", "judgement", null, [], true, ["dep"]], ["content", "world-state", true, ["dep"], false, []]], "holds at T7": ["ASSERTED", false, ["dep", "not-dep"]]}
+DX-14 D-EF-1: REPRODUCED paths agree: True | {"effects_of.accepted_change": true, "before": "UNKNOWN", "after": "ASSERTED", "changes categories": [["judgement", "UNKNOWN", "ASSERTED"]]}

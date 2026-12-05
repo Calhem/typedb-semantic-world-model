@@ -71,7 +71,11 @@ def test_causal_claims_are_judged_not_inferred(world):
         == ("accepted", Status.ASSERTED)
     lifted = c[("ev-worklog-replacement", "ev-test-run")]
     assert (lifted["level"], lifted["lifted"], lifted["judgement"]) == ("description", True, "accepted")
-    assert lifted["lifted_via"] == {"description": "ev-test-run", "occurrence": "o-test-run"}
+    # DI-28 (D-CO-2): the lifted entry cites both established links it used (effect side, then cause side)
+    assert [(v["side"], v["description"], v["occurrence"], v["state"]) for v in lifted["lifted_via"]] == [
+        ("effect", "ev-test-run", "o-test-run", "established"),
+        ("cause", "ev-worklog-replacement", "o-bearing-replacement", "established")]
+    assert all(v["support"] for v in lifted["lifted_via"])
     assert lifted["cause_occurrences"] == ["o-bearing-replacement"]
     lube = c[("o-relubrication", "o-test-run")]
     assert (lube["judgement"], lube["status"], lube["claimed_by"]) == ("disputed", Status.DISPUTED, ["cm-1", "inspector"])

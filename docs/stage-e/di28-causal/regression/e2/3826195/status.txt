@@ -1,0 +1,13 @@
+2026-12-04T16:49:16Z 3826195 head 3826195 clean: 0 changes
+2026-12-04T16:49:16Z 3826195 python Python 3.13.17
+2026-12-04T16:49:16Z 3826195 before benchmark/e2/FREEZE-final.json rc=0
+2026-12-04T16:49:16Z 3826195 before benchmark/e2s/FREEZE.json rc=0
+2026-12-04T16:49:17Z 3826195 before FREEZE-r1 rc=0
+2026-12-04T16:49:17Z 3826195 e2 start
+2026-12-04T16:50:50Z 3826195 e2 end rc=0 [e2-r1] 178/192 scored correct, 35 probes, 2/2 conformance checks pass, in 92.0 s -> <scratch>/l1074/r1/3826195/e2
+2026-12-04T16:50:50Z 3826195 e2s start
+2026-12-04T16:51:04Z 3826195 e2s end rc=0 [e2-r1] 19/29 scored correct, 2 probes, 0/0 conformance checks pass, in 14.1 s -> <scratch>/l1074/r1/3826195/e2s
+2026-12-04T16:51:04Z 3826195 after benchmark/e2/FREEZE-final.json rc=0
+2026-12-04T16:51:05Z 3826195 after benchmark/e2s/FREEZE.json rc=0
+2026-12-04T16:51:05Z 3826195 after FREEZE-r1 rc=0
+2026-12-04T16:51:05Z DONE
