@@ -844,6 +844,12 @@ stay "before" and B-time touching stays "consistent" (current behaviour conforms
 - **`record_event`'s no-end default** (end = start, [s, s)) is **temporarily accepted** and registered here for
   explicit architectural resolution. It must not be changed silently before then.
 
+**Decided at LABS-1.075:** D-33-D applies uniformly to every explicitly empty interval, historical records included,
+with no migration or reinterpretation (OD-2); `record_event` without an end writes an instant for new writes, and
+`move` follows (OD-3, option B). Implemented in part 36-C of
+[combined-plan.md](../stage-e/di35-di36/combined-plan.md); decisions in
+[decisions-labs-1075.md](../stage-e/di35-di36/decisions-labs-1075.md).
+
 ## DI-37 and DI-38: writer and reader defects found by the E2 baseline (LABS-1.067)
 
 **Registered LABS-1.067**, from the LABS-1.066 baseline adjudication (NEW-1, NEW-2). **Neither is implemented.** Each
@@ -881,3 +887,26 @@ test per writer.
 
 **Correction (later):** with DI-32 (SD-SPA-2): a declared-convention identity with a defined status, no derivation and
 no supporting evidence; NOT_YET_KNOWN when nothing about the frame is visible.
+
+## DI-39: non-causal listings admit a disputed describes link (LABS-1.075)
+**Priority: medium. Registered LABS-1.075 (item 13); not corrected.** Found in the DI-28 inventory
+([reader-inventory.md](../stage-e/di28-causal/reader-inventory.md)): DI-28 made causal lifting judge each describes
+link canonically, but the listings below still admit **any usable positive link attestation**. A link that an accepted
+denial disputes (the D-CO-3 pattern), or one outside its valid time, is still listed. None of them performs causal
+lifting.
+
+| Reader (module) | Reads links through | What it lists | Used by |
+|---|---|---|---|
+| `occurrences_of` (dynamics) | its own loader | a description's occurrences | `actions_of`, `check_action` (agency), `replacement` (mechanical profile), `_sampling_accounts` (laboratory profile), `official_act` (organisation profile), `measurements` (qualities: the measuring activity's occurrences) |
+| `descriptions` (model) | its own loader, through the occurrence's identity class | an occurrence's descriptions | `process_steps` (dynamics) |
+| `occurrence` (model), O-3 scoped path | its own loader | the occurrence's `descriptions` | the merged occurrence view; compared accounts already need an ESTABLISHED link (ER-3), so only the listing is affected |
+| `_Memo.occurrences` (dynamics) | its own loader | a description's occurrences | `occurrences_of(..., _memo=)`; no current caller passes a memo |
+
+| Component | Kind | Evidence |
+|---|---|---|
+| a listing includes an occurrence (or description) whose describes link is disputed or not in effect | inspection; the same loader defect was reproduced for causal lifting by DX-10 before DI-28 | the loaders above: `a.polarity and usable(a, perspective, as_of)` without the canonical judgement |
+
+**Correction (later, its own increment):** decide per listing whether it reports established links only, or every
+link with its state (as `occurrence_status` does); inventory the profile answers it changes; reference-answer
+attribution. The decision is the owner's: a listing is not a causal conclusion, so reporting a disputed link with its
+state may be preferable to hiding it.
