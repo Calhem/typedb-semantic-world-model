@@ -18,7 +18,7 @@ from datetime import timedelta
 
 from .operations import atomic
 from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
-from .semantics import (TIMELESS, Status, acceptance_state, answer_status, certainly_before, occupied_end,
+from .semantics import (TIMELESS, Status, acceptance_state, answer_status, certainly_before,
                         superseded, usable)
 
 SYSTEM = "system"
@@ -919,23 +919,34 @@ class DynamicsMixin:
         with each claim's judgement; and for each such event, the causal claims about it (causes_of, on its
         description and on the occurrences it is accepted as describing). An explanation is only what was asserted
         and accepted: earlier events without causal claims are not causes."""
+        # DI-35 35-C (SD-CAU-2 (c), LABS-1.075 items 45-55; kept out of the docstring above, which renders the frozen E2
+        # reader docs): `initiated_by` lists only ACCEPTED initiates claims, under B-time: an event is excluded only if
+        # its accepted occurrence certainly starts after t (start.earliest > t). Each listed event carries `timing`:
+        # "consistent" if its accepted occurrence certainly started by t, else "unresolved" (an uncertain start, or no
+        # usable account: an unreviewed or rejected account's times are never used, and its event is kept as
+        # unresolved, not dropped). An unreviewed CLAIM is not an explanation; an accepted claim whose ACCOUNT is
+        # unreviewed is one, with `timing: unresolved`. B-time is inclusion only, not strict precedence (SD-CAU-5).
+        # Transitional (item 55): the start is the representative account's (interval()); DI-36 36-B replaces it with
+        # certainty across every admissible account.
         from .keys import proposition_key
         answer = self.holds(world, type, roles, t, as_of, perspective)
         pid = self.proposition_id(proposition_key(type, roles))
         memo = _Memo(self, world, as_of, perspective)            # events and describes loaded once (LABS-1.012)
         initiators = []
         for ev in (self._events_claiming(world, pid, "initiates", t, as_of, perspective, memo) if pid else []):
-            span = self.interval(world, ev["event"], as_of, perspective, _memo=memo)
-            until = occupied_end(span[2]) if span else None      # DI-33: an instant ends at its start
-            if until is None or until.latest > t:
+            if ev["claim"] != "accepted":
                 continue
+            start = ev["start"]
+            if start is not None and start.earliest > t:
+                continue                                         # certainly starts after t
+            timing = "consistent" if start is not None and start.latest <= t else "unresolved"
             causes, seen = [], set()
             for subject in [ev["event"], *ev["occurrences"]]:
                 for c in self.causes_of(world, subject, t, as_of, perspective, _memo=memo):
                     if (c["cause"], c["effect"]) not in seen:
                         seen.add((c["cause"], c["effect"]))
                         causes.append(c)
-            initiators.append({**ev, "causes": causes})
+            initiators.append({**ev, "timing": timing, "causes": causes})
         return {"content": {"type": type, "roles": roles}, "holds": answer, "initiated_by": initiators}
 
     def process_steps(self, world, process, t, as_of=None, perspective=SYSTEM):

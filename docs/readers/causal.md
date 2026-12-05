@@ -65,6 +65,16 @@ independent: the outcome changed (`accepted_change`), the claim is accepted (`cl
 
 `state.before` and `state.after` (the judged states at the event's start and end) are unchanged.
 
+**35-C: which events `explain` lists** (SD-CAU-2 (c)). `initiated_by` lists only **accepted** initiates claims. B-time
+inclusion: an event is excluded only if its accepted occurrence certainly starts after t (its start's earliest time is
+later than t); simultaneity is allowed, and an event still running at t is kept. (Until LABS-1.075 an event was listed
+only if its representative account had certainly ended by t, and claims of every judgement were listed.) Each listed
+event carries `timing` (additive): `consistent` if its accepted occurrence certainly started by t; `unresolved` if the
+start is uncertain around t or the event has no account the perspective can use. An unreviewed or rejected account's
+times are never used: such an event is kept as `unresolved`, not placed by the unaccepted time. An unreviewed claim is
+not an explanation; an accepted claim whose event's account is unreviewed is one. B-time decides inclusion only; it is
+not strict precedence (`before`, SD-CAU-5). Transitional until DI-36 36-B: the start is the representative account's.
+
 ## Not in the frozen E2 documentation
 
 `benchmark/e2/spec/reader-docs.md` is frozen and still shows the reader docstrings, which DI-28 did not change. This
