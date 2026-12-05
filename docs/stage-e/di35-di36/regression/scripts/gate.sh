@@ -12,7 +12,7 @@ cd $NEW; uv venv -q --python 3.13 > /dev/null 2>&1; uv sync -q --offline > /dev/
 log "rev $(git rev-parse --short HEAD) clean: $(git status --short | wc -l | tr -d ' ')"
 FOCUS=(${=FOCUS_TESTS:-tests/test_zz_di35a_claim_time.py})
 for sel in 1 0; do
-  WM_SELECTIVE=$sel uv run --offline python -m pytest -q -p no:cacheprovider $FOCUS tests/test_zz_di28_causal.py tests/test_h_b*.py tests/test_zz_e2_decisions.py tests/test_zz_e2_evidence_roles.py > $OUT/focus-sel$sel.log 2>&1; log "focus sel$sel rc=$? $(tail -1 $OUT/focus-sel$sel.log)"
+  WM_SELECTIVE=$sel uv run --offline python -m pytest -q -p no:cacheprovider $FOCUS tests/test_zz_di28_causal.py tests/test_h_b*.py tests/test_k_d1_mechanical.py tests/test_zz_e2_decisions.py tests/test_zz_e2_evidence_roles.py > $OUT/focus-sel$sel.log 2>&1; log "focus sel$sel rc=$? $(tail -1 $OUT/focus-sel$sel.log)"
 done
 uv run --offline python -I probes/di28_causal_sweep.py $NEW --out $OUT/sweep.json --paths selective,full > $OUT/sweep.log 2>&1; log "sweep rc=$? $(tail -1 $OUT/sweep.log | sed 's# -> .*##')"
 uv run --offline python -m evaluation.run --out $OUT/e1-original > $OUT/e1-original.log 2>&1; log "e1 original rc=$? $(tail -1 $OUT/e1-original.log | sed 's# -> .*##')"

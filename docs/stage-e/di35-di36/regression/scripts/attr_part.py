@@ -30,7 +30,28 @@ norm = lambda v: json.loads(re.sub(r'att:[0-9a-f]{16}', 'att:*', json.dumps(v, s
 RULES = {
     "35a": [("SD-CAU-7 timeless causal claim judgement",
              lambda k, d: k[1] == "causes_of" and all(re.fullmatch(r"\[\d+\]\.(judgement|status)", p) for p, _, _ in d))],
+    "35b": [("SD-CAU-1 effects_of transitions field added (additive)",
+             lambda k, d: k[1] == "effects_of" and all(re.fullmatch(r"\[\d+\]\.transitions", p) for p, _, _ in d)),
+            ("SD-CAU-1/6 accepted_change from world-state transitions",
+             lambda k, d: k[1] == "effects_of" and all(re.fullmatch(r"\[\d+\]\.(transitions|state\.accepted_change)", p)
+                                                       for p, _, _ in d) and _supported(k, d))],
 }
+
+def _supported(k, d):
+    """every changed accepted_change agrees with the new transitions of the same entry: True iff one is a timing-consistent
+    world-state transition and complete by t (the sweep key's t)"""
+    trs = {p.split("]")[0]: y for p, x, y in d if p.endswith(".transitions")}
+    for p, x, y in d:
+        if p.endswith("accepted_change"):
+            tr = trs.get(p.split("]")[0])
+            if tr is None or not isinstance(tr, list):
+                return False
+            t = k[2][1].replace(" ", "T")
+            ok = any(r["category"] == "world-state" and r["timing"] == "consistent"
+                     and str(r["window"][1]).replace(" ", "T") <= t for r in tr)
+            if bool(y) != ok and y is not None:
+                return False
+    return True
 
 def main(old, new, part, out):
     a, b = json.load(opn(old))["answers"], json.load(opn(new))["answers"]

@@ -41,3 +41,28 @@ it now refuses with a `ValueError`, as SD-CAU-8 decides. The frozen evaluator (e
 correct against the approved contract; the evaluator cannot score this refusal. Recorded as evaluator finding **EF-4**
 (proposed for the next evaluator revision, with EF-1 and EF-3); the frozen evaluator is not changed. Correctness is
 unchanged (C-029 was not correct before and is not now); the failure category changes.
+
+## 35-B (`e44e06a`): `accepted_change` from world-state transitions
+
+The gate ran at `bb460a0`. One focused test failed there on both paths (`test_h_b1_events`): it, and
+`test_k_d1_mechanical` (not then in the focused set; it is now), expected the old rule, under which fitting bearing-3 in
+the gearbox world (UNKNOWN to held) was an accepted change. LABS-1.075 item 37 decides it is not. Both tests were
+updated, citing the decision, and the commit amended to `e44e06a`; source, evaluator, benchmark and probes are identical
+to `bb460a0` (checked with `git diff`), so the sweep, E1, diagnostics and E2 results below stand for `e44e06a`. The
+focused tests were rerun at `e44e06a`: 241 passed on both paths.
+
+| Check | Result |
+|---|---|
+| focused tests | 241 passed, both paths (at `e44e06a`) |
+| causal sweep (against 35-A) | 5,388 answers, path agreement 5,388/5,388; 730 changed: 612 the additive `transitions` field only, 108 `accepted_change` changed with it (each checked against the new transitions: true exactly when one is a timing-consistent world-state transition complete by t), 10 build-id; 0 unexplained |
+| E1 | original 267/272, revised 272/272 (unchanged) |
+| diagnostics | DX-14 no longer reproduced (`accepted_change` false for UNKNOWN to held); the rest unchanged |
+| freezes | verified before and after |
+| E2 (192) | 179 → **181**: C-012 and C-013 gained (both targeted); nothing lost; forbidden citations unchanged; fabricated 0 |
+| e2s (29) | 19 → **20**: SU-C-09 gained (targeted); nothing lost |
+
+**C-013, evidence (separate from correctness).** Correct, but supporting recall stays 0.667 (unchanged): `att-crack`,
+the assertion from T14 that establishes the delayed change, is not cited. The frozen evaluator takes `effects_of`
+evidence from the claim and the judged states at the event's start and end (T10, T11), where the denial holds; it does
+not read `transitions`, which carries no support ids yet. Recorded for the DI-29 provenance plan and the proposed
+evaluator revision; not changed here.
