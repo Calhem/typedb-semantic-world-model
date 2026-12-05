@@ -35,7 +35,77 @@ RULES = {
             ("SD-CAU-1/6 accepted_change from world-state transitions",
              lambda k, d: k[1] == "effects_of" and all(re.fullmatch(r"\[\d+\]\.(transitions|state\.accepted_change)", p)
                                                        for p, _, _ in d) and _supported(k, d))],
+    "35c1": [("SD-CAU-2 explain: accepted initiators under B-time, timing added",
+              lambda k, d: k[1] == "explain" and all(p.startswith(".initiated_by") for p, _, _ in d)
+              and _accepted_only(k, d))],
+    "35c2": [("SD-CAU-2 explain: alternatives added (additive)",
+              lambda k, d: k[1] == "explain" and all(p == ".alternatives" for p, _, _ in d) and _alternatives_ok(d))],
+    # temporal sweep (probes/di35_temporal_sweep.py)
+    "t35a": [("SD-CAU-8 an empty window (t1 = t2) has no transitions",
+              lambda k, d: k[1] == "changes" and k[2][1][0] == k[2][1][1] and _NEW[json.dumps(k)]["transitions"] == []
+              and all(p.split("[")[0] in (".transitions", ".began", ".ended", ".unchanged") for p, _, _ in d))],
+    "t35c1": [("SD-CAU-2 explain: accepted initiators under B-time, timing added",
+               lambda k, d: k[1] == "explain" and all(p.startswith(".initiated_by") for p, _, _ in d)
+               and _accepted_only(k, d) and _no_accepted_removed(k))],
+    "t35c2": [("SD-CAU-2 explain: alternatives added (additive)",
+               lambda k, d: k[1] == "explain" and all(p == ".alternatives" for p, _, _ in d) and _alternatives_ok(d))],
+    # the DI-35 boundary (DI-28 merge -> end of DI-35): every changed field must be explained by one of these
+    "di35": [("DI-35 (field by field; see FIELD_RULES)", lambda k, d: _fields_explained(k, d))],
 }
+
+FIELD_RULES = [   # (reader, path regex, decision, value check or None)
+    ("causes_of", r"\[\d+\]\.(judgement|status)", "SD-CAU-7 timeless claim", None),
+    ("effects_of", r"\[\d+\]\.(claim|claim_status)", "SD-CAU-7 timeless claim", None),
+    ("effects_of", r"\[\d+\]\.transitions", "SD-CAU-1 transitions (additive)", None),
+    ("effects_of", r"\[\d+\]\.attribution", "SD-CAU-1 entry attribution (additive)", None),
+    ("effects_of", r"\[\d+\]\.state\.accepted_change", "SD-CAU-1/6 accepted_change", "supported"),
+    ("explain", r"\.initiated_by.*", "SD-CAU-2 inclusion and timing", "accepted_only"),
+    ("explain", r"\.alternatives", "SD-CAU-2 alternatives (additive)", "alternatives"),
+    ("changes", r"\.(transitions|began|ended|unchanged).*", "SD-CAU-8 empty window", "empty_window"),
+    ("changes", r"\.(transitions\[\d+\]\.explanations|began\[\d+\]\.claimed_events|ended\[\d+\]\.claimed_events).*",
+     "SD-CAU-7 timeless effect claims in explanations", "accepted_explanations"),
+]
+FIELD_COUNTS = {}
+
+def _fields_explained(k, d):
+    for p, x, y in d:
+        for reader, rx, name, check in FIELD_RULES:
+            if k[1] != reader or not re.fullmatch(rx, p):
+                continue
+            ok = (check is None or (check == "supported" and _supported(k, [q for q in d if q[0].endswith(("transitions", "accepted_change"))]))
+                  or (check == "accepted_only" and _accepted_only(k, d) and _no_accepted_removed(k))
+                  or (check == "alternatives" and _alternatives_ok([(p, x, y)]))
+                  or (check == "empty_window" and isinstance(k[2][1], list) and k[2][1][0] == k[2][1][1])
+                  or (check == "accepted_explanations" and _explanations_accepted(k)))
+            if ok:
+                FIELD_COUNTS[name] = FIELD_COUNTS.get(name, 0) + 1
+                break
+        else:
+            return False
+    return True
+
+def _explanations_accepted(k):
+    new = _NEW[json.dumps(k)]
+    return all(e.get("claim") == "accepted" for tr in new.get("transitions", []) for e in tr.get("explanations", []))
+
+_OLD = {}
+
+def _no_accepted_removed(k):
+    old = {e["event"] for e in _OLD[json.dumps(k)]["initiated_by"] if e["claim"] == "accepted"}
+    return old <= {e["event"] for e in _NEW[json.dumps(k)]["initiated_by"]}
+
+def _accepted_only(k, d):
+    """the new initiated_by holds accepted claims only, each with a timing, none certainly starting after t"""
+    return _NEW[json.dumps(k)] is not None and all(
+        e["claim"] == "accepted" and e["timing"] in ("consistent", "unresolved")
+        and not (e["start"] and str(e["start"]["earliest"]).replace(" ", "T") > k[2][1])
+        for e in _NEW[json.dumps(k)]["initiated_by"])
+
+def _alternatives_ok(d):
+    (p, x, y), = d
+    return x == "<absent>" and all(e["claim"] != "accepted" for e in y)
+
+_NEW = {}
 
 def _supported(k, d):
     """every changed accepted_change agrees with the new transitions of the same entry: True iff one is a timing-consistent
@@ -55,6 +125,8 @@ def _supported(k, d):
 
 def main(old, new, part, out):
     a, b = json.load(opn(old))["answers"], json.load(opn(new))["answers"]
+    _NEW.update({key: v for key, v in b.items()})
+    _OLD.update(a)
     assert set(a) == set(b), "answer sets differ"
     rows, counts = [], {}
     for key in sorted(a):
@@ -68,6 +140,8 @@ def main(old, new, part, out):
             cls = next((n for n, f in RULES.get(part, []) if f(k, diffs)), "UNEXPLAINED")
         counts[cls] = counts.get(cls, 0) + 1
         rows.append({"answer": k, "attribution": cls, "fields": [[p, x, y] for p, x, y in diffs]})
+    if FIELD_COUNTS:
+        counts["fields"] = dict(FIELD_COUNTS)
     res = {"old": old.split("/")[-1], "new": new.split("/")[-1], "part": part, "answers": len(a),
            "changed": len(rows), "counts": counts, "rows": rows}
     json.dump(res, open(out, "w"), indent=1, default=str)

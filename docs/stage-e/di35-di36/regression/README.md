@@ -66,3 +66,61 @@ the assertion from T14 that establishes the delayed change, is not cited. The fr
 evidence from the claim and the judged states at the event's start and end (T10, T11), where the denial holds; it does
 not read `transitions`, which carries no support ids yet. Recorded for the DI-29 provenance plan and the proposed
 evaluator revision; not changed here.
+
+## 35-C, inclusion and timing (`3aa75d5`)
+
+| Check | Result |
+|---|---|
+| focused tests (35-A, 35-B, 35-C files, every test that calls `explain`, causal, decision and evidence-role tests) | 300 passed, both paths |
+| causal sweep (against 35-B) | 5,388 answers; 10 changed, all build-id (the DI-28 sweep does not call `explain`: see the temporal sweep below) |
+| E1 | original 267/272, revised 272/272 (unchanged) |
+| diagnostics | DX-12 corrected (an accepted initiator with no usable account is kept); DX-11 partly (the unreviewed `ev-rumour` is no longer listed; that initiating claims list no attestations is DI-29); the rest unchanged |
+| freezes | verified before and after |
+| E2 (192) | 181 → **182**: C-018 gained; nothing lost; forbidden citations unchanged; fabricated 0 |
+| e2s (29) | 20 → **22**: SU-C-07 and SU-C-08 gained (both targeted); nothing lost |
+
+**C-018 (not tagged with a target).** Its gold tests exactly the SD-CAU-2 inclusion rule: e-crack starts at T10,
+certainly after t = T9, and is excluded; e-tremor's start window [T8, T10] contains t, so it is kept. Before 35-C it
+was dropped (its representative account had not certainly ended by T9). The question carries no `targets` entry; the
+gain is attributable to 35-C.
+
+**Evidence (separate from correctness).** C-018 and SU-C-08 are correct with supporting recall 0.5 (unchanged): the
+initiating claim's attestation (`ce-tremor`, `ce-drain`) is required, but `explain` entries carry no attestation ids.
+That is DI-29 (DX-11, "explain initiating claims list no attestations"), planned, not implemented here.
+
+## The causal-temporal sweep (`probes/di35_temporal_sweep.py`, item 110)
+
+The DI-28 sweep calls only `causes_of` and `effects_of`. The temporal sweep calls `explain`, `changes` (consecutive,
+leading and empty windows), `before` and `interval` in the same contexts: 8,659 answers on both query paths (path
+agreement 8,659/8,659 at every revision). It was run at the DI-28 merge and after each part (`temporal-sweep/`), and is
+part of the gate from 35-C part two on. Attribution (`attr_part.py`, rule sets `t35a`, `t35b`, `t35c1`, `t35c2`):
+
+| Part | Changed | Attribution |
+|---|---|---|
+| 35-A | 6 | `changes` over an empty window (t1 = t2) now reports no transitions (SD-CAU-8) |
+| 35-B | 0 | (the sweep does not call `effects_of`) |
+| 35-C inclusion | 205 | `explain`: 139 `timing` added only; 66 `initiated_by` changes, checked answer by answer: removed only unaccepted claims (8 unreviewed, 2 disputed), added only accepted ones (21 consistent, 36 unresolved), no accepted claim removed, none certainly starting after t |
+| 35-C alternatives | 798 | `explain`: `alternatives` added, nothing else; each entry not accepted |
+
+No unexplained change in any part. 35-A's timeless claims changed no `explain` answer in these fixtures (none has an
+effect claim whose attestation interval excludes the questions' times).
+
+## 35-C, alternatives (`6e0986e`)
+
+| Check | Result |
+|---|---|
+| focused tests | 316 passed, both paths |
+| causal sweep (against 35-C inclusion) | 10 changed, all build-id |
+| temporal sweep | 798 changed, all the additive `alternatives` (above) |
+| E1 | original 267/272, revised 272/272 (unchanged) |
+| diagnostics | unchanged |
+| freezes | verified before and after |
+| E2 (192), e2s (29) | 182 and 22, no question changed |
+| E2 probes | 23 of 35 pass (25 at 35-B): G-C-06 (`timing`) and G-C-07 (`alternatives`) now return the approved values and the frozen probes, which accept only "absent", score them `fabricated-answer` (EF-5; G-C-09, `applies` from DI-28, is the third) |
+
+**Invalidated run.** A first gate of this part (`status-invalid-run-sleep.txt`) is invalid: the Mac slept during it
+(power log: sleep at 20:20:53 UTC, between the focused tests and the sweep). It also showed one failing focused test,
+`test_zz_e2_decisions::test_unimplemented_paths_are_refused_in_scored_questions_and_allowed_in_probes`: it used
+`alternatives` as its example of an unimplemented path. It was updated in the commit (the probe now finds the field;
+the frozen scorer raises on the list, EF-2; the r1 scorer reports a fabricated answer, EF-5; a still-absent path
+passes). The gate above is the repeat, with the computer kept awake, and is valid.

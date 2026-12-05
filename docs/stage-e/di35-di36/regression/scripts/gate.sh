@@ -15,6 +15,7 @@ for sel in 1 0; do
   WM_SELECTIVE=$sel uv run --offline python -m pytest -q -p no:cacheprovider $FOCUS tests/test_zz_di28_causal.py tests/test_h_b*.py tests/test_k_d1_mechanical.py tests/test_zz_e2_decisions.py tests/test_zz_e2_evidence_roles.py > $OUT/focus-sel$sel.log 2>&1; log "focus sel$sel rc=$? $(tail -1 $OUT/focus-sel$sel.log)"
 done
 uv run --offline python -I probes/di28_causal_sweep.py $NEW --out $OUT/sweep.json --paths selective,full > $OUT/sweep.log 2>&1; log "sweep rc=$? $(tail -1 $OUT/sweep.log | sed 's# -> .*##')"
+uv run --offline python -I $REPO/probes/di35_temporal_sweep.py $NEW --out $OUT/tsweep.json --paths selective,full > $OUT/tsweep.log 2>&1; log "tsweep rc=$? $(tail -1 $OUT/tsweep.log | sed 's# -> .*##')"
 uv run --offline python -m evaluation.run --out $OUT/e1-original > $OUT/e1-original.log 2>&1; log "e1 original rc=$? $(tail -1 $OUT/e1-original.log | sed 's# -> .*##')"
 uv run --offline python -m evaluation.run --revised --out $OUT/e1-revised > $OUT/e1-revised.log 2>&1; log "e1 revised rc=$? $(tail -1 $OUT/e1-revised.log | sed 's# -> .*##')"
 uv run --offline python -m probes.e2_contract_diagnostics --json $OUT/dx.json > $OUT/dx.log 2>&1; log "dx rc=$?"
