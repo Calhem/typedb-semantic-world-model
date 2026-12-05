@@ -8,5 +8,8 @@ names the decision that approved it.
 |---|---|---|---|---|---|
 | **CC-1** | DI-28 (merged `4c4143f`) | `causes_of` | `lifted_via` was `{description, occurrence}` (effect side only) or null. It is now a **list** of link reports, effect side first, each `{side, description, occurrence, state, judgement, status, support, attestations}`, or null for a direct claim. A consumer that reads `lifted_via["description"]` must read `lifted_via[0]["description"]` | **type change** | LABS-1.074 (D-CO-2), recorded at LABS-1.075 item 14 |
 | CC-2 | DI-28 | `effects_of` entries; `changes` explanations | `occurrence_status` and `applies` added | additive | SD-CAU-9 |
+| CC-3 | DI-35 35-A | causal claims in `causes_of`, `effects_of`, `explain`, `changes` | a claim's `judgement` / `claim` no longer depends on t falling inside its attestation interval ("not yet effective" and an expired claim's "denied" no longer occur for that reason) | semantic correction | SD-CAU-7 |
+| CC-4 | DI-35 35-A | `changes` | t1 > t2 raises `ValueError`; t1 = t2 returns no transitions | refusal added | SD-CAU-8 |
+| CC-5 | DI-35 35-B | `effects_of`; `mechanical.replacement` (its `effects[].accepted_change`) | `state.accepted_change` is computed from `changes` world-state transitions (a no-information-to-held change is no longer counted; a delayed effect is); `transitions` added. Two earlier tests that expected the old rule were updated (`test_h_b1_events`, `test_k_d1_mechanical`: fitting bearing-3, UNKNOWN to held) | semantic correction; additive | SD-CAU-1, SD-CAU-6 |
 
 Later entries are added by the increment that makes the change.

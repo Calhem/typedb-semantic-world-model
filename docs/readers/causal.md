@@ -42,7 +42,28 @@ Each `effects_of` entry and each `changes` explanation also carries:
   `t`, `changes` at `t2`);
 - `applies`: False if one is denied, None if one is disputed, True otherwise.
 
-Nothing else in these readers changed (DI-35 is separate).
+## DI-35 (LABS-1.075)
+
+**35-A: claims are judged without a timestamp** (SD-CAU-7). A causal or effect claim is timeless content: `causes_of`,
+`effects_of`, `explain` and the `changes` explanations judge it by its acceptance (support, perspective, knowledge time,
+supersession, world), never by whether t falls inside its attestation interval. Its describes links are still judged at
+t (D-OS-3). `changes` refuses t1 > t2 (`ValueError`) and answers t1 = t2 with no transitions (SD-CAU-8).
+
+**35-B: `effects_of` `accepted_change` comes from `changes`** (SD-CAU-1, SD-CAU-6). The change is the canonical
+world-state transition of the claimed outcome, as `changes` reports it, from just before the event's earliest start to
+t. `accepted_change` is True only if such a transition is a **world-state** transition (accepted to accepted, including
+A, then no information, then B different from A), its window is no earlier than the event's start, it is **timing
+consistent** (the event certainly started by the transition's earliest time) and it is complete by t. Not counted: no
+information to held (a judgement change), a move into or out of a dispute, an outcome already established before the
+event, a transition whose window overlaps the event's start (unresolved). A delayed effect counts.
+
+Each entry also carries `transitions` (additive): for each such transition of the outcome, its `category`, `window`,
+`within`, `timing`, `attribution` (`unique`, `ambiguous`, or null when this event's claim is not an accepted
+explanation of it) and `explained_by` (every event with an accepted claim that explains it). Three things stay
+independent: the outcome changed (`accepted_change`), the claim is accepted (`claim`), and this event caused the change
+(never concluded; with competing initiators each sees the same transition and `explained_by` lists both).
+
+`state.before` and `state.after` (the judged states at the event's start and end) are unchanged.
 
 ## Not in the frozen E2 documentation
 

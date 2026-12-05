@@ -176,7 +176,10 @@ def test_an_accepted_replacement_account_does_not_establish_the_occurrence(world
     assert (effects[("terminates", "bearing-1")]["before"], effects[("terminates", "bearing-1")]["after"]) == (True, False)
     # nothing says where bearing-3 was before: UNKNOWN (None), not false; it is part of the assembly afterwards
     assert (effects[("initiates", "bearing-3")]["before"], effects[("initiates", "bearing-3")]["after"]) == (None, True)
-    assert all(e["accepted_change"] for e in r["effects"])          # judged from the states, not from the claims
+    # DI-35 35-B (SD-CAU-1, LABS-1.075 item 37): an accepted change is a world-state transition. Removing bearing-1
+    # is one; fitting bearing-3 (UNKNOWN to held) is not. Until LABS-1.075 both were True (judged states compared).
+    assert effects[("terminates", "bearing-1")]["accepted_change"] is True
+    assert effects[("initiates", "bearing-3")]["accepted_change"] is False
 
 
 def test_historical_state_before_and_after_the_replacement(world):

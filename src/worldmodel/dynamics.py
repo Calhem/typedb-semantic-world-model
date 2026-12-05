@@ -217,21 +217,66 @@ class DynamicsMixin:
                 continue
             pid = entry.stated_roles["outcome"][0]
             outcome = self._proposition_by_id(pid)
-            change = None
+            kind = self.core_type(entry.type)
+            change, transitions = None, []
             if span is not None and span[0] is not None:
                 before = self.holds(world, outcome["type"], outcome["roles"], span[0].earliest - EPS, as_of, perspective)
                 after = self.holds(world, outcome["type"], outcome["roles"], (span[1] or span[0]).latest, as_of,
                                    perspective)
-                kind = self.core_type(entry.type)
-                changed = (before.holds is not True and after.holds is True) if kind == "initiates" else \
-                    (before.holds is True and after.holds is not True)
+                # DI-35 35-B (SD-CAU-1, SD-CAU-6; kept out of the docstring, which renders the frozen E2 reader docs):
+                # `before` and `after` are still the judged states at the event's start and end, but
+                # `accepted_change` now comes from the canonical world-state transitions of `changes()`: true only
+                # when a world-state transition of the outcome in the claimed direction is certainly at or after the
+                # event's start (B-time: simultaneity allowed) and certainly by t. A move into or out of UNKNOWN or
+                # DISPUTED is a judgement transition and never counts; A, UNKNOWN, B != A is one world-state
+                # transition (SD-CAU-6); a delayed effect counts. `transitions` (additive) lists every transition of
+                # the outcome in the claimed direction from the event's start to t, with its category, window,
+                # timing against the event's start, the attribution of this event's claim (`changes()`'s unique /
+                # ambiguous, None when the claim is not accepted or does not fit) and every event an accepted claim
+                # explains it with. None of these says that this event caused the change.
+                transitions = self._outcome_transitions(world, pid, outcome, kind, event, span[0], t, as_of,
+                                                        perspective)
+                changed = any(tr["established"] for tr in transitions)
                 change = {"before": before, "after": after, "accepted_change": changed}
-            out.append({"kind": self.core_type(entry.type), "outcome_id": pid,
+            out.append({"kind": kind, "outcome_id": pid,
                         "outcome": {k: outcome[k] for k in ("type", "roles", "params")},
                         "claim": claim_label(entry), "claim_status": entry.status,
                         "claimed_by": sorted({x["attester"] for x in entry.claims()}),
                         "attestations": entry.claims(), "state": change,
-                        "occurrence_status": dict(occ_status), "applies": applies})
+                        "occurrence_status": dict(occ_status), "applies": applies,
+                        "transitions": [{k: v for k, v in tr.items() if k != "established"} for tr in transitions]})
+        return out
+
+    def _outcome_transitions(self, world, pid, outcome, kind, event, start, t, as_of, perspective):
+        """DI-35 35-B: the transitions of the outcome `pid` in the claimed direction (`kind`) that `changes()` reports
+        between the event's start window `start` and t. Each: category, window, within, timing (B-time against the
+        start: "consistent" if the start is certainly not later than the transition, "unresolved" if it may be, never
+        listed when the start is certainly later), attribution, explained_by, and `established` (a world-state
+        transition, consistent and certainly by t)."""
+        t1 = start.earliest - EPS
+        if t <= t1:
+            return []
+        players = [x for _, ids in sorted(outcome["roles"].items()) for x in (ids if isinstance(ids, list) else [ids])]
+        if not players:
+            return []
+        ch = self.changes(world, players[0], t1, t, as_of, perspective)
+        out = []
+        for item in ch["began" if kind == "initiates" else "ended"]:
+            same = item["outcome_id"] == pid or (
+                item["type"] == outcome["type"] and item["params"] == (outcome.get("params") or {})
+                and {r: sorted(v if isinstance(v, list) else [v]) for r, v in item["roles"].items()}
+                == {r: sorted(v if isinstance(v, list) else [v]) for r, v in outcome["roles"].items()})
+            if not same:
+                continue
+            early, late = item["window"]
+            if late < start.earliest:
+                continue                                    # certainly before the event started
+            timing = "consistent" if start.latest <= early else "unresolved"
+            mine = [e for e in item["claimed_events"] if e["event"] == event]
+            out.append({"category": item["category"], "window": item["window"], "within": item["within"],
+                        "timing": timing, "attribution": mine[0]["attribution"] if mine else None,
+                        "explained_by": sorted({e["event"] for e in item["claimed_events"]}),
+                        "established": item["category"] == "world-state" and timing == "consistent" and late <= t})
         return out
 
     def changes(self, world, subject, t1, t2, as_of=None, perspective=SYSTEM):
