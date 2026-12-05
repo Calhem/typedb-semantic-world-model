@@ -12,5 +12,6 @@ names the decision that approved it.
 | CC-4 | DI-35 35-A | `changes` | t1 > t2 raises `ValueError`; t1 = t2 returns no transitions | refusal added | SD-CAU-8 |
 | CC-5 | DI-35 35-B | `effects_of`; `mechanical.replacement` (its `effects[].accepted_change`) | `state.accepted_change` is computed from `changes` world-state transitions (a no-information-to-held change is no longer counted; a delayed effect is); `transitions` added. Two earlier tests that expected the old rule were updated (`test_h_b1_events`, `test_k_d1_mechanical`: fitting bearing-3, UNKNOWN to held) | semantic correction; additive | SD-CAU-1, SD-CAU-6 |
 | CC-6 | DI-35 35-C | `explain` | `initiated_by` lists accepted claims only, under B-time (an event running at t, or with an uncertain or unavailable time, is now kept; an unaccepted claim is no longer listed); `timing` added to each entry | semantic correction; additive | SD-CAU-2 (c) |
+| CC-7 | DI-35 35-C | `explain` | `alternatives` added: unaccepted initiates claims with their judgement and status, never explanations | additive | SD-CAU-2 (c), OD-4 |
 
 Later entries are added by the increment that makes the change.

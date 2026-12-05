@@ -928,18 +928,25 @@ class DynamicsMixin:
         # unreviewed is one, with `timing: unresolved`. B-time is inclusion only, not strict precedence (SD-CAU-5).
         # Transitional (item 55): the start is the representative account's (interval()); DI-36 36-B replaces it with
         # certainty across every admissible account.
+        # DI-35 35-C, alternatives (SD-CAU-2 (c); OD-4: lands with 35-C, separately attributable): initiates claims that
+        # are NOT accepted (unreviewed, disputed, denied, rejected, retracted) are reported in the additive
+        # `alternatives` list, each with its actual judgement (`claim`) and status, under the same B-time rule and
+        # `timing`, and only within the reader's context (world, knowledge time, perspective: the claims
+        # _events_claiming sees). They are never explanations and never enter `initiated_by`; no causal claims are
+        # gathered for them. DI-29 (provenance completeness) builds on this list.
         from .keys import proposition_key
         answer = self.holds(world, type, roles, t, as_of, perspective)
         pid = self.proposition_id(proposition_key(type, roles))
         memo = _Memo(self, world, as_of, perspective)            # events and describes loaded once (LABS-1.012)
-        initiators = []
+        initiators, alternatives = [], []
         for ev in (self._events_claiming(world, pid, "initiates", t, as_of, perspective, memo) if pid else []):
-            if ev["claim"] != "accepted":
-                continue
             start = ev["start"]
             if start is not None and start.earliest > t:
                 continue                                         # certainly starts after t
             timing = "consistent" if start is not None and start.latest <= t else "unresolved"
+            if ev["claim"] != "accepted":
+                alternatives.append({**ev, "timing": timing})
+                continue
             causes, seen = [], set()
             for subject in [ev["event"], *ev["occurrences"]]:
                 for c in self.causes_of(world, subject, t, as_of, perspective, _memo=memo):
@@ -947,7 +954,8 @@ class DynamicsMixin:
                         seen.add((c["cause"], c["effect"]))
                         causes.append(c)
             initiators.append({**ev, "timing": timing, "causes": causes})
-        return {"content": {"type": type, "roles": roles}, "holds": answer, "initiated_by": initiators}
+        return {"content": {"type": type, "roles": roles}, "holds": answer, "initiated_by": initiators,
+                "alternatives": alternatives}
 
     def process_steps(self, world, process, t, as_of=None, perspective=SYSTEM):
         """The occurrences accepted as part of a process occurrence at t, ordered by their descriptions' intervals,

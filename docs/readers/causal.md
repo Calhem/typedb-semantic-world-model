@@ -75,6 +75,13 @@ times are never used: such an event is kept as `unresolved`, not placed by the u
 not an explanation; an accepted claim whose event's account is unreviewed is one. B-time decides inclusion only; it is
 not strict precedence (`before`, SD-CAU-5). Transitional until DI-36 36-B: the start is the representative account's.
 
+**35-C: `alternatives`** (SD-CAU-2 (c), OD-4). `explain` also returns `alternatives` (additive): the initiates claims
+that are not accepted (unreviewed, disputed, denied, rejected, retracted), each with its actual `claim` judgement,
+`claim_status`, `claimed_by` and `timing`, under the same B-time rule, and only those the reader's context sees (world,
+knowledge time, perspective). They are never explanations: an event is in `initiated_by` or in `alternatives`, never
+both, and no causal claims are gathered for an alternative. In a hypothetical world a statement is a stipulation, so a
+claim made there is accepted (STIPULATED) and is an explanation.
+
 ## Not in the frozen E2 documentation
 
 `benchmark/e2/spec/reader-docs.md` is frozen and still shows the reader docstrings, which DI-28 did not change. This
