@@ -31,7 +31,7 @@ from . import compatibility
 from .operations import (Operation, OperationError, RoleCardinalityError, atomic, atomic_schema,  # noqa: F401
                          cardinality_error)
 from .semantics import (Answer, AttestationRecord, Identity, Replacement, Status, Window, acceptance_state, decide,
-                        answer_status, certainly_before, superseded, usable, verdict)
+                        answer_status, occurrence_precedes, superseded, usable, verdict)
 
 READ, WRITE, SCHEMA = TransactionType.READ, TransactionType.WRITE, TransactionType.SCHEMA
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
@@ -1644,7 +1644,9 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
 
     @staticmethod
     def certainly_before(a, b):
-        return certainly_before(a["record"], b["record"])
+        """Whether event a (an `events` entry) certainly ends before event b begins: strict occurrence precedence by
+        temporal kind (DI-36 36-A, `semantics.occurrence_precedes`; an open account precedes nothing)."""
+        return occurrence_precedes(a["record"], b["record"])
 
     def descriptions(self, world, occurrence, as_of=None, perspective=SYSTEM):
         """Event descriptions that the perspective accepts as describing `occurrence` (or anything accepted as the

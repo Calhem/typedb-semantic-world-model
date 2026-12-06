@@ -5,7 +5,7 @@ Four distinctions are kept explicit (v0.2 §3.2, plan 9.3):
   participants and, on its attestation, an interval); `describes` links them, as a judgement usable per perspective;
 - an **asserted effect** (`initiates` / `terminates` claims about a description) vs an **accepted world-state change**
   (the outcome proposition's own attestations, judged before and after the event);
-- **temporal succession** (intervals compared with certainly_before) vs **causation** (`causes` claims, asserted by a
+- **temporal succession** (occurrences ordered by occurrence_precedes, DI-36) vs **causation** (`causes` claims, asserted by a
   source, never inferred from order or transitively);
 - a **source's account** (attestations, each with attester and basis) vs a **perspective's judgement** (acceptance,
   supersession, world and knowledge time).
@@ -18,7 +18,7 @@ from datetime import timedelta
 
 from .operations import atomic
 from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
-from .semantics import (TIMELESS, Status, acceptance_state, answer_status, certainly_before,
+from .semantics import (TIMELESS, Status, acceptance_state, answer_status, b_time, occurrence_precedes,
                         superseded, usable)
 
 SYSTEM = "system"
@@ -273,9 +273,9 @@ class DynamicsMixin:
             if not same:
                 continue
             early, late = item["window"]
-            if late < start.earliest:
+            timing = b_time(start, early, late)             # DI-36 36-A: the shared B-time rule (semantics)
+            if timing is None:
                 continue                                    # certainly before the event started
-            timing = "consistent" if start.latest <= early else "unresolved"
             mine = [e for e in item["claimed_events"] if e["event"] == event]
             out.append({"category": item["category"], "window": item["window"], "within": item["within"],
                         "timing": timing, "attribution": mine[0]["attribution"] if mine else None,
@@ -428,11 +428,7 @@ class DynamicsMixin:
             "consistent": the occurrence certainly started by the transition's earliest time; "unresolved": the
             occurrence time is unavailable or overlaps the transition window, so applicability is reported, not
             rejected."""
-            if ev["start"] is None:
-                return "unresolved"
-            if late < ev["start"].earliest:
-                return None
-            return "consistent" if ev["start"].latest <= early else "unresolved"
+            return b_time(ev["start"], early, late)          # DI-36 36-A: the shared B-time rule (semantics)
 
         activations = {}
         for n, (key, before, after, early, late, cat) in enumerate(found):
@@ -576,9 +572,12 @@ class DynamicsMixin:
         ia, ib = self.interval(world, a, as_of, perspective), self.interval(world, b, as_of, perspective)
         if not ia or not ib:
             return None
-        if certainly_before(ia[2], ib[2]):
+        # DI-36 36-A (SD-CAU-5; kept out of the docstring, which renders the frozen E2 reader docs): strict occurrence
+        # precedence by temporal kind (occurrence_precedes); an open account precedes nothing, an instant precedes
+        # only what certainly starts after it
+        if occurrence_precedes(ia[2], ib[2]):
             return True
-        if certainly_before(ib[2], ia[2]):
+        if occurrence_precedes(ib[2], ia[2]):
             return False
         return None
 
@@ -944,10 +943,9 @@ class DynamicsMixin:
         memo = _Memo(self, world, as_of, perspective)            # events and describes loaded once (LABS-1.012)
         initiators, alternatives = [], []
         for ev in (self._events_claiming(world, pid, "initiates", t, as_of, perspective, memo) if pid else []):
-            start = ev["start"]
-            if start is not None and start.earliest > t:
+            timing = b_time(ev["start"], t, t)                   # DI-36 36-A: the shared B-time rule, at t
+            if timing is None:
                 continue                                         # certainly starts after t
-            timing = "consistent" if start is not None and start.latest <= t else "unresolved"
             if ev["claim"] != "accepted":
                 alternatives.append({**ev, "timing": timing})
                 continue

@@ -230,15 +230,53 @@ def verdict(a, t):
     return False if inside is True else None
 
 
-def certainly_before(a, b):
-    """a's interval certainly ends before b's starts (windows; never a guess).
+def endpoint_before(end, start):
+    """Endpoint comparison, not occurrence ordering: every possible value of the `end` window is no later than every
+    possible value of the `start` window (end.latest <= start.earliest). False when either is missing: a missing end is
+    never replaced by anything (DI-36, item 60)."""
+    return (end is not None and end.latest is not None and start is not None
+            and end.latest <= start.earliest)
 
-    DI-33 changes nothing here: an instant's end is its start, exactly what its pre-DI-33 representation [s, s) gave,
-    so an instant (and a migrated record) orders exactly as before, and an equal-ended interval orders as before.
-    Every ordering correction of the temporal matrix is DI-36, D-33-D included (an explicitly empty interval cannot
-    establish occurrence ordering): docs/stage-e/di33-instant/temporal-matrix.md."""
-    a_end = a.end.latest if a.end is not None else (a.start.latest if a.start else None)
-    return a_end is not None and b.start is not None and a_end <= b.start.earliest
+
+def occurrence_precedes(a, b):
+    """Strict occurrence precedence (SD-CAU-5; DI-36 part 36-A): a's occurrence certainly ends before b's begins, judged
+    by a's temporal kind, never by substituting one endpoint for another.
+    - a bounded interval [s, e) excludes its end: it precedes b if every possible end is no later than every possible
+      start of b ("meets" is before);
+    - an instant (certain, or uncertain within its window) occupies one instant: it precedes b only if that instant is
+      certainly earlier than every possible start of b (a shared possible instant is never discarded);
+    - an interval with no known end (unknown, or until superseded) never certainly ends, so it precedes nothing;
+    - nothing precedes a description with no start (from the start of the world).
+    An explicitly empty interval [s, s) orders as its stated endpoints say (pre-DI-36 behaviour); D-33-D, that it
+    cannot establish occurrence ordering, is applied by 36-C.
+    Certainty across several accounts is 36-B's; this compares one account of each."""
+    if b.start is None:
+        return False
+    if a.end_basis == "instant":
+        return a.start is not None and a.start.latest < b.start.earliest
+    if a.end_basis != "stated":                 # unknown, until-superseded: no end, so never certainly before
+        return False
+    return endpoint_before(a.end, b.start)
+
+
+def b_time(start, early, late):
+    """B-time timing (SD-CAU-5, SD-CAU-2; LABS-1.016): whether an event that starts in the window `start` can explain a
+    change in the transition window [early, late]. Not precedence: a simultaneous change is consistent.
+    None: excluded (the change is certainly before the start); "consistent": the start is certainly not later than
+    the change's earliest possible instant; "unresolved": the start may be after the change, or is unknown (no usable
+    account; an unaccepted account's times are never used)."""
+    if start is None:
+        return "unresolved"
+    if late < start.earliest:
+        return None
+    return "consistent" if start.latest <= early else "unresolved"
+
+
+def certainly_before(a, b):
+    """Retired (DI-36 part 36-A): it compared endpoints and took an open interval's start as its end. Kept only so that
+    a caller outside the library fails loudly rather than silently ordering; every library caller uses
+    `occurrence_precedes` (occurrence ordering) or `endpoint_before` (endpoint comparison)."""
+    raise NotImplementedError("certainly_before is retired (DI-36): use occurrence_precedes or endpoint_before")
 
 
 def answer_status(support):

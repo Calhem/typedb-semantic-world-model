@@ -1,0 +1,43 @@
+# DI-36 inventory: occurrence ordering, B-time and the representative account (LABS-1.075 items 57, 64-66, 69-74)
+
+Every place where the library compares occurrence times, or chooses one account's times, at `442738d` (the end of
+DI-35). Each is classified, and the part that changes it is named. "Representative" means `interval()`'s choice: the
+lowest-id usable account of a description.
+
+## 1. The helpers (src/worldmodel/semantics.py)
+
+| Helper | Before DI-36 | After 36-A |
+|---|---|---|
+| `certainly_before(a, b)` (internal) | endpoint comparison used as occurrence ordering: a's `end.latest`, or **its `start.latest` when it has no end** (the open-end defect), ≤ b's `start.earliest` | **retired**: raises `NotImplementedError` naming its replacements, so no caller can silently keep the old rule |
+| `occurrence_precedes(a, b)` | (new) | strict occurrence precedence by temporal kind (SD-CAU-5): bounded interval: `end.latest ≤ b.start.earliest`; instant: `start.latest < b.start.earliest`; open (unknown, until superseded): never; b without a start: never. An explicitly empty interval keeps its endpoint ordering until 36-C (D-33-D) |
+| `endpoint_before(end, start)` | (new) | endpoint comparison only (`end.latest ≤ start.earliest`), false when either is missing; never substitutes one endpoint for another |
+| `b_time(start, early, late)` | (inline in three readers) | the B-time rule (SD-CAU-5, SD-CAU-2): excluded / consistent / unresolved; not precedence |
+| `occupied_end(a)` | used by `explain` (DI-33) to ask whether an event had ended by t | no caller since 35-C (`explain` uses B-time inclusion); kept, as it describes the DI-33 matrix |
+
+## 2. Callers
+
+| Caller | What it does with times | Class | Part |
+|---|---|---|---|
+| `dynamics.before` | orders two descriptions | **occurrence ordering** | 36-A: `occurrence_precedes`; 36-B: across every account; 36-C: D-33-D |
+| `WorldModel.certainly_before` (public; model.py; used by `tests/test_m1_core.py`) | orders two `events()` entries | **occurrence ordering** | 36-A: kept, corrected (`occurrence_precedes`; LABS-1.075-A, A5); 36-B: across every account is `before`'s, not this per-entry method's |
+| `dynamics.changes` (`timing`) | an explanation's event start against a transition window | **B-time** | 36-A: `b_time` (no behaviour change); 36-B: across every account |
+| `dynamics._outcome_transitions` (`effects_of`, 35-B) | the event's start against each transition | **B-time** | 36-A: `b_time` (no behaviour change); 36-B: across every account |
+| `dynamics.explain` (35-C) | the event's start against t | **B-time** | 36-A: `b_time(start, t, t)` (no behaviour change); 36-B: across every account |
+| `dynamics.effects_of` (`state.before`, `state.after`) | judges the outcome at the representative's start and end | reporting at representative instants | 36-B: the instants are reported per account; `accepted_change` is certain only under every account |
+| `dynamics._events_claiming` | `start` and `end` of each claimed event | reporting (representative) | 36-B: kept for compatibility; every account reported where the reader carries `usable_accounts` |
+| `dynamics.process_steps` | sorts steps by the representative's `start.earliest` | **listing order**, not a certainty claim | 36-B: `usable_accounts` per step; the listing order is unchanged (a sort key, never reported as precedence) |
+| `WorldModel.events` (model.py) | sorts accounts by start | listing order | unchanged |
+| `agency.check_action`, `laboratory` sampling, `mechanical.replacement`, `organisation.official_act` | report the representative's `start`/`end`; judge `occurrence_status` at its `start.earliest` | reporting (representative), and the time at which `occurrence_status` is judged | not changed by DI-36 (none is a reader SD-CAU-10 names). Registered under DI-39 as a **potential semantic correctness defect** (LABS-1.075-A, A6): with several usable accounts, the time the status is judged at depends on which account has the lowest id |
+| `qualities` measurement activities | report each activity's representative `start`/`end` | reporting (representative) | not changed by DI-36; recorded for DI-39 |
+| `judgement.undecided` | which accepted claims have begun by t | validity (not ordering) | 35-A: timeless claims bypass it; otherwise unchanged |
+
+No caller of an occurrence-ordering helper remains on the retired one (checked: `grep -rn certainly_before src/`
+finds only the retired definition and the model wrapper, which now calls `occurrence_precedes`).
+
+## 3. Tests that pinned the old ordering
+
+- `tests/test_zz_di33_instant.py::test_ordering_an_instant_orders_exactly_as_its_old_empty_representation_did`
+  (DI-33 deliberately left instants ordering as [s, s)): renamed `test_ordering_an_instant_by_its_kind` and updated to
+  SD-CAU-5 (an instant at 12 does not precede an interval that starts at 12).
+- `tests/test_zz_di33_instant.py::test_ordering_of_an_equal_ended_interval_is_unchanged_until_di36`: unchanged by
+  36-A (it now calls `occurrence_precedes`); 36-C applies D-33-D to it.

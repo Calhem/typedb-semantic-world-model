@@ -14,5 +14,7 @@ names the decision that approved it.
 | CC-6 | DI-35 35-C | `explain` | `initiated_by` lists accepted claims only, under B-time (an event running at t, or with an uncertain or unavailable time, is now kept; an unaccepted claim is no longer listed); `timing` added to each entry | semantic correction; additive | SD-CAU-2 (c) |
 | CC-7 | DI-35 35-C | `explain` | `alternatives` added: unaccepted initiates claims with their judgement and status, never explanations | additive | SD-CAU-2 (c), OD-4 |
 | CC-8 | DI-35 35-B | `effects_of` | `attribution` added on each entry (unique, ambiguous or null), the field name SD-CAU-1 reserved | additive | SD-CAU-1 |
+| CC-9 | DI-36 36-A | `before`; `WorldModel.certainly_before` | ordered by temporal kind (SD-CAU-5): an open account precedes nothing (it was ordered by its start); an instant precedes only what certainly starts after it (an instant at s was before an interval starting at s, and simultaneous instants were ordered) | semantic correction | SD-CAU-5 |
+| CC-10 | DI-36 36-A | `worldmodel.semantics` | `certainly_before` retired (raises `NotImplementedError`); `occurrence_precedes`, `endpoint_before`, `b_time` added | API change | LABS-1.075 items 60-61 |
 
 Later entries are added by the increment that makes the change.
