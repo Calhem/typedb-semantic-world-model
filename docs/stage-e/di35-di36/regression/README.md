@@ -124,3 +124,22 @@ effect claim whose attestation interval excludes the questions' times).
 `alternatives` as its example of an unimplemented path. It was updated in the commit (the probe now finds the field;
 the frozen scorer raises on the list, EF-2; the r1 scorer reports a fabricated answer, EF-5; a still-absent path
 passes). The gate above is the repeat, with the computer kept awake, and is valid.
+
+## 35-B, entry attribution, and the temporal sweep in the gate (`442738d`)
+
+`d932e16` adds the `attribution` field SD-CAU-1 reserved to each `effects_of` entry; `442738d` adds the temporal sweep
+(no library change). Gate at `442738d` against 35-C alternatives (`6e0986e`):
+
+| Check | Result |
+|---|---|
+| focused tests | 318 passed, both paths |
+| causal sweep | 5,388 answers, path agreement 5,388/5,388; 730 changed: 720 the additive entry `attribution` only, each equal to the summary of the entry's own `transitions` (ambiguous if any is, unique if any is, otherwise null), 10 build-id; 0 unexplained |
+| temporal sweep | 8,659 answers, path agreement 8,659/8,659; 0 changed |
+| E1 | original 267/272, revised 272/272 (unchanged) |
+| freezes | verified before and after |
+| E2 (192), e2s (29) | 182 and 22; no question's verdict or evidence changed; forbidden citations unchanged (X-024 only); fabricated 0 |
+
+**Invalidated runs (kept, LABS-1.075-A A8; not acceptance evidence).** Two earlier gates of this revision are kept with
+their reasons: `status-invalid-run-sleep.txt` (the Mac slept at 21:52:34 UTC, between the two sweeps) and
+`status-invalid-run-overlap.txt` (a database test run of mine overlapped the focused tests; the test teardown deletes
+every `wm-test-*` database, the cause registered as INFRA-1). The gate above is the third run, alone and awake.

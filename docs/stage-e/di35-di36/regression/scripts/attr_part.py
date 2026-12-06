@@ -40,6 +40,9 @@ RULES = {
               and _accepted_only(k, d))],
     "35c2": [("SD-CAU-2 explain: alternatives added (additive)",
               lambda k, d: k[1] == "explain" and all(p == ".alternatives" for p, _, _ in d) and _alternatives_ok(d))],
+    "35b2": [("SD-CAU-1 effects_of entry attribution added (additive), equal to its transitions' summary",
+              lambda k, d: k[1] == "effects_of" and all(re.fullmatch(r"\[\d+\]\.attribution", p) for p, _, _ in d)
+              and all(_entry_attr_ok(k, int(re.match(r"\[(\d+)\]", p).group(1))) for p, _, _ in d))],
     # temporal sweep (probes/di35_temporal_sweep.py)
     "t35a": [("SD-CAU-8 an empty window (t1 = t2) has no transitions",
               lambda k, d: k[1] == "changes" and k[2][1][0] == k[2][1][1] and _NEW[json.dumps(k)]["transitions"] == []
@@ -49,6 +52,20 @@ RULES = {
                and _accepted_only(k, d) and _no_accepted_removed(k))],
     "t35c2": [("SD-CAU-2 explain: alternatives added (additive)",
                lambda k, d: k[1] == "explain" and all(p == ".alternatives" for p, _, _ in d) and _alternatives_ok(d))],
+    # DI-36: field-pattern candidates; each is then confirmed against the fixture's accounts by di36_check.py (DB)
+    "t36a": [("CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+              lambda k, d: k[1] == "before" and all(p == "" for p, _, _ in d))],
+    "t36b": [("CHECK 36-B before: across every admissible account (SD-CAU-10)",
+              lambda k, d: k[1] == "before" and all(p == "" for p, _, _ in d)),
+             ("CHECK 36-B explain timing: across every admissible account (SD-CAU-10)",
+              lambda k, d: k[1] == "explain" and all(re.match(r"\.(initiated_by|alternatives)", p) for p, _, _ in d)),
+             ("CHECK 36-B changes timing: across every admissible account (SD-CAU-10)",
+              lambda k, d: k[1] == "changes" and all(re.search(r"(explanations|claimed_events)", p) for p, _, _ in d))],
+    "36b": [("SD-CAU-10 usable_accounts added (additive)",
+             lambda k, d: k[1] == "effects_of" and all(re.fullmatch(r"\[\d+\]\.usable_accounts", p) for p, _, _ in d)),
+            ("CHECK 36-B effects_of transitions timing: across every admissible account (SD-CAU-10)",
+             lambda k, d: k[1] == "effects_of" and all(re.fullmatch(
+                 r"\[\d+\]\.(usable_accounts|transitions.*|state\.accepted_change|attribution)", p) for p, _, _ in d))],
     # the DI-35 boundary (DI-28 merge -> end of DI-35): every changed field must be explained by one of these
     "di35": [("DI-35 (field by field; see FIELD_RULES)", lambda k, d: _fields_explained(k, d))],
 }
@@ -83,6 +100,11 @@ def _fields_explained(k, d):
         else:
             return False
     return True
+
+def _entry_attr_ok(k, i):
+    e = _NEW[json.dumps(k)][i]
+    seen = {tr["attribution"] for tr in e["transitions"]} - {None}
+    return e["attribution"] == ("ambiguous" if "ambiguous" in seen else "unique" if seen else None)
 
 def _explanations_accepted(k):
     new = _NEW[json.dumps(k)]
