@@ -79,6 +79,7 @@ tests.
 | DI-34 | calibration is judged at the earliest bound of an uncertain activity start, not throughout the window | E2 semantic decisions (LABS-1.064), SD-MEA-6 | after E2 baseline | open, medium (not implemented) |
 | DI-35 | `effects_of`, `explain` and `changes` do not follow the approved change, inclusion, timing and claim-time semantics | E2 semantic decisions (LABS-1.064), SD-CAU-1, -2, -7, -8 | after E2 baseline | open, high (not implemented) |
 | DI-36 | temporal ordering under uncertainty: instantaneous events in `before`; one account picked by id instead of every account | E2 semantic decisions (LABS-1.064), SD-CAU-5, -10 | after E2 baseline | open, medium (not implemented) |
+| INFRA-1 | test sessions delete every `wm-test-*` database at teardown, not only their own; nothing prevents concurrent database-using runs | LABS-1.075 (an overlapping run invalidated a gate) | test infrastructure | open, medium (plan only) |
 
 ## DI-1: `facts_about` omits content disputed by polarity
 **What happens.** `facts_about(world, subject, t)` lists only content whose judgement at t is "holds". Two kinds of
@@ -910,3 +911,39 @@ lifting.
 link with its state (as `occurrence_status` does); inventory the profile answers it changes; reference-answer
 attribution. The decision is the owner's: a listing is not a causal conclusion, so reporting a disputed link with its
 state may be preferable to hiding it.
+
+**Classification amended at LABS-1.075-A (item A6).** The profile readers that judge an occurrence's status at the
+representative account's start (`agency.check_action`, `laboratory` sampling, `mechanical.replacement`,
+`organisation.official_act`: `occurrence_status(..., at = interval(...)[0].earliest)`) are a **potential semantic
+correctness defect**, not only a reporting limitation: with several usable accounts the time the status is judged at
+depends on which account has the lowest id. Inventory: [temporal-inventory.md](../stage-e/di35-di36/temporal-inventory.md).
+Not corrected by DI-36.
+
+## INFRA-1: execution-specific database ownership and teardown isolation (registered LABS-1.075-A)
+
+**Status:** open, medium; a bounded correction plan; not implemented.
+
+**Found at LABS-1.075.** The test session fixture (`tests/conftest.py`, `driver`) deletes, at teardown, **every**
+database named `wm-test-*` on the server, not only those its own run created. Two runs against the same server
+therefore interfere: the first to finish deletes the other's databases (a database in use is refused with
+`[DBD2] Cannot delete database since it is in use`, but one between transactions is deleted). At LABS-1.075 a short
+test run overlapped a gate's focused tests; the gate was stopped, marked invalid and repeated. The evaluation loader
+(`wm-eval-<scenario>-<random>`, dropped by name) and the probes (fixed or prefixed names, dropped by name) do not
+delete other runs' databases, but nothing records which run owns a database, and nothing prevents two runs.
+
+**Bounded correction plan** (test infrastructure only; no library behaviour changes):
+1. **Run ownership.** Each pytest session takes a run id; its databases are named `wm-test-<run id>-<random>`, and the
+   session teardown deletes only its own prefix. Leftovers of other runs are reported, never deleted.
+2. **Stale cleanup is explicit.** A separate command lists `wm-test-*` databases with no live owner and deletes them
+   on request only.
+3. **Exclusive runs.** An advisory lock file per server address (pid, start time, command), taken by the test session,
+   the gates and the long probes; a second run refuses to start and names the holder, unless explicitly overridden
+   for read-only runs.
+4. **Tests of the infrastructure:** two concurrent sessions keep their databases; a teardown never deletes a foreign
+   prefix; the lock refuses a second writer and is released on exit and on interruption.
+5. **Scope limits:** the retained reference databases (`wm-probe-stage-e`, `wm-probe-pre-e-*`, `wm-reference-*`) are
+   never in any deletable prefix; no existing database is renamed.
+
+Until then: one database-using run at a time; a run made while another is active points at an unreachable address
+(`WM_TYPEDB_ADDRESS=127.0.0.1:1`), so that it cannot reach the server.
+
