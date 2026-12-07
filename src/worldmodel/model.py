@@ -1523,10 +1523,19 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         ids = tuple(sorted(a.id for a in support))
         if not values:
             return Answer(Status.UNKNOWN, alternatives=alternatives)
+        sides = []                                   # DI-27 27-B: each value's own sides, apart from `support`
+        for v in values:
+            classes = [(cls, sup, "disputed" if cls in disputed else "holds")
+                       for cls, sup in list(holding.items()) + list(disputed.items()) if v in dict(cls[1]).get(value_role, ())]
+            sides.append({"value": v, "judgement": "disputed" if any(j == "disputed" for _, _, j in classes) else "holds",
+                          "for": tuple(sorted({a.id for _, sup, _ in classes for a in sup if verdict(a, t)})),
+                          "against": tuple(sorted({a.id for _, sup, _ in classes for a in sup
+                                                   if verdict(a, t) is False}))})
         if disputed or self._conflicts(holding):
-            return Answer(Status.DISPUTED, values=tuple(values), support=ids, alternatives=alternatives, evidence=evidence)
+            return Answer(Status.DISPUTED, values=tuple(values), support=ids, alternatives=alternatives, evidence=evidence,
+                          value_sides=tuple(sides))
         return Answer(answer_status(support), values=tuple(values), support=ids, alternatives=alternatives,
-                      evidence=evidence)
+                      evidence=evidence, value_sides=tuple(sides))
 
     def holds(self, world, type, roles, t, as_of=None, perspective=SYSTEM):
         """Does this content hold at t for the perspective? Evidence-backed status with polarity: the canonical

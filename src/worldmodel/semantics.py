@@ -467,3 +467,9 @@ class Answer:
                                               # role, and the ids and evidence of the attestations deciding the
                                               # constraint's own judgement. A declared functional slot is schema data,
                                               # so it never adds an entry. Additive: no other field changes
+    value_sides: tuple = ()                   # DI-27 27-B (LABS-1.076, D-VA-1): value_at / value_of only, one dict per
+                                              # listed value: {value, judgement ("holds" or "disputed"), for, against}:
+                                              # the ids of the deciding attestations of the contents with that value
+                                              # that say they hold at t, and of those that say they do not (a denial,
+                                              # or a stated end). The sides of a dispute apart from `support`, which
+                                              # keeps every side. Empty for every other reader. Additive

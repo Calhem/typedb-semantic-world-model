@@ -7,6 +7,8 @@
   The value readers apply declared slots only, so on such a type an exclusive office's holders were listed as
   undisputed. Kept as questions (A0 LABS-1.003; reader contracts evidence-core §2.1): the other side of a declared
   slot (what is at a place), and explicit roles on a non-functional type that no constraint governs (employment).
+27-B (D-VA-1), additive: `value_at` and `value_of` report each listed value's sides apart from `support`
+(`Answer.value_sides`: value, judgement, the deciding attestations for and against it at t).
 Unchanged: `value_at` without roles on a type with exactly one one-role slot; `value_of`; an established negative
 answer (another value holds: INFERRED False in `holds`) stays distinct from insufficient information (UNKNOWN).
 
@@ -24,7 +26,9 @@ FX = {"id": "di27-slots", "profiles": ["organisation"], "steps": [
     {"op": "world", "id": "w", "kind": "actual"},
     *[{"op": "entity", "kind": k, "id": i} for k, i in (
         ("person", "ann"), ("person", "bo"), ("person", "cy"), ("organisation", "depot"), ("social-role", "foreman"),
-        ("physical-object", "seal"), ("physical-object", "ring"), ("place", "bay-n"), ("place", "bay-s"))],
+        ("physical-object", "seal"), ("physical-object", "ring"), ("physical-object", "tag"),
+        ("physical-object", "pin"), ("place", "bay-n"), ("place", "bay-s"), ("place", "bay-e"),
+        ("place", "bay-w"))],
     # an exclusive office held by two people: DISPUTED through the attested constraint
     {"op": "declare_exclusive", "id": "x-fm", "world": "w", "office": "foreman", "context": "depot", **U},
     {"op": "appoint", "id": "ap-ann", "world": "w", "holder": "ann", "office": "foreman", "context": "depot", **U},
@@ -34,6 +38,12 @@ FX = {"id": "di27-slots", "profiles": ["organisation"], "steps": [
                                                                                   "place": "bay-n"}, **U},
     {"op": "attest", "id": "loc-ring", "world": "w", "type": "located-at", "roles": {"located": "ring",
                                                                                   "place": "bay-n"}, **U},
+    # a polarity dispute (tag at bay-e asserted and denied) and a functional dispute (pin in two places)
+    {"op": "attest", "id": "tag-e", "world": "w", "type": "located-at", "roles": {"located": "tag", "place": "bay-e"}, **U},
+    {"op": "deny", "id": "tag-e-no", "world": "w", "type": "located-at", "roles": {"located": "tag", "place": "bay-e"},
+     **U},
+    {"op": "attest", "id": "pin-e", "world": "w", "type": "located-at", "roles": {"located": "pin", "place": "bay-e"}, **U},
+    {"op": "attest", "id": "pin-w", "world": "w", "type": "located-at", "roles": {"located": "pin", "place": "bay-w"}, **U},
     # employment: non-functional, no declared slot, no attested constraint
     {"op": "attest", "id": "emp-cy", "world": "w", "type": "employment", "roles": {"employer": "depot",
                                                                                 "employee": "cy"}, **U}]}
@@ -98,3 +108,27 @@ def test_an_established_negative_stays_distinct_from_insufficient_information(wm
 def test_explicit_roles_on_an_unconstrained_non_functional_type_are_kept(wm, L):
     a = wm.value_at("w", "employment", "cy", T("T10"), key_role="employee", value_role="employer")
     assert (a.status, a.values, a.support) == (Status.ASSERTED, ("depot",), ids(L, "emp-cy"))
+
+
+# ---- 27-B: the sides of a value dispute, apart from support (additive) -------------------------------------------------
+def test_defect_value_at_reports_the_sides_of_a_polarity_dispute(wm, L):
+    a = wm.value_at("w", "located-at", "tag", T("T10"))
+    assert (a.status, a.values, a.support) == (Status.DISPUTED, ("bay-e",), ids(L, "tag-e", "tag-e-no"))   # unchanged
+    assert a.value_sides == ({"value": "bay-e", "judgement": "disputed", "for": ids(L, "tag-e"),
+                              "against": ids(L, "tag-e-no")},)
+
+
+def test_defect_value_at_reports_each_rival_value_apart(wm, L):
+    a = wm.value_at("w", "located-at", "pin", T("T10"))
+    assert (a.status, a.values, a.support) == (Status.DISPUTED, ("bay-e", "bay-w"), ids(L, "pin-e", "pin-w"))
+    assert a.value_sides == ({"value": "bay-e", "judgement": "holds", "for": ids(L, "pin-e"), "against": ()},
+                             {"value": "bay-w", "judgement": "holds", "for": ids(L, "pin-w"), "against": ()})
+
+
+def test_value_sides_for_an_undisputed_value_and_other_readers(wm, L):
+    a = wm.value_at("w", "located-at", "seal", T("T10"))
+    assert a.value_sides == ({"value": "bay-n", "judgement": "holds", "for": ids(L, "loc-seal"), "against": ()},)
+    at = wm.value_at("w", "located-at", "bay-n", T("T10"), key_role="place", value_role="located")
+    assert [v["value"] for v in at.value_sides] == list(at.values)
+    assert wm.value_at("w", "located-at", "seal", T("T1")).value_sides == ()                   # nothing listed
+    assert wm.holds("w", "located-at", {"located": "seal", "place": "bay-n"}, T("T10")).value_sides == ()
