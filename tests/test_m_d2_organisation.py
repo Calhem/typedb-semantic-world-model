@@ -6,7 +6,6 @@ establishes nothing); four independent concepts (office, capability, authority, 
 source apart; perspectives, knowledge time, valid time, hypothetical worlds; both query paths; coexistence.
 """
 
-import uuid
 
 import pytest
 
@@ -17,6 +16,7 @@ from worldmodel.examples import gearbox as g, organisation as ex
 from worldmodel.model import READ
 from worldmodel import typeql as q
 from worldmodel.semantics import Status
+import wm_runs
 
 T = ex.T
 pytestmark = pytest.mark.own_profiles
@@ -25,7 +25,7 @@ SITE = ("site-manager", "depot-7")
 
 @pytest.fixture(scope="module")
 def ref(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         wm.install_profile("organisation")
@@ -47,7 +47,7 @@ def make(driver):
     made = []
 
     def _make():
-        name = f"wm-test-{uuid.uuid4().hex[:10]}"
+        name = wm_runs.db_name()
         made.append(name)
         return WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     yield _make

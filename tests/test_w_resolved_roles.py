@@ -6,7 +6,6 @@ judgement and provenance. Players of unaccepted accounts are never resolved; an 
 established conclusion (a union is `union`, never `established`).
 """
 
-import uuid
 from datetime import datetime, timezone
 
 import pytest
@@ -15,6 +14,7 @@ from conftest import FakeClock
 from worldmodel import CORE_MODULES, WorldModel, organisation as org
 from worldmodel.organisation import CO_SIGNED
 from worldmodel.semantics import Status
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
@@ -30,7 +30,7 @@ def accept(wm, world, description, holder="system"):
 
 @pytest.fixture(scope="module")
 def ref(driver):
-    wm = WorldModel.create(f"wm-test-{uuid.uuid4().hex[:10]}", driver=driver, modules=CORE_MODULES, clock=FakeClock())
+    wm = WorldModel.create(wm_runs.db_name(), driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         wm.install_profile("organisation")
         w = wm.create_world("actual", id="w")

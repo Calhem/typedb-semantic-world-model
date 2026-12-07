@@ -6,7 +6,6 @@ ASSERTED, INFERRED or STIPULATED. Competing transforms (same pair, inverse direc
 edges and judged, with perspective, time and hypothetical worlds applied as for any content.
 """
 
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -16,6 +15,7 @@ from worldmodel import PHYSICAL_MODULES, WorldModel
 from worldmodel.physical import PhysicalMixin
 from worldmodel.semantics import Status
 from worldmodel.spatial import Transform
+import wm_runs
 
 R = PhysicalMixin()
 T0 = datetime(2026, 11, 2, 8, 0, tzinfo=timezone.utc)
@@ -29,7 +29,7 @@ def edge(parent, child, t=(1.0, 0.0, 0.0)):
 
 @pytest.fixture
 def space(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=PHYSICAL_MODULES, clock=FakeClock())
     try:
         w = wm.create_world("actual", id="actual")

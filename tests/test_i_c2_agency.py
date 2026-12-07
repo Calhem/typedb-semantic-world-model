@@ -5,7 +5,6 @@ participation does not establish a capability; roles are contextual; an accepted
 establish that it occurred. Laboratory (extend_lab_agency) and gearbox workshop (extend_qualities_agency).
 """
 
-import uuid
 
 import pytest
 
@@ -13,13 +12,14 @@ from conftest import FakeClock
 from worldmodel import QUALITY_MODULES, WorldModel
 from worldmodel.examples import gearbox, lab
 from worldmodel.semantics import Status
+import wm_runs
 
 T = lab.T
 
 
 @pytest.fixture(scope="module")
 def lab_ref(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=QUALITY_MODULES, clock=FakeClock())
     try:
         yield wm, lab.extend_lab_agency(wm, lab.build_lab(wm))
@@ -29,7 +29,7 @@ def lab_ref(driver):
 
 @pytest.fixture(scope="module")
 def shop_ref(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=QUALITY_MODULES, clock=FakeClock())
     try:
         ids = gearbox.build(wm)
@@ -41,7 +41,7 @@ def shop_ref(driver):
 
 @pytest.fixture
 def fresh_lab(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=QUALITY_MODULES, clock=FakeClock())
     try:
         ids = lab.extend_lab_agency(wm, lab.build_lab(wm))
@@ -199,7 +199,7 @@ def test_a_capability_does_not_establish_an_action(shop):
 
 def test_the_stage_c_extension_composes_with_every_earlier_one(driver):
     """The full reference chain A1 -> A2 -> B1 -> B2 -> C builds (the apprentice is shared with B2) and answers."""
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=QUALITY_MODULES, clock=FakeClock())
     try:
         ids = gearbox.extend_causality(wm, gearbox.extend_dynamics(wm, gearbox.extend_spatial(wm, gearbox.build(wm))))

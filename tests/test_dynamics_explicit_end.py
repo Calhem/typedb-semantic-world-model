@@ -13,7 +13,6 @@ Plus a cross-writer scenario read through both query paths. The suite runs in th
 (WM_SELECTIVE, WM_PROFILES).
 """
 
-import uuid
 from datetime import datetime, timezone
 
 import pytest
@@ -21,6 +20,7 @@ import pytest
 from conftest import FakeClock
 from worldmodel import DYNAMICS_MODULES, WorldModel
 from worldmodel.semantics import verdict
+import wm_runs
 
 
 def T(d, h=9):
@@ -29,7 +29,7 @@ def T(d, h=9):
 
 @pytest.fixture
 def space(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=DYNAMICS_MODULES, clock=FakeClock())
     try:
         w = wm.create_world("actual", id="actual")

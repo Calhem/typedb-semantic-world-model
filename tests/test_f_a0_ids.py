@@ -4,7 +4,6 @@ The canonical key keeps its meaning (structural identity of content); the id is 
 always has the same id, in every database. Collisions are refused, not merged; Core 0.3 databases upgrade in place.
 """
 
-import uuid
 
 import pytest
 from typedb.driver import TypeDBDriverException
@@ -14,6 +13,7 @@ from worldmodel import PropositionIdCollision, WorldModel, proposition_id, propo
 from worldmodel import keys
 from worldmodel import typeql as q
 from worldmodel.model import READ, WRITE
+import wm_runs
 
 
 def setup(wm):
@@ -83,7 +83,7 @@ def test_proposition_ids_are_reserved_for_propositions(wm):
 
 
 def test_a_core_0_3_database_upgrades_in_place_with_unchanged_answers(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     legacy = WorldModel.create(name, driver=driver, modules=("core",), clock=FakeClock())
     try:
         assert legacy.modules() == {"core": "0.3.0"} and not legacy.has_proposition_ids()

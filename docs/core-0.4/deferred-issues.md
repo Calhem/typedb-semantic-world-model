@@ -79,7 +79,7 @@ tests.
 | DI-34 | calibration is judged at the earliest bound of an uncertain activity start, not throughout the window | E2 semantic decisions (LABS-1.064), SD-MEA-6 | after E2 baseline | open, medium (not implemented) |
 | DI-35 | `effects_of`, `explain` and `changes` do not follow the approved change, inclusion, timing and claim-time semantics | E2 semantic decisions (LABS-1.064), SD-CAU-1, -2, -7, -8 | after E2 baseline | open, high (not implemented) |
 | DI-36 | temporal ordering under uncertainty: instantaneous events in `before`; one account picked by id instead of every account | E2 semantic decisions (LABS-1.064), SD-CAU-5, -10 | after E2 baseline | open, medium (not implemented) |
-| INFRA-1 | test sessions delete every `wm-test-*` database at teardown, not only their own; nothing prevents concurrent database-using runs | LABS-1.075 (an overlapping run invalidated a gate) | test infrastructure | open, medium (plan only) |
+| INFRA-1 | test sessions delete every `wm-test-*` database at teardown, not only their own; nothing prevents concurrent database-using runs | LABS-1.075 (an overlapping run invalidated a gate) | test infrastructure | **corrected** (LABS-1.076, `feature/infra1-test-isolation`) |
 
 ## DI-1: `facts_about` omits content disputed by polarity
 **What happens.** `facts_about(world, subject, t)` lists only content whose judgement at t is "holds". Two kinds of
@@ -921,7 +921,8 @@ Not corrected by DI-36.
 
 ## INFRA-1: execution-specific database ownership and teardown isolation (registered LABS-1.075-A)
 
-**Status:** open, medium; a bounded correction plan; not implemented.
+**Status:** corrected at LABS-1.076 on `feature/infra1-test-isolation` (test infrastructure only; no library change).
+See "Correction" at the end of this entry.
 
 **Found at LABS-1.075.** The test session fixture (`tests/conftest.py`, `driver`) deletes, at teardown, **every**
 database named `wm-test-*` on the server, not only those its own run created. Two runs against the same server
@@ -946,4 +947,29 @@ delete other runs' databases, but nothing records which run owns a database, and
 
 Until then: one database-using run at a time; a run made while another is active points at an unreachable address
 (`WM_TYPEDB_ADDRESS=127.0.0.1:1`), so that it cannot reach the server.
+
+**Correction (LABS-1.076).** [tests/wm_runs.py](../../tests/wm_runs.py), wired in by `tests/conftest.py`:
+- **Run ownership.** Each pytest session is a run with a unique id and namespace, `wm-test-r<12 hex>-`. The session
+  driver records every database created through it in the run's **ledger** (a JSON file in `WM_TEST_STATE_DIR`,
+  default `~/.cache/worldmodel-test-runs`, outside the repository). Test database names come from `wm_runs.db_name()`.
+- **The ownership rule** (`deletable`): a run deletes a database only if the name is in its own namespace **and** in
+  its own ledger **and** not protected (`wm-probe-`, `wm-reference-`, `wm-eval-`, `wm-copy-`, `wm-bench-`, `wm-e1-`,
+  `wm-e2-`). A prefix match alone is never enough.
+- **Teardown** deletes only the run's own remaining databases; a failure is recorded in the ledger and the rest is still
+  tried; everything else (other runs', old-style `wm-test-<hex>` names, evaluation databases the run's tests left) is
+  reported, never deleted. The ledger is removed only when nothing of the run is left.
+- **Liveness** is a lock the run holds on its own lock file, released by the system however the process ends.
+- **Stale runs** (`scripts/wm_test_runs.py list | clean RUN [--yes]`): listed with their databases; deleted only on
+  explicit request, never for a live run, never beyond the ownership rule. Databases no ledger records are listed as
+  of uncertain ownership and never deleted.
+- **Server locks.** Test sessions take the server lock shared, so test executions may overlap safely. Benchmarks, gates
+  and performance validation run under `scripts/wm_exclusive.py`, an exclusive lock, so they stay sequential: they
+  refuse to start beside a test session, and a test session refuses to start beside them (exit code 3), except one the
+  exclusive run itself started (`WM_RUN_LOCK_TOKEN`).
+- **Tests:** [tests/test_zz_infra1_isolation.py](../../tests/test_zz_infra1_isolation.py): the ownership rule; two
+  overlapping child test executions against the live server, finishing in either order, one killed, one cleaned up
+  while the other runs; uncertain ownership; cleanup failures and an unreachable server; the locks, including a killed
+  holder.
+
+Sequential execution remains the rule for benchmarks and performance validation (LABS-1.076 item 25).
 

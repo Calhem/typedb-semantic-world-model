@@ -10,7 +10,6 @@ tests/test_u_multiplicity.py.
 """
 
 import dataclasses
-import uuid
 
 import pytest
 
@@ -21,6 +20,7 @@ from worldmodel import laboratory as lb, mechanical as mech, organisation as org
 from worldmodel.model import EVENT_ROLES_MODULE, MULTIPLICITY_MODULE, PROFILE_BASE_MODULES
 from worldmodel.profiles import schema_snapshot
 from worldmodel.profiles import EventRole
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
@@ -30,7 +30,7 @@ def make(driver):
     made = []
 
     def _make(modules=CORE_MODULES):
-        name = f"wm-test-{uuid.uuid4().hex[:10]}"
+        name = wm_runs.db_name()
         made.append(name)
         return WorldModel.create(name, driver=driver, modules=modules, clock=FakeClock())
     yield _make

@@ -7,7 +7,6 @@ worlds. Part 4 uses the gearbox reference world, including selective/full-load e
 """
 
 import math
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -18,6 +17,7 @@ from worldmodel.examples import gearbox as g
 from worldmodel.physical import yaw
 from worldmodel.semantics import Status
 from worldmodel.spatial import (Transform, boxes_overlap, map_box, params_compatible, qmul, rotate, same_rotation)
+import wm_runs
 
 T0 = datetime(2026, 11, 2, 8, 0, tzinfo=timezone.utc)
 T = T0 + timedelta(hours=2)
@@ -77,7 +77,7 @@ def test_range_propagation_is_conservative():
 # ---- part 2: frame chains in TypeDB ------------------------------------------------------------------------------
 @pytest.fixture
 def space(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=PHYSICAL_MODULES, clock=FakeClock())
     try:
         w = wm.create_world("actual", id="actual")
@@ -252,7 +252,7 @@ def test_hypothetical_worlds_override_inherited_positions_and_transforms(space):
 # ---- part 4: the gearbox reference world -------------------------------------------------------------------------
 @pytest.fixture(scope="module")
 def ref(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=PHYSICAL_MODULES, clock=FakeClock())
     try:
         ids = g.extend_spatial(wm, g.build(wm))

@@ -3,13 +3,13 @@ of its occurrence. Occurrence time (the event's accepted occurrence interval) is
 recorded. Where the occurrence time is uncertain or unavailable, applicability is reported as unresolved, not rejected.
 """
 
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
 from conftest import FakeClock
 from worldmodel import DYNAMICS_MODULES, WorldModel
+import wm_runs
 
 
 def T(h, m=0):
@@ -18,7 +18,7 @@ def T(h, m=0):
 
 @pytest.fixture
 def space(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=DYNAMICS_MODULES, clock=FakeClock())
     try:
         w = wm.create_world("actual", id="actual")

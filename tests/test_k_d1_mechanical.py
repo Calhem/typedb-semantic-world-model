@@ -6,7 +6,6 @@ acceptance establishes neither the occurrence nor the state change; perspective,
 hypothetical worlds behave as for any content; both query paths agree.
 """
 
-import uuid
 
 import pytest
 
@@ -18,12 +17,13 @@ from worldmodel.keys import proposition_key
 from worldmodel.model import DEPENDENCY_KINDS, READ
 from worldmodel import typeql as q
 from worldmodel.semantics import Status
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
 
 def build(driver, chain=False):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     wm.install_profile("mechanical")
     ids = g.build(wm)
@@ -56,7 +56,7 @@ def make(driver):
     made = []
 
     def _make(modules=CORE_MODULES):
-        name = f"wm-test-{uuid.uuid4().hex[:10]}"
+        name = wm_runs.db_name()
         made.append(name)
         return WorldModel.create(name, driver=driver, modules=modules, clock=FakeClock())
     yield _make

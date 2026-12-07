@@ -8,7 +8,6 @@ established for the perspective, a content does not hold (`not holding`, INFERRE
 value, even when an unreviewed attestation of the content itself exists; a disputed slot decides nothing.
 """
 
-import uuid
 from datetime import datetime, timezone
 
 import pytest
@@ -16,6 +15,7 @@ import pytest
 from conftest import FakeClock
 from worldmodel import CORE_MODULES, UnknownRoleError, WorldModel, organisation as org
 from worldmodel.semantics import Status
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
@@ -26,7 +26,7 @@ def T(day):
 
 @pytest.fixture(scope="module")
 def ref(driver):
-    wm = WorldModel.create(f"wm-test-{uuid.uuid4().hex[:10]}", driver=driver, modules=CORE_MODULES, clock=FakeClock())
+    wm = WorldModel.create(wm_runs.db_name(), driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         wm.install_profile("organisation")
         w = wm.create_world("actual", id="w")

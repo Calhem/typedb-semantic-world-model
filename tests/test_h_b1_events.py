@@ -15,13 +15,14 @@ from worldmodel import DYNAMICS_MODULES, WorldModel
 from worldmodel.examples import gearbox as g
 from worldmodel.model import READ
 from worldmodel.semantics import Status
+import wm_runs
 
 COND = {"bearer": "gbx-100", "quality": "condition"}
 
 
 @pytest.fixture(scope="module")
 def ref(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=DYNAMICS_MODULES, clock=FakeClock())
     try:
         yield wm, g.extend_dynamics(wm, g.build(wm))
@@ -164,7 +165,7 @@ def test_selective_and_full_load_agree_on_dynamics(world):
 
 
 def test_record_event_and_core_behaviour_are_unchanged(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, clock=FakeClock())
     try:
         assert "causes" not in wm.proposition_types()                                   # Stage B is opt-in
