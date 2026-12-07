@@ -57,3 +57,21 @@ Compared with 31-B (`c252a40`).
 | E2 (r1) | 186/192, unchanged. **X-025**: `incorrect` → `execution-error`: s2 is now refused (`SlotQuestionError`), which SD-CORE-2 requires; e2-r1's `value_at` template lists only UNKNOWN_ROLE and NO_SINGLE_SLOT (EF-4). No forbidden evidence (`loc-n2`, `st-loc-n2` not cited) |
 | e2s (r1) | 24/29, unchanged |
 | freezes | verified before and after |
+
+## DI-27 27-B: `value_sides` (`de38352`)
+
+Compared with 27-A/C (`d1ea711`). Attribution by [attr_27b.py](attr_27b.py): with every `value_sides` key removed
+and build ids normalised, every changed answer is identical to its baseline.
+
+| Check | Result |
+|---|---|
+| defect tests | the 6 27-B tests in `tests/test_zz_di27_value_constraints.py` fail at `d1ea711` (no `value_sides`) and pass at `de38352`, both paths |
+| full suite (in the gate) | 1,598 passed |
+| focused tests | 192 passed on each path |
+| causal sweep | 310 changed: 300 `effects_of` (`value_sides: []` added to each state, plus build ids) and 10 `causes_of` (build ids only); 0 semantic; path agreement 5,388/5,388. [sweep-changes.txt](27b-de38352/sweep-changes.txt) |
+| temporal sweep | 798 `explain` answers gain `holds.value_sides: []`; 0 semantic; path agreement 8,659/8,659. [tsweep-changes.txt](27b-de38352/tsweep-changes.txt) |
+| `wm-probe-stage-e` | 14,175 of 106,752 changed, all additive `value_sides`: 13,978 empty (`holds`, `exists`, `occurrence_status`, `effects_of`, and 168 `value_of` answers with no value) and 197 `value_of` answers with one side each, all ASSERTED, judgement `holds`, `for` equal to the answer's support, `against` empty. No status, holds, value or support changed. [snapshot-stage-e-changes.txt.gz](27b-de38352/snapshot-stage-e-changes.txt.gz) |
+| E1 | 267/272 and 272/272 (unchanged) |
+| E2 (r1) | 186/192, no verdict or evidence change on any question |
+| e2s (r1) | 24/29, unchanged |
+| freezes | verified before and after |
