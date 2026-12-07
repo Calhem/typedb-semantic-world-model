@@ -1,0 +1,216 @@
+{
+ "old": "tsweep-4c4143f.json",
+ "new": "tsweep-e435d5b.json",
+ "part": "t35a",
+ "answers": 8659,
+ "changed": 6,
+ "counts": {
+  "SD-CAU-8 an empty window (t1 = t2) has no transitions": 6
+ },
+ "rows": [
+  {
+   "answer": [
+    "e2-c-yard",
+    "changes",
+    [
+     "w",
+     [
+      "2026-11-06T12:00:00+00:00",
+      "2026-11-06T12:00:00+00:00"
+     ],
+     "2030-01-01T00:00:18+00:00",
+     "system"
+    ],
+    "cat-working"
+   ],
+   "attribution": "SD-CAU-8 an empty window (t1 = t2) has no transitions",
+   "fields": [
+    [
+     ".ended[len]",
+     2,
+     0
+    ],
+    [
+     ".transitions[len]",
+     2,
+     0
+    ],
+    [
+     ".unchanged",
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-c-yard",
+    "changes",
+    [
+     "w",
+     [
+      "2026-11-06T12:00:00+00:00",
+      "2026-11-06T12:00:00+00:00"
+     ],
+     "2030-01-01T00:00:18+00:00",
+     "system"
+    ],
+    "crane-1"
+   ],
+   "attribution": "SD-CAU-8 an empty window (t1 = t2) has no transitions",
+   "fields": [
+    [
+     ".ended[len]",
+     1,
+     0
+    ],
+    [
+     ".transitions[len]",
+     1,
+     0
+    ],
+    [
+     ".unchanged",
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-c-yard",
+    "changes",
+    [
+     "w",
+     [
+      "2026-11-06T12:00:00+00:00",
+      "2026-11-06T12:00:00+00:00"
+     ],
+     "2030-01-01T00:00:18+00:00",
+     "system"
+    ],
+    "crane-2"
+   ],
+   "attribution": "SD-CAU-8 an empty window (t1 = t2) has no transitions",
+   "fields": [
+    [
+     ".ended[len]",
+     1,
+     0
+    ],
+    [
+     ".transitions[len]",
+     1,
+     0
+    ],
+    [
+     ".unchanged",
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-c-yard",
+    "changes",
+    [
+     "w",
+     [
+      "2026-11-06T12:00:00+00:00",
+      "2026-11-06T12:00:00+00:00"
+     ],
+     null,
+     "system"
+    ],
+    "cat-working"
+   ],
+   "attribution": "SD-CAU-8 an empty window (t1 = t2) has no transitions",
+   "fields": [
+    [
+     ".ended[len]",
+     2,
+     0
+    ],
+    [
+     ".transitions[len]",
+     2,
+     0
+    ],
+    [
+     ".unchanged",
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-c-yard",
+    "changes",
+    [
+     "w",
+     [
+      "2026-11-06T12:00:00+00:00",
+      "2026-11-06T12:00:00+00:00"
+     ],
+     null,
+     "system"
+    ],
+    "crane-1"
+   ],
+   "attribution": "SD-CAU-8 an empty window (t1 = t2) has no transitions",
+   "fields": [
+    [
+     ".ended[len]",
+     1,
+     0
+    ],
+    [
+     ".transitions[len]",
+     1,
+     0
+    ],
+    [
+     ".unchanged",
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-c-yard",
+    "changes",
+    [
+     "w",
+     [
+      "2026-11-06T12:00:00+00:00",
+      "2026-11-06T12:00:00+00:00"
+     ],
+     null,
+     "system"
+    ],
+    "crane-2"
+   ],
+   "attribution": "SD-CAU-8 an empty window (t1 = t2) has no transitions",
+   "fields": [
+    [
+     ".ended[len]",
+     1,
+     0
+    ],
+    [
+     ".transitions[len]",
+     1,
+     0
+    ],
+    [
+     ".unchanged",
+     0,
+     1
+    ]
+   ]
+  }
+ ]
+}

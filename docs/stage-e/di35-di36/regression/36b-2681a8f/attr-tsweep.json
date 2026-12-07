@@ -1,0 +1,60 @@
+{
+ "old": "tsweep-e9881a5.json.gz",
+ "new": "tsweep.json",
+ "part": "t36b",
+ "answers": 8659,
+ "changed": 2,
+ "counts": {
+  "CHECK 36-B before: across every admissible account (SD-CAU-10)": 2
+ },
+ "rows": [
+  {
+   "answer": [
+    "e2-sup-cip-line",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "flush-1",
+     "sanitise-1"
+    ]
+   ],
+   "attribution": "CHECK 36-B before: across every admissible account (SD-CAU-10)",
+   "fields": [
+    [
+     "",
+     true,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-sup-cip-line",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "sanitise-1",
+     "flush-1"
+    ]
+   ],
+   "attribution": "CHECK 36-B before: across every admissible account (SD-CAU-10)",
+   "fields": [
+    [
+     "",
+     false,
+     null
+    ]
+   ]
+  }
+ ]
+}

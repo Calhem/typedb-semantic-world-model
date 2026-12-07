@@ -1,0 +1,7 @@
+gate at bb460a0 (src identical to e44e06a):
+1 failed, 224 passed in 138.03s (0:02:18)
+1 failed, 224 passed in 145.54s (0:02:25)
+FAILED tests/test_h_b1_events.py::test_claimed_effects_and_accepted_state_changes
+rerun at e44e06a (updated tests, plus test_k_d1_mechanical):
+241 passed in 162.38s (0:02:42)
+241 passed in 164.50s (0:02:44)

@@ -1,0 +1,188 @@
+{
+ "checked": 10,
+ "counts": {
+  "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)": 10
+ },
+ "rows": [
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     "2030-01-01T00:00:09+00:00",
+     "system"
+    ],
+    [
+     "ev-b1",
+     "ev-i3"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds stated/instant, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     "2030-01-01T00:00:09+00:00",
+     "system"
+    ],
+    [
+     "ev-b2",
+     "ev-i3"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds stated/instant, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     "2030-01-01T00:00:09+00:00",
+     "system"
+    ],
+    [
+     "ev-i3",
+     "ev-b1"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds instant/stated, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     "2030-01-01T00:00:09+00:00",
+     "system"
+    ],
+    [
+     "ev-i3",
+     "ev-b2"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds instant/stated, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "ev-b1",
+     "ev-i3"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds stated/instant, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "ev-b2",
+     "ev-i3"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds stated/instant, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "ev-i3",
+     "ev-b1"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds instant/stated, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "ev-i3",
+     "ev-b2"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds instant/stated, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-sup-cip-line",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "swab-a",
+     "swab-b"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds instant/instant, accounts 1/1"
+  },
+  {
+   "answer": [
+    "e2-sup-cip-line",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "swab-b",
+     "swab-a"
+    ]
+   ],
+   "verdict": "confirmed 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "why": "kinds instant/instant, accounts 1/1"
+  }
+ ]
+}

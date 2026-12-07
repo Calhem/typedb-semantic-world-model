@@ -1,0 +1,41 @@
+correct: 181 -> 183 of 229
+gained: ['C-012', 'C-013']
+lost: []
+forbidden (questions) old: {'X-024': ['ap-hale']}
+forbidden (questions) new: {'X-024': ['ap-hale']}
+newly forbidden: {}
+fabricated: []
+agreement: 193 / 229 ['G-C-02', 'G-C-04', 'G-C-01', 'G-C-03', 'G-C-06', 'G-C-07', 'G-C-09', 'C-029', 'G-C-05', 'G-C-08', 'G-F-01', 'G-F-04', 'G-F-02', 'G-F-03', 'G-F-05', 'G-F-06', 'G-M-05', 'G-M-06', 'G-M-07', 'G-M-01', 'G-M-04', 'G-M-02', 'G-M-03', 'G-P-06', 'G-P-01', 'G-P-02', 'G-P-03', 'G-P-04', 'G-P-05', 'G-S-01', 'G-S-02', 'G-S-03', 'G-X-01', 'G-X-02', 'G-X-03', 'G-X-04']
+questions with any verdict/evidence change: ['C-012', 'C-013']
+
+== C-012 targets=['DI-35'] correct False -> True
+  failures ['incorrect'] -> []
+  wrong_fields []
+  forbidden: [] (unchanged)
+  recall: 1.0 (unchanged)
+  precision: 1.0 (unchanged)
+
+== C-013 targets=['DI-35'] correct False -> True
+  failures ['incorrect', 'missing-evidence'] -> ['missing-evidence']
+  wrong_fields []
+  forbidden: [] (unchanged)
+  recall: 0.667 (unchanged)
+  precision: 1.0 (unchanged)
+
+correct: 19 -> 20 of 31
+gained: ['SU-C-09']
+lost: []
+forbidden (questions) old: {}
+forbidden (questions) new: {}
+newly forbidden: {}
+fabricated: []
+agreement: 29 / 31 ['SG-X-01', 'SG-X-02']
+questions with any verdict/evidence change: ['SU-C-09']
+
+== SU-C-09 targets=['DI-35'] correct False -> True
+  failures ['incorrect'] -> []
+  wrong_fields []
+  forbidden: [] (unchanged)
+  recall: 1.0 (unchanged)
+  precision: 1.0 (unchanged)
+

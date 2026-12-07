@@ -1,0 +1,252 @@
+{
+ "old": "tsweep-442738d.json.gz",
+ "new": "tsweep.json",
+ "part": "t36a",
+ "answers": 8659,
+ "changed": 10,
+ "counts": {
+  "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)": 10
+ },
+ "rows": [
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     "2030-01-01T00:00:09+00:00",
+     "system"
+    ],
+    [
+     "ev-b1",
+     "ev-i3"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     false,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     "2030-01-01T00:00:09+00:00",
+     "system"
+    ],
+    [
+     "ev-b2",
+     "ev-i3"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     false,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     "2030-01-01T00:00:09+00:00",
+     "system"
+    ],
+    [
+     "ev-i3",
+     "ev-b1"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     true,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     "2030-01-01T00:00:09+00:00",
+     "system"
+    ],
+    [
+     "ev-i3",
+     "ev-b2"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     true,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "ev-b1",
+     "ev-i3"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     false,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "ev-b2",
+     "ev-i3"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     false,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "ev-i3",
+     "ev-b1"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     true,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-p-timing",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "ev-i3",
+     "ev-b2"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     true,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-sup-cip-line",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "swab-a",
+     "swab-b"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     true,
+     null
+    ]
+   ]
+  },
+  {
+   "answer": [
+    "e2-sup-cip-line",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "swab-b",
+     "swab-a"
+    ]
+   ],
+   "attribution": "CHECK 36-A before: occurrence order by temporal kind (SD-CAU-5)",
+   "fields": [
+    [
+     "",
+     false,
+     null
+    ]
+   ]
+  }
+ ]
+}

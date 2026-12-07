@@ -1,0 +1,5 @@
+INVALID: a test run of mine (tests/test_zz_di33_instant.py, which uses the database) overlapped the focused tests at about 2026-12-05T22:24Z; its teardown deletes wm-test-* databases. Stopped and repeated. Not acceptance evidence.
+
+--- the run's gate log, kept unchanged (LABS-1.075-A, A8):
+2026-12-05T22:22:48Z rev 442738d clean: 0
+2026-12-05T22:25:55Z focus sel1 rc=0 318 passed in 186.01s (0:03:06)

@@ -79,6 +79,7 @@ tests.
 | DI-34 | calibration is judged at the earliest bound of an uncertain activity start, not throughout the window | E2 semantic decisions (LABS-1.064), SD-MEA-6 | after E2 baseline | open, medium (not implemented) |
 | DI-35 | `effects_of`, `explain` and `changes` do not follow the approved change, inclusion, timing and claim-time semantics | E2 semantic decisions (LABS-1.064), SD-CAU-1, -2, -7, -8 | after E2 baseline | open, high (not implemented) |
 | DI-36 | temporal ordering under uncertainty: instantaneous events in `before`; one account picked by id instead of every account | E2 semantic decisions (LABS-1.064), SD-CAU-5, -10 | after E2 baseline | open, medium (not implemented) |
+| INFRA-1 | test sessions delete every `wm-test-*` database at teardown, not only their own; nothing prevents concurrent database-using runs | LABS-1.075 (an overlapping run invalidated a gate) | test infrastructure | open, medium (plan only) |
 
 ## DI-1: `facts_about` omits content disputed by polarity
 **What happens.** `facts_about(world, subject, t)` lists only content whose judgement at t is "holds". Two kinds of
@@ -844,6 +845,12 @@ stay "before" and B-time touching stays "consistent" (current behaviour conforms
 - **`record_event`'s no-end default** (end = start, [s, s)) is **temporarily accepted** and registered here for
   explicit architectural resolution. It must not be changed silently before then.
 
+**Decided at LABS-1.075:** D-33-D applies uniformly to every explicitly empty interval, historical records included,
+with no migration or reinterpretation (OD-2); `record_event` without an end writes an instant for new writes, and
+`move` follows (OD-3, option B). Implemented in part 36-C of
+[combined-plan.md](../stage-e/di35-di36/combined-plan.md); decisions in
+[decisions-labs-1075.md](../stage-e/di35-di36/decisions-labs-1075.md).
+
 ## DI-37 and DI-38: writer and reader defects found by the E2 baseline (LABS-1.067)
 
 **Registered LABS-1.067**, from the LABS-1.066 baseline adjudication (NEW-1, NEW-2). **Neither is implemented.** Each
@@ -881,3 +888,62 @@ test per writer.
 
 **Correction (later):** with DI-32 (SD-SPA-2): a declared-convention identity with a defined status, no derivation and
 no supporting evidence; NOT_YET_KNOWN when nothing about the frame is visible.
+
+## DI-39: non-causal listings admit a disputed describes link (LABS-1.075)
+**Priority: medium. Registered LABS-1.075 (item 13); not corrected.** Found in the DI-28 inventory
+([reader-inventory.md](../stage-e/di28-causal/reader-inventory.md)): DI-28 made causal lifting judge each describes
+link canonically, but the listings below still admit **any usable positive link attestation**. A link that an accepted
+denial disputes (the D-CO-3 pattern), or one outside its valid time, is still listed. None of them performs causal
+lifting.
+
+| Reader (module) | Reads links through | What it lists | Used by |
+|---|---|---|---|
+| `occurrences_of` (dynamics) | its own loader | a description's occurrences | `actions_of`, `check_action` (agency), `replacement` (mechanical profile), `_sampling_accounts` (laboratory profile), `official_act` (organisation profile), `measurements` (qualities: the measuring activity's occurrences) |
+| `descriptions` (model) | its own loader, through the occurrence's identity class | an occurrence's descriptions | `process_steps` (dynamics) |
+| `occurrence` (model), O-3 scoped path | its own loader | the occurrence's `descriptions` | the merged occurrence view; compared accounts already need an ESTABLISHED link (ER-3), so only the listing is affected |
+| `_Memo.occurrences` (dynamics) | its own loader | a description's occurrences | `occurrences_of(..., _memo=)`; no current caller passes a memo |
+
+| Component | Kind | Evidence |
+|---|---|---|
+| a listing includes an occurrence (or description) whose describes link is disputed or not in effect | inspection; the same loader defect was reproduced for causal lifting by DX-10 before DI-28 | the loaders above: `a.polarity and usable(a, perspective, as_of)` without the canonical judgement |
+
+**Correction (later, its own increment):** decide per listing whether it reports established links only, or every
+link with its state (as `occurrence_status` does); inventory the profile answers it changes; reference-answer
+attribution. The decision is the owner's: a listing is not a causal conclusion, so reporting a disputed link with its
+state may be preferable to hiding it.
+
+**Classification amended at LABS-1.075-A (item A6).** The profile readers that judge an occurrence's status at the
+representative account's start (`agency.check_action`, `laboratory` sampling, `mechanical.replacement`,
+`organisation.official_act`: `occurrence_status(..., at = interval(...)[0].earliest)`) are a **potential semantic
+correctness defect**, not only a reporting limitation: with several usable accounts the time the status is judged at
+depends on which account has the lowest id. Inventory: [temporal-inventory.md](../stage-e/di35-di36/temporal-inventory.md).
+Not corrected by DI-36.
+
+## INFRA-1: execution-specific database ownership and teardown isolation (registered LABS-1.075-A)
+
+**Status:** open, medium; a bounded correction plan; not implemented.
+
+**Found at LABS-1.075.** The test session fixture (`tests/conftest.py`, `driver`) deletes, at teardown, **every**
+database named `wm-test-*` on the server, not only those its own run created. Two runs against the same server
+therefore interfere: the first to finish deletes the other's databases (a database in use is refused with
+`[DBD2] Cannot delete database since it is in use`, but one between transactions is deleted). At LABS-1.075 a short
+test run overlapped a gate's focused tests; the gate was stopped, marked invalid and repeated. The evaluation loader
+(`wm-eval-<scenario>-<random>`, dropped by name) and the probes (fixed or prefixed names, dropped by name) do not
+delete other runs' databases, but nothing records which run owns a database, and nothing prevents two runs.
+
+**Bounded correction plan** (test infrastructure only; no library behaviour changes):
+1. **Run ownership.** Each pytest session takes a run id; its databases are named `wm-test-<run id>-<random>`, and the
+   session teardown deletes only its own prefix. Leftovers of other runs are reported, never deleted.
+2. **Stale cleanup is explicit.** A separate command lists `wm-test-*` databases with no live owner and deletes them
+   on request only.
+3. **Exclusive runs.** An advisory lock file per server address (pid, start time, command), taken by the test session,
+   the gates and the long probes; a second run refuses to start and names the holder, unless explicitly overridden
+   for read-only runs.
+4. **Tests of the infrastructure:** two concurrent sessions keep their databases; a teardown never deletes a foreign
+   prefix; the lock refuses a second writer and is released on exit and on interruption.
+5. **Scope limits:** the retained reference databases (`wm-probe-stage-e`, `wm-probe-pre-e-*`, `wm-reference-*`) are
+   never in any deletable prefix; no existing database is renamed.
+
+Until then: one database-using run at a time; a run made while another is active points at an unreachable address
+(`WM_TYPEDB_ADDRESS=127.0.0.1:1`), so that it cannot reach the server.
+

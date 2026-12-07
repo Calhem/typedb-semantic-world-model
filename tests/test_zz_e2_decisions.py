@@ -260,11 +260,21 @@ def test_unimplemented_paths_are_refused_in_scored_questions_and_allowed_in_prob
              "plan": [{k: v for k, v in ex.items() if k != "expected"}],
              "probe": {"accept": ["absent"], "path": "alternatives"}}
     assert C.problems_of(probe, FIXTURES, set()) == []
+    # DI-35 35-C (LABS-1.075, OD-4) implemented the approved `alternatives` field, so the probe no longer finds it
+    # absent. The frozen scorer's `returned in accept` raises on the list it now returns (EF-2); the r1 scorer compares
+    # it and, since the probe accepts only "absent", reports the approved value as a fabricated answer (EF-5: an
+    # implemented approved field needs a conformance check, as r1 did for G-S-04 and G-S-05). Until LABS-1.075 the
+    # probe passed with "absent".
+    from evaluation.e2r1 import score as SC1
     sel = run(L, probe)
-    r = SC.score(probe, sel, sel, names, set(names), 5, fixture=DEC_FX)
-    assert r["probe"] == "pass" and r["returned"] == "absent"
-    strict = {**probe, "probe": {"accept": ["UNKNOWN"], "path": "alternatives"}}
-    assert SC.score(strict, sel, sel, names, set(names), 5, fixture=DEC_FX)["passed"] is False
+    assert sel["run"]["steps"][0]["answer"]["alternatives"] == []
+    with pytest.raises(TypeError):
+        SC.score(probe, sel, sel, names, set(names), 5, fixture=DEC_FX)
+    r = SC1.score(probe, sel, sel, names, set(names), 5, fixture=DEC_FX)
+    assert r["probe"] == "fabricated-answer" and r["returned"] == []
+    # the probe mechanism itself is unchanged: a path that is still absent passes
+    absent = {**probe, "probe": {"accept": ["absent"], "path": "initiated_by_attestations"}}
+    assert SC1.score(absent, sel, sel, names, set(names), 5, fixture=DEC_FX)["probe"] == "pass"
 
 
 def test_occurrence_readers_take_occurrences_only():

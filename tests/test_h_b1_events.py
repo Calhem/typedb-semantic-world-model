@@ -62,8 +62,14 @@ def test_claimed_effects_and_accepted_state_changes(world):
     effects = {(e["kind"], e["outcome"]["roles"].get("part", e["outcome"]["roles"].get("value"))[0]): e
                for e in wm.effects_of(w, "ev-worklog-replacement", g.AFTER)}
     fitted, removed = effects[("initiates", "bearing-3")], effects[("terminates", "bearing-1")]
-    for e in (fitted, removed):
-        assert (e["claim"], e["claimed_by"], e["state"]["accepted_change"]) == ("accepted", ["technician"], True)
+    # DI-35 35-B (SD-CAU-1, LABS-1.075 item 37): the accepted change comes from world-state transitions. Removing
+    # bearing-1 is one (held, then not held); fitting bearing-3 is not, since nothing says where bearing-3 was before:
+    # UNKNOWN to held is a judgement transition. Until LABS-1.075 both were True (judged states compared).
+    assert (removed["claim"], removed["claimed_by"], removed["state"]["accepted_change"]) == \
+        ("accepted", ["technician"], True)
+    assert (fitted["claim"], fitted["claimed_by"], fitted["state"]["accepted_change"]) == \
+        ("accepted", ["technician"], False)
+    assert [tr["category"] for tr in fitted["transitions"]] == ["judgement"]
     assert fitted["state"]["before"].holds is not True and fitted["state"]["after"].holds is True
     assert removed["state"]["before"].holds is True and removed["state"]["after"].holds is not True
     vib = effects[("initiates", "low")]                          # asserted, not accepted: neither claim nor state
@@ -71,7 +77,10 @@ def test_claimed_effects_and_accepted_state_changes(world):
         ("unreviewed", Status.UNKNOWN, False)
     own = {e["outcome"]["roles"].get("value", [None])[0]: e
            for e in wm.effects_of(w, "ev-worklog-replacement", g.AFTER, perspective="technician")}
-    assert (own["low"]["claim"], own["low"]["state"]["accepted_change"]) == ("accepted", True)   # its own account
+    # its own account: the claim is accepted for the technician; the state goes from UNKNOWN to held, a judgement
+    # transition, so it is not an accepted change (SD-CAU-1, item 37; True until LABS-1.075)
+    assert (own["low"]["claim"], own["low"]["state"]["accepted_change"]) == ("accepted", False)
+    assert own["low"]["state"]["after"].holds is True
 
 
 def test_a_recorded_state_need_not_have_an_initiating_event(world):

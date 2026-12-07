@@ -1,0 +1,20 @@
+INVALID: the Mac slept at 2026-12-05T21:52:34Z (power log) between the sweep and the temporal sweep. Repeated. Not acceptance evidence.
+
+--- the run's gate log, kept unchanged (LABS-1.075-A, A8):
+2026-12-05T21:26:11Z rev 442738d clean: 0
+2026-12-05T21:30:08Z focus sel1 rc=0 318 passed in 236.68s (0:03:56)
+2026-12-05T21:34:00Z focus sel0 rc=0 318 passed in 231.48s (0:03:51)
+2026-12-05T21:45:41Z sweep rc=0 5388 answers, path agreement 5388/5388, 701 s
+2026-12-05T22:18:34Z tsweep rc=0 8659 answers, path agreement 8659/8659, 436 s
+2026-12-05T22:19:42Z e1 original rc=0 267/272 correct in 68.4 s
+2026-12-05T22:20:43Z e1 revised rc=0 272/272 correct in 60.9 s
+2026-12-05T22:20:58Z dx rc=0
+2026-12-05T22:20:58Z before benchmark/e2/FREEZE-final.json rc=0
+2026-12-05T22:20:58Z before benchmark/e2s/FREEZE.json rc=0
+2026-12-05T22:20:59Z before FREEZE-r1 rc=0
+2026-12-05T22:22:11Z e2 rc=0 [e2-r1] 182/192 scored correct, 35 probes, 2/2 conformance checks pass, in 72.3 s
+2026-12-05T22:22:23Z e2s rc=0 [e2-r1] 22/29 scored correct, 2 probes, 0/0 conformance checks pass, in 11.6 s
+2026-12-05T22:22:23Z after benchmark/e2/FREEZE-final.json rc=0
+2026-12-05T22:22:23Z after benchmark/e2s/FREEZE.json rc=0
+2026-12-05T22:22:23Z after FREEZE-r1 rc=0
+2026-12-05T22:22:23Z DONE
