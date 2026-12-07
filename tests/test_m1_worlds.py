@@ -129,7 +129,9 @@ def test_non_functional_inherited_facts_stay_until_ceased(wm, base):
               until_superseded=True)
     a = wm.value_at(h, "has-quality", "box", T("13:00"), key_role="bearer", value_role="value")
     assert a.values == ("fragile", "heavy")
-    assert wm.holds(h, "has-quality", {"bearer": "box", "value": "fragile"}, T("13:00")).holds is True
+    # DI-31 (LABS-1.076, SD-CORE-1): the exact content, with its mandatory quality role (before: the subset)
+    assert wm.holds(h, "has-quality", {"bearer": "box", "quality": "handling", "value": "fragile"},
+                    T("13:00")).holds is True
     wm.end(h, fragile, T("12:45"))
     a = wm.value_at(h, "has-quality", "box", T("13:00"), key_role="bearer", value_role="value")
     assert a.values == ("heavy",)

@@ -116,6 +116,44 @@ def connect(address=None):
                          DriverOptions(DriverTlsConfig.disabled()))
 
 
+def _combined(recs, is_a):
+    """DI-31 31-A: several decided records of contents that one exact question addresses (the asked type and a subtype
+    with the same bindings, or parameterised content without its parameters: GAP-SPATIAL-8), as one record, so that no
+    record is selected by load order.
+    - A disputed record makes the answer DISPUTED.
+    - Records that hold answer it, citing all of them. A negative record contradicts them only when it is a polarity
+      verdict (denied or ended) on the same content a holding record entails: the same parameters and the same or a
+      more general type. A record excluded or overridden through a functional slot, a negative record of other
+      parameters, or a subtype's negative record, contradicts nothing (functional exclusivity and polymorphism are
+      kept); a contradiction is DISPUTED, citing both sides (never silent, v0.2 §5.3).
+    - Otherwise every record is negative: their shared judgement, citing all of them."""
+    import dataclasses
+    from .judgement import DENIED, ENDED, POLARITY, Judgement
+
+    def union(rs, attr):
+        return tuple(sorted({a.id: a for r in rs for a in getattr(r, attr)}.values(), key=lambda a: a.id))
+
+    def merged(rs, base, **kw):
+        return dataclasses.replace(base, support=union(rs, "support"), conflicts=union(rs, "conflicts"),
+                                   attestations=union(rs, "attestations"),
+                                   constraints=tuple(c for r in rs for c in r.constraints),
+                                   reasons=tuple(sorted({x for r in rs for x in r.reasons})), **kw)
+    disputed = [r for r in recs if r.judgement is Judgement.DISPUTED]
+    holding = [r for r in recs if r.value is True]
+    if disputed:
+        return merged(disputed + holding, disputed[0])
+    if holding:
+        against = [n for n in recs if n.value is False and set(n.reasons) & {DENIED, ENDED}
+                   and any(n.key[2] == h.key[2] and is_a(h.key[0], n.key[0]) for h in holding)]
+        if against:
+            both = holding + against
+            return dataclasses.replace(merged(both, holding[0]), judgement=Judgement.DISPUTED, value="disputed",
+                                       reasons=(POLARITY,), status=Status.DISPUTED, support_status=Status.DISPUTED)
+        status = answer_status(union(holding, "support"))
+        return merged(holding, holding[0], status=status, support_status=status)
+    return merged(recs, recs[0])
+
+
 def utcnow():
     return datetime.now(timezone.utc)
 
@@ -1519,7 +1557,14 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         want = {r: {ident.canonical(x) for x in as_ids(v)} for r, v in roles.items()}
 
         def matches(a):
-            return self.is_a(a.ctype, type) and all(want[r] <= {ident.canonical(x) for x in a.roles.get(r, [])} for r in want)
+            # DI-31 31-A (SD-CORE-1): exact content identity. The content's type is `type` or a subtype
+            # (polymorphism), and its role bindings are exactly those given, under the perspective's identity: no
+            # role the question omits, and the same players in every role (a set-valued role as a set). Before
+            # 31-A the given roles were a subset filter, so an omitted optional role matched contents that have it.
+            if not self.is_a(a.ctype, type):
+                return False
+            have = {r: {ident.canonical(x) for x in ids} for r, ids in a.roles.items() if ids}
+            return have == want
 
         about = [a for a in atts.values() if matches(a)]
         peers = about
@@ -1532,12 +1577,16 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
             peers = peers + self._scope_rivals(world, as_of, perspective, peers, ident,
                                                pool=None if self.selective else atts, t=t, memo=memo)
         recs = self._records(peers, ident, t, perspective, as_of, world=world, attested=attested, memo=memo)
-        first = None
-        for rec in recs.values():
-            if rec.value is not None and any(matches(a) for a in rec.support):
-                return rec, about, None, None
-            if first is None and rec.value is None and any(matches(a) for a in rec.attestations):
-                first = rec
+        # DI-31 31-A: no load-order selection. Exact identity addresses one content per type; with several decided
+        # records (the asked type and a subtype with the same bindings, or parameterised content, GAP-SPATIAL-8),
+        # they are combined (`_combined`), never picked by the order they were loaded in
+        decided_ = sorted((rec for rec in recs.values() if rec.value is not None
+                           and any(matches(a) for a in rec.support)), key=lambda r: repr(r.key))
+        undecided_ = sorted((rec for rec in recs.values() if rec.value is None
+                             and any(matches(a) for a in rec.attestations)), key=lambda r: repr(r.key))
+        first = undecided_[0] if undecided_ else None
+        if decided_:
+            return (decided_[0] if len(decided_) == 1 else _combined(decided_, self.is_a)), about, None, None
         for decl, ks, v in keyed:          # root first: the most general constraint that settles it is cited
             if v in roles:
                 other = self._value(world, decl, {k: as_ids(roles[k])[0] for k in ks}, v, t, as_of, perspective)

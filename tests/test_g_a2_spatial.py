@@ -151,7 +151,9 @@ def test_two_transform_claims_for_one_pair_are_judged_by_the_shared_conflict_che
     wm.accept(other)
     assert wm.transform_between(w, "B", "A", T)["status"] == Status.DISPUTED
     held = wm.holds(w, "frame-transform", {"parent": "A", "child": "B"}, T)
-    assert held.status == Status.DISPUTED and len(held.conflicts) == 1
+    # DI-31 31-A (LABS-1.076): holds names no parameters, so both transform contents are addressed (GAP-SPATIAL-8) and
+    # combined, never one picked by load order: both rival claims are cited (before 31-A: the first record's one rival)
+    assert held.status == Status.DISPUTED and other in held.conflicts and len(held.conflicts) == 2
     assert wm.transform_between(w, "B", "A", T, perspective="tracker")["transform"].t == (1.2, 0.0, 0.0)
 
 
