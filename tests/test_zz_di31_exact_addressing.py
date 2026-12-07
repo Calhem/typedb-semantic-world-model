@@ -153,3 +153,46 @@ def test_defect_several_records_are_combined_not_picked_by_load_order(driver, se
         finally:
             drop(loaded)
     assert answers == {expected}             # pre-31-A: the first decided record in load order, so the orders differ
+
+
+# ---- 31-B: a missing mandatory role is refused (SD-CORE-1) -------------------------------------------------------------
+def incomplete():
+    from worldmodel import IncompleteContentError
+    return IncompleteContentError
+
+
+def test_defect_a_missing_mandatory_role_is_refused(wm):
+    with pytest.raises(incomplete(), match=r"'class'.*malformed") as e:
+        holds(wm, "office-holding", {"classified": "cal", "context": "depot"})        # pre-31-B: ASSERTED (ap-cal)
+    assert e.value.missing == ["class"] and e.value.mandatory == ["class", "classified"]
+    with pytest.raises(incomplete()):
+        holds(wm, "located-at", {"located": "box"})
+    with pytest.raises(incomplete()):
+        wm.judgement("w", "classified-as", {"class": "certified"}, T("T10"))
+
+
+def test_an_empty_binding_is_missing(wm):
+    with pytest.raises(incomplete()):
+        holds(wm, "classified-as", {"classified": [], "class": "certified"})
+
+
+def test_optional_roles_may_be_omitted(wm):
+    assert wm.mandatory_roles("classified-as") == ["class", "classified"]
+    assert wm.mandatory_roles("office-holding") == ["class", "classified"]          # inherited
+    assert wm.mandatory_roles("depends-on") == ["dependee", "dependent"]
+    assert wm.mandatory_roles("has-quality") == ["bearer", "quality"]
+    assert wm.mandatory_roles("connected-to") == ["endpoint"]
+    holds(wm, "connected-to", {"endpoint": ["shaft", "hub"]})                        # no joint-kind: answered
+
+
+def test_an_unknown_role_is_still_unknown_role(wm):
+    from worldmodel import UnknownRoleError
+    with pytest.raises(UnknownRoleError):
+        holds(wm, "office-holding", {"holder": "cal", "context": "depot"})
+
+
+def test_partial_patterns_of_other_readers_are_not_refused(wm, L):
+    """Readers that match by subject or slot key on purpose (facts_about, value_at, value_of) are not content
+    addressing: nothing is refused there"""
+    assert any(f["type"] == "classified-as" for f in wm.facts_about("w", "arno", T("T10")))
+    assert wm.value_at("w", "located-at", "box", T("T10")).values == ("bay-a",)

@@ -95,6 +95,11 @@ PARAMS = {"has-quality": QUALITY_PARAMS, "positioned-in": POSE_PARAMS, "frame-tr
 # Functional slots of the core: one value at a time per slot. With the A0 module they are declared as data in TypeDB
 # (functional-slot entities, A0.3) at create or upgrade; without it (a Core 0.3 database) this constant is used.
 CORE_SLOTS = {"located-at": (("located",), "place")}
+# DI-31 (SD-CORE-1): the roles a content type documents as optional (docs/architecture/world-ontology-v0.1.md §4.4,
+# the E2 fixture format's content types, the mechanical profile). Every other role of a proposition type is mandatory
+# for content addressing (holds, judgement). A subtype inherits its ancestors' optional roles.
+OPTIONAL_ROLES = {"classified-as": frozenset({"context"}), "depends-on": frozenset({"kind"}),
+                  "has-quality": frozenset({"value", "unit"}), "connected-to": frozenset({"joint-kind"})}
 PARAMS_VALUE = "@params"     # a constraint whose value is the content's parameters (ranges, translation, rotation)
 # Concepts a core module seeds when installed (D-D-2): the core dependency kinds.
 MODULE_CONCEPTS = {"core-0.4-d": (("category", "dependency:physical", "physical dependency"),
@@ -194,6 +199,18 @@ class UnknownRoleError(ValueError):
         hint = "".join(f"; {h}" for h in hints)
         super().__init__(f"{type!r} has no role {', '.join(map(repr, self.unknown))}: readers take its core role "
                          f"names {self.valid}{hint} (nothing answered)")
+
+
+class IncompleteContentError(ValueError):
+    """DI-31 31-B (SD-CORE-1): a question that addresses content without one of its type's mandatory roles is
+    malformed: an established refusal, never an answer. `type`, `missing` (the mandatory core role names not given)
+    and `mandatory` (all of them) say why. Optional roles (OPTIONAL_ROLES) may be omitted: the question then
+    addresses the content without them."""
+
+    def __init__(self, type, missing, mandatory):
+        self.type, self.missing, self.mandatory = type, sorted(missing), sorted(mandatory)
+        super().__init__(f"{type!r} content needs its mandatory role(s) {', '.join(map(repr, self.missing))} "
+                         f"(mandatory: {self.mandatory}): the question is malformed (SD-CORE-1; nothing answered)")
 
 
 class PropositionIdCollision(ValueError):
@@ -584,6 +601,23 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
             hints = [f"{u!r} is stored as {core!r}" for u in sorted(unknown) for core, labels in sorted(valid.items())
                      if any(lab.split(":")[-1] == u for lab in labels)]
             raise UnknownRoleError(type, unknown, valid, hints)
+
+    def mandatory_roles(self, type):
+        """DI-31 31-B (SD-CORE-1): the core role names a question about `type` content must give: every role of a
+        proposition type except those documented as optional (OPTIONAL_ROLES, inherited by subtypes). Event types
+        have none (an event description is not addressed by holds)."""
+        if self.is_a(type, "event"):
+            return []
+        optional = set().union(*(o for t, o in OPTIONAL_ROLES.items() if self.is_a(type, t)))
+        return sorted(set(self.role_names(type)) - optional)
+
+    def check_complete(self, type, roles):
+        """Refuse a content question without a mandatory role (IncompleteContentError, DI-31 31-B). Role names are
+        checked first (check_roles), so an unknown name is still UnknownRoleError."""
+        mandatory = self.mandatory_roles(type)
+        missing = [r for r in mandatory if roles.get(r) in (None, "", [], ())]
+        if missing:
+            raise IncompleteContentError(type, missing, mandatory)
 
     # ---- functional slots (A0.3) ---------------------------------------------------------------------------------
     def _declare_core_slots(self):
@@ -1473,6 +1507,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         judgement (`judgement`) as an Answer. Role names are the type's core role names (`role_names`); any other is
         refused with UnknownRoleError (LABS-1.052)."""
         self.check_roles(type, roles)
+        self.check_complete(type, roles)          # DI-31 31-B
         rec, about, fallback, _ = self._question(world, type, roles, t, as_of, perspective)
         alternatives = self._alternatives(about, t, perspective, as_of)
         if rec is not None:
@@ -1490,6 +1525,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         only declared constraints apply (how an attested constraint is itself judged: never recursively). Role names
         are checked as in holds()."""
         self.check_roles(type, roles)
+        self.check_complete(type, roles)          # DI-31 31-B
         rec, _, _, first = self._question(world, type, roles, t, as_of, perspective, attested, _memo)
         if rec is None:
             rec = first
