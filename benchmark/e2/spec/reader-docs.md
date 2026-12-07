@@ -67,6 +67,10 @@ Compare the measurements the perspective accepts (v0.2 clarification B). Each pa
 times that do not overlap), with the reason. Nothing is combined. status: DISPUTED if any comparable pair is
 incompatible; otherwise the accepted measurements' status. Statements (no result record) are listed apart and
 never compared with measurements; unaccepted measurements are listed as alternatives.
+DI-26 (D-CM-6; v0.2 §5.3): a compared measurement whose reported content has a usable (accepted) denial from
+the same or a nearer world, in force at t (without t: over an overlapping valid time), is disputed by it: the
+status is DISPUTED, the measurement's `disputed_by` names the denials, and every denial of the measured
+contents is listed in `denials` (with `denies`, the measurements it denies). Additive fields.
 ```
 
 ## `WorldModel.convert(value, unit, to=None)`
@@ -144,8 +148,9 @@ Every stated value of `quality` of `bearer`, each with its attestation's judgeme
 (accepted, unreviewed, rejected, retracted, superseded) and its provenance. Values reported by a result record
 rest on result records (rests-on) and are measurements (with each record and the activity that produced it);
 values without one are statements, with
-their basis (a design specification by testimony, a reading noted without a record). If t is given, only
-attestations that hold at t.
+their basis (a design specification by testimony, a reading noted without a record). If t is given, t is
+valid time (SD-MEA-1, DI-26): every attestation in force at t, assertions and denials alike (a denial of a
+stated value is listed with `polarity` False and is never usable).
 ```
 
 ## `WorldModel.occurrence(world, occurrence, as_of=None, perspective='system')`

@@ -20,7 +20,7 @@ from .operations import atomic
 from . import keys
 from .keys import check_new_id
 from .judgement import claim_label
-from .semantics import Status, acceptance_state, superseded, usable, verdict
+from .semantics import Status, acceptance_state, in_interval, superseded, usable
 
 SYSTEM = "system"
 FAR = datetime(2200, 1, 1, tzinfo=timezone.utc)      # judgement time for timeless link contents
@@ -198,8 +198,13 @@ class QualitiesMixin:
         (accepted, unreviewed, rejected, retracted, superseded) and its provenance. Values reported by a result record
         rest on result records (rests-on) and are measurements (with each record and the activity that produced it);
         values without one are statements, with
-        their basis (a design specification by testimony, a reading noted without a record). If t is given, only
-        attestations that hold at t."""
+        their basis (a design specification by testimony, a reading noted without a record). If t is given, t is
+        valid time (SD-MEA-1, DI-26): every attestation in force at t, assertions and denials alike (a denial of a
+        stated value is listed with `polarity` False and is never usable)."""
+        return self._measurement_entries(world, bearer, quality, t, as_of, perspective)[0]
+
+    def _measurement_entries(self, world, bearer, quality, t, as_of, perspective):
+        """`measurements`' entries and the perspective's identity they were selected under (for content classes)."""
         from .keys import proposition_id
         atts, ident = self._view(world, as_of, perspective, "has-quality", [bearer])
         out = []
@@ -207,7 +212,7 @@ class QualitiesMixin:
             if not (self.is_a(a.ctype, "has-quality") and bearer in a.roles.get("bearer", [])
                     and quality in a.roles.get("quality", []) and a.params.get("lower") is not None):
                 continue
-            if t is not None and verdict(a, t) is not True:
+            if t is not None and in_interval(a, t) is not True:        # DI-26 26-B: denials in force are kept
                 continue
             records = []
             pid = proposition_id(a.content)
@@ -233,8 +238,8 @@ class QualitiesMixin:
                         "range": (a.params["lower"], a.params["upper"]), "unit": a.roles.get("unit", [None])[0],
                         "coverage_level": a.params.get("coverage-level"), "attester": a.attester, "basis": a.basis,
                         "acceptance": state, "usable": usable(a, perspective, as_of) and a.polarity,
-                        "valid": (a.start, a.end), "records": records, "_record": a})
-        return out
+                        "valid": (a.start, a.end), "records": records, "polarity": a.polarity, "_record": a})
+        return out, ident
 
     def compare_measurements(self, world, bearer, quality, t=None, as_of=None, perspective=SYSTEM):
         """Compare the measurements the perspective accepts (v0.2 clarification B). Each pair is "possibly compatible"
@@ -242,10 +247,22 @@ class QualitiesMixin:
         (comparable and disjoint) or "incomparable" (different coverage levels, conditions or SI units, or valid
         times that do not overlap), with the reason. Nothing is combined. status: DISPUTED if any comparable pair is
         incompatible; otherwise the accepted measurements' status. Statements (no result record) are listed apart and
-        never compared with measurements; unaccepted measurements are listed as alternatives."""
+        never compared with measurements; unaccepted measurements are listed as alternatives.
+        DI-26 (D-CM-6; v0.2 §5.3): a compared measurement whose reported content has a usable (accepted) denial from
+        the same or a nearer world, in force at t (without t: over an overlapping valid time), is disputed by it: the
+        status is DISPUTED, the measurement's `disputed_by` names the denials, and every denial of the measured
+        contents is listed in `denials` (with `denies`, the measurements it denies). Additive fields."""
         from .semantics import answer_status
-        everything = self.measurements(world, bearer, quality, t, as_of, perspective)
+        everything, ident = self._measurement_entries(world, bearer, quality, t, as_of, perspective)
         used = [m for m in everything if m["kind"] == "measurement" and m["usable"]]
+        denials = [m for m in everything if not m["polarity"]]
+        disputed_by = {}
+        for m in used:
+            cls = self._class(m["_record"], ident)
+            disputed_by[m["attestation"]] = sorted(
+                d["attestation"] for d in denials if self._class(d["_record"], ident) == cls
+                and usable(d["_record"], perspective, as_of) and d["_record"].depth <= m["_record"].depth
+                and self._valid_overlap(m, d))
         pairs = []
         for i, a in enumerate(used):
             for j in range(i + 1, len(used)):
@@ -257,16 +274,21 @@ class QualitiesMixin:
                     (al, ah), (bl, bh) = a["range"], b["range"]
                     rel = "possibly compatible" if al <= bh and bl <= ah else "incompatible"
                 pairs.append({"a": a["attestation"], "b": b["attestation"], "relation": rel, "reason": reason})
-        if any(p["relation"] == "incompatible" for p in pairs):
+        if any(p["relation"] == "incompatible" for p in pairs) or any(disputed_by.values()):
             status = Status.DISPUTED
         elif used:
             status = answer_status([m["_record"] for m in used])
         else:
             status = Status.UNKNOWN if everything else Status.NOT_YET_KNOWN
-        strip = [{k: v for k, v in m.items() if k != "_record"} for m in everything]
+        strip = [{k: v for k, v in m.items() if not k.startswith("_")} for m in everything]
+        for m in strip:
+            if m["attestation"] in disputed_by:
+                m["disputed_by"] = disputed_by[m["attestation"]]
+        denied = {d: sorted(m for m, ds in disputed_by.items() if d in ds) for d in (x["attestation"] for x in denials)}
         return {"bearer": bearer, "quality": quality, "status": status,
                 "measurements": [m for m in strip if m["kind"] == "measurement" and m["usable"]],
                 "pairs": pairs,
+                "denials": [{**m, "denies": denied[m["attestation"]]} for m in strip if not m["polarity"]],
                 "alternatives": [m for m in strip if m["kind"] == "measurement" and not m["usable"]],
                 "statements": [m for m in strip if m["kind"] == "statement"]}
 
