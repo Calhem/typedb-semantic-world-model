@@ -208,3 +208,24 @@ reader on the reference databases.
 
 **Invalidated run (kept, A8; not evidence).** `status-invalid-run-wrong-focus.txt`: the first gate named a test file
 that does not exist and omitted another, so its focused tests could not run; stopped by hand after a minute and rerun.
+
+## 36-B, temporal certainty across every admissible account (`2681a8f`)
+
+`2681a8f` judges `before` and the B-time of `changes`, `effects_of` and `explain` across every admissible account
+(SD-CAU-10), adds the reader `temporal_accounts` and `usable_accounts` on `effects_of` and `process_steps`. Defect
+tests: at `e9881a5` each fails under at least one id order (the `before` defect only when the agreeing account has the
+lower id: the id dependence removed); at `2681a8f` the file passes with 36-A, DI-33 instant and core (120). Gate at
+`2681a8f` against the 36-A record (`e9881a5`), alone, on mains power, no sleep:
+
+| Check | Result |
+|---|---|
+| focused tests (36-B, 36-A, DI-33 instant, core, every DI-35 file, the causal files) | 395 passed, both paths |
+| causal sweep | 5,388 answers, path agreement 5,388/5,388; 730 changed: 720 the additive `usable_accounts` on `effects_of` only, 10 build-id; 0 unexplained. Each of the 720 confirmed by `scripts/di36_check.py` (`check-sweep.json.gz`): the list holds exactly the admissible accounts, computed independently from the fixture, and every transition timing equals the across-accounts timing. No E2 or e2s fixture's `effects_of` timing changed |
+| temporal sweep | 8,659 answers, path agreement 8,659/8,659; 2 `before` answers changed (`e2-sup-cip-line`, `flush-1` and `sanitise-1`, both directions), each confirmed: `flush-1` has two admissible accounts that disagree, so the new answer is `precedes_across` (no order) |
+| E1 | original 267/272, revised 272/272 (unchanged) |
+| freezes | verified before and after |
+| E2 (192) | 185, unchanged; no question's verdict or evidence changed; forbidden citations unchanged (X-024 only) |
+| e2s (29) | 23 → 24: SU-P-01 gained (the targeted question), none lost |
+
+**Item 107.** 36-B changes no shared temporal helper's behaviour: `interval()` returns the same representative, and the
+profile readers (DI-39 row of the inventory) still call it. No spatial or measurement reader is affected.

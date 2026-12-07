@@ -1,0 +1,44 @@
+{
+ "checked": 2,
+ "counts": {
+  "confirmed 36-B before: across every admissible account (SD-CAU-10)": 2
+ },
+ "rows": [
+  {
+   "answer": [
+    "e2-sup-cip-line",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "flush-1",
+     "sanitise-1"
+    ]
+   ],
+   "verdict": "confirmed 36-B before: across every admissible account (SD-CAU-10)",
+   "why": "accounts 2/1"
+  },
+  {
+   "answer": [
+    "e2-sup-cip-line",
+    "before",
+    [
+     "w",
+     null,
+     null,
+     "system"
+    ],
+    [
+     "sanitise-1",
+     "flush-1"
+    ]
+   ],
+   "verdict": "confirmed 36-B before: across every admissible account (SD-CAU-10)",
+   "why": "accounts 1/2"
+  }
+ ]
+}
