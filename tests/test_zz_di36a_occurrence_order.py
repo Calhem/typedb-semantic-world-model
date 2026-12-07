@@ -112,14 +112,16 @@ def test_an_uncertain_end_that_may_pass_the_start_is_unordered():
 FX = {"id": "di36a-before", "profiles": ["organisation"], "steps": (
     [{"op": "entity", "kind": "place", "id": "bay"}, {"op": "world", "id": "w", "kind": "actual"}] +
     [{"op": "account", "id": i, "world": "w", "roles": {"location": "bay"}, "start": s, "end": e}
-     for i, s, e in (("d-a", "T10", "T12"), ("d-b", "T12", "T14"), ("d-c", "T8", "T9"))] +
-    [{"op": "account", "id": "d-open", "world": "w", "roles": {"location": "bay"}, "start": "T10",
-      "until_superseded": True}])}
+     for i, s, e in (("d-a", "T10", "T12"), ("d-b", "T12", "T14"), ("d-c", "T8", "T9"))])}
 
 
 @pytest.fixture(scope="module")
 def L(driver):
     loaded = load(FX, driver)
+    # an open account (until superseded, no end): the loader's `account` step writes an instant when no end is given,
+    # so the description and its account are written through the library
+    loaded.wm.describe_event({"location": "bay"}, id="d-open")
+    loaded.wm.attest("w", event="d-open", start=T("T10"), until_superseded=True)
     yield loaded
     drop(loaded)
 
