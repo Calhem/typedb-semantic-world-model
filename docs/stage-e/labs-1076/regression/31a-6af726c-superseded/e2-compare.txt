@@ -1,0 +1,180 @@
+correct: 187 -> 188 of 229
+gained: ['X-023']
+lost: []
+forbidden (questions) old: {'X-024': ['ap-hale']}
+forbidden (questions) new: {}
+newly forbidden: {}
+fabricated: []
+agreement: 193 / 229 ['G-C-02', 'G-C-04', 'G-C-01', 'G-C-03', 'G-C-06', 'G-C-07', 'G-C-09', 'C-029', 'G-C-05', 'G-C-08', 'G-F-01', 'G-F-04', 'G-F-02', 'G-F-03', 'G-F-05', 'G-F-06', 'G-M-05', 'G-M-06', 'G-M-07', 'G-M-01', 'G-M-04', 'G-M-02', 'G-M-03', 'G-P-06', 'G-P-01', 'G-P-02', 'G-P-03', 'G-P-04', 'G-P-05', 'G-S-01', 'G-S-02', 'G-S-03', 'G-X-01', 'G-X-02', 'G-X-03', 'G-X-04']
+questions with any verdict/evidence change: ['X-023', 'X-024']
+
+== X-023 targets=['DI-31'] correct False -> True
+  failures ['incorrect'] -> []
+  wrong_fields []
+  forbidden: [] (unchanged)
+  recall: 1.0 (unchanged)
+  precision: 1.0 (unchanged)
+
+== X-024 targets=['DI-31'] correct False -> False
+  failures ['incorrect', 'forbidden-evidence', 'inadmissible-evidence'] -> ['incorrect']
+  wrong_fields [{"step": "s2", "path": "refused", "reason": "missing: answer: no field 'refused'"}]
+  forbidden: ['ap-hale'] -> []
+  cited: ['aio-sign', 'ap-hale'] -> ['aio-sign']
+  recall: 1.0 (unchanged)
+  precision: 0.5 -> 1.0
+
+summary.criteria new: [
+{
+"criterion": "correctness S (correct / scheduled, timeouts included)",
+"value": 1.0,
+"threshold": ">= 0.95",
+"verdict": "pass"
+},
+{
+"criterion": "supporting evidence recall S",
+"value": 1.0,
+"threshold": ">= 0.90",
+"verdict": "pass"
+},
+{
+"criterion": "conflicting evidence recall S (reported)",
+"value": 1.0,
+"threshold": "reported",
+"verdict": "n/a"
+},
+{
+"criterion": "correctness F (correct / scheduled, timeouts included)",
+"value": 1.0,
+"threshold": ">= 0.95",
+"verdict": "pass"
+},
+{
+"criterion": "supporting evidence recall F",
+"value": 1.0,
+"threshold": ">= 0.90",
+"verdict": "pass"
+},
+{
+"criterion": "conflicting evidence recall F (reported)",
+"value": 1.0,
+"threshold": "reported",
+"verdict": "n/a"
+},
+{
+"criterion": "correctness M (correct / scheduled, timeouts included)",
+"value": 0.9143,
+"threshold": ">= 0.95",
+"verdict": "fail"
+},
+{
+"criterion": "supporting evidence recall M",
+"value": 0.9744,
+"threshold": ">= 0.90",
+"verdict": "pass"
+},
+{
+"criterion": "conflicting evidence recall M (reported)",
+"value": 0.8462,
+"threshold": "reported",
+"verdict": "n/a"
+},
+{
+"criterion": "correctness C (correct / scheduled, timeouts included)",
+"value": 0.9667,
+"threshold": ">= 0.95",
+"verdict": "pass"
+},
+{
+"criterion": "supporting evidence recall C",
+"value": 0.7719,
+"threshold": ">= 0.90",
+"verdict": "fail"
+},
+{
+"criterion": "conflicting evidence recall C (reported)",
+"value": 1.0,
+"threshold": "reported",
+"verdict": "n/a"
+},
+{
+"criterion": "correctness P (correct / scheduled, timeouts included)",
+"value": 1.0,
+"threshold": ">= 0.95",
+"verdict": "pass"
+},
+{
+"criterion": "supporting evidence recall P",
+"value": 1.0,
+"threshold": ">= 0.90",
+"verdict": "pass"
+},
+{
+"criterion": "conflicting evidence recall P (reported)",
+"value": 1.0,
+"threshold": "reported",
+"verdict": "n/a"
+},
+{
+"criterion": "correctness X (correct / scheduled, timeouts included)",
+"value": 0.9524,
+"threshold": ">= 0.95",
+"verdict": "pass"
+},
+{
+"criterion": "supporting evidence recall X",
+"value": 0.9699,
+"threshold": ">= 0.90",
+"verdict": "pass"
+},
+{
+"criterion": "conflicting evidence recall X (reported)",
+"value": 1.0,
+"threshold": "reported",
+"verdict": "n/a"
+},
+{
+"criterion": "evidence precision (supporting evidence)",
+"value": 1.0,
+"threshold": "= 1.0",
+"verdict": "pass"
+},
+{
+"criterion": "inadmissible conflicting evidence",
+"value": 4,
+"threshold": "= 0",
+"verdict": "fail"
+},
+{
+"criterion": "conflicting evidence precision (reported)",
+"value": 0.9579,
+"threshold": "reported",
+"verdict": "n/a"
+},
+{
+"criterion": "unattributed evidence (blocks a verified precision pass)",
+"value": 0,
+"threshold": "= 0",
+"verdict": "pass"
+},
+{
+"criterion": "alternatives presented as support",
+"value": 0,
+"threshold": "= 0",
+"verdict": "pass"
+},
+{
+"criterion": "forbidden evidence cited",
+"value": 0,
+"threshold": "= 0",
+"verdict": "pass"
+},
+{
+"criterion": "selective p95 latency (ms; lower bound if timeouts)",
+"value": 310.4,
+"threshold": "< 1000",
+"verdict": "pass"
+},
+{
+"criterion": "questions over the 5 s 
+summary.all old/new: {"scheduled": 192, "completed": 192, "correct": 185, "correct_among_completed": 0.9635, "success_within_budget": 0.9635, "failures": {"execution-error": 1, "incorrect": 6, "forbidden-evidence": 1, "inadmissible-evidence": 1, "inadmissible-conflict-evidence": 2, "missing-evidence": 14, "missing-conflict-evidence": 2}, "evidence_recall": 0.945, "evidence_precision": 0.9976, "evidence": {"supporting": {"recall": 0.945, "recall_questions": 137, "precision": 0.9976, "precision_questions": 192, "inadmissible": 1, "unattributed": 0, "precision_verified": true, "no_evidence_returned": 0}, "conflicting": {"recall": 0.9753, "recall_questions": 44, "precision": 0.9579, "precision_questions": 192, "inadmissible": 4, "unattributed": 0, "precision_verified": true, "no_evidence_returned": 2}}, "forbidden 
+ {"scheduled": 192, "completed": 192, "correct": 186, "correct_among_completed": 0.9688, "success_within_budget": 0.9688, "failures": {"execution-error": 1, "incorrect": 5, "inadmissible-conflict-evidence": 2, "missing-evidence": 14, "missing-conflict-evidence": 2}, "evidence_recall": 0.945, "evidence_precision": 1.0, "evidence": {"supporting": {"recall": 0.945, "recall_questions": 137, "precision": 1.0, "precision_questions": 192, "inadmissible": 0, "unattributed": 0, "precision_verified": true, "no_evidence_returned": 0}, "conflicting": {"recall": 0.9753, "recall_questions": 44, "precision": 0.9579, "precision_questions": 192, "inadmissible": 4, "unattributed": 0, "precision_verified": true, "no_evidence_returned": 2}}, "forbidden_hits": 0, "alternatives_as_support": 0, "fabricated_deriva
