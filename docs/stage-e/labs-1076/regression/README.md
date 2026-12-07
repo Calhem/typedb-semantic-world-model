@@ -75,3 +75,25 @@ and build ids normalised, every changed answer is identical to its baseline.
 | E2 (r1) | 186/192, no verdict or evidence change on any question |
 | e2s (r1) | 24/29, unchanged |
 | freezes | verified before and after |
+
+## DI-26: measurement denials (`d2a4656`; gated as `ce6d7b5`)
+
+Compared with 27-B (`de38352`). The gate ran at `ce6d7b5`; its one suite failure was
+`test_reader_docs_are_up_to_date`, because the generated `benchmark/e2/spec/reader-docs.md` (not frozen; regenerated
+in the same commit by DI-25 and DI-32) did not yet carry the new `compare_measurements` docstring. It was regenerated
+from `ce6d7b5` and the commit amended to `d2a4656`, which differs only in that file; `tests/test_zz_e2_harness.py` was
+rerun at `d2a4656`: 51 passed ([harness-d2a4656.log](26-ce6d7b5/harness-d2a4656.log)). Attribution by
+[attr_26.py](attr_26.py).
+
+| Check | Result |
+|---|---|
+| defect tests | `tests/test_zz_di26_measurement_denials.py`: 26 passed at `ce6d7b5`, both paths. At `de38352` 24 fail: the defect tests on status (ASSERTED where an accepted denial disputes) and on `measurements(t)` dropping a denial in force; the others only on the new fields (`disputed_by`, `denials`) |
+| coverage | accepted, unreviewed, rejected denials; a denial of an unaccepted measurement; interval, instant and until-superseded measurements; a denial outside the valid time; an incompatible pair (unchanged); `measurements(t)` by temporal kind and without t |
+| full suite (in the gate) | 1,623 passed, 1 failed (`test_reader_docs_are_up_to_date`, above) |
+| focused tests | 192 passed on each path |
+| causal / temporal sweeps | 0 semantic changes (310 `build-id`); path agreement 5,388/5,388 and 8,659/8,659 |
+| `wm-probe-stage-e` | 119 of 106,752 changed, all additive: 39 `measurements` answers gain `polarity` on each entry; 80 `compare_measurements` answers gain `polarity`, `disputed_by` (all empty) and `denials` (all empty). The reference data holds no measurement denial, so no status, listing or usability changed. [snapshot-stage-e-changes.txt](26-ce6d7b5/snapshot-stage-e-changes.txt) |
+| E1 | 267/272 and 272/272 (unchanged) |
+| E2 (r1) | **187/192** (+1). **M-030** gained: DISPUTED, as D-CM-6 requires; its evidence still fails (`missing-conflict-evidence`, d1) because e2-r1's `ev_compare_measurements` reads conflicting evidence only from incompatible pairs (an e2-r2 item). **M-027**: d1 is now listed (26-B), so `[*].attestation` matches; still `incorrect` on one field, `[attestation=d1].usable`, where the gold expects `true` against its own justification ("the denial is listed but not usable", ME §2). Its gold also requires d1 as conflicting evidence while the justification says it is "not required in any role" and the frozen extractor labels denials alternative. Both gold inconsistencies are reported, not changed. No other question changed; no forbidden evidence |
+| e2s (r1) | 24/29, unchanged |
+| freezes | verified before and after |
