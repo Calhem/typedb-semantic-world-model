@@ -66,6 +66,20 @@ RULES = {
             ("CHECK 36-B effects_of transitions timing: across every admissible account (SD-CAU-10)",
              lambda k, d: k[1] == "effects_of" and all(re.fullmatch(
                  r"\[\d+\]\.(usable_accounts|transitions.*|state\.accepted_change|attribution)", p) for p, _, _ in d))],
+    # 36-C (D-33-D): candidates only; di36_check.py confirms an empty-interval account is involved and re-derives
+    "t36c": [("CHECK 36-C before: an empty interval orders nothing (D-33-D)",
+              lambda k, d: k[1] == "before" and all(p == "" for p, _, _ in d)),
+             ("CHECK 36-C explain timing: an empty interval gives no time (D-33-D)",
+              lambda k, d: k[1] == "explain" and all(re.match(r"\.(initiated_by|alternatives)", p) for p, _, _ in d)),
+             ("CHECK 36-C changes timing: an empty interval gives no time (D-33-D)",
+              lambda k, d: k[1] == "changes" and all(re.search(r"(explanations|claimed_events)", p) for p, _, _ in d))],
+    "36c": [("CHECK 36-C effects_of: an empty interval gives no time (D-33-D)",
+             lambda k, d: k[1] == "effects_of" and all(re.fullmatch(
+                 r"\[\d+\]\.(transitions.*|state\.accepted_change|attribution)", p) for p, _, _ in d)),
+            ("CHECK 36-C explain timing: an empty interval gives no time (D-33-D)",
+             lambda k, d: k[1] == "explain" and all(re.match(r"\.(initiated_by|alternatives)", p) for p, _, _ in d)),
+            ("CHECK 36-C changes timing: an empty interval gives no time (D-33-D)",
+             lambda k, d: k[1] == "changes" and all(re.search(r"(explanations|claimed_events)", p) for p, _, _ in d))],
     # the DI-35 boundary (DI-28 merge -> end of DI-35): every changed field must be explained by one of these
     "di35": [("DI-35 (field by field; see FIELD_RULES)", lambda k, d: _fields_explained(k, d))],
 }

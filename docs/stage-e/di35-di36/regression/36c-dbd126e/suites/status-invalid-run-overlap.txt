@@ -1,0 +1,4 @@
+INVALID (not evidence, LABS-1.075-A A8; INFRA-1): full suite at d9f6804, one configuration, stopped by hand. My own test run in the repository checkout (tests/test_zz_di36c_empty_interval.py, test_zz_di33_instant.py, test_m1_core.py) overlapped it on the same TypeDB; the conftest teardown deletes every wm-test-* database, and the two runs collided ('Cannot delete database since it is in use'). Output at the time of stopping:
+d9f6804 fix(temporal): an explicitly empty interval establishes no ordering (DI-36 36-C, readers)
+
+[killed]

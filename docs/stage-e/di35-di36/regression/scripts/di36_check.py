@@ -6,6 +6,8 @@ NEW checkout) and re-derives both the old and the new answer:
   rule (certainly_before at 442738d) and the new one is occurrence_precedes, both on the representatives.
 - 36-B `before`: a side has more than one admissible account; the new answer is precedes_across over all of them, and
   the old one is occurrence_precedes on some pair of representatives.
+- 36-C (D-33-D): `before` changed to None, with an empty-interval account on a side, equal to precedes_across; timing
+  changed only for events with an empty-interval account, equal to b_time_across over occurrence_start.
 - 36-B timing (explain, changes, effects_of): every event whose listing or timing changed has more than one admissible
   account, and every timing in the new answer equals b_time_across over its accounts' starts (effects_of:
   accepted_change is true iff a world-state transition is consistent and complete by t).
@@ -30,6 +32,15 @@ try:
     from worldmodel.semantics import b_time_across, precedes_across  # noqa: E402
 except ImportError:
     b_time_across = precedes_across = None
+from worldmodel.semantics import temporal_kind  # noqa: E402
+try:                                    # 36-C: an empty interval gives no occurrence time
+    from worldmodel.semantics import occurrence_start  # noqa: E402
+except ImportError:
+    occurrence_start = lambda a: a.start  # noqa: E731
+
+
+def has_empty(accs):
+    return any(temporal_kind(a) == "empty-interval" for a in accs)
 
 
 def opn(p):
@@ -69,6 +80,9 @@ def check_before(wm, key, rule):
         trigger = any(x.end_basis != "stated" for x in (A[0], B[0]))
         ok = trigger and old in {tri(old_cb, a, b) for a in A for b in B} and new == tri(occurrence_precedes, A[0], B[0])
         return ok, f"kinds {A[0].end_basis}/{B[0].end_basis}, accounts {len(A)}/{len(B)}"
+    if rule == "36c":
+        ok = has_empty(A + B) and new is None and new == precedes_across(A, B) and old is not None
+        return ok, f"empty {has_empty(A)}/{has_empty(B)}, accounts {len(A)}/{len(B)}"
     trigger = len(A) > 1 or len(B) > 1
     ok = trigger and new == precedes_across(A, B) and old in {tri(occurrence_precedes, a, b) for a in A for b in B}
     return ok, f"accounts {len(A)}/{len(B)}"
@@ -80,10 +94,15 @@ def accounts(wm, w, d, as_of, p):
 
 
 def timing_of(wm, w, ev, as_of, p, early, late):
-    return b_time_across([a.start for a in accounts(wm, w, ev, as_of, p)], early, late)
+    return b_time_across([occurrence_start(a) for a in accounts(wm, w, ev, as_of, p)], early, late)
 
 
-def check_explain(wm, key):
+def why_changed(wm, w, ev, as_of, p, rule):
+    accs = accounts(wm, w, ev, as_of, p)
+    return has_empty(accs) if rule == "36c" else len(accs) >= 2
+
+
+def check_explain(wm, key, rule="36b"):
     fx, _, (w, t, as_of, p), _ = key
     old, new = OLD[json.dumps(key)], NEW[json.dumps(key)]
     view = lambda ans: {(lst, e["event"]): e.get("timing") for lst in ("initiated_by", "alternatives")
@@ -97,12 +116,12 @@ def check_explain(wm, key):
         if (k := ("initiated_by", ev)) not in n and ("alternatives", ev) not in n:
             if timing_of(wm, w, ev, dt(as_of), p, dt(t), dt(t)) is not None:
                 return False, f"{ev} dropped but not excluded under every account"
-        if len(accounts(wm, w, ev, dt(as_of), p)) < 2:
-            return False, f"{ev} changed with a single account"
+        if not why_changed(wm, w, ev, dt(as_of), p, rule):
+            return False, f"{ev} changed without {'an empty account' if rule == '36c' else 'several accounts'}"
     return True, f"events {sorted(changed)}"
 
 
-def check_changes(wm, key):
+def check_changes(wm, key, rule="36b"):
     fx, _, (w, _, as_of, p), _ = key
     old, new = OLD[json.dumps(key)], NEW[json.dumps(key)]
 
@@ -118,18 +137,18 @@ def check_changes(wm, key):
         if tm != timing_of(wm, w, ev, dt(as_of), p, dt(early), dt(late)):
             return False, f"{ev}: timing {tm} is not the across-accounts timing"
     for k in set(o) | set(n):
-        if o.get(k, "-") != n.get(k, "-") and len(accounts(wm, w, k[3], dt(as_of), p)) < 2:
-            return False, f"{k[3]} changed with a single account"
+        if o.get(k, "-") != n.get(k, "-") and not why_changed(wm, w, k[3], dt(as_of), p, rule):
+            return False, f"{k[3]} changed without the part's trigger"
     return True, "claimed-event timing across accounts"
 
 
-def check_effects(wm, key):
+def check_effects(wm, key, rule="36b"):
     fx, _, (w, t, as_of, p), ev = key
     new = NEW[json.dumps(key)]
     accs = accounts(wm, w, ev, dt(as_of), p)
     for entry in new:
         for tr in entry.get("transitions", []):
-            if tr["timing"] != b_time_across([a.start for a in accs], dt(tr["window"][0]), dt(tr["window"][1])):
+            if tr["timing"] != b_time_across([occurrence_start(a) for a in accs], dt(tr["window"][0]), dt(tr["window"][1])):
                 return False, "transition timing is not the across-accounts timing"
         if entry.get("state"):
             want = any(tr["category"] == "world-state" and tr["timing"] == "consistent"
@@ -140,8 +159,8 @@ def check_effects(wm, key):
             return False, "usable_accounts is not every admissible account"
     old = OLD[json.dumps(key)]
     strip = lambda ans: [{k: v for k, v in x.items() if k != "usable_accounts"} for x in ans]
-    if strip(old) != strip(new) and len(accs) < 2:
-        return False, "changed beyond usable_accounts with a single account"
+    if strip(old) != strip(new) and not (has_empty(accs) if rule == "36c" else len(accs) >= 2):
+        return False, "changed beyond usable_accounts without the part's trigger"
     return True, f"accounts {len(accs)}"
 
 
@@ -155,15 +174,15 @@ for fx_id, rs in sorted(by_fx.items()):
     try:
         for r in rs:
             k, reader = r["answer"], r["answer"][1]
-            rule = "36a" if "36-A" in r["attribution"] else "36b"
+            rule = "36a" if "36-A" in r["attribution"] else "36c" if "36-C" in r["attribution"] else "36b"
             if reader == "before":
                 ok, why = check_before(L.wm, k, rule)
             elif reader == "explain":
-                ok, why = check_explain(L.wm, k)
+                ok, why = check_explain(L.wm, k, rule)
             elif reader == "changes":
-                ok, why = check_changes(L.wm, k)
+                ok, why = check_changes(L.wm, k, rule)
             elif reader == "effects_of":
-                ok, why = check_effects(L.wm, k)
+                ok, why = check_effects(L.wm, k, rule)
             else:
                 ok, why = False, "no check for this reader"
             verdict = ("confirmed " if ok else "UNEXPLAINED ") + r["attribution"][6:]

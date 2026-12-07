@@ -229,3 +229,48 @@ lower id: the id dependence removed); at `2681a8f` the file passes with 36-A, DI
 
 **Item 107.** 36-B changes no shared temporal helper's behaviour: `interval()` returns the same representative, and the
 profile readers (DI-39 row of the inventory) still call it. No spatial or measurement reader is affected.
+
+## 36-C, explicitly empty intervals (`d9f6804` readers, `dbd126e` writers)
+
+Two subcommits (item 85). `d9f6804` applies D-33-D uniformly (OD-2): an account whose stated end equals its exact start
+orders nothing and gives B-time no time. `dbd126e` makes `record_event` without an end, and so `move`, write an instant
+(OD-3, option B) for new writes. Defect tests: the 12 reader defects fail at `2681a8f` and the 4 writer defects at
+`d9f6804`, and all pass at `dbd126e`. The full suite (one configuration, alone) passes at each subcommit: 1,531 at
+`d9f6804`, 1,541 at `dbd126e` (`suites/`). An earlier full-suite run at `d9f6804` overlapped one of my test runs and
+is kept as invalid with its reason (`suites/status-invalid-run-overlap.txt`; INFRA-1; not evidence).
+
+Gate at `dbd126e` against the 36-B record (`2681a8f`), alone, on mains power, no sleep:
+
+| Check | Result |
+|---|---|
+| focused tests (36-C, 36-B, 36-A, DI-33 instant, core, every DI-35 file, the causal files) | 423 passed, both paths |
+| causal sweep | 5,388 answers, path agreement 5,388/5,388; 310 changed, all build-id (random attestation ids, now also in 36-B's `usable_accounts`); 0 semantic changes |
+| temporal sweep | 8,659 answers, path agreement 8,659/8,659; 0 changed |
+| E1 | original 267/272, revised 272/272; every answer identical (only timings and run metadata differ): `lab-2`'s `move` is now an instant, and no E1 answer depends on its old form |
+| freezes | verified before and after |
+| E2 (192), e2s (29) | 185 and 24, unchanged; no question's verdict or evidence changed |
+
+This confirms the static reading of the plan (§3.2): no frozen E2 or e2s step writes an explicitly empty interval, so
+D-33-D changes no frozen fixture load (item 94).
+
+**Historical records (items 91-93; `recount/`, `scripts/empty_orderings.py`).** Read-only, on the 12 retained databases
+of the DI-33 equal-ended inventory, at `2681a8f` and at `dbd126e`: for every world, each description with an empty-
+interval admissible account is paired with every other description with an admissible account, and `before` is asked
+both ways.
+
+| Database | description-world pairs with an empty account | `before` pairs asked | orderings lost |
+|---|---|---|---|
+| wm-probe-stage-e, wm-probe-pre-e-d, -d-new, -d-u, -mp-new, -mp-u (each) | 9 | 76 | 76 |
+| wm-probe-pre-e-d-x | 110 | 2,862 | 2,862 |
+| wm-reference-gearbox | 1 | 16 | 16 |
+| wm-reference-gearbox-c | 2 | 24 | 24 |
+| wm-reference-gearbox-d1 | 2 | 20 | 20 |
+| wm-reference-organisation | 6 | 12 | 12 |
+| wm-reference-lab | 0 | 0 | 0 |
+| **total** | **175** | **3,390** | **3,390** |
+
+Every pair that involves an empty interval was ordered before 36-C (True or False) and is unordered now (None); no
+other answer changed. For example, in `wm-reference-gearbox` the inspector's `ev-sign-off` (an equal-ended record) was
+ordered after the disassembly, the inspection report and the maintenance record, and is now unordered with each. This
+is the uniform loss OD-2 accepted: no record is migrated, reinterpreted or exempted. A description counts once per
+world it is visible in, so inherited worlds repeat it.
