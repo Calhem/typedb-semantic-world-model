@@ -198,9 +198,11 @@ class QualitiesMixin:
         (accepted, unreviewed, rejected, retracted, superseded) and its provenance. Values reported by a result record
         rest on result records (rests-on) and are measurements (with each record and the activity that produced it);
         values without one are statements, with
-        their basis (a design specification by testimony, a reading noted without a record). If t is given, t is
-        valid time (SD-MEA-1, DI-26): every attestation in force at t, assertions and denials alike (a denial of a
-        stated value is listed with `polarity` False and is never usable)."""
+        their basis (a design specification by testimony, a reading noted without a record). If t is given, only
+        attestations that hold at t."""
+        # DI-26 26-B (SD-MEA-1; CC-20): t is valid time: every attestation in force at t, assertions and denials alike
+        # (a denial is listed with `polarity` False and is never usable). The reader docstring is frozen with the e2-r1
+        # spec (benchmark/e2/spec/reader-docs.md); the behaviour is documented in docs/readers/compatibility-notes.md.
         return self._measurement_entries(world, bearer, quality, t, as_of, perspective)[0]
 
     def _measurement_entries(self, world, bearer, quality, t, as_of, perspective):
@@ -247,11 +249,12 @@ class QualitiesMixin:
         (comparable and disjoint) or "incomparable" (different coverage levels, conditions or SI units, or valid
         times that do not overlap), with the reason. Nothing is combined. status: DISPUTED if any comparable pair is
         incompatible; otherwise the accepted measurements' status. Statements (no result record) are listed apart and
-        never compared with measurements; unaccepted measurements are listed as alternatives.
-        DI-26 (D-CM-6; v0.2 §5.3): a compared measurement whose reported content has a usable (accepted) denial from
-        the same or a nearer world, in force at t (without t: over an overlapping valid time), is disputed by it: the
-        status is DISPUTED, the measurement's `disputed_by` names the denials, and every denial of the measured
-        contents is listed in `denials` (with `denies`, the measurements it denies). Additive fields."""
+        never compared with measurements; unaccepted measurements are listed as alternatives."""
+        # DI-26 26-A (D-CM-6; v0.2 §5.3; CC-20): a compared measurement whose reported content has a usable (accepted)
+        # denial from the same or a nearer world, in force at t (without t: over an overlapping valid time), is
+        # disputed by it: the status is DISPUTED, the measurement's `disputed_by` names the denials, and every denial
+        # of the measured contents is listed in `denials` (with `denies`). Additive fields. The reader docstring is
+        # frozen with the e2-r1 spec; the behaviour is documented in docs/readers/compatibility-notes.md.
         from .semantics import answer_status
         everything, ident = self._measurement_entries(world, bearer, quality, t, as_of, perspective)
         used = [m for m in everything if m["kind"] == "measurement" and m["usable"]]
