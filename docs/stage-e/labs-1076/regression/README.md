@@ -40,3 +40,20 @@ Compared with 31-A (`8465082`).
 | E2 (r1) | 186/192, unchanged. **X-024** is now refused (`IncompleteContentError`), which SD-CORE-1 requires; e2-r1's `holds` template lists only the unknown-role refusal, so it scores the established refusal as an execution error, the same limitation as EF-4. It cites nothing, so no forbidden evidence |
 | e2s (r1) | 24/29, unchanged |
 | freezes | verified before and after |
+
+## DI-27 27-A and 27-C: `value_at` refusals (`d1ea711`)
+
+Compared with 31-B (`c252a40`).
+
+| Check | Result |
+|---|---|
+| defect tests | the 4 `test_defect_*` cases in `tests/test_zz_di27_value_constraints.py` (half-specified pair; explicit roles on `office-holding` under `exclusive-office`) fail at `c252a40` and pass at `d1ea711`, both paths |
+| contract reading | the registered wording ("refuse explicit roles that form no declared slot") would also refuse `employment` and `has-quality` questions that A0 and reader contracts evidence-core §2.1 establish; the refusal is limited to types an attested constraint governs (the DX-6 defect). Flagged for review |
+| full suite (in the gate) | 1,592 passed |
+| focused tests | 186 passed on each path |
+| causal / temporal sweeps | 0 semantic changes (310 `build-id`); path agreement 5,388/5,388 and 8,659/8,659 |
+| `wm-probe-stage-e` | 0 of 106,752 changed |
+| E1 | 267/272 and 272/272 (unchanged) |
+| E2 (r1) | 186/192, unchanged. **X-025**: `incorrect` → `execution-error`: s2 is now refused (`SlotQuestionError`), which SD-CORE-2 requires; e2-r1's `value_at` template lists only UNKNOWN_ROLE and NO_SINGLE_SLOT (EF-4). No forbidden evidence (`loc-n2`, `st-loc-n2` not cited) |
+| e2s (r1) | 24/29, unchanged |
+| freezes | verified before and after |
