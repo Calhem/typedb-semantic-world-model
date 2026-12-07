@@ -5,7 +5,6 @@ refused before commit; core answers are unchanged by installing them; roles_of, 
 process_steps recognise profile subtypes at any depth, with perspective, world, knowledge time and valid time intact.
 """
 
-import uuid
 from datetime import datetime, timezone
 
 import pytest
@@ -17,6 +16,7 @@ from worldmodel.model import DEFAULT_MODULES
 from worldmodel.examples import gearbox
 from worldmodel.model import READ
 from worldmodel.profiles import schema_snapshot
+import wm_runs
 
 
 pytestmark = pytest.mark.own_profiles          # these tests install profiles themselves, on a bare core
@@ -31,7 +31,7 @@ def make(driver):
     made = []
 
     def _make(modules=CORE_MODULES):
-        name = f"wm-test-{uuid.uuid4().hex[:10]}"
+        name = wm_runs.db_name()
         made.append(name)
         return WorldModel.create(name, driver=driver, modules=modules, clock=FakeClock())
     yield _make
@@ -166,7 +166,7 @@ def test_installing_profiles_changes_no_core_answer(make):
 # ---- subtype-aware generic APIs (D-D-10) -----------------------------------------------------------------------------
 @pytest.fixture(scope="module")
 def world(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         for p in F.ALL:

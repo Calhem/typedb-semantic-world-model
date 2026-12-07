@@ -6,7 +6,6 @@ time, perspective and hypothetical worlds, and selective/full-load equivalence. 
 """
 
 import math
-import uuid
 
 import pytest
 
@@ -17,10 +16,11 @@ from worldmodel.examples import gearbox as g
 from worldmodel.model import READ, DEFAULT_MODULES
 from worldmodel.physical import yaw
 from worldmodel.semantics import Status
+import wm_runs
 
 
 def fresh(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=PHYSICAL_MODULES, clock=FakeClock())
     return wm, g.build(wm)
 
@@ -218,7 +218,7 @@ def test_selective_and_full_load_agree_on_the_reference_world(world):
 
 
 def test_the_physical_module_is_opt_in_and_installs_on_an_existing_database(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, clock=FakeClock())
     try:
         assert DEFAULT_MODULES == ("core", "core-0.4-a0", "core-0.4-e-instant")         # the instant basis: DI-33

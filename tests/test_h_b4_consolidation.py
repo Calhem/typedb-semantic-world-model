@@ -6,7 +6,6 @@ marked lifted, and applies only if the occurrences' own existence judgement allo
 answer and loads the world's events and describes links once.
 """
 
-import uuid
 from datetime import timedelta
 
 import pytest
@@ -16,12 +15,13 @@ from conftest import FakeClock
 from worldmodel import DYNAMICS_MODULES, WorldModel
 from worldmodel.examples import gearbox as g
 from worldmodel.semantics import Status
+import wm_runs
 
 OPERATIONAL = {"bearer": "gbx-100", "quality": "condition", "value": "operational"}
 
 
 def build(driver, cycles=0):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=DYNAMICS_MODULES, clock=FakeClock())
     ids = g.extend_second_repair(wm, g.extend_causality(wm, g.extend_dynamics(wm, g.build(wm))))
     w = ids["world"]

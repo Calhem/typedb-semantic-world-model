@@ -6,7 +6,6 @@ statements (a specification); source disagreement per perspective; a historical 
 selective/full-load equivalence.
 """
 
-import uuid
 from datetime import timedelta
 
 import pytest
@@ -16,12 +15,13 @@ from worldmodel import QUALITY_MODULES, WorldModel
 from worldmodel.examples import lab
 from worldmodel.model import READ
 from worldmodel.semantics import Status
+import wm_runs
 
 T = lab.T
 
 
 def build(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=QUALITY_MODULES, clock=FakeClock())
     return wm, lab.build_lab(wm)
 

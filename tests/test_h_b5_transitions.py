@@ -6,7 +6,6 @@ claims, attributed to compatible activations, ambiguous when a claim fits severa
 probe cases plus the gearbox reference world.
 """
 
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -15,6 +14,7 @@ from conftest import FakeClock
 from worldmodel import DYNAMICS_MODULES, WorldModel
 from worldmodel.examples import gearbox as g
 from worldmodel.semantics import Status
+import wm_runs
 
 
 def T(h, m=0):
@@ -23,7 +23,7 @@ def T(h, m=0):
 
 @pytest.fixture
 def space(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=DYNAMICS_MODULES, clock=FakeClock())
     try:
         w = wm.create_world("actual", id="actual")
@@ -187,7 +187,7 @@ def test_hypothetical_snapshots(space):
 
 
 def test_the_reference_world_changes_contract(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=DYNAMICS_MODULES, clock=FakeClock())
     try:
         ids = g.extend_causality(wm, g.extend_dynamics(wm, g.build(wm)))

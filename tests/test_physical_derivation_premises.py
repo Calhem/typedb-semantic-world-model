@@ -16,7 +16,6 @@ Every case is read through both query paths. Nothing inside the model consumes a
 last tests pin that a computed candidate is never stored or re-used, which is the strongest guarantee available.
 """
 
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -29,6 +28,7 @@ from worldmodel.semantics import Status
 from evaluation.e2 import evidence as EV                      # the approved evidence-role classification (contracts)
 from evaluation.e2.readers import dv_where                    # what the answer presents as a derivation
 from evaluation.e2.values import normalise
+import wm_runs
 
 T0 = datetime(2026, 11, 2, 8, 0, tzinfo=timezone.utc)
 T = T0 + timedelta(hours=2)
@@ -36,7 +36,7 @@ T = T0 + timedelta(hours=2)
 
 @pytest.fixture
 def space(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     clock = FakeClock()
     wm = WorldModel.create(name, driver=driver, modules=PHYSICAL_MODULES, clock=clock)
     try:

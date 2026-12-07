@@ -19,6 +19,7 @@ from worldmodel import CORE_MODULES, WorldModel, laboratory as lb, mechanical as
 from worldmodel import typeql as q
 from worldmodel.model import DEFAULT_MODULES
 from worldmodel.operations import OperationError
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 WRITE_Q = re.compile(r"\b(insert|delete|define|undefine|redefine|put|update)\b")
@@ -90,7 +91,7 @@ def fingerprint(driver, db):
 
 
 def make(driver, modules=CORE_MODULES, profiles=("mechanical", "laboratory")):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     saved, conftest.AUTO_PROFILES["on"] = conftest.AUTO_PROFILES["on"], False
     try:
         wm = WorldModel.create(name, driver=driver, modules=modules, clock=FakeClock())
@@ -306,7 +307,7 @@ def test_a_failed_create_leaves_no_database(driver):
     faulty = FaultyDriver(driver)
     names = []
     for k in (1, 8, 20):
-        name = f"wm-test-{uuid.uuid4().hex[:10]}"
+        name = wm_runs.db_name()
         names.append(name)
         faulty.writes, faulty.fail_at = 0, k
         saved, conftest.AUTO_PROFILES["on"] = conftest.AUTO_PROFILES["on"], False

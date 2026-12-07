@@ -11,7 +11,6 @@ Superseded constraints cite their successor; inherited worlds cite the base worl
 """
 
 import dataclasses
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -19,6 +18,7 @@ import pytest
 from conftest import FakeClock
 from worldmodel import CORE_MODULES, WorldModel, organisation as o
 from worldmodel.semantics import Status
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 OFFICE = {"class": "site-manager", "context": "depot-7"}
@@ -36,7 +36,7 @@ def entities(wm, kind, *ids):
 
 @pytest.fixture
 def wm(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     model = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         model.install_profile("organisation")

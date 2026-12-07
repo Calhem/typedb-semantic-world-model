@@ -1,12 +1,17 @@
 """Test fixtures. Live tests use a real TypeDB server (WM_TYPEDB_ADDRESS, default 127.0.0.1:1735, the isolated
-`wm-typedb` container from environments/compose.yaml) and a throwaway database per test, deleted afterwards."""
+`wm-typedb` container from environments/compose.yaml) and a throwaway database per test, deleted afterwards.
+
+Database ownership (INFRA-1, tests/wm_runs.py): the session is a run with its own namespace and ledger; at teardown it
+deletes only databases it created in its own namespace, and reports, never deletes, anything else. The session takes
+the server lock shared, so test sessions may overlap, and refuses to start while an exclusive run (a benchmark or a
+gate, scripts/wm_exclusive.py) holds it."""
 
 import os
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
+import wm_runs
 from worldmodel import WorldModel, connect
 
 
@@ -27,18 +32,39 @@ class FakeClock:
         return self.now
 
 
+_SESSION = {}
+
+
+def pytest_sessionstart(session):
+    try:
+        _SESSION["lock"] = wm_runs.ServerLock("shared", label="pytest").acquire()
+    except wm_runs.LockRefused as e:
+        pytest.exit(str(e), returncode=3)
+    wm_runs.CURRENT["run"] = wm_runs.Run()
+
+
+def pytest_sessionfinish(session):
+    if "lock" in _SESSION:
+        _SESSION.pop("lock").release()
+
+
 @pytest.fixture(scope="session")
 def driver():
-    d = connect()
-    yield d
-    leftovers = [db.name for db in d.databases.all() if db.name.startswith("wm-test-")]
-    for name in leftovers:
-        d.databases.get(name).delete()
+    run = wm_runs.CURRENT["run"]
+    inner = connect()
+    yield wm_runs.RecordingDriver(inner, run)
+    report = run.teardown(inner)
+    run.close(report)
+    for key, what in (("failed", "could not be deleted (kept in the run's ledger)"),
+                      ("recorded_not_deletable", "were created outside the run's namespace and are not deleted"),
+                      ("foreign", "belong to other or earlier runs and are not deleted")):
+        if report[key]:
+            print(f"\n[wm-runs] {len(report[key])} test database(s) {what}: {sorted(report[key])[:8]}")
 
 
 @pytest.fixture
 def wm(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     model = WorldModel.create(name, driver=driver, clock=FakeClock())
     model.selective = os.environ.get("WM_SELECTIVE", "1") != "0"     # WM_SELECTIVE=0 runs the full-load reference path
     try:

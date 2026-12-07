@@ -14,7 +14,6 @@ import dataclasses
 import hashlib
 import itertools
 import json
-import uuid
 
 import pytest
 
@@ -30,17 +29,18 @@ from worldmodel.schema_export import export as ex
 from worldmodel.schema_export.introspect import snapshot
 from worldmodel.schema_export.validate import errors, format_schema, validate
 from worldmodel.model import READ, SCHEMA, WRITE
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 PROFILES3 = ("mechanical", "organisation", "laboratory")
-TMP = "wm-test-xtmp-"         # temporary databases of these tests (the session teardown removes any left over)
+TMP = wm_runs.namespace() + "xtmp-"    # temporary databases of these tests, in this run's namespace (INFRA-1)
 
 LEGACY = tuple(m for m in CORE_MODULES if m != "core-0.4-e-instant")   # a database created before DI-33
 
 
 def make_db(driver, modules=CORE_MODULES, profiles=PROFILES3):
     """A database with exactly these modules and profiles (the core-protection run's automatic profiles are off)."""
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     saved, conftest.AUTO_PROFILES["on"] = conftest.AUTO_PROFILES["on"], False
     try:
         wm = WorldModel.create(name, driver=driver, modules=modules, clock=FakeClock())
@@ -129,7 +129,7 @@ def test_parser_refuses_text_it_cannot_account_for(bad, why):
 def test_parser_refuses_a_missing_define_and_accepts_an_empty_schema(driver):
     with pytest.raises(SchemaParseError, match="define"):
         parse_schema("entity x;")
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     driver.databases.create(name)
     try:
         text = driver.databases.get(name).schema()

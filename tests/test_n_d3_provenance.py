@@ -7,13 +7,13 @@ route to it; only links on an established route are established ancestry. Checke
 times, a hypothetical world and both query paths.
 """
 
-import uuid
 
 import pytest
 
 from conftest import FakeClock
 from worldmodel import CORE_MODULES, WorldModel, laboratory as lb
 from worldmodel.examples.lab import T
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 AT = T(14)
@@ -75,7 +75,7 @@ def build_lineage(wm):
 
 @pytest.fixture(scope="module")
 def lineage(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         yield wm, build_lineage(wm)

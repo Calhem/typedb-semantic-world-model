@@ -1,20 +1,20 @@
 """Shared set-up for the DI-33 tests (LABS-1.073): disposable databases (wm-test-*) and a pre-DI-33 world with
 equal-ended records as the old writers stored them. Nothing here touches a retained database."""
 
-import uuid
 
 import pytest
 
 from conftest import T, FakeClock
 from worldmodel import CORE_MODULES, WorldModel
 from worldmodel.model import INSTANT_MODULE
+import wm_runs
 
 LEGACY = tuple(m for m in CORE_MODULES if m != INSTANT_MODULE)
 MIGRATE = ("e1", "e2", "den", "sup", "evd")
 
 
 def name():
-    return f"wm-test-{uuid.uuid4().hex[:10]}"
+    return wm_runs.db_name()
 
 
 @pytest.fixture

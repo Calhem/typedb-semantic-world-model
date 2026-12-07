@@ -11,7 +11,6 @@ X1 to X7d4, as permanent tests on both query paths, read from the library's own 
 """
 
 import random
-import uuid
 from datetime import datetime, timezone
 
 import pytest
@@ -20,6 +19,7 @@ from conftest import FakeClock
 from worldmodel import CORE_MODULES, WorldModel, mechanical as mech, organisation as org
 from worldmodel.mechanical import ONE_FOR_ONE
 from worldmodel.semantics import Status
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
@@ -35,7 +35,7 @@ def accept_account(wm, world, event, holder="system"):
 
 @pytest.fixture(scope="module")
 def ref(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         for p in ("mechanical", "organisation", "laboratory"):

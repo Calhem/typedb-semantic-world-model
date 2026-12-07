@@ -9,7 +9,6 @@ with the other profiles in every order, unchanged core answers, and both query p
 
 import itertools
 import json
-import uuid
 from datetime import datetime, timezone
 
 import pytest
@@ -22,6 +21,7 @@ from worldmodel import typeql as q
 from worldmodel.model import READ
 from worldmodel.profiles import schema_snapshot
 from worldmodel.semantics import Status
+import wm_runs
 
 T = ex.T
 pytestmark = pytest.mark.own_profiles
@@ -30,7 +30,7 @@ LAB_TYPES = ["calibration-of", "sample", "sampling"]
 
 @pytest.fixture(scope="module")
 def ref(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         for p in ("mechanical", "organisation", "laboratory"):
@@ -53,7 +53,7 @@ def make(driver):
     made = []
 
     def _make():
-        name = f"wm-test-{uuid.uuid4().hex[:10]}"
+        name = wm_runs.db_name()
         made.append(name)
         return WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     yield _make

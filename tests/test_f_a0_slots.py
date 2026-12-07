@@ -5,7 +5,6 @@ slot (located -> place), now declared as data; a seat assignment has a composite
 Temporal, perspective and dispute semantics are unchanged: only which attestations compete for a slot is generalised.
 """
 
-import uuid
 from pathlib import Path
 
 import pytest
@@ -15,6 +14,7 @@ from worldmodel import WorldModel
 from worldmodel import typeql as q
 from worldmodel.model import READ
 from worldmodel.semantics import Status
+import wm_runs
 
 PROFILE = str(Path(__file__).resolve().parent / "fixtures" / "profile-a0-slots.tql")
 SEAT = "seat-assignment"
@@ -184,7 +184,7 @@ def SEAT_CAM(wm):
 
 
 def test_a_core_0_3_upgrade_declares_the_core_slot(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     legacy = WorldModel.create(name, driver=driver, modules=("core",), clock=FakeClock())
     try:
         assert legacy.slots() == {"located-at": [(("located",), "place")]}     # the Core 0.3 constant

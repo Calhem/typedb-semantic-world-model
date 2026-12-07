@@ -11,18 +11,18 @@ established" (the denial says nothing about that time). Every other answer is id
 """
 
 import json
-import uuid
 from pathlib import Path
 
 import capable_grid as G
 from conftest import FakeClock
 from worldmodel import QUALITY_MODULES, WorldModel
+import wm_runs
 
 BASELINE = Path(__file__).resolve().parent / "fixtures" / "capable_baseline.json"
 
 
 def test_capable_answers_match_the_approved_baseline(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=QUALITY_MODULES, clock=FakeClock())
     try:
         now = json.loads(json.dumps(G.grid(wm, G.build(wm)), sort_keys=True))

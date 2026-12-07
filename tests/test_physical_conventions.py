@@ -14,7 +14,6 @@ The frames of the fixture are stored entities with no attestation, so a frame is
 involving it is written. Every case is read through both query paths.
 """
 
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -27,6 +26,7 @@ from worldmodel.semantics import Status
 from evaluation.e2 import evidence as EV                      # the approved evidence-role classification
 from evaluation.e2.readers import dv_transform, dv_where, generic_derivations
 from evaluation.e2.values import normalise
+import wm_runs
 
 T0 = datetime(2026, 11, 2, 8, 0, tzinfo=timezone.utc)
 T = T0 + timedelta(hours=2)
@@ -36,7 +36,7 @@ ESTABLISHED = {Status.INFERRED, Status.ASSERTED, Status.STIPULATED}
 
 @pytest.fixture
 def space(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     clock = FakeClock()
     wm = WorldModel.create(name, driver=driver, modules=PHYSICAL_MODULES, clock=clock)
     try:

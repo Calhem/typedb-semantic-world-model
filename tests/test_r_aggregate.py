@@ -13,7 +13,6 @@ unknown end (never an expiry), perspectives, knowledge time, hypothetical worlds
 """
 
 import random
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -22,6 +21,7 @@ from conftest import FakeClock
 from worldmodel import CORE_MODULES, WorldModel, laboratory as lb, organisation as org
 from worldmodel.judgement import combine
 from worldmodel.semantics import Status, answer_status
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
@@ -37,7 +37,7 @@ AT = T(5)
 def ref(driver):
     """The design's example worlds: an actual world `w` (claims by HR, accepted by the system; the `audit`
     perspective has accepted none of them) and a plan branching from it on day 2 with its own stipulations."""
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         for p in ("mechanical", "organisation", "laboratory"):
@@ -309,7 +309,7 @@ def inh(driver):
     """bea holds can-sign in depot by an inherited general holding (ASSERTED) and the plan's own (STIPULATED); she is
     authorised by acme's inherited grant and the board's (plan); she acts in office-x in the plan; the balance is
     calibrated by cert-3 (inherited, ASSERTED) and cert-1 (plan). kim records a claim but is not an agent."""
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         for p in ("mechanical", "organisation", "laboratory"):

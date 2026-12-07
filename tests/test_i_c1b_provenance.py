@@ -6,7 +6,6 @@ distinct; conditions never leak between records; links are written atomically wi
 through corrections and supersession; they record evidential dependency, not truth or occurrence.
 """
 
-import uuid
 
 import pytest
 
@@ -18,6 +17,7 @@ from datetime import timedelta
 from worldmodel.model import READ, WRITE
 from worldmodel import typeql as q
 from worldmodel.semantics import Status
+import wm_runs
 
 T = lab.T
 AT20, AT35 = ["T=20C"], ["T=35C"]
@@ -25,7 +25,7 @@ AT20, AT35 = ["T=20C"], ["T=35C"]
 
 @pytest.fixture
 def space(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=QUALITY_MODULES, clock=FakeClock())
     try:
         w = wm.create_world("lab", id="lab")

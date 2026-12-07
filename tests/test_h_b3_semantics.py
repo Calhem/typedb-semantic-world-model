@@ -7,7 +7,6 @@ Part 2: causal claims name particular occurrences or descriptions, so a claim ab
 says nothing about the second. Knowledge time, perspectives, snapshots and descriptions of one occurrence are covered.
 """
 
-import uuid
 from datetime import timedelta
 
 import pytest
@@ -15,10 +14,11 @@ import pytest
 from conftest import FakeClock
 from worldmodel import DYNAMICS_MODULES, WorldModel
 from worldmodel.examples import gearbox as g
+import wm_runs
 
 
 def build(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=DYNAMICS_MODULES, clock=FakeClock())
     return wm, g.extend_second_repair(wm, g.extend_causality(wm, g.extend_dynamics(wm, g.build(wm))))
 

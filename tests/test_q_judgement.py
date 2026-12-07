@@ -12,7 +12,6 @@ One record per content and context, read by every core and profile reader:
 - hypothetical-world inheritance, perspectives and knowledge time; selective and full load agree.
 """
 
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -21,6 +20,7 @@ from conftest import FakeClock
 from worldmodel import CORE_MODULES, WorldModel, mechanical as m, organisation as o
 from worldmodel.judgement import (END_UNKNOWN, NOT_YET_EFFECTIVE, Judgement, claim_label, holding_label)
 from worldmodel.semantics import Status
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
@@ -31,7 +31,7 @@ def T(d, h=9):
 
 @pytest.fixture
 def wm(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     model = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     try:
         for p in ("mechanical", "organisation"):

@@ -12,7 +12,6 @@ Permanent tests, on both query paths (WM_SELECTIVE), for:
 
 import os
 import random
-import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -21,6 +20,7 @@ from conftest import FakeClock
 from worldmodel import CORE_MODULES, WorldModel, organisation as org
 from worldmodel import typeql as q
 from worldmodel.semantics import AttestationRecord, Identity
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
@@ -40,7 +40,7 @@ def legacy_interval(wm, aid, start, end):
 
 @pytest.fixture(scope="module")
 def ref(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     wm.selective = os.environ.get("WM_SELECTIVE", "1") != "0"
     ids = {}
@@ -353,7 +353,7 @@ def test_closures_follow_aliases_and_stop_at_a_disputed_link(ref):
 # ---- DI-16 (option a): the reproduction, as a permanent test ----------------------------------------------------------
 @pytest.fixture(scope="module")
 def di16(driver):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     wm = WorldModel.create(name, driver=driver, modules=CORE_MODULES, clock=FakeClock())
     wm.selective = os.environ.get("WM_SELECTIVE", "1") != "0"
     try:

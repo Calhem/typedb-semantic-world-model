@@ -12,7 +12,6 @@ single-valued). Permanent tests, read through the library's own `occurrence()` o
 - move(): never several origins or destinations; a domain-level refusal; atomic (the LABS-1.047 probe, case 2).
 """
 
-import uuid
 from datetime import datetime, timezone
 
 import pytest
@@ -25,6 +24,7 @@ from worldmodel.model import MULTIPLICITY_MODULE, SCHEMA
 from worldmodel.organisation import CO_SIGNED
 from worldmodel.profiles import EventRole
 from worldmodel.semantics import Status
+import wm_runs
 
 pytestmark = pytest.mark.own_profiles
 
@@ -39,7 +39,7 @@ def accept_account(wm, world, event, holder="system"):
 
 
 def new_db(driver, modules=CORE_MODULES):
-    name = f"wm-test-{uuid.uuid4().hex[:10]}"
+    name = wm_runs.db_name()
     return WorldModel.create(name, driver=driver, modules=modules, clock=FakeClock())
 
 
