@@ -24,3 +24,19 @@ ids is `build-id`, not a semantic change.
 | e2s (r1) | 24/29, unchanged |
 | freezes | verified before and after |
 | superseded | the first gate, at `6af726c` (never pushed), found 3 `frame-transform` answers in a hypothetical world going STIPULATED → DISPUTED: the first combination rule counted a record overridden through the slot as a contradiction. The rule was refined and the commit amended; that gate is kept as found in [31a-6af726c-superseded/](31a-6af726c-superseded/) and is not acceptance evidence |
+
+## DI-31 31-B: the missing-mandatory-role refusal (`c252a40`)
+
+Compared with 31-A (`8465082`).
+
+| Check | Result |
+|---|---|
+| defect tests | `test_defect_a_missing_mandatory_role_is_refused` and the 31-B tests in `tests/test_zz_di31_exact_addressing.py`: pass at `c252a40`; the missing-role questions were answered before (X-024's office-holding question cited `ap-hale`) |
+| full suite (selective, before the commit) | 1,569 passed: no existing test asked with a mandatory role missing after 31-A's updates |
+| focused tests | 217 passed on each path |
+| causal / temporal sweeps | 0 semantic changes; path agreement 5,388/5,388 and 8,659/8,659 |
+| `wm-probe-stage-e` | 0 of 106,752 changed (no reference question omits a mandatory role) |
+| E1 | 267/272 and 272/272 (unchanged) |
+| E2 (r1) | 186/192, unchanged. **X-024** is now refused (`IncompleteContentError`), which SD-CORE-1 requires; e2-r1's `holds` template lists only the unknown-role refusal, so it scores the established refusal as an execution error, the same limitation as EF-4. It cites nothing, so no forbidden evidence |
+| e2s (r1) | 24/29, unchanged |
+| freezes | verified before and after |
