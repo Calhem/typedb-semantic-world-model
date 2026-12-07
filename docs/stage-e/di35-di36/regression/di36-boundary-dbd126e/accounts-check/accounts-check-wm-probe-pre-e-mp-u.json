@@ -1,0 +1,39 @@
+{
+ "lists": 274,
+ "non_empty": 218,
+ "empty": 56,
+ "differing": 0,
+ "differences": [],
+ "empty_lists_stored_accounts": {
+  "effects_of ev-inspector-replacement @ actual": [
+   "inspector/asserts"
+  ],
+  "effects_of ev-split-c @ lab": [
+   "bo/asserts"
+  ],
+  "effects_of ev-inspector-replacement @ plan-rig-control": [
+   "inspector/asserts"
+  ],
+  "process_steps ev-split-b @ lab-plan-recal": [
+   "no account in this world"
+  ],
+  "process_steps ev-maintenance-record @ plan-relubricate-only": [
+   "no account in this world"
+  ],
+  "process_steps ev-worklog-replacement @ plan-relubricate-only": [
+   "no account in this world"
+  ],
+  "process_steps ev-disassembly @ plan-relubricate-only": [
+   "no account in this world"
+  ],
+  "process_steps ev-reassembly @ plan-relubricate-only": [
+   "no account in this world"
+  ],
+  "process_steps ev-relubrication @ plan-relubricate-only": [
+   "no account in this world"
+  ],
+  "process_steps ev-test-run @ plan-relubricate-only": [
+   "no account in this world"
+  ]
+ }
+}

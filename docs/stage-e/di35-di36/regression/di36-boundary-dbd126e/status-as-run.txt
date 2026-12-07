@@ -1,0 +1,23 @@
+2026-12-07T03:04:58Z new=dbd126e suite=dbd126e base=442738d clean: 0/0/0
+2026-12-07T03:17:43Z suite sel1-prof0 rc=0 1541 passed, 1 warning in 764.31s (0:12:44)
+2026-12-07T03:32:10Z suite sel1-prof1 rc=0 1541 passed, 1 warning in 867.19s (0:14:27)
+2026-12-07T03:44:49Z suite sel0-prof0 rc=0 1541 passed, 1 warning in 758.26s (0:12:38)
+2026-12-07T03:59:14Z suite sel0-prof1 rc=0 1541 passed, 1 warning in 864.52s (0:14:24)
+2026-12-07T04:26:25Z snap wm-probe-stage-e rc=0
+2026-12-07T04:26:31Z attr wm-probe-stage-e rc=1 {"answers": 106752, "changed": 103, "counts": {"UNEXPLAINED": 103}}
+2026-12-07T04:27:14Z views wm-probe-stage-e rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-07T04:54:20Z snap wm-probe-pre-e-mp-u rc=0
+2026-12-07T04:54:26Z attr wm-probe-pre-e-mp-u rc=1 {"answers": 106752, "changed": 103, "counts": {"UNEXPLAINED": 103}}
+2026-12-07T04:55:09Z views wm-probe-pre-e-mp-u rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-07T04:55:14Z build fresh rc=0
+2026-12-07T05:22:07Z snap fresh (base code) rc=0
+2026-12-07T05:49:01Z snap fresh (new code) rc=0
+2026-12-07T05:49:07Z attr fresh rc=1 {"answers": 106752, "changed": 103, "counts": {"UNEXPLAINED": 103}}
+2026-12-07T05:49:48Z views fresh rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-07T05:49:48Z dropped wm-probe-di36-fresh rc=0
+2026-12-07T05:49:49Z copy+migrate rc=0
+2026-12-07T06:16:54Z snap copy rc=0
+2026-12-07T06:17:01Z attr copy rc=1 {"answers": 106752, "changed": 103, "counts": {"UNEXPLAINED": 103}}
+2026-12-07T06:17:44Z views copy rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-07T06:17:45Z dropped wm-copy-pre-e-mp-u-migrated rc=0
+2026-12-07T06:17:45Z DONE

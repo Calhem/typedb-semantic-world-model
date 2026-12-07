@@ -80,9 +80,26 @@ RULES = {
              lambda k, d: k[1] == "explain" and all(re.match(r"\.(initiated_by|alternatives)", p) for p, _, _ in d)),
             ("CHECK 36-C changes timing: an empty interval gives no time (D-33-D)",
              lambda k, d: k[1] == "changes" and all(re.search(r"(explanations|claimed_events)", p) for p, _, _ in d))],
+    # the DI-36 boundary (end of DI-35 -> end of DI-36): only the additive SD-CAU-10 field may appear, on the two readers
+    # that report it; no existing field may change
+    "di36": [("SD-CAU-10 usable_accounts added (additive; effects_of, process_steps)",
+              lambda k, d: k[1] in ("effects_of", "process_steps") and all(
+                  re.fullmatch(r"\[\d+\]\.usable_accounts", p) and x == "<absent>" and _accounts_ok(y)
+                  for p, x, y in d)),
+             # an empty list is right only when the entry's descriptions have no admissible account: candidates for
+             # empty_accounts_check.py, which recomputes that from the stored accounts
+             ("CHECK SD-CAU-10 usable_accounts added, some empty (no admissible account)",
+              lambda k, d: k[1] in ("effects_of", "process_steps") and all(
+                  re.fullmatch(r"\[\d+\]\.usable_accounts", p) and x == "<absent>" and (y == [] or _accounts_ok(y))
+                  for p, x, y in d))],
     # the DI-35 boundary (DI-28 merge -> end of DI-35): every changed field must be explained by one of these
     "di35": [("DI-35 (field by field; see FIELD_RULES)", lambda k, d: _fields_explained(k, d))],
 }
+
+def _accounts_ok(y):
+    """a non-empty list of accounts, each with its attestation, attester, start, end and end basis"""
+    keys = {"attestation", "attester", "start", "end", "end_basis"}
+    return isinstance(y, list) and len(y) > 0 and all(isinstance(a, dict) and keys <= set(a) for a in y)
 
 FIELD_RULES = [   # (reader, path regex, decision, value check or None)
     ("causes_of", r"\[\d+\]\.(judgement|status)", "SD-CAU-7 timeless claim", None),

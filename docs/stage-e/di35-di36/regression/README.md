@@ -274,3 +274,46 @@ other answer changed. For example, in `wm-reference-gearbox` the inspector's `ev
 ordered after the disassembly, the inspection report and the maintenance record, and is now unordered with each. This
 is the uniform loss OD-2 accepted: no record is migrated, reinterpreted or exempted. A description counts once per
 world it is visible in, so inherited worlds repeat it.
+
+## The DI-36 boundary (`dbd126e`, items 98-115)
+
+`scripts/regress-boundary2.sh dbd126e di36-boundary none <di35-boundary outputs> 442738d`, compared with the end of
+DI-35 (`442738d`): the retained databases and the migrated copy against the DI-35 boundary's stored snapshots, and a
+fresh build snapshotted with both codes. Record: `di36-boundary-dbd126e/`. The run was alone, on mains power, and the
+Mac did not sleep (`pmset -g log`: no sleep or wake between the start at 03:04 UTC and the end at 06:17 UTC). It ran
+with no attribution rules (`none`), so its own attribution step reports every change as UNEXPLAINED
+(`status-as-run.txt`); the attribution below was made afterwards from the run's stored snapshots, with no further
+database writes.
+
+| Check | Result |
+|---|---|
+| full suite, four configurations (`WM_SELECTIVE` × `WM_PROFILES`) | 1,541 passed in each (`suite-summary.txt`; DI-35: 1,439) |
+| retained databases `wm-probe-stage-e`, `wm-probe-pre-e-mp-u` (read only) | 106,752 answers each; 103 changed, all explained (below) |
+| a fresh build (new code), snapshotted with the DI-35 and the DI-36 code (then dropped) | 106,752 answers; the same 103 changed, all explained |
+| a migrated disposable copy of `wm-probe-pre-e-mp-u` (DI-33 copy migration; then dropped) | migration compatible, counts identical; the same 103 changed, all explained |
+| occurrence views (`probes/pre_e_d_impact.py`), all four databases | 398 views, same views; judgements different 0, existing fields different 0, role-presentation changes different 0 |
+| E1, E2, e2s, freezes | at this revision in the 36-C gate above (E1 267/272 and 272/272; E2 185/192; e2s 24/29; freezes verified before and after) |
+
+The 103 changed answers, the same on every database (`attribution/attr-*.json.gz`, rule set `di36`): every changed
+field is the additive SD-CAU-10 field `usable_accounts` (36-B), and no existing field of any answer changed.
+- 80 `effects_of` answers (165 entries) and 23 `process_steps` answers (109 steps) gain `usable_accounts`.
+- 82 answers have only non-empty lists. 21 have some empty lists (56 lists), labelled CHECK by the rule set:
+  `ev-inspector-replacement` (worlds `actual`, `plan-rig-control`: the inspector's account is not accepted by the
+  system), `ev-split-c` (`lab`: `bo`'s account is not accepted), and the steps of the hypothetical worlds
+  `lab-plan-recal` and `plan-relubricate-only` (they inherit no base account before their branch point, so their steps
+  already had no start).
+- `scripts/accounts_check.py` recomputes, read-only and independently of the library's `_admissible_accounts`, the
+  admissible accounts (positive, usable for the perspective at as_of) for every one of the 274 lists on both retained
+  databases: every list holds exactly those attestations, the empty ones included (`accounts-check/`, 0 differing).
+  The fresh build and the copy were dropped by the run, so the check covers the two retained databases; their
+  attribution rows are the same answers with the same fields.
+- In 10 `effects_of` answers (`ev-appoint-fay`, worlds `org`, `org-plan-reorg`) the fresh build and the copy list acme's
+  account as an instant, where the retained databases list it as an explicitly empty interval. In the fresh build the
+  account was written by the new `record_event` (OD-3); in the copy, `att:a80732fa60274a39` is one of the two records
+  that the DI-33 copy migration (LABS-1.073, unchanged since the DI-35 boundary) migrates in disposable copies. Neither
+  is a migration by DI-36. In all four databases these answers have no transitions and `accepted_change` false, with
+  either code, so D-33-D changes nothing else in them.
+- No `causes_of`, `changes`, `replacement` or profile-reader answer changed: in particular no profile reader that
+  judges occurrence status (DI-39) changed. The reference snapshot does not ask `before` or `explain`. The `before`
+  orderings that D-33-D removes from these databases are counted by the read-only recount above (76 in each probe
+  database).
