@@ -143,3 +143,37 @@ passes). The gate above is the repeat, with the computer kept awake, and is vali
 their reasons: `status-invalid-run-sleep.txt` (the Mac slept at 21:52:34 UTC, between the two sweeps) and
 `status-invalid-run-overlap.txt` (a database test run of mine overlapped the focused tests; the test teardown deletes
 every `wm-test-*` database, the cause registered as INFRA-1). The gate above is the third run, alone and awake.
+
+## The DI-35 boundary (`442738d`, items 98-115)
+
+`scripts/regress-boundary.sh 442738d di35-boundary di35`, compared with the DI-28 merge (`4c4143f`; DI-28's reference
+snapshots, `../di28-causal/regression/3826195/`). Record: `di35-boundary-442738d/`. The run was alone, on mains power,
+and the Mac did not sleep (`pmset -g log`: last sleep 21:37 UTC, woken 21:46; the run started 21:49 and ended 01:06).
+
+| Check | Result |
+|---|---|
+| full suite, four configurations (`WM_SELECTIVE` × `WM_PROFILES`) | 1,439 passed in each (`suite-summary.txt`; DI-28: 1,344) |
+| retained databases `wm-probe-stage-e`, `wm-probe-pre-e-mp-u` (read only) | 106,752 answers each; 90 changed, all explained (below) |
+| a fresh build, base and new code on the same database (then dropped) | 106,752 answers; the same 90 changed, all explained |
+| a migrated disposable copy of `wm-probe-pre-e-mp-u` (then dropped) | migration compatible, counts identical; the same 90 changed, all explained |
+| occurrence views (`probes/pre_e_d_impact.py`), all four databases | 398 views, same views; judgements different 0, existing fields different 0, role-presentation changes different 0 |
+| E1, E2, e2s, freezes | at this revision in the 35-B entry-attribution gate above (E1 267/272 and 272/272; E2 182/192; e2s 22/29; freezes verified before and after) |
+
+The 90 changed answers, identical on every database (`attribution/attr-*.json.gz`, rule set `di35`, field by field):
+- 80 `effects_of` answers: 31 gain only the additive `transitions` and `attribution` (35-B); 49 also change
+  `state.accepted_change`, each to the value its own new transitions give (a timing-consistent world-state transition
+  complete by t; SD-CAU-1/6).
+- 10 `replacement` answers (mechanical profile, `ev-cmms-replacement`, worlds `actual` and `plan-rig-control`): only
+  `effects[i].accepted_change`, true to false (14 fields). `mechanical.replacement` copies `effects_of`'s
+  `state.accepted_change` entry by entry; the rule checks that each new value equals the `effects_of` answer at the same
+  key and that that answer's own change is explained by its transitions. So these are 35-B seen through a profile
+  reader, not a separate change. The causal sweep does not run `replacement`, which is why the per-part gates did not
+  show them.
+- No `causes_of`, `explain` or `changes` answer changed on these databases (they hold no timeless causal claims and no
+  empty windows).
+
+**What failed in the run, and what was redone.** The run's own attribution step failed on all four databases
+(`status-as-run.txt`): `scripts/snap2sweep.py` assumed four-part snapshot keys, but the snapshot keys vary (readers
+without a time omit it; a perspective is a reader suffix, `facts_about@cm-1`; subjects can have several parts). The
+converter was fixed and the four attributions rerun from the run's stored snapshots, with no database access. The
+snapshots themselves (34 MB each) are not committed, as for DI-28.

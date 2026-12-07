@@ -81,6 +81,9 @@ FIELD_RULES = [   # (reader, path regex, decision, value check or None)
     ("changes", r"\.(transitions|began|ended|unchanged).*", "SD-CAU-8 empty window", "empty_window"),
     ("changes", r"\.(transitions\[\d+\]\.explanations|began\[\d+\]\.claimed_events|ended\[\d+\]\.claimed_events).*",
      "SD-CAU-7 timeless effect claims in explanations", "accepted_explanations"),
+    # mechanical.replacement copies effects_of's state.accepted_change, entry by entry (mechanical.py)
+    ("replacement", r"\.effects\[\d+\]\.accepted_change", "SD-CAU-1/6 accepted_change via effects_of (replacement)",
+     "passthrough"),
 ]
 FIELD_COUNTS = {}
 
@@ -93,7 +96,8 @@ def _fields_explained(k, d):
                   or (check == "accepted_only" and _accepted_only(k, d) and _no_accepted_removed(k))
                   or (check == "alternatives" and _alternatives_ok([(p, x, y)]))
                   or (check == "empty_window" and isinstance(k[2][1], list) and k[2][1][0] == k[2][1][1])
-                  or (check == "accepted_explanations" and _explanations_accepted(k)))
+                  or (check == "accepted_explanations" and _explanations_accepted(k))
+                  or (check == "passthrough" and _passthrough(k, p, y)))
             if ok:
                 FIELD_COUNTS[name] = FIELD_COUNTS.get(name, 0) + 1
                 break
@@ -111,6 +115,17 @@ def _explanations_accepted(k):
     return all(e.get("claim") == "accepted" for tr in new.get("transitions", []) for e in tr.get("explanations", []))
 
 _OLD = {}
+
+def _passthrough(k, p, y):
+    """replacement's effects[i].accepted_change equals effects_of's [i].state.accepted_change for the same key, and that
+    effects_of answer's own accepted_change change is explained (supported by its transitions)"""
+    i = int(re.search(r"\[(\d+)\]", p).group(1))
+    ek = json.dumps([k[0], "effects_of"] + k[2:])
+    e = _NEW.get(ek)
+    if e is None or i >= len(e) or not e[i]["state"] or e[i]["state"]["accepted_change"] != y:
+        return False
+    d = list(walk(norm(_OLD[ek]), norm(e)))
+    return _supported(json.loads(ek), [q for q in d if q[0].endswith(("transitions", "accepted_change"))])
 
 def _no_accepted_removed(k):
     old = {e["event"] for e in _OLD[json.dumps(k)]["initiated_by"] if e["claim"] == "accepted"}

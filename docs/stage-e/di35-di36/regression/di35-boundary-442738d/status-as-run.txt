@@ -1,0 +1,43 @@
+2026-12-06T21:49:29Z new=442738d suite=442738d base=4c4143f clean: 0/0/0
+2026-12-06T22:04:20Z suite sel1-prof0 rc=0 1439 passed, 1 warning in 890.26s (0:14:50)
+2026-12-06T22:20:14Z suite sel1-prof1 rc=0 1439 passed, 1 warning in 953.36s (0:15:53)
+2026-12-06T22:33:14Z suite sel0-prof0 rc=0 1439 passed, 1 warning in 779.17s (0:12:59)
+2026-12-06T22:47:38Z suite sel0-prof1 rc=0 1439 passed, 1 warning in 863.81s (0:14:23)
+2026-12-06T23:15:10Z snap wm-probe-stage-e rc=0
+2026-12-06T23:15:12Z attr wm-probe-stage-e rc=1 Traceback (most recent call last):
+  File "<scratch>/l1075/attr_part.py", line 174, in <module>
+    sys.exit(main(*sys.argv[1:5]))
+  File "<scratch>/l1075/attr_part.py", line 149, in main
+    a, b = json.load(opn(old))["answers"], json.load(opn(new))["answers"]
+  File "<scratch>/...
+2026-12-06T23:15:56Z views wm-probe-stage-e rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-06T23:43:06Z snap wm-probe-pre-e-mp-u rc=0
+2026-12-06T23:43:07Z attr wm-probe-pre-e-mp-u rc=1 Traceback (most recent call last):
+  File "<scratch>/l1075/attr_part.py", line 174, in <module>
+    sys.exit(main(*sys.argv[1:5]))
+  File "<scratch>/l1075/attr_part.py", line 149, in main
+    a, b = json.load(opn(old))["answers"], json.load(opn(new))["answers"]
+  File "<scratch>/...
+2026-12-06T23:43:49Z views wm-probe-pre-e-mp-u rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-06T23:43:54Z build fresh rc=0
+2026-12-07T00:10:34Z snap fresh (base code) rc=0
+2026-12-07T00:37:29Z snap fresh (new code) rc=0
+2026-12-07T00:37:31Z attr fresh rc=1 Traceback (most recent call last):
+  File "<scratch>/l1075/attr_part.py", line 174, in <module>
+    sys.exit(main(*sys.argv[1:5]))
+  File "<scratch>/l1075/attr_part.py", line 149, in main
+    a, b = json.load(opn(old))["answers"], json.load(opn(new))["answers"]
+  File "<scratch>/...
+2026-12-07T00:38:13Z views fresh rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-07T00:38:14Z dropped wm-probe-di35-fresh rc=0
+2026-12-07T00:38:15Z copy+migrate rc=0
+2026-12-07T01:05:19Z snap copy rc=0
+2026-12-07T01:05:20Z attr copy rc=1 Traceback (most recent call last):
+  File "<scratch>/l1075/attr_part.py", line 174, in <module>
+    sys.exit(main(*sys.argv[1:5]))
+  File "<scratch>/l1075/attr_part.py", line 149, in main
+    a, b = json.load(opn(old))["answers"], json.load(opn(new))["answers"]
+  File "<scratch>/...
+2026-12-07T01:06:04Z views copy rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-07T01:06:04Z dropped wm-copy-pre-e-mp-u-migrated rc=0
+2026-12-07T01:06:04Z DONE
