@@ -18,7 +18,8 @@ from datetime import timedelta
 
 from .operations import atomic
 from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
-from .semantics import (TIMELESS, Status, acceptance_state, answer_status, b_time, occurrence_precedes,
+from .semantics import (TIMELESS, Status, acceptance_state, answer_status, b_time_across,
+                        precedes_across,
                         superseded, usable)
 
 SYSTEM = "system"
@@ -179,12 +180,33 @@ class DynamicsMixin:
     def interval(self, world, description, as_of=None, perspective=SYSTEM, _memo=None):
         """The occurrence interval given by an attestation of the description that the perspective can use (start
         Window, end Window, record), or None. An unaccepted account's times are never used for a judgement."""
+        # DI-36 36-B (SD-CAU-10; LABS-1.075-A A3, A4; kept out of the docstring, which renders the frozen E2 reader
+        # docs): the representative (the lowest-id admissible account) is a compatibility presentation only and
+        # establishes no temporal certainty; every admissible account is `temporal_accounts()`'s
+        return _representative(self._admissible_accounts(world, description, as_of, perspective, _memo))
+
+    def _admissible_accounts(self, world, description, as_of=None, perspective=SYSTEM, _memo=None):
+        """DI-36 36-B (SD-CAU-10; LABS-1.075-A A3): THE admissible temporal accounts of a description, the one
+        mechanism every temporal reader uses (`interval`, `temporal_accounts`, `before`, B-time in `changes`,
+        `effects_of` and `explain`, `process_steps`): its occurrence attestations that the perspective can use at
+        `as_of` (accepted, visible, not superseded for it, a supporting stance, positive). Sorted by id for
+        presentation only: no judgement may depend on the order."""
         found = (_memo.events().get(description, []) if _memo else
                  [a for a in self._load(world, as_of, types=["event"], perspective=perspective).values()
                   if a.content == description])
-        recs = [a for a in found if a.polarity and usable(a, perspective, as_of)]
-        recs.sort(key=lambda a: a.id)
-        return (recs[0].start, recs[0].end, recs[0]) if recs else None
+        return sorted((a for a in found if a.polarity and usable(a, perspective, as_of)), key=lambda a: a.id)
+
+    def temporal_accounts(self, world, description, as_of=None, perspective=SYSTEM):
+        """Every admissible temporal account of an event description (DI-36, SD-CAU-10): the accounts of its
+        occurrence that the perspective can use at `as_of` (accepted, visible, not superseded for it). Returns
+        {description, usable_accounts}; each account is {attestation, attester, start, end, end_basis}, where start
+        and end are Windows (or None) and end_basis is "stated", "instant", "unknown" or "until-superseded". Temporal
+        certainty (`before`, B-time timing) holds only if it holds under every one of these accounts; an empty list
+        establishes nothing. `interval()` reports one of them (the lowest id) for compatibility, which establishes no
+        certainty. Several accounts of one description are accounts of one occurrence, not several occurrences."""
+        return {"description": description,
+                "usable_accounts": [_account_view(a) for a in self._admissible_accounts(world, description, as_of,
+                                                                                        perspective)]}
 
     def account_attestations(self, world, description, attester=None, as_of=None):
         """Ids of the attestations that make up an account: of the description itself (its occurrence interval), and
@@ -202,7 +224,8 @@ class DynamicsMixin:
         perspective's judgement of the claim (accepted, unreviewed, rejected, denied, disputed), and separately the
         judged state of the outcome just before the event starts and when it ends: the accepted world-state change.
         A claim can be accepted while the state change is not (and the reverse); neither implies the other."""
-        span = self.interval(world, event, as_of, perspective)
+        accounts = self._admissible_accounts(world, event, as_of, perspective)      # DI-36 36-B: the canonical set
+        span = _representative(accounts)
         # DI-28 / SD-CAU-9 (additive; kept out of the docstring, which renders the frozen E2 reader docs): each entry
         # carries `occurrence_status` ({occurrence: status} for the occurrences `event` has an ESTABLISHED describes
         # link to at t) and `applies` (False if one is denied, None if one is disputed, True otherwise).
@@ -234,8 +257,11 @@ class DynamicsMixin:
                 # timing against the event's start, the attribution of this event's claim (`changes()`'s unique /
                 # ambiguous, None when the claim is not accepted or does not fit) and every event an accepted claim
                 # explains it with. None of these says that this event caused the change.
-                transitions = self._outcome_transitions(world, pid, outcome, kind, event, span[0], t, as_of,
-                                                        perspective)
+                # DI-36 36-B (SD-CAU-10): `before` and `after` stay the judged states at the representative's start
+                # and end (a compatibility presentation); the transitions and their timing are judged across every
+                # admissible account (b_time_across), and the entry lists them in `usable_accounts`
+                transitions = self._outcome_transitions(world, pid, outcome, kind, event,
+                                                        [a.start for a in accounts], t, as_of, perspective)
                 changed = any(tr["established"] for tr in transitions)
                 change = {"before": before, "after": after, "accepted_change": changed}
             out.append({"kind": kind, "outcome_id": pid,
@@ -248,16 +274,22 @@ class DynamicsMixin:
                         # SD-CAU-1's reserved entry field (gaps.md): how this event's accepted claim is attributed
                         # by changes(): "unique" if it fits one activation of the outcome, "ambiguous" if several,
                         # None if it explains no reported transition (not accepted, or no transition fits)
-                        "attribution": _entry_attribution(transitions)})
+                        "attribution": _entry_attribution(transitions),
+                        # SD-CAU-10's reserved field (gaps.md): every admissible account of the event (DI-36 36-B)
+                        "usable_accounts": [_account_view(a) for a in accounts]})
         return out
 
-    def _outcome_transitions(self, world, pid, outcome, kind, event, start, t, as_of, perspective):
+    def _outcome_transitions(self, world, pid, outcome, kind, event, starts, t, as_of, perspective):
         """DI-35 35-B: the transitions of the outcome `pid` in the claimed direction (`kind`) that `changes()` reports
-        between the event's start window `start` and t. Each: category, window, within, timing (B-time against the
+        between the event's earliest possible start and t (DI-36 36-B: `starts` are the start windows of every
+        admissible account; timing is judged across all of them). Each: category, window, within, timing (B-time against the
         start: "consistent" if the start is certainly not later than the transition, "unresolved" if it may be, never
         listed when the start is certainly later), attribution, explained_by, and `established` (a world-state
         transition, consistent and certainly by t)."""
-        t1 = start.earliest - EPS
+        bounded = [x for x in starts if x is not None]
+        if not bounded:
+            return []
+        t1 = min(x.earliest for x in bounded) - EPS
         if t <= t1:
             return []
         players = [x for _, ids in sorted(outcome["roles"].items()) for x in (ids if isinstance(ids, list) else [ids])]
@@ -273,7 +305,7 @@ class DynamicsMixin:
             if not same:
                 continue
             early, late = item["window"]
-            timing = b_time(start, early, late)             # DI-36 36-A: the shared B-time rule (semantics)
+            timing = b_time_across(starts, early, late)     # DI-36 36-B: B-time across every admissible account
             if timing is None:
                 continue                                    # certainly before the event started
             mine = [e for e in item["claimed_events"] if e["event"] == event]
@@ -428,7 +460,8 @@ class DynamicsMixin:
             "consistent": the occurrence certainly started by the transition's earliest time; "unresolved": the
             occurrence time is unavailable or overlaps the transition window, so applicability is reported, not
             rejected."""
-            return b_time(ev["start"], early, late)          # DI-36 36-A: the shared B-time rule (semantics)
+            # DI-36 36-B (SD-CAU-10): across every admissible account of the event, never its representative alone
+            return b_time_across(ev["_starts"], early, late)
 
         activations = {}
         for n, (key, before, after, early, late, cat) in enumerate(found):
@@ -550,8 +583,9 @@ class DynamicsMixin:
             if not entry.about("outcome"):
                 continue
             for ev in entry.stated_roles.get("event", []):
-                span = self.interval(world, ev, as_of, perspective, _memo=memo)
-                out.append({"event": ev, "claim": claim_label(entry), "claim_status": entry.status,
+                accounts = self._admissible_accounts(world, ev, as_of, perspective, _memo=memo)
+                span = _representative(accounts)            # start / end: compatibility presentation (DI-36 36-B)
+                out.append({"_starts": [a.start for a in accounts], "event": ev, "claim": claim_label(entry), "claim_status": entry.status,
                             "claimed_by": sorted({x["attester"] for x in entry.claims()}),
                             "start": span[0] if span else None, "end": span[1] if span else None,
                             "occurrences": sorted(self._established_occurrences(world, ev, t, as_of, perspective,
@@ -569,17 +603,12 @@ class DynamicsMixin:
     def before(self, world, a, b, as_of=None, perspective=SYSTEM):
         """Temporal succession of two descriptions: True if a certainly ends before b starts, False if b certainly
         before a, None if they overlap or cannot be ordered. Succession says nothing about causation."""
-        ia, ib = self.interval(world, a, as_of, perspective), self.interval(world, b, as_of, perspective)
-        if not ia or not ib:
-            return None
         # DI-36 36-A (SD-CAU-5; kept out of the docstring, which renders the frozen E2 reader docs): strict occurrence
         # precedence by temporal kind (occurrence_precedes); an open account precedes nothing, an instant precedes
-        # only what certainly starts after it
-        if occurrence_precedes(ia[2], ib[2]):
-            return True
-        if occurrence_precedes(ib[2], ia[2]):
-            return False
-        return None
+        # only what certainly starts after it. 36-B (SD-CAU-10): across every pair of admissible accounts, never a
+        # representative; no admissible account on either side gives None
+        return precedes_across(self._admissible_accounts(world, a, as_of, perspective),
+                               self._admissible_accounts(world, b, as_of, perspective))
 
     # ---- writing and reading: causation, processes, actions (B2) -----------------------------------------------------
     def claim_cause(self, world, cause, effect, polarity=True, **attest):
@@ -929,8 +958,8 @@ class DynamicsMixin:
         # usable account: an unreviewed or rejected account's times are never used, and its event is kept as
         # unresolved, not dropped). An unreviewed CLAIM is not an explanation; an accepted claim whose ACCOUNT is
         # unreviewed is one, with `timing: unresolved`. B-time is inclusion only, not strict precedence (SD-CAU-5).
-        # Transitional (item 55): the start is the representative account's (interval()); DI-36 36-B replaces it with
-        # certainty across every admissible account.
+        # Item 55's transitional representative start is replaced by DI-36 36-B: timing holds across every admissible
+        # account (b_time_across); `start` / `end` stay the representative's, a compatibility presentation.
         # DI-35 35-C, alternatives (SD-CAU-2 (c); OD-4: lands with 35-C, separately attributable): initiates claims that
         # are NOT accepted (unreviewed, disputed, denied, rejected, retracted) are reported in the additive
         # `alternatives` list, each with its actual judgement (`claim`) and status, under the same B-time rule and
@@ -943,9 +972,9 @@ class DynamicsMixin:
         memo = _Memo(self, world, as_of, perspective)            # events and describes loaded once (LABS-1.012)
         initiators, alternatives = [], []
         for ev in (self._events_claiming(world, pid, "initiates", t, as_of, perspective, memo) if pid else []):
-            timing = b_time(ev["start"], t, t)                   # DI-36 36-A: the shared B-time rule, at t
+            timing = b_time_across(ev.pop("_starts"), t, t)      # DI-36 36-B: B-time at t, across every account
             if timing is None:
-                continue                                         # certainly starts after t
+                continue                                         # certainly starts after t (under every account)
             if ev["claim"] != "accepted":
                 alternatives.append({**ev, "timing": timing})
                 continue
@@ -970,10 +999,16 @@ class DynamicsMixin:
                 continue
             for occ in f["roles"]["part"]:
                 descs = self.descriptions(world, occ, as_of, perspective)
-                spans = [self.interval(world, d, as_of, perspective) for d in descs]
+                accounts = {d: self._admissible_accounts(world, d, as_of, perspective) for d in descs}
+                spans = [_representative(accounts[d]) for d in descs]
                 span = min((s for s in spans if s and s[0]), key=lambda s: s[0].earliest, default=None)
+                # DI-36 36-B (SD-CAU-10): `start` / `end` and the listing order stay the representative's (a
+                # compatibility presentation and a sort key, never a certainty claim); `usable_accounts` lists every
+                # admissible account of each of the occurrence's descriptions
                 steps.append({"occurrence": occ, "descriptions": descs, "start": span[0] if span else None,
                               "end": span[1] if span else None,
+                              "usable_accounts": [{"description": d, **_account_view(a)} for d in descs
+                                                  for a in accounts[d]],
                               "kinds": sorted({k for d in descs if d in kinds for k in kinds[d]["kinds"]}),
                               "actors": sorted({x for d in descs if d in kinds for x in kinds[d]["roles"].get("actor", [])}),
                               "support": f["support"], "judgement": f["judgement"], "status": f["status"]})
@@ -987,6 +1022,17 @@ class DynamicsMixin:
                  "occurrences": self.occurrences_of(world, e["event"], as_of, perspective), "attester": e["attester"]}
                 for e in self.events(world, participant=agent, as_of=as_of, perspective=perspective)
                 if "action" in e["kinds"] and agent in e["roles"].get("actor", [])]
+
+
+def _representative(accounts):
+    """`interval()`'s compatibility presentation: (start, end, record) of the lowest-id admissible account, or None.
+    It establishes no temporal certainty (DI-36 36-B, LABS-1.075-A A4)."""
+    return (accounts[0].start, accounts[0].end, accounts[0]) if accounts else None
+
+
+def _account_view(a):
+    """One admissible temporal account as the `usable_accounts` field reports it (SD-CAU-10, LABS-1.075-A A2)."""
+    return {"attestation": a.id, "attester": a.attester, "start": a.start, "end": a.end, "end_basis": a.end_basis}
 
 
 def _entry_attribution(transitions):

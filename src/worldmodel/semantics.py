@@ -272,6 +272,33 @@ def b_time(start, early, late):
     return "consistent" if start.latest <= early else "unresolved"
 
 
+def precedes_across(accounts_a, accounts_b):
+    """DI-36 part 36-B (SD-CAU-10): strict occurrence precedence across every admissible account of two descriptions.
+    True iff every pair (a_i, b_j) is certainly ordered a first; False iff every pair is certainly ordered b first;
+    None otherwise, and None when either description has no admissible account (no accounts establish nothing).
+    No account is privileged: the answer does not depend on account identifiers or their order."""
+    if not accounts_a or not accounts_b:
+        return None
+    if all(occurrence_precedes(a, b) for a in accounts_a for b in accounts_b):
+        return True
+    if all(occurrence_precedes(b, a) for a in accounts_a for b in accounts_b):
+        return False
+    return None
+
+
+def b_time_across(starts, early, late):
+    """DI-36 part 36-B (SD-CAU-10): B-time timing across every admissible account's start window. None (excluded) only
+    if every account certainly starts after the change; "consistent" only if every account certainly starts by it;
+    otherwise "unresolved". No admissible account: "unresolved" (never certain). An account without a start is
+    "unresolved" (`b_time`)."""
+    if not starts:
+        return "unresolved"
+    found = {b_time(s, early, late) for s in starts}
+    if found == {None}:
+        return None
+    return "consistent" if found == {"consistent"} else "unresolved"
+
+
 def certainly_before(a, b):
     """Retired (DI-36 part 36-A): it compared endpoints and took an open interval's start as its end. Kept only so that
     a caller outside the library fails loudly rather than silently ordering; every library caller uses

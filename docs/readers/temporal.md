@@ -41,3 +41,30 @@ later than the change's earliest instant (simultaneity allowed), otherwise "unre
 `semantics.certainly_before` is retired (it raises, naming its replacements); `semantics.endpoint_before` is the plain
 endpoint comparison. The inventory of callers is [temporal-inventory.md](../stage-e/di35-di36/temporal-inventory.md).
 
+**36-B: every admissible account** (SD-CAU-10; LABS-1.075-A A1-A4, A7). A description may have several accounts of its
+one occurrence (several accounts are never several occurrences). The **admissible** accounts are the occurrence
+attestations the perspective can use at `as_of`: accepted, visible, not superseded for it, positive. One function
+decides them (`_admissible_accounts`), and every temporal reader uses it.
+
+- `before(a, b)`: True only if every pair (aᵢ, bⱼ) is certainly ordered a first, False only if every pair is ordered b
+  first, otherwise None; None when either side has no admissible account (`semantics.precedes_across`).
+- B-time (`semantics.b_time_across`), in `changes`, `effects_of` and `explain`: excluded only if the event certainly
+  starts after the change under every account; "consistent" only if it certainly started by it under every account;
+  otherwise, and with no admissible account, "unresolved".
+- Every admissible account is reported: the reader `temporal_accounts(world, description, as_of, perspective)` returns
+  `{description, usable_accounts}`, each account `{attestation, attester, start, end, end_basis}` (start and end are
+  Windows or None; end_basis "stated", "instant", "unknown" or "until-superseded"). `effects_of` entries and
+  `process_steps` steps carry the same `usable_accounts` field (steps add `description`). The list is sorted by
+  attestation id for presentation only.
+- **`interval()` is kept for compatibility, and its account establishes no certainty.** It still returns
+  (start, end, record) of the lowest-id admissible account: a presentation of one account, chosen by identifier, not
+  a judgement. The same holds for `start` / `end` in `explain`, `changes` explanations and `process_steps`, for the
+  order of `process_steps` (a listing order), and for `state.before` / `state.after` in `effects_of` (the judged
+  states at that account's start and end). Whether the event's change is accepted (`accepted_change`) is judged across
+  every account.
+- Account identifiers cannot change a judgement; only presentation order may differ (tested by permuting ids).
+- Not changed (DI-39): the profile readers that report one account's times and judge occurrence status at its start
+  (`agency.check_action`, laboratory sampling, `mechanical.replacement`, `organisation.official_act`, measurement
+  activities). That is registered as a potential semantic correctness defect (LABS-1.075-A A6).
+- `WorldModel.certainly_before(a, b)` compares two `events()` entries, each one account; `before` is the reader for
+  descriptions.

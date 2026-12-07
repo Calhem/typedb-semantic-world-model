@@ -23,7 +23,7 @@ lowest-id usable account of a description.
 | `dynamics.changes` (`timing`) | an explanation's event start against a transition window | **B-time** | 36-A: `b_time` (no behaviour change); 36-B: across every account |
 | `dynamics._outcome_transitions` (`effects_of`, 35-B) | the event's start against each transition | **B-time** | 36-A: `b_time` (no behaviour change); 36-B: across every account |
 | `dynamics.explain` (35-C) | the event's start against t | **B-time** | 36-A: `b_time(start, t, t)` (no behaviour change); 36-B: across every account |
-| `dynamics.effects_of` (`state.before`, `state.after`) | judges the outcome at the representative's start and end | reporting at representative instants | 36-B: the instants are reported per account; `accepted_change` is certain only under every account |
+| `dynamics.effects_of` (`state.before`, `state.after`) | judges the outcome at the representative's start and end | reporting at representative instants | 36-B: kept as a compatibility presentation (documented); every account is in `usable_accounts`; `accepted_change` comes from transitions timed across every account |
 | `dynamics._events_claiming` | `start` and `end` of each claimed event | reporting (representative) | 36-B: kept for compatibility; every account reported where the reader carries `usable_accounts` |
 | `dynamics.process_steps` | sorts steps by the representative's `start.earliest` | **listing order**, not a certainty claim | 36-B: `usable_accounts` per step; the listing order is unchanged (a sort key, never reported as precedence) |
 | `WorldModel.events` (model.py) | sorts accounts by start | listing order | unchanged |
@@ -41,3 +41,12 @@ finds only the retired definition and the model wrapper, which now calls `occurr
   SD-CAU-5 (an instant at 12 does not precede an interval that starts at 12).
 - `tests/test_zz_di33_instant.py::test_ordering_of_an_equal_ended_interval_is_unchanged_until_di36`: unchanged by
   36-A (it now calls `occurrence_precedes`); 36-C applies D-33-D to it.
+
+## 4. After 36-B
+
+Every reader that judges temporal certainty takes its accounts from `_admissible_accounts` (dynamics.py), the one
+mechanism (LABS-1.075-A A3): `interval` (its representative), `temporal_accounts`, `before` (`precedes_across`),
+`changes` timing, `effects_of` transitions and `explain` timing (`b_time_across`), `_events_claiming` and
+`process_steps`. The representative (`_representative`, the lowest id) is used only for presentation: `interval()`'s
+tuple, `start` / `end` fields, `state.before` / `state.after`, and the `process_steps` listing order. The profile
+readers in the DI-39 row above still call `interval()` and are unchanged.
