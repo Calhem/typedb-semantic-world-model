@@ -213,6 +213,21 @@ class IncompleteContentError(ValueError):
                          f"(mandatory: {self.mandatory}): the question is malformed (SD-CORE-1; nothing answered)")
 
 
+class SlotQuestionError(ValueError):
+    """DI-27 (SD-CORE-2; DI-19 report §1): a value question that names no declared functional slot is malformed: an
+    established refusal, never an answer. `reason` is "half-specified" (only one of key_role and value_role given,
+    27-C) or "no-declared-slot" (explicit roles on a type with no declared slot that an attested constraint governs,
+    such as office-holding under exclusive-office: the value readers cannot apply it, 27-A)."""
+
+    def __init__(self, type, reason, key_role, value_role, slots=()):
+        self.type, self.reason, self.key_role, self.value_role = type, reason, key_role, value_role
+        self.slots = sorted(slots)
+        what = ("give both key_role and value_role, or neither" if reason == "half-specified"
+                else f"declared slots: {self.slots or 'none'}")
+        super().__init__(f"{type!r}: key_role={key_role!r}, value_role={value_role!r} name no declared functional "
+                         f"slot ({reason}; {what}; nothing answered)")
+
+
 class PropositionIdCollision(ValueError):
     """Two different canonical keys derived the same proposition id. Raised instead of merging their content."""
 
@@ -1449,6 +1464,17 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         """The value(s) of a relationship for `subject` at valid time t, for a perspective, as known at `as_of`.
         key_role and value_role, when given, are checked as in holds() (LABS-1.052)."""
         self.check_roles(type, [r for r in (key_role, value_role) if r])
+        # DI-27 27-C (SD-CORE-2): a half-specified role pair is malformed. 27-A (D-VA-3, DX-6; DI-19 report §1: the
+        # value readers apply declared slots only and "refuse a type with no declared slot, such as office-holding"):
+        # explicit roles on a type with no declared slot that an attested constraint governs are refused, because
+        # the value readers cannot apply that constraint (an exclusive office's two holders were listed as
+        # undisputed). Explicit roles on a non-functional type no constraint governs (employment, has-quality) and
+        # the other side of a declared slot (located-at by place) stay questions (A0, LABS-1.003; reader contracts
+        # evidence-core §2.1)
+        if bool(key_role) != bool(value_role):
+            raise SlotQuestionError(type, "half-specified", key_role, value_role)
+        if key_role and not self._constraints(type) and self._attested_scopes(type):
+            raise SlotQuestionError(type, "no-declared-slot", key_role, value_role)
         if not key_role:
             simple = sorted({(ks, v) for _, ks, v in self._constraints(type) if len(ks) == 1})
             if len(simple) != 1:

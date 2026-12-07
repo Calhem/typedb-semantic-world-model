@@ -285,15 +285,17 @@ def test_occurrence_readers_take_occurrences_only():
 
 
 def test_value_at_takes_both_roles_and_a_half_specified_call_is_eligible(dec):
-    """SD-CORE-2: a half-specified call must be refused. The reader answers UNKNOWN today, so the eligible question
-    fails as `incorrect`; the harness now passes the roles through."""
+    """SD-CORE-2: a half-specified call must be refused; the harness passes the roles through. Before DI-27 27-C the
+    reader answered UNKNOWN (scored `incorrect`). It now raises SlotQuestionError, an established refusal the frozen
+    e2-r1 evaluator does not recognise for `value_at`, so the question is scored `execution-error` (EF-4 class,
+    LABS-1.076); the evaluator is unchanged."""
     L, names = dec
     q = scored("X-1", [step("value_at", {"refused": True}, type="located-at", subject="box", t="T3",
                             key_role="located")], family="X")
     assert C.problems_of(q, FIXTURES, set()) == []
     sel = run(L, q)
     r = SC.score(q, sel, sel, names, set(names), 5, fixture=DEC_FX)
-    assert r["failures"] == ["incorrect"]
+    assert r["failures"] == ["execution-error"]
 
 
 def test_targeted_defect_coverage_is_reported_apart():
