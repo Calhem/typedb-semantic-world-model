@@ -99,9 +99,12 @@ class PhysicalMixin:
         status and supporting attestations. Several positions in one frame are all listed, each with its own status:
         a position in conflict with another (the positioned-in slot, A2) or disputed by an accepted denial (DI-1) is
         DISPUTED, with its rivals in `conflicts`."""
+        # DI-24 (ID-8; CC-21): the thing is selected with its identity class under the perspective: a position stated
+        # under any established name of it is its position. ID-5 pairs (a disputed same-as) are not merged.
         out = []
+        me = set(self.identity(world, as_of, perspective, ids=[thing]).members(thing))
         for f in self._facts(world, thing, t, "positioned-in", as_of, perspective):
-            if thing not in f["roles"].get("positioned", []):
+            if not me & set(f["roles"].get("positioned", [])):
                 continue
             p = f["params"]
             out.append({"frame": f["roles"]["frame"][0],
@@ -454,8 +457,11 @@ class PhysicalMixin:
         candidate. A premise-disputed candidate with mapped coordinates takes part in the comparison (D-32-2), but no
         label changes any status: geometric agreement never makes a disputed candidate or answer established.
         `chain_tolerance` is the fixed angular tolerance (rad) at which frame chains must agree (SD-SPA-1)."""
-        atts, _ = self._view(world, as_of, perspective, "positioned-in", [thing])
-        about = [a for a in atts.values() if self.is_a(a.ctype, "positioned-in") and thing in a.roles.get("positioned", [])]
+        # DI-24 (ID-8; CC-21): the thing is selected with its identity class under the perspective, as in `poses`.
+        atts, ident = self._view(world, as_of, perspective, "positioned-in", [thing])
+        me = set(ident.members(thing))
+        about = [a for a in atts.values() if self.is_a(a.ctype, "positioned-in")
+                 and me & set(a.roles.get("positioned", []))]
         alternatives = self._alternatives(about, t, perspective, as_of)
         poses = self.poses(world, thing, t, as_of, perspective)
         edges = self._frame_edges(world, t, as_of, perspective) if any(p["frame"] != frame for p in poses) else []

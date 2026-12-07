@@ -209,9 +209,10 @@ class QualitiesMixin:
         """`measurements`' entries and the perspective's identity they were selected under (for content classes)."""
         from .keys import proposition_id
         atts, ident = self._view(world, as_of, perspective, "has-quality", [bearer])
+        me = set(ident.members(bearer))     # DI-24 (ID-8; CC-21): the bearer with its identity class under the perspective
         out = []
         for a in sorted(atts.values(), key=lambda a: a.id):
-            if not (self.is_a(a.ctype, "has-quality") and bearer in a.roles.get("bearer", [])
+            if not (self.is_a(a.ctype, "has-quality") and me & set(a.roles.get("bearer", []))
                     and quality in a.roles.get("quality", []) and a.params.get("lower") is not None):
                 continue
             if t is not None and in_interval(a, t) is not True:        # DI-26 26-B: denials in force are kept
