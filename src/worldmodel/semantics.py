@@ -247,16 +247,24 @@ def occurrence_precedes(a, b):
       certainly earlier than every possible start of b (a shared possible instant is never discarded);
     - an interval with no known end (unknown, or until superseded) never certainly ends, so it precedes nothing;
     - nothing precedes a description with no start (from the start of the world).
-    An explicitly empty interval [s, s) orders as its stated endpoints say (pre-DI-36 behaviour); D-33-D, that it
-    cannot establish occurrence ordering, is applied by 36-C.
+    An explicitly empty interval [s, s) holds at no instant, so it establishes no occurrence ordering on either side
+    (D-33-D, DI-36 part 36-C); its endpoints are compared only by `endpoint_before`, where a contract asks about
+    boundaries.
     Certainty across several accounts is 36-B's; this compares one account of each."""
-    if b.start is None:
+    if b.start is None or temporal_kind(a) == "empty-interval" or temporal_kind(b) == "empty-interval":
         return False
     if a.end_basis == "instant":
         return a.start is not None and a.start.latest < b.start.earliest
     if a.end_basis != "stated":                 # unknown, until-superseded: no end, so never certainly before
         return False
     return endpoint_before(a.end, b.start)
+
+
+def occurrence_start(a):
+    """The start window an account gives its occurrence, for B-time (DI-36 part 36-C, D-33-D): an explicitly empty
+    interval [s, s) holds at no instant, so it gives no occurrence time (None: B-time "unresolved", never consistent and
+    never excluded); every other account gives its stored start."""
+    return None if temporal_kind(a) == "empty-interval" else a.start
 
 
 def b_time(start, early, late):

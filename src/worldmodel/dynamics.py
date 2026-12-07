@@ -18,7 +18,7 @@ from datetime import timedelta
 
 from .operations import atomic
 from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
-from .semantics import (TIMELESS, Status, acceptance_state, answer_status, b_time_across,
+from .semantics import (TIMELESS, Status, acceptance_state, answer_status, b_time_across, occurrence_start,
                         precedes_across,
                         superseded, usable)
 
@@ -261,7 +261,7 @@ class DynamicsMixin:
                 # and end (a compatibility presentation); the transitions and their timing are judged across every
                 # admissible account (b_time_across), and the entry lists them in `usable_accounts`
                 transitions = self._outcome_transitions(world, pid, outcome, kind, event,
-                                                        [a.start for a in accounts], t, as_of, perspective)
+                                                        [occurrence_start(a) for a in accounts], t, as_of, perspective)
                 changed = any(tr["established"] for tr in transitions)
                 change = {"before": before, "after": after, "accepted_change": changed}
             out.append({"kind": kind, "outcome_id": pid,
@@ -585,7 +585,7 @@ class DynamicsMixin:
             for ev in entry.stated_roles.get("event", []):
                 accounts = self._admissible_accounts(world, ev, as_of, perspective, _memo=memo)
                 span = _representative(accounts)            # start / end: compatibility presentation (DI-36 36-B)
-                out.append({"_starts": [a.start for a in accounts], "event": ev, "claim": claim_label(entry), "claim_status": entry.status,
+                out.append({"_starts": [occurrence_start(a) for a in accounts], "event": ev, "claim": claim_label(entry), "claim_status": entry.status,
                             "claimed_by": sorted({x["attester"] for x in entry.claims()}),
                             "start": span[0] if span else None, "end": span[1] if span else None,
                             "occurrences": sorted(self._established_occurrences(world, ev, t, as_of, perspective,

@@ -50,3 +50,14 @@ mechanism (LABS-1.075-A A3): `interval` (its representative), `temporal_accounts
 `process_steps`. The representative (`_representative`, the lowest id) is used only for presentation: `interval()`'s
 tuple, `start` / `end` fields, `state.before` / `state.after`, and the `process_steps` listing order. The profile
 readers in the DI-39 row above still call `interval()` and are unchanged.
+
+## 5. After 36-C (readers)
+
+`occurrence_precedes` answers False when either account is an explicitly empty interval (D-33-D), so `before`
+(`precedes_across`) and `WorldModel.certainly_before` establish no ordering from one. B-time takes each account's start
+through `occurrence_start`, which is None for an empty interval (the two start-collection sites in dynamics.py:
+`effects_of`'s transitions and `_events_claiming`, which feeds `changes` and `explain`). `endpoint_before` remains the
+endpoint comparison and has no caller in dynamics.py. Tests that pinned the old ordering:
+`test_zz_di33_instant.py::test_ordering_of_an_equal_ended_interval_is_unchanged_until_di36` became
+`test_an_equal_ended_interval_orders_nothing`; `test_m1_core.py::test_event_order_uses_windows_and_does_not_guess`
+records the interim effect on `record_event` without an end ([s, s) until the 36-C writer subcommit).

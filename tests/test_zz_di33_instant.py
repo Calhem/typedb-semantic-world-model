@@ -82,13 +82,14 @@ def test_ordering_an_instant_by_its_kind():
     assert occurrence_precedes(rec(T("10:00"), T("12:00")), rec(T("12:00"), basis="instant")) is True   # meets
 
 
-def test_ordering_of_an_equal_ended_interval_is_unchanged_until_di36():
+def test_an_equal_ended_interval_orders_nothing():
     """D-33-D (an explicitly empty interval cannot establish ordering) is an ordering correction, so it belongs to
-    DI-36 (di33-design.md §7). DI-33 leaves the ordering of [s, s) exactly as it was, on either side; the 40 ambiguous
-    and 4 owner-decided records that stay [s, s) therefore order as before. (DI-36 36-A keeps this; 36-C applies D-33-D.)"""
+    DI-36 (di33-design.md §7). DI-33 and 36-A left the ordering of [s, s) as it was; 36-C applies D-33-D uniformly
+    (OD-2): on either side, [s, s) orders nothing, the 40 ambiguous and 4 owner-decided records that stay [s, s)
+    included."""
     empty, later, earlier = rec(T("12:00"), T("12:00")), rec(T("13:00"), T("14:00")), rec(T("09:00"), T("10:00"))
-    assert occurrence_precedes(empty, later) is True
-    assert occurrence_precedes(earlier, empty) is True
+    assert occurrence_precedes(empty, later) is False and occurrence_precedes(later, empty) is False
+    assert occurrence_precedes(earlier, empty) is False and occurrence_precedes(empty, earlier) is False
 
 
 def test_a_new_database_has_the_instant_module_and_the_upgrade_is_guarded(dbs, driver):

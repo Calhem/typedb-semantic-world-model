@@ -68,3 +68,18 @@ decides them (`_admissible_accounts`), and every temporal reader uses it.
   activities). That is registered as a potential semantic correctness defect (LABS-1.075-A A6).
 - `WorldModel.certainly_before(a, b)` compares two `events()` entries, each one account; `before` is the reader for
   descriptions.
+
+**36-C: explicitly empty intervals** (D-33-D; owner decision OD-2; LABS-1.075 items 81-85). An account whose stated end
+equals its exact start, [s, s) (`semantics.temporal_kind` "empty-interval"), holds at no instant. Uniformly, for every
+such account, historical records included and with no migration or reinterpretation:
+- it establishes no occurrence ordering: `before` is None when a side's account is empty (with several accounts, any
+  empty pair makes the answer None), and `WorldModel.certainly_before` is False for it on either side;
+- it gives its occurrence no time for B-time (`semantics.occurrence_start` is None): timing against it is
+  "unresolved", never "consistent" and never excluded; `effects_of` searches for transitions only from accounts that
+  give a time, so an event whose only accounts are empty lists none and establishes no change, as any event with no
+  usable time;
+- the account itself is still reported (`temporal_accounts`, `usable_accounts`, `interval()`), with `end_basis`
+  "stated";
+- its endpoints are still comparable by `semantics.endpoint_before`, the endpoint comparison, which no reader in
+  `dynamics` calls (tested).
+Instants (an `account` without an end, or `instant=True`) and bounded intervals are unchanged.
