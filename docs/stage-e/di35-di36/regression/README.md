@@ -177,3 +177,34 @@ The 90 changed answers, identical on every database (`attribution/attr-*.json.gz
 without a time omit it; a perspective is a reader suffix, `facts_about@cm-1`; subjects can have several parts). The
 converter was fixed and the four attributions rerun from the run's stored snapshots, with no database access. The
 snapshots themselves (34 MB each) are not committed, as for DI-28.
+
+## 36-A, occurrence ordering by temporal kind (`8c80b11`, gated at `e9881a5`)
+
+`8c80b11` orders occurrences by temporal kind (SD-CAU-5) and retires the internal `certainly_before`; `e9881a5` fixes
+its reader-test fixture (an `account` step cannot write an open account, so those tests had errored at setup and never
+run). Defect tests: at `442738d` all 8 fail (including both reader tests on both query paths); at `e9881a5` they pass.
+Gate at `e9881a5` against the 35-B entry-attribution record (`442738d`), alone, on mains power, no sleep:
+
+| Check | Result |
+|---|---|
+| focused tests (36-A, DI-33 instant, core, every DI-35 file, the causal files) | 339 passed, both paths |
+| causal sweep | 5,388 answers, path agreement 5,388/5,388; 10 changed, all build-id |
+| temporal sweep | 8,659 answers, path agreement 8,659/8,659; 10 `before` answers changed, each confirmed by `scripts/di36_check.py` (`check-tsweep.json`): one side an instant, one account each; the old answer is the pre-36-A endpoint rule and the new one `occurrence_precedes` (`e2-p-timing`: `ev-b1`/`ev-b2` with `ev-i3`, two worlds; `e2-sup-cip-line`: `swab-a`/`swab-b`) |
+| E1 | original 267/272, revised 272/272 (unchanged) |
+| freezes | verified before and after |
+| E2 (192) | 182 → 185: P-012, P-013, P-014 gained, none lost; no other question's verdict or evidence changed; forbidden citations unchanged (X-024 only); fabricated 0 |
+| e2s (29) | 22 → 23: SU-P-03 gained, none lost |
+
+**P-012 is not tagged DI-36 but is 36-A's.** It asks whether two instants at exactly the same moment are ordered (SD-CAU-5
+row 3); the old endpoint rule ordered them, `occurrence_precedes` does not
+(`test_defect_simultaneous_instants_are_unordered`). P-013 (row 4), P-014 (row 5) and SU-P-03 (touching instant
+windows) are the targeted questions.
+
+**Item 107 (shared temporal helpers).** At `e9881a5` the changed helpers are called only by `before`, the public
+`WorldModel.certainly_before` (called by `tests/test_m1_core.py` only) and the B-time of `changes`, `effects_of` and
+`explain` (`git grep` on `occurrence_precedes`, `endpoint_before`, `b_time(`, `certainly_before`). No spatial or
+measurement reader calls them, so 36-A needs no spatial or measurement regression; the DI-36 boundary covers every
+reader on the reference databases.
+
+**Invalidated run (kept, A8; not evidence).** `status-invalid-run-wrong-focus.txt`: the first gate named a test file
+that does not exist and omitted another, so its focused tests could not run; stopped by hand after a minute and rerun.
