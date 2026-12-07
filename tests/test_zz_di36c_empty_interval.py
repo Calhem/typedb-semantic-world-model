@@ -151,3 +151,39 @@ def test_defect_effects_of_an_empty_interval_establishes_no_change(wm):
     assert e["transitions"] == []                        # no occurrence time to search from (pre-36-C: consistent)
     assert e["state"]["accepted_change"] is False
     assert [x["end_basis"] for x in e["usable_accounts"]] == ["stated"]      # the account is still reported
+
+
+# ---- the writers (OD-3, option B; items 86-90): a write without an end is an instant, for new writes only ------------
+def kinds(wm, world):
+    from worldmodel.semantics import temporal_kind
+    return {a.content: temporal_kind(a) for a in wm._load(world, None, types=["event"]).values()}
+
+
+def test_defect_record_event_without_an_end_writes_an_instant(wm):
+    eid, _ = wm.record_event("w", {"location": "bay"}, start=T("T9"))
+    assert kinds(wm, "w")[eid] == "certain-instant"           # pre-36-C: empty-interval
+    assert wm.before("w", "d-b", eid) is True                 # so it orders again
+
+
+def test_record_event_keeps_an_explicit_equal_end_as_an_empty_interval(wm):
+    eid, _ = wm.record_event("w", {"location": "bay"}, start=T("T9"), end=T("T9"))
+    assert kinds(wm, "w")[eid] == "empty-interval" and wm.before("w", "d-b", eid) is None
+
+
+def test_record_event_without_an_end_ends_and_starts_effects_at_its_start(wm):
+    eid, (fx,) = wm.record_event("w", {"location": "bay"}, start=T("T9"),
+                                 effects=[{"type": "located-at", "roles": {"located": "k1", "place": "bay"}}])
+    (a,) = [x for x in wm._load("w", None).values() if x.id == fx]
+    assert a.start.earliest == T("T9")
+
+
+def test_defect_move_writes_an_instant(wm):
+    eid, _ = wm.move("w", "k1", "bay", T("T9h12"))
+    assert kinds(wm, "w")[eid] == "certain-instant"           # pre-36-C: empty-interval
+
+
+def test_a_record_written_as_an_empty_interval_is_not_changed(wm):
+    """No migration or reinterpretation (OD-2): an [s, s) record, as record_event wrote before 36-C, stays one"""
+    eid = wm.describe_event({"location": "bay"}, id=f"old-empty-{wm.selective}")     # one per query path
+    wm.attest("w", event=eid, start=T("T9"), end=T("T9"))
+    assert kinds(wm, "w")[eid] == "empty-interval" and wm.before("w", "d-b", eid) is None

@@ -145,9 +145,9 @@ def test_event_order_uses_windows_and_does_not_guess(wm, warehouse):
     e2, _ = wm.record_event(w, {"actor": "robot-1"}, start=(T("10:01"), T("10:05")))
     e3, _ = wm.record_event(w, {"actor": "robot-1"}, start=T("10:06"))
     evs = {e["event"]: e for e in wm.events(w)}
-    # DI-36 36-C (D-33-D): record_event without an end still writes [s, s) here, so e3 is an explicitly empty interval
-    # and nothing precedes it; the 36-C writer subcommit makes such writes instants
-    assert not wm.certainly_before(evs[e1], evs[e3]) and not wm.certainly_before(evs[e2], evs[e3])
+    # DI-36 36-C (OD-3 B): record_event without an end writes an instant, so e2 (an uncertain instant in
+    # [10:01, 10:05]) and e1 both certainly precede e3 (an instant at 10:06)
+    assert wm.certainly_before(evs[e1], evs[e3]) and wm.certainly_before(evs[e2], evs[e3])
     assert not wm.certainly_before(evs[e1], evs[e2])
 
 

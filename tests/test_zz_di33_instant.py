@@ -282,14 +282,14 @@ def test_changes_reports_a_certain_instant_at_its_time_only(dbs, selective):
 
 
 @pytest.mark.parametrize("selective", [True, False], ids=["selective", "full"])
-def test_record_event_accepts_an_explicit_instant_and_keeps_its_default(dbs, selective):
-    """di33-design.md §7 (writers): record_event accepts an explicit instant; without one its default is unchanged
-    (end = start), because its contract does not say that a missing end is an instant."""
+def test_record_event_accepts_an_explicit_instant_and_writes_one_without_an_end(dbs, selective):
+    """di33-design.md §7 (writers): record_event accepts an explicit instant. DI-33 kept its no-end default (end =
+    start); DI-36 36-C (owner decision OD-3, option B) makes a write without an end an instant too."""
     wm = dbs(selective=selective)
     w = setup_world(wm)
     e1, _ = wm.record_event(w, {"actor": "ann"}, start=T("10:00"), instant=True)
     e2, _ = wm.record_event(w, {"actor": "ann"}, start=T("11:00"))
     recs = {a.content: a for a in wm._load(w, None).values()}
-    assert temporal_kind(recs[e1]) == "certain-instant" and temporal_kind(recs[e2]) == "empty-interval"
+    assert temporal_kind(recs[e1]) == "certain-instant" and temporal_kind(recs[e2]) == "certain-instant"
     with pytest.raises(ValueError, match="an instant has no end"):
         wm.record_event(w, {"actor": "ann"}, start=T("12:00"), end=T("12:30"), instant=True)

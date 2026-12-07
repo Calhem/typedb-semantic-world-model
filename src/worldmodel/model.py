@@ -1569,12 +1569,15 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         kind: optional category classifying the description. ends: attestations it ended (each superseded by its
         attester with an end at the event's end). effects: dicts {type, roles} for new facts from the event's end,
         holding until superseded. type: `event` or a profile subtype (A0.2). instant (DI-33): the occurrence is an
-        instant at `start` (no end; its end, for `ends` and `effects`, is its start). Without `instant` and without
-        an end, the end is the start, as before DI-33 (this writer's contract does not say that a missing end is an
-        instant). Returns (event id, [effect attestation ids])."""
+        instant at `start` (no end; its end, for `ends` and `effects`, is its start). Without an end the occurrence
+        is an instant too (DI-36 36-C, owner decision OD-3 option B; before it, a missing end was written as the
+        explicitly empty interval [start, start), which establishes no ordering). An explicit end equal to the start
+        is kept as given: an explicitly empty interval. Records written before 36-C are not changed.
+        Returns (event id, [effect attestation ids])."""
         start = _window(start)
         if instant and end is not None:
             raise ValueError("an instant has no end: give instant=True without an end")
+        instant = instant or end is None                    # DI-36 36-C (OD-3 B): no end is an instant, for new writes
         end = _window(end) or start
         eid = self.describe_event(roles, id=id, type=type)
         if instant:
@@ -1618,6 +1621,8 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
             roles["origin"] = origin
         if actor:
             roles["actor"] = actor
+        # DI-36 36-C (OD-3 B): a movement has no end, so record_event writes it as an instant at `at` (before 36-C,
+        # the explicitly empty interval [at, at)); the docstring is frozen in benchmark/e1/spec/reader-docs.md
         return self.record_event(world, roles, start=at, kind=kind, ends=[a.id for a in before], attester=attester,
                                  effects=[{"type": "located-at", "roles": {"located": thing, "place": to}}])
 

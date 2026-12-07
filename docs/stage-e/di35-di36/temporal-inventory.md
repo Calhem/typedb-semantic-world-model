@@ -61,3 +61,20 @@ endpoint comparison and has no caller in dynamics.py. Tests that pinned the old 
 `test_zz_di33_instant.py::test_ordering_of_an_equal_ended_interval_is_unchanged_until_di36` became
 `test_an_equal_ended_interval_orders_nothing`; `test_m1_core.py::test_event_order_uses_windows_and_does_not_guess`
 records the interim effect on `record_event` without an end ([s, s) until the 36-C writer subcommit).
+
+## 6. After 36-C (writers): callers of `record_event` and `move` (item 88)
+
+At the writer subcommit (`git grep`), the callers that write without an end, and so now write instants:
+
+| Caller | Uses | Frozen? |
+|---|---|---|
+| `WorldModel.move` (model.py) | `record_event` without an end | docstring frozen in `benchmark/e1/spec/reader-docs.md` (unchanged) |
+| `evaluation/loader.py` | `record_event` op (end optional), `move` op | frozen loader code, unchanged; no frozen E2 or e2s fixture uses either op |
+| `evaluation/run.py`, `benchmark/e1/fixtures/lab-2.json` | E1 runs `move` | E1 inputs frozen; the movement becomes an instant (measured in the 36-C gate) |
+| `tests/fixtures/e2/harness-synthetic.json`, `tests/fixtures/evaluation-smoke.json` | `record_event` / `move` ops | test fixtures |
+| probes and scripts (`pre_e_a_atomicity`, `pre_e_a_write_bench`, `pre_e_mp_move_origin`, `stage_e_core03_selective`, `stage_e_scale`, `bench_query_paths`, `experiment_main_query`, `measure_identity_cost`, `profile_query_kinds`, `profile_write_path`) | benchmarks and measurements | not evidence for answers; unchanged |
+| tests (`test_m1_core`, `test_p_operations`, `test_f_a0_types`, `test_zz_di33_instant`, `test_c_time_semantics`, `test_h_b1_events`, `test_m1_selective`, `test_u_multiplicity`, `test_v_di9_anchored`) | `record_event` / `move` | `test_m1_core`'s event-order test is restored to its pre-36-C expectations; the DI-33 writer test now expects an instant |
+
+The reference databases are read-only and are not rebuilt by this change; their records keep the form they were written
+in. A fresh build at 36-C writes movements and no-end events as instants: the DI-36 boundary compares it with E1 and
+the retained databases.

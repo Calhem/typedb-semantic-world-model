@@ -83,3 +83,12 @@ such account, historical records included and with no migration or reinterpretat
 - its endpoints are still comparable by `semantics.endpoint_before`, the endpoint comparison, which no reader in
   `dynamics` calls (tested).
 Instants (an `account` without an end, or `instant=True`) and bounded intervals are unchanged.
+
+**36-C: writers without an end** (owner decision OD-3, option B; LABS-1.075 items 86-90). `record_event` without an
+end now writes the occurrence as an instant at `start` (DI-33's instant kind), not the explicitly empty interval
+[start, start) it wrote before. `move` has no end, so it follows: a movement is an instant at `at`. Unchanged:
+`instant=True` with an end is refused; an explicit end equal to the start is kept as an empty interval (and so, under
+D-33-D, orders nothing); `ends` are ended and `effects` begin at the start. This applies to new writes only: a record
+written before 36-C as [s, s) stays as it is (OD-2), and D-33-D applies to it. Writer contract, in short: give an end
+for a durative occurrence, no end (or `instant=True`) for an instant, and an equal end only for an occurrence you mean
+to occupy no time.
