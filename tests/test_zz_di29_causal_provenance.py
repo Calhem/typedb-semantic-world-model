@@ -195,3 +195,44 @@ def test_a_termination_cites_what_decides_that_it_no_longer_holds(wm, L):
 def test_29c_changes_no_existing_effects_of_field(wm):
     (entry,) = wm.effects_of("w", "e-term", T("T10"))
     assert entry["state"]["accepted_change"] is True and entry["claim"] == "accepted"   # k8 holds, then does not
+
+
+# ---- 29-G: links considered ----------------------------------------------------------------------------------------
+def states(reports):
+    return {(r["side"], r["description"], r["occurrence"]): r["state"] for r in reports}
+
+
+def test_defect_effects_of_lists_every_link_it_judged(wm):
+    (entry,) = wm.effects_of("w", "e-acc", T("T10"))
+    assert states(entry["links_considered"]) == {("event", "e-acc", "o-acc"): "established",
+                                                 ("event", "e-acc", "o-dis"): "disputed"}
+    assert entry["occurrence_status"] == {"o-acc": "accepted"}           # unchanged: established links only
+
+
+def test_explain_initiators_list_the_links_judged(wm):
+    inits, alts = ex(wm, "k4")
+    assert states(inits["e-acc"]["links_considered"]) == {("event", "e-acc", "o-acc"): "established",
+                                                          ("event", "e-acc", "o-dis"): "disputed"}
+    assert "links_considered" not in alts["e-c"]
+
+
+def test_causes_of_lists_both_sides(wm):
+    (c,) = [c for c in wm.causes_of("w", "e-acc", T("T10")) if c["cause"] == "e-cause"]
+    assert states(c["links_considered"]) == {("cause", "e-cause", "o-cause"): "established",
+                                             ("effect", "e-acc", "o-acc"): "established",
+                                             ("effect", "e-acc", "o-dis"): "disputed"}
+    assert c["lifted"] is False
+
+
+def test_lifted_claims_list_the_bridge_links(wm):
+    lifted = [c for c in wm.causes_of("w", "o-acc", T("T10")) if c["cause"] == "e-cause"]
+    (c,) = lifted
+    assert c["lifted"] is True
+    got = states(c["links_considered"])
+    assert got[("effect", "e-acc", "o-acc")] == "established" and got[("cause", "e-cause", "o-cause")] == "established"
+
+
+def test_a_considered_link_is_never_established_by_being_listed(wm):
+    (entry,) = wm.effects_of("w", "e-acc", T("T10"))
+    dis = [r for r in entry["links_considered"] if r["occurrence"] == "o-dis"]
+    assert dis[0]["judgement"] != "established" and "o-dis" not in entry["occurrence_status"]
