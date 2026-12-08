@@ -1931,7 +1931,10 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
             if r.judgement in (Judgement.ESTABLISHED, Judgement.DISPUTED):
                 out.append({"type": cls[0], "roles": r.roles, "params": r.params, "support": r.support_ids,
                             "status": r.status, "conflicts": r.conflict_ids, "support_status": r.support_status,
-                            "judgement": r.judgement.value, "assertions": r.assertion_ids, "denials": r.denial_ids})
+                            "judgement": r.judgement.value, "assertions": r.assertion_ids, "denials": r.denial_ids,
+                            # DI-29 29-E (SD-CORE-3 (a), the reserved field; additive): per applied attested
+                            # constraint of this record, the attestations deciding the constraint (DI-19's form)
+                            "constraint_support": list(self._constraint_support(r))})
         return sorted(out, key=lambda f: (f["type"], str(f["roles"])))
 
     def _contents(self, world, subject, types, t, as_of=None, perspective=SYSTEM, attested=True, memo=None,
