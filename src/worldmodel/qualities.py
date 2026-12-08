@@ -210,7 +210,7 @@ class QualitiesMixin:
         from .keys import proposition_id
         atts, ident = self._view(world, as_of, perspective, "has-quality", [bearer])
         me = set(ident.members(bearer))     # DI-24 (ID-8; CC-21): the bearer with its identity class under the perspective
-        out = []
+        out, si_units = [], {}
         for a in sorted(atts.values(), key=lambda a: a.id):
             if not (self.is_a(a.ctype, "has-quality") and me & set(a.roles.get("bearer", []))
                     and quality in a.roles.get("quality", []) and a.params.get("lower") is not None):
@@ -237,12 +237,33 @@ class QualitiesMixin:
                         "occurrences": self.occurrences_of(world, act, as_of, perspective)})
                 records.append(detail)
             state = "superseded" if superseded(a, perspective, as_of) else acceptance_state(a, perspective, as_of)
+            # DI-30 30-a (D-ME-10; CC-24): the range is reported in the dimension's SI unit; a range stated in another
+            # unit (a generic statement: `measure` already stores SI) is converted and the stated one kept in `stated`.
+            rng, unit, stated = self._in_si((a.params["lower"], a.params["upper"]), a.roles.get("unit", [None])[0],
+                                            si_units)
             out.append({"attestation": a.id, "content": a.content, "kind": "measurement" if records else "statement",
-                        "range": (a.params["lower"], a.params["upper"]), "unit": a.roles.get("unit", [None])[0],
+                        "range": rng, "unit": unit, **({"stated": stated} if stated else {}),
                         "coverage_level": a.params.get("coverage-level"), "attester": a.attester, "basis": a.basis,
                         "acceptance": state, "usable": usable(a, perspective, as_of) and a.polarity,
                         "valid": (a.start, a.end), "records": records, "polarity": a.polarity, "_record": a})
         return out, ident
+
+    def _in_si(self, rng, unit, memo):
+        """DI-30 30-a (D-ME-10; D-C-1; v0.2 §3.3: has-quality content is reported in the SI unit): a range stated in
+        another unit of the dimension is converted, and the stated range and unit are kept (`stated`, additive). A unit
+        that is not a defined unit with a dimension is reported as stored. Returns (range, unit, stated or None)."""
+        if unit is None:
+            return rng, unit, None
+        if unit not in memo:
+            try:
+                memo[unit] = self.si_unit(self._unit(unit)[0])
+            except ValueError:
+                memo[unit] = unit
+        si = memo[unit]
+        if si == unit:
+            return rng, unit, None
+        lo, hi = sorted((self.convert(rng[0], unit), self.convert(rng[1], unit)))
+        return (lo, hi), si, {"range": rng, "unit": unit}
 
     def compare_measurements(self, world, bearer, quality, t=None, as_of=None, perspective=SYSTEM):
         """Compare the measurements the perspective accepts (v0.2 clarification B). Each pair is "possibly compatible"
