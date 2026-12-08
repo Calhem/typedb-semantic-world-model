@@ -90,3 +90,34 @@ def test_frame_info_cites_anchors_transforms_and_positions(wm, L):
     assert parents["e"]["sides"] == {"for": ids(L, "rf-ec"), "against": ids(L, "deny-ec")}
     pos = {p["thing"]: p for p in info["positions"]}
     assert pos["crate"]["sides"]["against"] == ids(L, "deny-crate") and info["positioned"] == ["box", "crate"]
+
+
+# ---- 29-F -----------------------------------------------------------------------------------------------------------
+def test_defect_an_off_chain_disputed_transform_is_cited(wm, L):
+    r = wm.transform_between("w", "c", "a", T("T5"))
+    assert r["status"] == Status.DISPUTED and r["reason"] == "a transform on a chain is disputed"
+    assert [s["support"] for s in r["chain"]] == [ids(L, "rf-bc"), ids(L, "rf-ab")]   # the shortest chain: no dispute
+    (d,) = r["search"]["disputed"]
+    assert (d["parent"], d["child"], d["on_chain"]) == ("e", "c", False)
+    assert d["sides"] == {"for": ids(L, "rf-ec"), "against": ids(L, "deny-ec")}
+
+
+def test_defect_unreviewed_transforms_are_alternatives(wm, L):
+    r = wm.transform_between("w", "b", "a", T("T5"))
+    assert r["alternatives"] == ids(L, "rf-af")
+    assert all(ids(L, "rf-af")[0] not in s["support"] for s in r["chain"])
+
+
+def test_a_dispute_on_another_simple_chain_is_cited(wm, L):
+    r = wm.transform_between("w", "b", "a", T("T5"))         # b -> c -> e -> d -> a is a simple chain
+    assert [(d["parent"], d["child"], d["on_chain"]) for d in r["search"]["disputed"]] == [("e", "c", False)]
+
+
+def test_no_dispute_no_disputed_edges(wm):
+    r = wm.transform_between("w", "g", "a", T("T5"))
+    assert r["search"]["disputed"] == []
+
+
+def test_29f_changes_no_existing_field(wm):
+    r = wm.transform_between("w", "c", "a", T("T5"))
+    assert r["transform"] is None and r["search"]["inconsistent"] == []
