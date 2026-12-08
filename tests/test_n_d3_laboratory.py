@@ -179,11 +179,16 @@ def test_a_sampling_account_is_not_its_occurrence_nor_the_sample_s_state(world):
     pr = lb.provenance(wm, w, "s12-b", T(16))
     s1 = pr["sampling"]["s12-a"][0]
     assert (s1["event"], s1["account"]) == ("ev-sampling-1", "accepted")
-    assert s1["occurrences"] == [{"occurrence": "o-sampling-1", "status": "not established"}]  # nobody attests it
+    # DI-39 39-A (LABS-1.077): entries also carry `link`, the describes link's canonical judgement (additive); the
+    # frozen fields are compared, and the link a status is given through is established.
+    frozen = lambda occs: [{k: e[k] for k in ("occurrence", "status")} for e in occs]
+    assert frozen(s1["occurrences"]) == [{"occurrence": "o-sampling-1", "status": "not established"}]  # nobody attests it
+    assert [e["link"]["state"] for e in s1["occurrences"]] == ["established"]
     assert {e["outcome"]: e["claim"] for e in s1["claimed_effects"]} == {"existence": "accepted",
                                                                           "constitution": "accepted"}
     split = pr["sampling"]["s12-b"][0]
-    assert split["occurrences"] == [{"occurrence": "o-split-b", "status": "accepted"}]           # the lab log
+    assert frozen(split["occurrences"]) == [{"occurrence": "o-split-b", "status": "accepted"}]   # the lab log
+    assert [e["link"]["state"] for e in split["occurrences"]] == ["established"]
     assert pr["sampling"]["sample-12"] == []
 
 

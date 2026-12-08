@@ -210,7 +210,11 @@ def test_acts_in_office_report_without_concluding(world):
     assert (bea["account"], bea["occurrences"], bea["office_held"]["judgement"], bea["authority"]["judgement"],
             bea["capability"]["judgement"]) == ("accepted", [], "established", "established", "not established")
     cal = o.official_act(wm, w, "ev-cal-signs", power="can-sign-off")
-    assert cal["occurrences"] == [{"occurrence": "o-signoff-9", "status": "not established"}]
+    # DI-39 39-A (LABS-1.077): entries also carry `link`, the describes link's canonical judgement (additive); the
+    # frozen fields are compared, and the link a status is given through is established.
+    assert [{k: e[k] for k in ("occurrence", "status")} for e in cal["occurrences"]] == [
+        {"occurrence": "o-signoff-9", "status": "not established"}]
+    assert [e["link"]["state"] for e in cal["occurrences"]] == ["established"]
     assert (cal["office_held"]["status"], cal["authority"]["judgement"]) == (Status.DISPUTED, "not established")
     unaccepted = o.official_act(wm, w, "ev-cal-signs", power="can-sign-off", perspective="auditor")
     assert (unaccepted["account"], unaccepted["office_held"], unaccepted["authority"]) == ("not accepted", None, None)
