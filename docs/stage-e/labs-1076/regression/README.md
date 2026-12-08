@@ -126,3 +126,26 @@ between its start and end ([VALIDITY.txt](24-69eabbb/VALIDITY.txt)).
 | E2 (r1) | 187/192, unchanged. **M-015** (untargeted): still correct; its cited evidence gains `mm1`, the mass recorded against ingot-n4's alias, now selected by ID-8. The gold lists `mm1` as admissible ("whether it is listed is not fixed"); precision and recall stay 1.0. Explained by DI-24 |
 | e2s (r1) | **25/29** (+1). **SU-M-08** gained: correct, evidence `meas-f3` found (recall 1.0, precision 1.0) |
 | freezes | verified before and after |
+
+## DI-34: calibration over an uncertain start window (`1ec13ce`)
+
+Compared with DI-24 (`24-69eabbb`). Run under `caffeinate -ims`; no sleep ([VALIDITY.txt](34-1ec13ce/VALIDITY.txt)).
+
+| Check | Result |
+|---|---|
+| defect tests | `tests/test_zz_di34_calibration_window.py`: 12 passed at `1ec13ce`, both paths. At `8e58de3` 8 fail: the three defect tests (a gap, an accepted denial and an expiry inside the window were judged at the earliest bound only: established / ASSERTED) and the overlapping-certificates case on `support` (only the certificate in force at the earliest bound was cited) |
+| full suite (in the gate) | 1,650 passed |
+| focused tests | 200 passed on each path |
+| causal / temporal sweeps | 0 semantic changes (310 `build-id`); path agreement 5,388/5,388 and 8,659/8,659 |
+| `wm-probe-stage-e` | 0 of 106,752 changed. Its 65 `measurement_calibration` rows (57 with `attested`) all have a certain activity start, so each is judged at that instant exactly as before and none gains `window` |
+| E1 | 267/272 and 272/272 (unchanged) |
+| E2 (r1) | **188/192** (+1). **M-022** gained: not established over [T9, T13] (cal-g3 expires at T11); its cited evidence loses `cal-g3` (no longer support), recall and precision 1.0 |
+| e2s (r1) | **27/29** (+2). **SU-M-06** gained: `in_force` [] (gap [T10, T14) inside [T8, T16]); evidence `meas-m5` (`cal-m5a` no longer cited; both certificates were admissible, not required). **SU-M-07** gained: DISPUTED, `support` [] and `in_force` [] over [T10, T14]; the inadmissible supporting citation of `cal-m6` (precision 0.5) is gone (precision 1.0). No other question changed |
+| freezes | verified before and after |
+
+**SU-M-07 evidence reconciliation.** The gold is consistent: `cal-m6` and `den-m6` are admissible only as conflicting
+evidence (P-CS-1), never supporting. Before DI-34 the reader judged the calibration established at T10 and put
+`cal-m6` in `attested.support`, which the frozen extractor cites as supporting; that was the inadmissible citation.
+After DI-34 the answer is disputed with empty support, so nothing is cited as supporting except `meas-m6`. The
+conflicting pair is not cited (not required; e2-r1's extractor reads no conflict from `measurement_calibration`), which
+the gold permits.
