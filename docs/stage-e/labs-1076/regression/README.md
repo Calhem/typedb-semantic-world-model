@@ -149,3 +149,19 @@ evidence (P-CS-1), never supporting. Before DI-34 the reader judged the calibrat
 After DI-34 the answer is disputed with empty support, so nothing is cited as supporting except `meas-m6`. The
 conflicting pair is not cited (not required; e2-r1's extractor reads no conflict from `measurement_calibration`), which
 the gold permits.
+
+## DI-30 30-b: reference check without an accepted time (`4003d0b`)
+
+Compared with DI-34 (`34-1ec13ce`). Run under `caffeinate -ims`; no sleep ([VALIDITY.txt](30b-4003d0b/VALIDITY.txt)).
+
+| Check | Result |
+|---|---|
+| defect tests | `tests/test_zz_di30_reference_check.py`: 8 passed at `4003d0b`, both paths. At `0975954` the two defect tests fail on both paths: an unreviewed measurement's stated reference was reported as "no certificate recorded for the instrument" whatever the instrument's certificates |
+| full suite (in the gate) | 1,658 passed |
+| focused tests | 168 passed on each path |
+| causal / temporal sweeps | 0 semantic changes (310 `build-id`); path agreement 5,388/5,388 and 8,659/8,659 |
+| `wm-probe-stage-e` | 0 of 106,752 changed. Its 8 `measurement_calibration` rows without `attested` have no instrument and no stated reference ("no instrument recorded"), unchanged by 30-b |
+| E1 | 267/272 and 272/272 (unchanged) |
+| E2 (r1) | 188/192, unchanged; no question changed |
+| e2s (r1) | **28/29** (+1). **SU-M-05** gained: "matches a certificate" for the unreviewed meas-m4 (no evidence required or cited) |
+| freezes | verified before and after |
