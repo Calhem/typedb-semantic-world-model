@@ -165,3 +165,19 @@ Compared with DI-34 (`34-1ec13ce`). Run under `caffeinate -ims`; no sleep ([VALI
 | E2 (r1) | 188/192, unchanged; no question changed |
 | e2s (r1) | **28/29** (+1). **SU-M-05** gained: "matches a certificate" for the unreviewed meas-m4 (no evidence required or cited) |
 | freezes | verified before and after |
+
+## DI-30 30-a: ranges reported in the SI unit (`b8bb5ed`)
+
+Compared with DI-30 30-b (`30b-4003d0b`). Run under `caffeinate -ims`; no sleep ([VALIDITY.txt](30a-b8bb5ed/VALIDITY.txt)).
+
+| Check | Result |
+|---|---|
+| defect tests | `tests/test_zz_di30_si_ranges.py`: 8 passed at `b8bb5ed`, both paths. At `21337d7` 6 fail and 2 pass: the two defect tests and the `compare_measurements` test (the same defect through that reader) fail on both paths, a range stated in grams or degrees Celsius being reported as stored, in the stated unit; the already-SI test passes on both paths |
+| full suite (in the gate) | 1,666 passed |
+| focused tests | 204 passed on each path |
+| causal / temporal sweeps | 0 semantic changes (310 `build-id`); path agreement 5,388/5,388 and 8,659/8,659 |
+| `wm-probe-stage-e` | 30 of 106,752 changed, all one statement (sample-12, q-mass) stated in `u-kg`, a second id for the kilogram (factor 1): `unit` "u-kg" becomes "kg", the dimension's SI unit that every `measure` entry already reports, and the additive `stated` keeps the original. Range unchanged; 15 `measurements` and 15 `compare_measurements` answers ([snapshot-stage-e-changes.txt](30a-b8bb5ed/snapshot-stage-e-changes.txt)) |
+| E1 | 267/272 and 272/272 (unchanged) |
+| E2 (r1) | 188/192, unchanged; no question changed |
+| e2s (r1) | **29/29** (+1). **SU-M-04** gained: the supplier's datasheet stated in grams is listed beside the weighing in kilograms (no evidence change) |
+| freezes | verified before and after |
