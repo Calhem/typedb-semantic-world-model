@@ -14,6 +14,7 @@ planning or prediction.
 
 from .judgement import combine, holding_label
 from .semantics import Status
+from .dynamics import _account_view, admissible_starts, agreed, judgement_label
 
 SYSTEM = "system"
 AGENT = "agent"
@@ -108,22 +109,32 @@ class AgencyMixin:
         kinds = sorted({k for e in self.events(world, as_of=as_of, perspective=perspective) if e["event"] == event
                         for k in e["kinds"]})
         content = self.content(event) or {"roles": {}}
-        at = span[0].earliest if span and span[0] else None
-        occs = self.occurrences_of(world, event, as_of, perspective)
+        # DI-39 39-B (SD-CAU-10): "when the event started" is judged at every admissible account's start, never at the
+        # representative's (`start`/`end` stay its compatibility presentation): a judgement is reported only when it
+        # is the same at every start, otherwise None, with each start's judgement in `by_start`
+        accounts = self._admissible_accounts(world, event, as_of, perspective)
+        starts = admissible_starts(accounts)
         actors = []
         for actor in content["roles"].get("actor", []):
             entry = {"actor": actor, "agent": None, "capability": None}
-            if at is not None:
-                entry["agent"] = self.is_agent(world, actor, at, as_of, perspective)
+            if starts:
+                per = [(s, self.is_agent(world, actor, s, as_of, perspective),
+                        self.capable(world, actor, capability, s, context, as_of, perspective) if capability else None)
+                       for s in starts]
+                entry["agent"] = agreed([a for _, a, _ in per])
                 if capability:
-                    entry["capability"] = self.capable(world, actor, capability, at, context, as_of, perspective)
+                    entry["capability"] = agreed([c for _, _, c in per])
+                if len(per) > 1:
+                    entry["by_start"] = [{"at": s, "agent": judgement_label(a), "capability": judgement_label(c)}
+                                         for s, a, c in per]
             actors.append(entry)
         return {"event": event, "account": "accepted" if span else "not accepted",
                 "start": span[0] if span else None, "end": span[1] if span else None,
                 "kinds": kinds, "classified_action": "action" in kinds,
-                "occurrences": [{"occurrence": o, "status": self.occurrence_status(world, o, at, as_of, perspective,
-                                                                                   details=False)["status"]}
-                                for o in occs] if at is not None else [{"occurrence": o, "status": None} for o in occs],
+                # DI-39 39-A: every describes link visible in the context, with its judgement; a status only
+                # through an ESTABLISHED link
+                "occurrences": self._occurrence_entries(world, event, starts, as_of, perspective),
+                "usable_accounts": [_account_view(a) for a in accounts],
                 "participants": content["roles"], "actors": actors, "capability": capability, "context": context}
 
     def agency_report(self, world, as_of=None, perspective=SYSTEM):

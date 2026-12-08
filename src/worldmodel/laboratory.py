@@ -27,6 +27,7 @@ from . import typeql as q
 from .judgement import combine
 from .keys import check_new_id
 from .model import READ, SCHEMA_DIR, SYSTEM
+from .dynamics import _account_view, admissible_starts
 from .profiles import PROFILES, Profile
 from .semantics import Status
 
@@ -92,14 +93,15 @@ def _sampling_accounts(wm, world, sample, t, as_of, perspective):
             continue                                   # a description no source gives in this world (or its bases)
         roles = wm.content(e)["roles"]
         span = wm.interval(world, e, as_of, perspective)
-        at = span[0].earliest if span and span[0] else None
+        # DI-39 39-B (SD-CAU-10): occurrences judged at every admissible account's start, never the representative's
+        accounts = wm._admissible_accounts(world, e, as_of, perspective)
         out.append({"event": e, "sampler": roles.get("sampler", []), "sampled": roles.get("sampled", []),
                     "account": "accepted" if span else "not accepted",
                     "start": span[0] if span else None, "end": span[1] if span else None,
-                    "occurrences": [{"occurrence": o,
-                                     "status": wm.occurrence_status(world, o, at, as_of, perspective,
-                                                                    details=False)["status"] if at else None}
-                                    for o in wm.occurrences_of(world, e, as_of, perspective)],
+                    # DI-39 39-A: every describes link visible in the context, with its judgement; a status only
+                    # through an ESTABLISHED link
+                    "occurrences": wm._occurrence_entries(world, e, admissible_starts(accounts), as_of, perspective),
+                    "usable_accounts": [_account_view(a) for a in accounts],
                     "claimed_effects": [{"kind": x["kind"], "outcome": x["outcome"]["type"], "claim": x["claim"],
                                          "claimed_by": x["claimed_by"],
                                          "after": x["state"]["after"].holds if x["state"] else None}
@@ -237,7 +239,7 @@ def calibration_status(wm, world, instrument, t, as_of=None, perspective=SYSTEM)
             "certificates": _public(found)}
 
 
-def _calibration_over(wm, world, instrument, start, as_of, perspective):
+def _calibration_over(wm, world, instrument, start, as_of, perspective, starts=None):
     """DI-34 (SD-MEA-6, LABS-1.076): the instrument's calibration judged throughout the activity's possible start
     window [start.earliest, start.latest]. A certain start is one instant, judged as before (calibration_status). An
     uncertain one is judged at both bounds and at every validity transition of the instrument's calibration claims
@@ -248,18 +250,22 @@ def _calibration_over(wm, world, instrument, start, as_of, perspective):
     (the dispute found is preserved), else "not established" (UNKNOWN); support empty, `in_force` the certificates
     established throughout (none can be). `certificates` and `t` stay those of the window's earliest bound; `window`
     (additive) lists every judged instant with its judgement."""
-    lo = start.earliest
-    hi = start.latest if start.latest is not None else lo
-    if hi == lo:
+    # DI-39 39-B (SD-CAU-10, LABS-1.077): `starts`, when given, are the start windows of every admissible account of the
+    # activity; the calibration is judged throughout each of them (never only the representative account's), and is
+    # certain only if it is the same throughout all of them. One window: exactly as DI-34.
+    windows = sorted({(w.earliest, w.latest if w.latest is not None else w.earliest) for w in (starts or [start])})
+    lo, hi = windows[0][0], max(h for _, h in windows)
+    if len(windows) == 1 and hi == lo:
         return calibration_status(wm, world, instrument, lo, as_of, perspective)
     atts, ident = wm._view(world, as_of, perspective, "calibration-of", [instrument])
     me = set(ident.members(instrument))
-    points = {lo, hi}
+    points = {x for w in windows for x in w}
     for a in atts.values():
         if wm.is_a(a.ctype, "calibration-of") and me & set(a.roles.get("calibrated", [])):
             for w in (a.start, a.end):
                 if w is not None:
-                    points |= {x for x in (w.earliest, w.latest) if x is not None and lo < x < hi}
+                    points |= {x for x in (w.earliest, w.latest) if x is not None
+                               and any(wl < x < wh for wl, wh in windows)}
     found = [(p, calibration_status(wm, world, instrument, p, as_of, perspective)) for p in sorted(points)]
     first = found[0][1]
     out = dict(first)
@@ -332,7 +338,12 @@ def measurement_calibration(wm, world, bearer, quality, t=None, as_of=None, pers
                     # not at its earliest bound. The reader docstring keeps its frozen e2-r1 wording.
                     # DI-30 30-b (D-MC-5; CC-23): with no accepted time the reference check still compares the
                     # stated text with every certificate recorded for the instrument, marked "time unknown".
-                    attested = (_calibration_over(wm, world, instrument, act["start"], as_of, perspective)
+                    # DI-39 39-B (SD-CAU-10): judged throughout every admissible account's start window of the
+                    # activity, not only the representative's (`at` stays its compatibility presentation)
+                    attested = (_calibration_over(wm, world, instrument, act["start"], as_of, perspective,
+                                                  starts=[a.start for a in wm._admissible_accounts(
+                                                      world, act["activity"], as_of, perspective)
+                                                          if a.start is not None] or None)
                                 if instrument is not None and at is not None else None)
                     rows.append({"record": r["record"], "attestation": m["attestation"],
                                  "acceptance": m["acceptance"], "usable": m["usable"], "activity": act["activity"],

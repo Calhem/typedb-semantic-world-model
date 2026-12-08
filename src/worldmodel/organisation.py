@@ -33,6 +33,7 @@ from .judgement import AttestedConstraint, attested_conflict, collection_status,
 from .model import SCHEMA_DIR, SYSTEM
 from .profiles import PROFILES, EventRole, Profile
 from .semantics import Status
+from .dynamics import _account_view, admissible_starts, agreed, judgement_label
 
 NAME = "organisation"
 # An exclusive office: where exclusive-office(office, context) is established at t, office-holding with that office
@@ -239,38 +240,55 @@ def official_act(wm, world, event, power=None, as_of=None, perspective=SYSTEM):
     officials, office = sorted(content["roles"]["official"]), content["roles"]["office"][0]
     context = content["roles"]["office-context"][0]
     span = wm.interval(world, event, as_of, perspective)
-    at = span[0].earliest if span and span[0] else None
+    # DI-39 39-B (SD-CAU-10): "at the act's start" is judged at every admissible account's start, never at the
+    # representative's (`start`/`end` stay its compatibility presentation): each judgement is reported only when it is
+    # the same at every start, otherwise None, with each start's judgement in `by_start`
+    accounts = wm._admissible_accounts(world, event, as_of, perspective)
+    starts = admissible_starts(accounts)
     report = {"event": event, "official": officials[0] if len(officials) == 1 else None, "officials": officials,
               "office": office, "context": context,
               "account": "accepted" if span else "not accepted", "start": span[0] if span else None,
               "end": span[1] if span else None,
-              "occurrences": [{"occurrence": o, "status": wm.occurrence_status(world, o, at, as_of, perspective,
-                                                                              details=False)["status"]
-                               if at is not None else None}
-                              for o in wm.occurrences_of(world, event, as_of, perspective)],
+              # DI-39 39-A: every describes link visible in the context, with its judgement; a status only through
+              # an ESTABLISHED link
+              "occurrences": wm._occurrence_entries(world, event, starts, as_of, perspective),
+              "usable_accounts": [_account_view(a) for a in accounts],
               "office_held": None, "authority": None, "capability": None, "agent": None,
               "by_official": {o: {"office_held": None, "authority": None, "capability": None, "agent": None}
                               for o in officials}}
-    if at is None:
+    if not starts:
         return report
+    fields = ("office_held", "authority", "capability", "agent")
     for official in officials:
+        per = [(at, _official_at(wm, world, official, office, context, power, at, as_of, perspective))
+               for at in starts]
         mine = report["by_official"][official]
-        held = [o for o in offices_of(wm, world, official, at, as_of, perspective)
-                if o["office"] == office and o["context"] == context]
-        mine["office_held"] = ({"judgement": held[0]["judgement"], "status": held[0]["status"],
-                                "conflict": held[0]["conflict"]} if held
-                               else {"judgement": "not established", "status": None, "conflict": None})
-        if power is not None:
-            a = authorised(wm, world, official, power, context, at, as_of, perspective)
-            c = wm.capable(world, official, power, at, context, as_of, perspective)
-            mine["authority"] = {"judgement": a["judgement"], "status": a["status"],
-                                 "grantors": [g["grantor"] for g in a["grants"] if g["judgement"] == "established"],
-                                 "grantor_entitlement": NOT_ASSESSED}
-            mine["capability"] = {"judgement": c["judgement"], "status": c["status"]}
-        mine["agent"] = wm.is_agent(world, official, at, as_of, perspective)["judgement"]
+        for k in fields:
+            mine[k] = agreed([v[k] for _, v in per])
+        if len(per) > 1:
+            mine["by_start"] = [{"at": at, **{k: judgement_label(v[k]) for k in fields}} for at, v in per]
     if len(officials) == 1:
         report.update(report["by_official"][officials[0]])
     return report
+
+
+def _official_at(wm, world, official, office, context, power, at, as_of, perspective):
+    """One official's office_held, authority, capability and agent at the instant `at` (official_act)."""
+    mine = {"office_held": None, "authority": None, "capability": None, "agent": None}
+    held = [o for o in offices_of(wm, world, official, at, as_of, perspective)
+            if o["office"] == office and o["context"] == context]
+    mine["office_held"] = ({"judgement": held[0]["judgement"], "status": held[0]["status"],
+                            "conflict": held[0]["conflict"]} if held
+                           else {"judgement": "not established", "status": None, "conflict": None})
+    if power is not None:
+        a = authorised(wm, world, official, power, context, at, as_of, perspective)
+        c = wm.capable(world, official, power, at, context, as_of, perspective)
+        mine["authority"] = {"judgement": a["judgement"], "status": a["status"],
+                             "grantors": [g["grantor"] for g in a["grants"] if g["judgement"] == "established"],
+                             "grantor_entitlement": NOT_ASSESSED}
+        mine["capability"] = {"judgement": c["judgement"], "status": c["status"]}
+    mine["agent"] = wm.is_agent(world, official, at, as_of, perspective)["judgement"]
+    return mine
     held = [o for o in offices_of(wm, world, official, at, as_of, perspective)
             if o["office"] == office and o["context"] == context]
     report["office_held"] = ({"judgement": held[0]["judgement"], "status": held[0]["status"],

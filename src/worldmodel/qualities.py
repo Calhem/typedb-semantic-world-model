@@ -21,6 +21,7 @@ from . import keys
 from .keys import check_new_id
 from .judgement import claim_label
 from .semantics import Status, acceptance_state, in_interval, superseded, usable
+from .dynamics import _Memo
 
 SYSTEM = "system"
 FAR = datetime(2200, 1, 1, tzinfo=timezone.utc)      # judgement time for timeless link contents
@@ -234,7 +235,11 @@ class QualitiesMixin:
                     detail["activities"].append({
                         "activity": act, "start": span[0] if span else None, "end": span[1] if span else None,
                         "operator": roles.get("actor", []), "instrument": roles.get("instrument", []),
-                        "occurrences": self.occurrences_of(world, act, as_of, perspective)})
+                        "occurrences": self.occurrences_of(world, act, as_of, perspective),
+                        # DI-39 39-A (additive): every describes link of the activity visible in the context, judged
+                        # canonically at t (DI-28); without t, listed and not judged (None)
+                        "occurrence_links": self._description_links(world, act, t, as_of, perspective,
+                                                                    _Memo(self, world, as_of, perspective))})
                 records.append(detail)
             state = "superseded" if superseded(a, perspective, as_of) else acceptance_state(a, perspective, as_of)
             # DI-30 30-a (D-ME-10; CC-24): the range is reported in the dimension's SI unit; a range stated in another

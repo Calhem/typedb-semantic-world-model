@@ -1,0 +1,16 @@
+39-B gate at f42c87d (DI-39 39-B), LABS-1.077. Run under caffeinate -ims and scripts/wm_exclusive.py, in a detached
+worktree, 2026-12-08 12:20-14:23 UTC. No sleep or wake event in the power log during the run: valid.
+
+Results
+- defect check at d6e1ccb (the preceding revision): the new 39-B tests 34 failed, 2 passed (the two presentation
+  tests, which hold before and after by design) (defect-at-d6e1ccb.txt).
+- focused tests (242) both query paths: pass.
+- full suite in four configurations (WM_SELECTIVE x WM_PROFILES): 1738 passed in each (suite4-status.txt).
+- causal sweep 5388 answers, path agreement 5388/5388; temporal sweep 8659, 8659/8659.
+- sweeps against 39-A (c28c1dc): causal 310 changed, all build ids only; temporal 0. Same against 30a-b8bb5ed.
+- snapshot (wm-probe-stage-e, 106,752 answers) against 39-A: 116 changed, all the additive `usable_accounts`
+  (check_action 74, official_act 2, provenance 20, replacement 20), 0 residual. Against the boundary 61a12ef: 175
+  changed, all 39-A or 39-B additive fields or listed links, 0 residual. No answer in the corpus has accounts that
+  disagree, so no `by_start` appears and no judgement changed.
+- E1 original 267/272, revised 272/272 (unchanged). E2 188/192, e2s 29/29, no per-question change; freezes verified
+  before and after.

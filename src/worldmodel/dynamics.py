@@ -560,6 +560,56 @@ class DynamicsMixin:
         return {o: rec for d, o, rec in self._links(world, description, "description", t, as_of, perspective, memo)
                 if rec.judgement is Judgement.ESTABLISHED}
 
+    # ---- DI-39 39-A (LABS-1.077, owner decision (b)): describes links in listings and profile readers -----------------
+    def _description_links(self, world, description, at, as_of, perspective, memo):
+        """{occurrence: link report} for every describes link of `description` visible in the context (world,
+        knowledge time, perspective, supersession; any judgement), each judged canonically (DI-28, `link_report`) at
+        `at`. With no time (`at` None) every visible link is listed and none is judged (report None), as
+        `occurrence()` does for an account with no time. Listing a link never establishes it."""
+        visible = sorted({o for _, o, _ in self._links(world, description, "description", TIMELESS, as_of,
+                                                       perspective, memo)})
+        if at is None:
+            return {o: None for o in visible}
+        recs = {}
+        for _, o, rec in self._links(world, description, "description", at, as_of, perspective, memo):
+            recs.setdefault(o, rec)
+        return {o: link_report(description, o, recs.get(o)) for o in visible}
+
+    def _occurrence_entries(self, world, description, starts, as_of=None, perspective=SYSTEM, _memo=None):
+        """A profile reader's `occurrences` (DI-39): one entry per describes link of the description visible in the
+        context, {occurrence, status, link}.
+
+        39-A: `link` is the link report (DI-28); `status` is the occurrence's own status, given only through an
+        ESTABLISHED link: through any other link, or with no time, it is None. A profile reader draws no conclusion
+        about an occurrence from a link that is not established.
+
+        39-B (SD-CAU-10): both are judged at every admissible account's start (`starts`, from `admissible_starts`),
+        never at one representative account's. `link` is the report when its state is the same at every start
+        (presented as judged at the earliest start), else None; `status` only when the link is ESTABLISHED at every
+        start and the status is the same at every start, else None. With several starts, `by_start` lists the link
+        state and status at each, ordered by time."""
+        memo = _memo or _Memo(self, world, as_of, perspective)
+        starts = sorted(set(starts))
+        per = [(s, self._description_links(world, description, s, as_of, perspective, memo)) for s in starts] or \
+            [(None, self._description_links(world, description, None, as_of, perspective, memo))]
+        out = []
+        for o in sorted(per[0][1]):
+            rows = []
+            for s, links in per:
+                rep = links.get(o)
+                est = rep is not None and rep["state"] == "established"
+                rows.append((s, rep, self._status_at(world, o, s, as_of, perspective, memo) if est else None))
+            states = {r[1]["state"] if r[1] else None for r in rows}
+            all_est = states == {"established"}
+            entry = {"occurrence": o,
+                     "status": rows[0][2] if all_est and len({r[2] for r in rows}) == 1 else None,
+                     "link": rows[0][1] if len(states) == 1 else None}
+            if len(rows) > 1:
+                entry["by_start"] = [{"at": s, "link": rep["state"] if rep else None, "status": st}
+                                     for s, rep, st in rows]
+            out.append(entry)
+        return out
+
     def _status_at(self, world, occurrence, t, as_of, perspective, memo):
         key = (occurrence, t)
         if key not in memo.statuses:
@@ -993,6 +1043,7 @@ class DynamicsMixin:
         each with its descriptions, interval, kinds and actors (from the perspective's accepted descriptions), and the
         judgement and status of its part-of content: established, or disputed (DI-1: listed, never dropped)."""
         kinds = {e["event"]: e for e in self.events(world, as_of=as_of, perspective=perspective)}
+        memo = _Memo(self, world, as_of, perspective)
         steps = []
         for f in self.facts_about(world, process, t, as_of, perspective):
             if not self.is_a(f["type"], "part-of") or process not in f["roles"].get("whole", []):
@@ -1011,17 +1062,57 @@ class DynamicsMixin:
                                                   for a in accounts[d]],
                               "kinds": sorted({k for d in descs if d in kinds for k in kinds[d]["kinds"]}),
                               "actors": sorted({x for d in descs if d in kinds for x in kinds[d]["roles"].get("actor", [])}),
-                              "support": f["support"], "judgement": f["judgement"], "status": f["status"]})
+                              "support": f["support"], "judgement": f["judgement"], "status": f["status"],
+                              # DI-39 39-A (additive): every describes link naming the occurrence (or its identity
+                              # class) visible in the context, judged canonically at t (DI-28)
+                              "description_links": [link_report(d, o, rec) for d, o, rec in sorted(
+                                  self._links(world, occ, "occurrence", t, as_of, perspective, memo),
+                                  key=lambda x: (x[0], x[1]))]})
         far = max((s["start"].earliest for s in steps if s["start"]), default=None)
         return sorted(steps, key=lambda s: (s["start"].earliest if s["start"] else far, s["occurrence"]))
 
     def actions_of(self, world, agent, as_of=None, perspective=SYSTEM):
         """Event descriptions in which `agent` is the actor and that are classified as actions, for the perspective.
         (v0.2 also requires the actor's agent capacity; capacities are Stage C, so this lists the classification.)"""
+        # DI-39 39-A (additive): `occurrence_links`, every describes link of the description visible in the context,
+        # judged canonically (DI-28) at this account's own start (each entry is one account); None without a start
+        memo = _Memo(self, world, as_of, perspective)
         return [{"event": e["event"], "kinds": e["kinds"], "start": e["start"], "end": e["end"],
-                 "occurrences": self.occurrences_of(world, e["event"], as_of, perspective), "attester": e["attester"]}
+                 "occurrences": self.occurrences_of(world, e["event"], as_of, perspective), "attester": e["attester"],
+                 "occurrence_links": self._description_links(world, e["event"],
+                                                             e["start"].earliest if e["start"] else None, as_of,
+                                                             perspective, memo)}
                 for e in self.events(world, participant=agent, as_of=as_of, perspective=perspective)
                 if "action" in e["kinds"] and agent in e["roles"].get("actor", [])]
+
+
+def admissible_starts(accounts):
+    """DI-39 39-B (SD-CAU-10): the distinct start instants (earliest bound) of a description's admissible accounts,
+    ordered by time. A profile reader judges "at the act's start" at each of them; the set does not depend on account
+    identifiers or their order."""
+    return sorted({a.start.earliest for a in accounts if a.start is not None})
+
+
+def judgement_key(v):
+    """What must agree across accounts for a judgement to be certain (DI-39 39-B): holds, judgement and status of an
+    answer dict; a label itself."""
+    if isinstance(v, dict):
+        return (v.get("holds"), v.get("judgement"), str(v.get("status")))
+    return v
+
+
+def judgement_label(v):
+    """A judgement's label for `by_start` (DI-39 39-B): an answer dict's `judgement`, a label itself."""
+    return v.get("judgement") if isinstance(v, dict) else v
+
+
+def agreed(values):
+    """DI-39 39-B (SD-CAU-10): the judgement when it is the same (judgement_key) at every admissible account's start,
+    presented as judged at the earliest start (values ordered by time); None when the accounts disagree: nothing is
+    concluded, and uncertainty is preserved."""
+    if not values:
+        return None
+    return values[0] if len({repr(judgement_key(v)) for v in values}) == 1 else None
 
 
 def _representative(accounts):

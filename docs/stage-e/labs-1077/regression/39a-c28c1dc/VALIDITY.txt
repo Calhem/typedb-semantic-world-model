@@ -1,0 +1,15 @@
+39-A gate at c28c1dc (DI-39 39-A), LABS-1.077. Run under caffeinate -ims and scripts/wm_exclusive.py, in a detached
+worktree, 2026-12-08 11:05-12:13 UTC. No sleep or wake event in the power log during the run: valid.
+
+Results
+- focused tests (149) both query paths: pass.
+- causal sweep 5388 answers, path agreement 5388/5388; temporal sweep 8659, 8659/8659.
+- full suite: 3 failed, 1699 passed. The three failures are tests comparing whole `occurrences` entries with the
+  pre-39-A shape {occurrence, status}; 39-A adds `link` (additive). Fixed in d6e1ccb (test only; no production
+  change): those three test files and the 39-A tests pass in all four configurations (tfix-d6e1ccb.txt). The full
+  suite in four configurations runs again in the 39-B gate.
+- snapshot (wm-probe-stage-e, 106,752 answers) against the boundary 61a12ef: 141 changed, all attributed to 39-A
+  additive fields or listed links (snap-attr.txt), 0 residual.
+- sweeps against 30a-b8bb5ed: causal 310 changed, all build ids only; temporal 0 (sweep-attr.txt, tsweep-attr.txt).
+- E1 original 267/272, revised 272/272 (unchanged). E2 188/192, e2s 29/29, no per-question change; freezes verified
+  before and after.

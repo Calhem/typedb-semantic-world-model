@@ -169,7 +169,10 @@ def test_an_accepted_replacement_account_does_not_establish_the_occurrence(world
     assert (r["account"], r["removed"], r["fitted"]) == ("accepted", ["bearing-1"], ["bearing-3"])
     (occ,) = r["occurrences"]
     own = wm.occurrence_status(w, "o-bearing-replacement", g.REPLACEMENT[0], details=False)["status"]
-    assert occ == {"occurrence": "o-bearing-replacement", "status": own}
+    # DI-39 39-A (LABS-1.077): entries also carry `link`, the describes link's canonical judgement (additive); the
+    # frozen fields are compared, and the link a status is given through is established.
+    assert {k: occ[k] for k in ("occurrence", "status")} == {"occurrence": "o-bearing-replacement", "status": own}
+    assert occ["link"]["state"] == "established"
     assert own == "not established"                       # no existence attestation for the occurrence
     effects = {(e["kind"], e["outcome"]["part"][0]): e for e in r["effects"]}
     assert effects[("terminates", "bearing-1")]["claim"] == "accepted"

@@ -12,6 +12,7 @@ No failure propagation or dependency inference.
 from .operations import atomic
 from .judgement import Judgement
 from .model import SCHEMA_DIR, SYSTEM
+from .dynamics import _account_view, admissible_starts
 from .profiles import PROFILES, EventRole, Profile
 
 NAME = "mechanical"
@@ -105,15 +106,16 @@ def replacement(wm, world, event, t, as_of=None, perspective=SYSTEM):
     if content is None or not wm.is_a(content["type"], "replacement"):
         raise ValueError(f"{event!r} is not a replacement description")
     span = wm.interval(world, event, as_of, perspective)
-    at = span[0].earliest if span and span[0] else None
-    occs = wm.occurrences_of(world, event, as_of, perspective)
+    # DI-39 39-B (SD-CAU-10): occurrences judged at every admissible account's start, never the representative's
+    accounts = wm._admissible_accounts(world, event, as_of, perspective)
     return {"event": event, "account": "accepted" if span else "not accepted",
             "start": span[0] if span else None, "end": span[1] if span else None,
             "removed": content["roles"].get("removed", []), "fitted": content["roles"].get("fitted", []),
             "participants": content["roles"],
-            "occurrences": [{"occurrence": o, "status": wm.occurrence_status(world, o, at, as_of, perspective,
-                                                                            details=False)["status"]
-                             if at is not None else None} for o in occs],
+            # DI-39 39-A: every describes link visible in the context, with its judgement; a status only through an
+            # ESTABLISHED link
+            "occurrences": wm._occurrence_entries(world, event, admissible_starts(accounts), as_of, perspective),
+            "usable_accounts": [_account_view(a) for a in accounts],
             "effects": [{"kind": e["kind"], "outcome": e["outcome"]["roles"], "claim": e["claim"],
                          "claimed_by": e["claimed_by"],
                          # no accepted account, no interval: the state around it is not judged (None)
