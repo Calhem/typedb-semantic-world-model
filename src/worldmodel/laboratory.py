@@ -28,6 +28,7 @@ from .judgement import combine
 from .keys import check_new_id
 from .model import READ, SCHEMA_DIR, SYSTEM
 from .profiles import PROFILES, Profile
+from .semantics import Status
 
 NAME = "laboratory"
 _SCHEMA_01 = (str(SCHEMA_DIR / "profiles" / "laboratory" / "laboratory-0.1.tql"),)
@@ -236,6 +237,46 @@ def calibration_status(wm, world, instrument, t, as_of=None, perspective=SYSTEM)
             "certificates": _public(found)}
 
 
+def _calibration_over(wm, world, instrument, start, as_of, perspective):
+    """DI-34 (SD-MEA-6, LABS-1.076): the instrument's calibration judged throughout the activity's possible start
+    window [start.earliest, start.latest]. A certain start is one instant, judged as before (calibration_status). An
+    uncertain one is judged at both bounds and at every validity transition of the instrument's calibration claims
+    inside the window (their start and end bounds), so every segment on which the judgement is constant is judged
+    once; never one arbitrary instant. One judgement throughout: that judgement, citing the claims deciding it
+    anywhere in the window, with `in_force` the certificates established throughout. Otherwise it is not established
+    (SD-CAU-10: certainty only across every admissible case): DISPUTED with the dispute's labels if a dispute was found
+    (the dispute found is preserved), else "not established" (UNKNOWN); support empty, `in_force` the certificates
+    established throughout (none can be). `certificates` and `t` stay those of the window's earliest bound; `window`
+    (additive) lists every judged instant with its judgement."""
+    lo = start.earliest
+    hi = start.latest if start.latest is not None else lo
+    if hi == lo:
+        return calibration_status(wm, world, instrument, lo, as_of, perspective)
+    atts, ident = wm._view(world, as_of, perspective, "calibration-of", [instrument])
+    me = set(ident.members(instrument))
+    points = {lo, hi}
+    for a in atts.values():
+        if wm.is_a(a.ctype, "calibration-of") and me & set(a.roles.get("calibrated", [])):
+            for w in (a.start, a.end):
+                if w is not None:
+                    points |= {x for x in (w.earliest, w.latest) if x is not None and lo < x < hi}
+    found = [(p, calibration_status(wm, world, instrument, p, as_of, perspective)) for p in sorted(points)]
+    first = found[0][1]
+    out = dict(first)
+    out["in_force"] = sorted(set.intersection(*(set(f["in_force"]) for _, f in found)))
+    out["window"] = {"from": lo, "to": hi, "judgements": [{"at": p, "holds": f["holds"], "status": f["status"],
+                                                           "judgement": f["judgement"]} for p, f in found]}
+    if len({(f["holds"], f["status"], f["judgement"]) for _, f in found}) == 1:
+        out["support"] = sorted({x for _, f in found for x in f["support"]})
+        return out
+    disputed = [f for _, f in found if f["judgement"] == "disputed"]
+    if disputed:
+        out.update(holds=disputed[0]["holds"], status=disputed[0]["status"], judgement="disputed", support=[])
+    else:
+        out.update(holds=None, status=Status.UNKNOWN, judgement="not established", support=[])
+    return out
+
+
 def _reference_check(stated, instrument, attested):
     """The record's stated reference against the instrument's certificates' own numbers: exact text, reported, never
     reconciled (G-6)."""
@@ -265,7 +306,9 @@ def measurement_calibration(wm, world, bearer, quality, t=None, as_of=None, pers
             for act in r.get("activities") or [{"activity": None, "start": None, "instrument": []}]:
                 at = act["start"].earliest if act["start"] else None
                 for instrument in act["instrument"] or [None]:
-                    attested = (calibration_status(wm, world, instrument, at, as_of, perspective)
+                    # DI-34 (SD-MEA-6; CC-22): an uncertain start is judged throughout its window (`_calibration_over`),
+                    # not at its earliest bound. The reader docstring keeps its frozen e2-r1 wording.
+                    attested = (_calibration_over(wm, world, instrument, act["start"], as_of, perspective)
                                 if instrument is not None and at is not None else None)
                     rows.append({"record": r["record"], "attestation": m["attestation"],
                                  "acceptance": m["acceptance"], "usable": m["usable"], "activity": act["activity"],
