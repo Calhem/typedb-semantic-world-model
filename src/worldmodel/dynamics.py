@@ -575,17 +575,39 @@ class DynamicsMixin:
             recs.setdefault(o, rec)
         return {o: link_report(description, o, recs.get(o)) for o in visible}
 
-    def _occurrence_entries(self, world, description, at, as_of=None, perspective=SYSTEM, _memo=None):
-        """A profile reader's `occurrences` (DI-39 39-A): one entry per describes link of the description visible in
-        the context, {occurrence, status, link}. `link` is the link report at `at`; `status` is the occurrence's own
-        status at `at`, given only through an ESTABLISHED link: through any other link, or with no time, it is None.
-        A profile reader draws no conclusion about an occurrence from a link that is not established."""
+    def _occurrence_entries(self, world, description, starts, as_of=None, perspective=SYSTEM, _memo=None):
+        """A profile reader's `occurrences` (DI-39): one entry per describes link of the description visible in the
+        context, {occurrence, status, link}.
+
+        39-A: `link` is the link report (DI-28); `status` is the occurrence's own status, given only through an
+        ESTABLISHED link: through any other link, or with no time, it is None. A profile reader draws no conclusion
+        about an occurrence from a link that is not established.
+
+        39-B (SD-CAU-10): both are judged at every admissible account's start (`starts`, from `admissible_starts`),
+        never at one representative account's. `link` is the report when its state is the same at every start
+        (presented as judged at the earliest start), else None; `status` only when the link is ESTABLISHED at every
+        start and the status is the same at every start, else None. With several starts, `by_start` lists the link
+        state and status at each, ordered by time."""
         memo = _memo or _Memo(self, world, as_of, perspective)
+        starts = sorted(set(starts))
+        per = [(s, self._description_links(world, description, s, as_of, perspective, memo)) for s in starts] or \
+            [(None, self._description_links(world, description, None, as_of, perspective, memo))]
         out = []
-        for o, rep in self._description_links(world, description, at, as_of, perspective, memo).items():
-            est = rep is not None and rep["state"] == "established"
-            out.append({"occurrence": o, "status": self._status_at(world, o, at, as_of, perspective, memo)
-                        if est else None, "link": rep})
+        for o in sorted(per[0][1]):
+            rows = []
+            for s, links in per:
+                rep = links.get(o)
+                est = rep is not None and rep["state"] == "established"
+                rows.append((s, rep, self._status_at(world, o, s, as_of, perspective, memo) if est else None))
+            states = {r[1]["state"] if r[1] else None for r in rows}
+            all_est = states == {"established"}
+            entry = {"occurrence": o,
+                     "status": rows[0][2] if all_est and len({r[2] for r in rows}) == 1 else None,
+                     "link": rows[0][1] if len(states) == 1 else None}
+            if len(rows) > 1:
+                entry["by_start"] = [{"at": s, "link": rep["state"] if rep else None, "status": st}
+                                     for s, rep, st in rows]
+            out.append(entry)
         return out
 
     def _status_at(self, world, occurrence, t, as_of, perspective, memo):
@@ -1062,6 +1084,35 @@ class DynamicsMixin:
                                                              perspective, memo)}
                 for e in self.events(world, participant=agent, as_of=as_of, perspective=perspective)
                 if "action" in e["kinds"] and agent in e["roles"].get("actor", [])]
+
+
+def admissible_starts(accounts):
+    """DI-39 39-B (SD-CAU-10): the distinct start instants (earliest bound) of a description's admissible accounts,
+    ordered by time. A profile reader judges "at the act's start" at each of them; the set does not depend on account
+    identifiers or their order."""
+    return sorted({a.start.earliest for a in accounts if a.start is not None})
+
+
+def judgement_key(v):
+    """What must agree across accounts for a judgement to be certain (DI-39 39-B): holds, judgement and status of an
+    answer dict; a label itself."""
+    if isinstance(v, dict):
+        return (v.get("holds"), v.get("judgement"), str(v.get("status")))
+    return v
+
+
+def judgement_label(v):
+    """A judgement's label for `by_start` (DI-39 39-B): an answer dict's `judgement`, a label itself."""
+    return v.get("judgement") if isinstance(v, dict) else v
+
+
+def agreed(values):
+    """DI-39 39-B (SD-CAU-10): the judgement when it is the same (judgement_key) at every admissible account's start,
+    presented as judged at the earliest start (values ordered by time); None when the accounts disagree: nothing is
+    concluded, and uncertainty is preserved."""
+    if not values:
+        return None
+    return values[0] if len({repr(judgement_key(v)) for v in values}) == 1 else None
 
 
 def _representative(accounts):
