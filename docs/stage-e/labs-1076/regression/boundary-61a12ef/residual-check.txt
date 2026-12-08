@@ -1,0 +1,9 @@
+The 38 residual answers (attr_1076.py) on each database, checked individually:
+- the same 38 questions on all four databases (wm-probe-stage-e, wm-probe-pre-e-mp-u, the fresh build, the migrated
+  copy): 36 has-quality, 1 frame-transform, 1 positioned-in, all `holds` on parameterised content asked without
+  parameters (GAP-SPATIAL-8);
+- 36: holds True -> True, ASSERTED, support grows to every holding content (the old support a subset);
+  2: holds False -> True, ASSERTED, at the instant a transform and a position were replaced;
+- on wm-probe-stage-e each of the 38 equals the DI-31 31-A gate answer (31a-8465082) after build-id normalisation,
+  apart from the additive value_sides (27-B), which all 38 gain;
+- attribution: DI-31 31-A, D-HO-2 (several holding records combined, not picked in load order). 0 unexplained.

@@ -1,0 +1,26 @@
+2026-12-08T03:15:05Z new=61a12ef suite=61a12ef base=46457c8 clean: 0/0/0
+2026-12-08T03:28:51Z suite sel1-prof0 rc=0 1666 passed in 825.44s (0:13:45)
+2026-12-08T03:44:29Z suite sel1-prof1 rc=0 1666 passed in 937.84s (0:15:37)
+2026-12-08T03:58:01Z suite sel0-prof0 rc=0 1666 passed in 811.44s (0:13:31)
+2026-12-08T04:13:36Z suite sel0-prof1 rc=0 1666 passed in 935.45s (0:15:35)
+2026-12-08T04:41:33Z snap stage-e (base code) rc=0
+2026-12-08T05:09:40Z snap stage-e (new code) rc=0
+2026-12-08T05:09:44Z attr stage-e rc=0 {  "answers": 106752,  "changed": 14294,  "counts": {   "RESIDUAL / holds": 38,   "additive denials / compare_measurements": 41,   "additive denials+disputed_by+polarity / compare_measurements": 6,   "additive denials+disputed_by+polarity+si-conversion+stated / compare_measurements": 12,   "additive denials+polarity / compare_measurements": 18,   "additive denials+polarity+si-conversion+stated / compare_measurements": 3,   "additive polarity / measurements": 24,   "additive polarity+si-conversion+stated / measurements": 15, 
+2026-12-08T05:10:28Z views stage-e rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-08T05:38:25Z snap mp-u (base code) rc=0
+2026-12-08T06:06:35Z snap mp-u (new code) rc=0
+2026-12-08T06:06:39Z attr mp-u rc=0 {  "answers": 106752,  "changed": 14294,  "counts": {   "RESIDUAL / holds": 38,   "additive denials / compare_measurements": 41,   "additive denials+disputed_by+polarity / compare_measurements": 6,   "additive denials+disputed_by+polarity+si-conversion+stated / compare_measurements": 12,   "additive denials+polarity / compare_measurements": 18,   "additive denials+polarity+si-conversion+stated / compare_measurements": 3,   "additive polarity / measurements": 24,   "additive polarity+si-conversion+stated / measurements": 15, 
+2026-12-08T06:07:24Z views mp-u rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-08T06:07:29Z build fresh rc=0
+2026-12-08T06:35:00Z snap fresh (base code) rc=0
+2026-12-08T07:02:50Z snap fresh (new code) rc=0
+2026-12-08T07:02:55Z attr fresh rc=0 {  "answers": 106752,  "changed": 14294,  "counts": {   "RESIDUAL / holds": 38,   "additive denials / compare_measurements": 41,   "additive denials+disputed_by+polarity / compare_measurements": 6,   "additive denials+disputed_by+polarity+si-conversion+stated / compare_measurements": 12,   "additive denials+polarity / compare_measurements": 18,   "additive denials+polarity+si-conversion+stated / compare_measurements": 3,   "additive polarity / measurements": 24,   "additive polarity+si-conversion+stated / measurements": 15, 
+2026-12-08T07:03:38Z views fresh rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-08T07:03:39Z dropped wm-probe-l1076-fresh rc=0
+2026-12-08T07:03:40Z copy+migrate rc=0
+2026-12-08T07:31:24Z snap copy (base code) rc=0
+2026-12-08T07:59:23Z snap copy (new code) rc=0
+2026-12-08T07:59:27Z attr copy rc=0 {  "answers": 106752,  "changed": 14294,  "counts": {   "RESIDUAL / holds": 38,   "additive denials / compare_measurements": 41,   "additive denials+disputed_by+polarity / compare_measurements": 6,   "additive denials+disputed_by+polarity+si-conversion+stated / compare_measurements": 12,   "additive denials+polarity / compare_measurements": 18,   "additive denials+polarity+si-conversion+stated / compare_measurements": 3,   "additive polarity / measurements": 24,   "additive polarity+si-conversion+stated / measurements": 15, 
+2026-12-08T08:00:10Z views copy rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-08T08:00:10Z dropped wm-copy-pre-e-mp-u-migrated rc=0
+2026-12-08T08:00:10Z DONE

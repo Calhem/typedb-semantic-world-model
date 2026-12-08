@@ -181,3 +181,14 @@ Compared with DI-30 30-b (`30b-4003d0b`). Run under `caffeinate -ims`; no sleep 
 | E2 (r1) | 188/192, unchanged; no question changed |
 | e2s (r1) | **29/29** (+1). **SU-M-04** gained: the supplier's datasheet stated in grams is listed beside the weighing in kilograms (no evidence change) |
 | freezes | verified before and after |
+
+## Programme boundary (`61a12ef`, production code `b8bb5ed`)
+
+Against the programme start (`46457c8`), by [regress-1076.sh](scripts/regress-1076.sh) and
+[attr_1076.py](scripts/attr_1076.py). Run under `caffeinate -ims`; no sleep ([VALIDITY.txt](boundary-61a12ef/VALIDITY.txt)).
+
+| Check | Result |
+|---|---|
+| suite, four configurations | 1,666 passed in each |
+| `wm-probe-stage-e`, `wm-probe-pre-e-mp-u` (read only), a fresh build, a migrated copy (both dropped) | on each: 14,294 of 106,752 changed; 14,256 additive (14,137 `value_sides`; 119 DI-26, 30 of them with 30-a's `stated`); 38 residual, all DI-31 31-A D-HO-2, the same questions on every database ([residual-check.txt](boundary-61a12ef/residual-check.txt)); 0 unexplained |
+| occurrence views | 398 on each database; 0 judgement or existing-field changes |
