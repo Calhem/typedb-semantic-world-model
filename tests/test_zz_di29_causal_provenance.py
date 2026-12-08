@@ -144,3 +144,33 @@ def test_29a_changes_no_existing_explain_field(wm):
     inits, alts = ex(wm, "k4")
     assert inits["e-acc"]["claim"] == "accepted" and inits["e-acc"]["timing"] == "consistent"
     assert alts["e-c"]["claim"] == "unreviewed"
+
+
+# ---- 29-B: changes -------------------------------------------------------------------------------------------------
+def test_defect_a_state_that_does_not_hold_cites_the_denial(wm, L):
+    tr = track(wm, "k8")
+    assert tr["before"]["holds"] is True and tr["after"]["holds"] is False
+    assert tr["after"]["support"] == []                                # unchanged (additive correction)
+    # the ended assertion's end and the denial both decide that it no longer holds (the answer's own support)
+    assert tr["after"]["sides"] == {"for": [], "against": ids(L, "deny-k8", "h-k8")}
+    assert tr["before"]["sides"] == {"for": ids(L, "h-k8"), "against": []}
+
+
+def test_a_disputed_state_cites_both_sides(wm, L):
+    tr = track(wm, "k9")
+    assert tr["after"]["sides"] == {"for": ids(L, "h-k9"), "against": ids(L, "deny-k9")}
+
+
+def test_defect_changes_explanations_cite_their_attestations(wm, L):
+    tr = track(wm, "k8")
+    (e,) = tr["explanations"]
+    assert e["event"] == "e-term" and att_ids(e["attestations"]) == ids(L, "ef-term")
+    assert e["claim_support"] == ids(L, "ef-term")
+    (ended,) = wm.changes("w", "k8", T("T3"), T("T10"))["ended"]
+    assert att_ids(ended["claimed_events"][0]["attestations"]) == ids(L, "ef-term")
+
+
+def test_only_accepted_claims_explain_so_no_alternative_attestation_is_cited(wm, L):
+    for tr in wm.changes("w", "k4", T("T1"), T("T10"))["transitions"]:
+        for e in tr["explanations"]:
+            assert e["event"] != "e-c"

@@ -20,7 +20,7 @@ from .operations import atomic
 from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
 from .semantics import (TIMELESS, Status, acceptance_state, answer_status, b_time_across, occurrence_start,
                         precedes_across,
-                        superseded, usable)
+                        superseded, usable, verdict)
 
 SYSTEM = "system"
 EPS = timedelta(microseconds=1)
@@ -419,7 +419,14 @@ class DynamicsMixin:
                               answer_status(judged[c][1]))
                     sig = ("disputed" if disputed else "unknown" if val is None else "accepted", holds)
                     state = {"status": status, "holds": holds}
-                out[key] = (sig, {**state, "support": support, "conflicts": rivals}, held)
+                # DI-29 29-B (DX-13, D-CH-1; additive, `support` unchanged): the deciding attestations of every
+                # content of the track that is decided at s, by what each says at s: `for` (it holds) and `against`
+                # (it does not: an accepted denial, or a stated end). A state that does not hold cites what decides
+                # it; a disputed one cites both sides (the {for, against} form of DI-27's value_sides)
+                decided = [a for c in classes if judged[c][0] in (True, False, "disputed") for a in judged[c][1]]
+                sides = {"for": sorted({a.id for a in decided if verdict(a, s) is True}),
+                         "against": sorted({a.id for a in decided if verdict(a, s) is False})}
+                out[key] = (sig, {**state, "support": support, "conflicts": rivals, "sides": sides}, held)
             return out
 
         timeline = [(after_instant.get(s, s), state_at(s)) for s in samples]   # reported at the instant itself
@@ -488,7 +495,10 @@ class DynamicsMixin:
                         "class": cls, "claim": ev["claim"], "claim_status": ev["claim_status"],
                         "claimed_by": ev["claimed_by"], "start": ev["start"], "end": ev["end"],
                         "occurrences": ev["occurrences"], "attribution": "unique" if len(fits) == 1 else "ambiguous",
-                        "timing": tm, "occurrence_status": dict(occ_status), "applies": applies})
+                        "timing": tm, "occurrence_status": dict(occ_status), "applies": applies,
+                        # DI-29 29-B (SD-CAU-4, the reserved field; additive): every attestation of the explanation's
+                        # (accepted) effect claim with its acceptance, and the ids its judgement rests on
+                        "attestations": ev["_attestations"], "claim_support": ev["_claim_support"]})
 
         def describe(cls):
             return {"type": cls[0], "roles": {r: list(i) for r, i in cls[1]}, "params": dict(cls[2])}
