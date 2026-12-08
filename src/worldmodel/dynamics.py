@@ -309,7 +309,13 @@ class DynamicsMixin:
             if timing is None:
                 continue                                    # certainly before the event started
             mine = [e for e in item["claimed_events"] if e["event"] == event]
-            out.append({"category": item["category"], "window": item["window"], "within": item["within"],
+            # DI-29 29-C (C-013; additive): `support`, the outcome's own attestations that decide the state the
+            # transition enters in the claimed direction: those saying it holds after an initiation, those saying it
+            # no longer holds (a denial or a stated end) after a termination. `sides` gives both states
+            after = item["sides"]["after"]
+            out.append({"support": after["for"] if kind == "initiates" else after["against"],
+                        "sides": item["sides"],
+                        "category": item["category"], "window": item["window"], "within": item["within"],
                         "timing": timing, "attribution": mine[0]["attribution"] if mine else None,
                         "explained_by": sorted({e["event"] for e in item["claimed_events"]}),
                         "established": item["category"] == "world-state" and timing == "consistent" and late <= t})
@@ -426,7 +432,11 @@ class DynamicsMixin:
                 decided = [a for c in classes if judged[c][0] in (True, False, "disputed") for a in judged[c][1]]
                 sides = {"for": sorted({a.id for a in decided if verdict(a, s) is True}),
                          "against": sorted({a.id for a in decided if verdict(a, s) is False})}
-                out[key] = (sig, {**state, "support": support, "conflicts": rivals, "sides": sides}, held)
+                # DI-29 29-C (additive): the same sides per content of the track, for `began` / `ended`
+                per_class = {c: {"for": sorted({a.id for a in judged[c][1] if verdict(a, s) is True}),
+                                 "against": sorted({a.id for a in judged[c][1] if verdict(a, s) is False})}
+                             for c in classes if judged[c][0] in (True, False, "disputed")}
+                out[key] = (sig, {**state, "support": support, "conflicts": rivals, "sides": sides}, held, per_class)
             return out
 
         timeline = [(after_instant.get(s, s), state_at(s)) for s in samples]   # reported at the instant itself
@@ -525,6 +535,10 @@ class DynamicsMixin:
                                 "category": cat, "within": within, "window": (early, late),
                                 "claimed_events": [{k: v for k, v in e.items() if k not in ("class", "content")}
                                                    for e in exps if e["class"] == cls and e["effect"] == kind],
+                                # DI-29 29-C (additive): this content's own deciding attestations before and after
+                                # the transition, by what each says ({for, against}; none: not decided there)
+                                "sides": {"before": before[3].get(cls, {"for": [], "against": []}),
+                                          "after": after[3].get(cls, {"for": [], "against": []})},
                                 "content": (cls[0], {r: list(i) for r, i in cls[1]})})
         transitions.sort(key=lambda x: (x["window"][0], x["window"][1], str(x["track"])))
         moved = {str(tr["track"]) for tr in transitions}

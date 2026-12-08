@@ -174,3 +174,24 @@ def test_only_accepted_claims_explain_so_no_alternative_attestation_is_cited(wm,
     for tr in wm.changes("w", "k4", T("T1"), T("T10"))["transitions"]:
         for e in tr["explanations"]:
             assert e["event"] != "e-c"
+
+
+# ---- 29-C: effects_of transitions ----------------------------------------------------------------------------------
+def test_defect_an_initiation_cites_the_outcome_attestation(wm, L):
+    (entry,) = wm.effects_of("w", "e-init", T("T10"))
+    (tr,) = entry["transitions"]
+    assert tr["support"] == ids(L, "att-k10")
+    assert tr["sides"]["after"]["for"] == ids(L, "att-k10") and tr["sides"]["before"] == {"for": [], "against": []}
+
+
+def test_a_termination_cites_what_decides_that_it_no_longer_holds(wm, L):
+    (entry,) = wm.effects_of("w", "e-term", T("T10"))
+    (tr,) = entry["transitions"]
+    assert tr["support"] == ids(L, "deny-k8", "h-k8")      # the denial and the ended assertion's end
+    assert tr["sides"]["before"]["for"] == ids(L, "h-k8")
+    assert tr["sides"]["after"] == {"for": [], "against": ids(L, "deny-k8", "h-k8")}
+
+
+def test_29c_changes_no_existing_effects_of_field(wm):
+    (entry,) = wm.effects_of("w", "e-term", T("T10"))
+    assert entry["state"]["accepted_change"] is True and entry["claim"] == "accepted"   # k8 holds, then does not
