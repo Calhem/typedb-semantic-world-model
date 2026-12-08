@@ -277,9 +277,31 @@ def _calibration_over(wm, world, instrument, start, as_of, perspective):
     return out
 
 
-def _reference_check(stated, instrument, attested):
+def _recorded_certificates(wm, world, instrument, as_of, perspective):
+    """DI-30 30-b (D-MC-5): every certificate whose calibration content (visible to the perspective, at any time)
+    names the instrument, with its reference, for the reference check when the activity has no accepted time: the
+    check is text matching and does not depend on time, so nothing is judged (each certificate's `judgement` is
+    "time unknown")."""
+    atts, ident = wm._view(world, as_of, perspective, "calibration-of", [instrument])
+    me = set(ident.members(instrument))
+    certs = sorted({c for a in atts.values() if wm.is_a(a.ctype, "calibration-of")
+                    and me & set(a.roles.get("calibrated", [])) for c in a.roles.get("certificate", [])})
+    refs = _references(wm, certs)
+    return {"certificates": [{"certificate": c, "reference": refs[c], "judgement": "time unknown"} for c in certs]}
+
+
+def _reference_check(stated, instrument, attested, time_unknown=False):
     """The record's stated reference against the instrument's certificates' own numbers: exact text, reported, never
-    reconciled (G-6)."""
+    reconciled (G-6). time_unknown (DI-30 30-b): the activity has no accepted time, so the certificates are every one
+    recorded for the instrument, none judged; the check says so (`time`: "unknown", additive). "no certificate
+    recorded for the instrument" only when the instrument has none (D-MC-5)."""
+    out = _reference_result(stated, instrument, attested)
+    if time_unknown and instrument is not None and stated is not None:
+        out["time"] = "unknown"
+    return out
+
+
+def _reference_result(stated, instrument, attested):
     if instrument is None:
         return {"check": "no instrument recorded", "certificates": []}
     if stated is None:
@@ -308,14 +330,20 @@ def measurement_calibration(wm, world, bearer, quality, t=None, as_of=None, pers
                 for instrument in act["instrument"] or [None]:
                     # DI-34 (SD-MEA-6; CC-22): an uncertain start is judged throughout its window (`_calibration_over`),
                     # not at its earliest bound. The reader docstring keeps its frozen e2-r1 wording.
+                    # DI-30 30-b (D-MC-5; CC-23): with no accepted time the reference check still compares the
+                    # stated text with every certificate recorded for the instrument, marked "time unknown".
                     attested = (_calibration_over(wm, world, instrument, act["start"], as_of, perspective)
                                 if instrument is not None and at is not None else None)
                     rows.append({"record": r["record"], "attestation": m["attestation"],
                                  "acceptance": m["acceptance"], "usable": m["usable"], "activity": act["activity"],
                                  "at": at, "instrument": instrument, "stated_reference": r.get("calibration"),
                                  "attested": attested,
-                                 "reference_check": _reference_check(r.get("calibration"), instrument,
-                                                                     attested or {"certificates": []})})
+                                 "reference_check": _reference_check(
+                                     r.get("calibration"), instrument,
+                                     attested if attested is not None else
+                                     _recorded_certificates(wm, world, instrument, as_of, perspective)
+                                     if instrument is not None else {"certificates": []},
+                                     time_unknown=attested is None)})
     return sorted(rows, key=lambda x: (x["record"], x["instrument"] or ""))
 
 
