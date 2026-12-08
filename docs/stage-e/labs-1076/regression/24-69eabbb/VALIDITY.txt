@@ -1,0 +1,4 @@
+INVALID runs before this one (not used as evidence):
+- 1aa6e4d: Mac slept 19:04-~21:00 UTC; revision also superseded (reader docstrings).
+- 69eabbb first run: maintenance sleep 21:47:48-22:04:16 UTC during the suite (pmset).
+This run: caffeinate -ims; no Sleep/Wake events in pmset between 22:55 and 00:05 UTC.

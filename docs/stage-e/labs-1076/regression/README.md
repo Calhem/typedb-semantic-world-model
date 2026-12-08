@@ -85,6 +85,14 @@ from `ce6d7b5` and the commit amended to `d2a4656`, which differs only in that f
 rerun at `d2a4656`: 51 passed ([harness-d2a4656.log](26-ce6d7b5/harness-d2a4656.log)). Attribution by
 [attr_26.py](attr_26.py).
 
+**Correction (found in the DI-24 gate).** `benchmark/e2/spec/` belongs to the e2-r1 frozen spec:
+`tests/test_zz_e2r1.py::test_the_four_freezes_are_unchanged_and_r1_files_are_outside_them` requires it unchanged since
+`05f1002`, and reader docstrings are not to change. The regeneration above therefore made `d2a4656` fail that test;
+only the harness tests were rerun there, so it was not seen. The follow-up `938bf1c` restores the two reader
+docstrings to their frozen wording (the DI-26 behaviour is described in code comments and in CC-20) and
+`reader-docs.md` to its `05f1002` content, with no behaviour change. At `938bf1c`, `test_zz_e2r1.py` and
+`test_zz_e2_harness.py` pass (154 passed); the full suite runs in the DI-24 gate, whose revision contains it.
+
 | Check | Result |
 |---|---|
 | defect tests | `tests/test_zz_di26_measurement_denials.py`: 26 passed at `ce6d7b5`, both paths. At `de38352` 24 fail: the defect tests on status (ASSERTED where an accepted denial disputes) and on `measurements(t)` dropping a denial in force; the others only on the new fields (`disputed_by`, `denials`) |
@@ -96,4 +104,25 @@ rerun at `d2a4656`: 51 passed ([harness-d2a4656.log](26-ce6d7b5/harness-d2a4656.
 | E1 | 267/272 and 272/272 (unchanged) |
 | E2 (r1) | **187/192** (+1). **M-030** gained: DISPUTED, as D-CM-6 requires; its evidence still fails (`missing-conflict-evidence`, d1) because e2-r1's `ev_compare_measurements` reads conflicting evidence only from incompatible pairs (an e2-r2 item). **M-027**: d1 is now listed (26-B), so `[*].attestation` matches; still `incorrect` on one field, `[attestation=d1].usable`, where the gold expects `true` against its own justification ("the denial is listed but not usable", ME §2). Its gold also requires d1 as conflicting evidence while the justification says it is "not required in any role" and the frozen extractor labels denials alternative. Both gold inconsistencies are reported, not changed. No other question changed; no forbidden evidence |
 | e2s (r1) | 24/29, unchanged |
+| freezes | verified before and after |
+
+## DI-24: identity-class subject selection (`69eabbb`)
+
+Compared with DI-26 (`26-ce6d7b5`; the DI-26 follow-up `938bf1c` changes no behaviour). Spatial and identity sweeps
+compared with a run at `d2a4656` (no earlier record ran them in LABS-1.076). Two earlier gates are **invalid** and not
+used: one at `1aa6e4d` (the Mac slept; that revision was also replaced, see the DI-26 correction above) and a first
+run at `69eabbb` (maintenance sleep during the suite). This run used `caffeinate -ims`; the power log has no sleep
+between its start and end ([VALIDITY.txt](24-69eabbb/VALIDITY.txt)).
+
+| Check | Result |
+|---|---|
+| defect tests | `tests/test_zz_di24_identity_subjects.py`: 14 passed at `69eabbb`, both paths. At `938bf1c` 10 fail: `poses`, `where` and `measurements` asked by either name of an established pair (DX-2, DX-3; SU-M-08's pattern); the 4 that pass are the unchanged cases (ID-5 disputed pair, literal id) |
+| full suite (in the gate) | 1,638 passed |
+| focused tests | 234 passed on each path |
+| causal / temporal sweeps | 0 semantic changes (310 `build-id`); path agreement 5,388/5,388 and 8,659/8,659 |
+| spatial / identity sweeps | 0 of 16,680 and 0 of 2,225 changed (both ask `transform_between` only, which DI-24 does not touch) |
+| `wm-probe-stage-e` | 0 of 106,752 changed. The database holds no same-as attestation in any world (read-only count, [count_sameas.py](count_sameas.py)), so identity classes are singletons and selection is unchanged there; DI-24 is exercised by its tests and by SU-M-08 |
+| E1 | 267/272 and 272/272 (unchanged) |
+| E2 (r1) | 187/192, unchanged. **M-015** (untargeted): still correct; its cited evidence gains `mm1`, the mass recorded against ingot-n4's alias, now selected by ID-8. The gold lists `mm1` as admissible ("whether it is listed is not fixed"); precision and recall stay 1.0. Explained by DI-24 |
+| e2s (r1) | **25/29** (+1). **SU-M-08** gained: correct, evidence `meas-f3` found (recall 1.0, precision 1.0) |
 | freezes | verified before and after |
