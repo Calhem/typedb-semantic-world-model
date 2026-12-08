@@ -1,0 +1,21 @@
+2026-12-07T22:55:40Z rev 69eabbb clean: 0
+2026-12-07T22:57:01Z focus sel1 rc=0 234 passed in 80.45s (0:01:20)
+2026-12-07T22:58:21Z focus sel0 rc=0 234 passed in 79.20s (0:01:19)
+2026-12-07T23:06:04Z sweep rc=0 5388 answers, path agreement 5388/5388, 463 s
+2026-12-07T23:10:54Z tsweep rc=0 8659 answers, path agreement 8659/8659, 289 s
+2026-12-07T23:19:16Z ssweep rc=0 16680 answers in 502 s -> <scratch>/24-69eabbb/ssweep.json
+2026-12-07T23:19:51Z isweep rc=0 2225 answers in 34 s -> <scratch>/24-69eabbb/isweep.json
+2026-12-07T23:33:22Z suite rc=0 1638 passed in 810.64s (0:13:30)
+2026-12-08T00:01:02Z snap wm-probe-stage-e rc=0
+2026-12-08T00:01:53Z e1 original rc=0 267/272 correct in 50.3 s
+2026-12-08T00:02:49Z e1 revised rc=0 272/272 correct in 56.2 s
+2026-12-08T00:03:03Z dx rc=0
+2026-12-08T00:03:03Z before benchmark/e2/FREEZE-final.json rc=0
+2026-12-08T00:03:03Z before benchmark/e2s/FREEZE.json rc=0
+2026-12-08T00:03:03Z before FREEZE-r1 rc=0
+2026-12-08T00:04:13Z e2 rc=0 [e2-r1] 187/192 scored correct, 35 probes, 2/2 conformance checks pass, in 70.0 s
+2026-12-08T00:04:26Z e2s rc=0 [e2-r1] 25/29 scored correct, 2 probes, 0/0 conformance checks pass, in 12.3 s
+2026-12-08T00:04:26Z after benchmark/e2/FREEZE-final.json rc=0
+2026-12-08T00:04:26Z after benchmark/e2s/FREEZE.json rc=0
+2026-12-08T00:04:26Z after FREEZE-r1 rc=0
+2026-12-08T00:04:26Z DONE

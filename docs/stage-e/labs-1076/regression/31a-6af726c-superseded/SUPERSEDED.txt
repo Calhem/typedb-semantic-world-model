@@ -1,0 +1,6 @@
+Gate of 6af726c (the first 31-A commit, never pushed). Not acceptance evidence for 31-A.
+Its retained-database snapshot showed 3 frame-transform holds answers in a hypothetical world (plan-move-bench) going
+from STIPULATED to DISPUTED: the first combination rule counted a record overridden through the frame-transform slot
+as a contradiction, against functional exclusivity. The rule was refined (only a polarity verdict, denied or ended,
+on the same content a holding record entails contradicts it) and the commit amended; the gate was repeated.
+Kept as found (LABS-1.075-A A8 practice).

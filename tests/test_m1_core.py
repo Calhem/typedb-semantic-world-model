@@ -110,8 +110,10 @@ def test_classification_by_concepts_keeps_competing_labels(wm, warehouse):
                    until_superseded=True, attester="detector")
     c2 = wm.attest(w, "classified-as", {"classified": "box-17", "class": "bin-concept"}, start=T("10:00"),
                    until_superseded=True, attester="detector")
-    a = wm.holds(w, "classified-as", {"classified": "box-17"}, T("10:30"))
-    assert a.status == Status.UNKNOWN and a.alternatives == tuple(sorted((c1, c2)))
+    # DI-31 (LABS-1.076, SD-CORE-1): each label is asked as its exact content (before, by the subset {classified})
+    for cls, c in (("parcel", c1), ("bin-concept", c2)):
+        a = wm.holds(w, "classified-as", {"classified": "box-17", "class": cls}, T("10:30"))
+        assert a.status == Status.UNKNOWN and a.alternatives == (c,)
     wm.accept(c1)
     assert wm.holds(w, "classified-as", {"classified": "box-17", "class": "parcel"}, T("10:30")).holds is True
 

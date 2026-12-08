@@ -95,6 +95,11 @@ PARAMS = {"has-quality": QUALITY_PARAMS, "positioned-in": POSE_PARAMS, "frame-tr
 # Functional slots of the core: one value at a time per slot. With the A0 module they are declared as data in TypeDB
 # (functional-slot entities, A0.3) at create or upgrade; without it (a Core 0.3 database) this constant is used.
 CORE_SLOTS = {"located-at": (("located",), "place")}
+# DI-31 (SD-CORE-1): the roles a content type documents as optional (docs/architecture/world-ontology-v0.1.md §4.4,
+# the E2 fixture format's content types, the mechanical profile). Every other role of a proposition type is mandatory
+# for content addressing (holds, judgement). A subtype inherits its ancestors' optional roles.
+OPTIONAL_ROLES = {"classified-as": frozenset({"context"}), "depends-on": frozenset({"kind"}),
+                  "has-quality": frozenset({"value", "unit"}), "connected-to": frozenset({"joint-kind"})}
 PARAMS_VALUE = "@params"     # a constraint whose value is the content's parameters (ranges, translation, rotation)
 # Concepts a core module seeds when installed (D-D-2): the core dependency kinds.
 MODULE_CONCEPTS = {"core-0.4-d": (("category", "dependency:physical", "physical dependency"),
@@ -114,6 +119,44 @@ def connect(address=None):
                          Credentials(os.environ.get("WM_TYPEDB_USERNAME", "admin"),
                                      os.environ.get("WM_TYPEDB_PASSWORD", "password")),
                          DriverOptions(DriverTlsConfig.disabled()))
+
+
+def _combined(recs, is_a):
+    """DI-31 31-A: several decided records of contents that one exact question addresses (the asked type and a subtype
+    with the same bindings, or parameterised content without its parameters: GAP-SPATIAL-8), as one record, so that no
+    record is selected by load order.
+    - A disputed record makes the answer DISPUTED.
+    - Records that hold answer it, citing all of them. A negative record contradicts them only when it is a polarity
+      verdict (denied or ended) on the same content a holding record entails: the same parameters and the same or a
+      more general type. A record excluded or overridden through a functional slot, a negative record of other
+      parameters, or a subtype's negative record, contradicts nothing (functional exclusivity and polymorphism are
+      kept); a contradiction is DISPUTED, citing both sides (never silent, v0.2 §5.3).
+    - Otherwise every record is negative: their shared judgement, citing all of them."""
+    import dataclasses
+    from .judgement import DENIED, ENDED, POLARITY, Judgement
+
+    def union(rs, attr):
+        return tuple(sorted({a.id: a for r in rs for a in getattr(r, attr)}.values(), key=lambda a: a.id))
+
+    def merged(rs, base, **kw):
+        return dataclasses.replace(base, support=union(rs, "support"), conflicts=union(rs, "conflicts"),
+                                   attestations=union(rs, "attestations"),
+                                   constraints=tuple(c for r in rs for c in r.constraints),
+                                   reasons=tuple(sorted({x for r in rs for x in r.reasons})), **kw)
+    disputed = [r for r in recs if r.judgement is Judgement.DISPUTED]
+    holding = [r for r in recs if r.value is True]
+    if disputed:
+        return merged(disputed + holding, disputed[0])
+    if holding:
+        against = [n for n in recs if n.value is False and set(n.reasons) & {DENIED, ENDED}
+                   and any(n.key[2] == h.key[2] and is_a(h.key[0], n.key[0]) for h in holding)]
+        if against:
+            both = holding + against
+            return dataclasses.replace(merged(both, holding[0]), judgement=Judgement.DISPUTED, value="disputed",
+                                       reasons=(POLARITY,), status=Status.DISPUTED, support_status=Status.DISPUTED)
+        status = answer_status(union(holding, "support"))
+        return merged(holding, holding[0], status=status, support_status=status)
+    return merged(recs, recs[0])
 
 
 def utcnow():
@@ -156,6 +199,33 @@ class UnknownRoleError(ValueError):
         hint = "".join(f"; {h}" for h in hints)
         super().__init__(f"{type!r} has no role {', '.join(map(repr, self.unknown))}: readers take its core role "
                          f"names {self.valid}{hint} (nothing answered)")
+
+
+class IncompleteContentError(ValueError):
+    """DI-31 31-B (SD-CORE-1): a question that addresses content without one of its type's mandatory roles is
+    malformed: an established refusal, never an answer. `type`, `missing` (the mandatory core role names not given)
+    and `mandatory` (all of them) say why. Optional roles (OPTIONAL_ROLES) may be omitted: the question then
+    addresses the content without them."""
+
+    def __init__(self, type, missing, mandatory):
+        self.type, self.missing, self.mandatory = type, sorted(missing), sorted(mandatory)
+        super().__init__(f"{type!r} content needs its mandatory role(s) {', '.join(map(repr, self.missing))} "
+                         f"(mandatory: {self.mandatory}): the question is malformed (SD-CORE-1; nothing answered)")
+
+
+class SlotQuestionError(ValueError):
+    """DI-27 (SD-CORE-2; DI-19 report §1): a value question that names no declared functional slot is malformed: an
+    established refusal, never an answer. `reason` is "half-specified" (only one of key_role and value_role given,
+    27-C) or "no-declared-slot" (explicit roles on a type with no declared slot that an attested constraint governs,
+    such as office-holding under exclusive-office: the value readers cannot apply it, 27-A)."""
+
+    def __init__(self, type, reason, key_role, value_role, slots=()):
+        self.type, self.reason, self.key_role, self.value_role = type, reason, key_role, value_role
+        self.slots = sorted(slots)
+        what = ("give both key_role and value_role, or neither" if reason == "half-specified"
+                else f"declared slots: {self.slots or 'none'}")
+        super().__init__(f"{type!r}: key_role={key_role!r}, value_role={value_role!r} name no declared functional "
+                         f"slot ({reason}; {what}; nothing answered)")
 
 
 class PropositionIdCollision(ValueError):
@@ -546,6 +616,23 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
             hints = [f"{u!r} is stored as {core!r}" for u in sorted(unknown) for core, labels in sorted(valid.items())
                      if any(lab.split(":")[-1] == u for lab in labels)]
             raise UnknownRoleError(type, unknown, valid, hints)
+
+    def mandatory_roles(self, type):
+        """DI-31 31-B (SD-CORE-1): the core role names a question about `type` content must give: every role of a
+        proposition type except those documented as optional (OPTIONAL_ROLES, inherited by subtypes). Event types
+        have none (an event description is not addressed by holds)."""
+        if self.is_a(type, "event"):
+            return []
+        optional = set().union(*(o for t, o in OPTIONAL_ROLES.items() if self.is_a(type, t)))
+        return sorted(set(self.role_names(type)) - optional)
+
+    def check_complete(self, type, roles):
+        """Refuse a content question without a mandatory role (IncompleteContentError, DI-31 31-B). Role names are
+        checked first (check_roles), so an unknown name is still UnknownRoleError."""
+        mandatory = self.mandatory_roles(type)
+        missing = [r for r in mandatory if roles.get(r) in (None, "", [], ())]
+        if missing:
+            raise IncompleteContentError(type, missing, mandatory)
 
     # ---- functional slots (A0.3) ---------------------------------------------------------------------------------
     def _declare_core_slots(self):
@@ -1377,6 +1464,17 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         """The value(s) of a relationship for `subject` at valid time t, for a perspective, as known at `as_of`.
         key_role and value_role, when given, are checked as in holds() (LABS-1.052)."""
         self.check_roles(type, [r for r in (key_role, value_role) if r])
+        # DI-27 27-C (SD-CORE-2): a half-specified role pair is malformed. 27-A (D-VA-3, DX-6; DI-19 report §1: the
+        # value readers apply declared slots only and "refuse a type with no declared slot, such as office-holding"):
+        # explicit roles on a type with no declared slot that an attested constraint governs are refused, because
+        # the value readers cannot apply that constraint (an exclusive office's two holders were listed as
+        # undisputed). Explicit roles on a non-functional type no constraint governs (employment, has-quality) and
+        # the other side of a declared slot (located-at by place) stay questions (A0, LABS-1.003; reader contracts
+        # evidence-core §2.1)
+        if bool(key_role) != bool(value_role):
+            raise SlotQuestionError(type, "half-specified", key_role, value_role)
+        if key_role and not self._constraints(type) and self._attested_scopes(type):
+            raise SlotQuestionError(type, "no-declared-slot", key_role, value_role)
         if not key_role:
             simple = sorted({(ks, v) for _, ks, v in self._constraints(type) if len(ks) == 1})
             if len(simple) != 1:
@@ -1425,16 +1523,26 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         ids = tuple(sorted(a.id for a in support))
         if not values:
             return Answer(Status.UNKNOWN, alternatives=alternatives)
+        sides = []                                   # DI-27 27-B: each value's own sides, apart from `support`
+        for v in values:
+            classes = [(cls, sup, "disputed" if cls in disputed else "holds")
+                       for cls, sup in list(holding.items()) + list(disputed.items()) if v in dict(cls[1]).get(value_role, ())]
+            sides.append({"value": v, "judgement": "disputed" if any(j == "disputed" for _, _, j in classes) else "holds",
+                          "for": tuple(sorted({a.id for _, sup, _ in classes for a in sup if verdict(a, t)})),
+                          "against": tuple(sorted({a.id for _, sup, _ in classes for a in sup
+                                                   if verdict(a, t) is False}))})
         if disputed or self._conflicts(holding):
-            return Answer(Status.DISPUTED, values=tuple(values), support=ids, alternatives=alternatives, evidence=evidence)
+            return Answer(Status.DISPUTED, values=tuple(values), support=ids, alternatives=alternatives, evidence=evidence,
+                          value_sides=tuple(sides))
         return Answer(answer_status(support), values=tuple(values), support=ids, alternatives=alternatives,
-                      evidence=evidence)
+                      evidence=evidence, value_sides=tuple(sides))
 
     def holds(self, world, type, roles, t, as_of=None, perspective=SYSTEM):
         """Does this content hold at t for the perspective? Evidence-backed status with polarity: the canonical
         judgement (`judgement`) as an Answer. Role names are the type's core role names (`role_names`); any other is
         refused with UnknownRoleError (LABS-1.052)."""
         self.check_roles(type, roles)
+        self.check_complete(type, roles)          # DI-31 31-B
         rec, about, fallback, _ = self._question(world, type, roles, t, as_of, perspective)
         alternatives = self._alternatives(about, t, perspective, as_of)
         if rec is not None:
@@ -1452,6 +1560,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         only declared constraints apply (how an attested constraint is itself judged: never recursively). Role names
         are checked as in holds()."""
         self.check_roles(type, roles)
+        self.check_complete(type, roles)          # DI-31 31-B
         rec, _, _, first = self._question(world, type, roles, t, as_of, perspective, attested, _memo)
         if rec is None:
             rec = first
@@ -1519,7 +1628,14 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         want = {r: {ident.canonical(x) for x in as_ids(v)} for r, v in roles.items()}
 
         def matches(a):
-            return self.is_a(a.ctype, type) and all(want[r] <= {ident.canonical(x) for x in a.roles.get(r, [])} for r in want)
+            # DI-31 31-A (SD-CORE-1): exact content identity. The content's type is `type` or a subtype
+            # (polymorphism), and its role bindings are exactly those given, under the perspective's identity: no
+            # role the question omits, and the same players in every role (a set-valued role as a set). Before
+            # 31-A the given roles were a subset filter, so an omitted optional role matched contents that have it.
+            if not self.is_a(a.ctype, type):
+                return False
+            have = {r: {ident.canonical(x) for x in ids} for r, ids in a.roles.items() if ids}
+            return have == want
 
         about = [a for a in atts.values() if matches(a)]
         peers = about
@@ -1532,12 +1648,16 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
             peers = peers + self._scope_rivals(world, as_of, perspective, peers, ident,
                                                pool=None if self.selective else atts, t=t, memo=memo)
         recs = self._records(peers, ident, t, perspective, as_of, world=world, attested=attested, memo=memo)
-        first = None
-        for rec in recs.values():
-            if rec.value is not None and any(matches(a) for a in rec.support):
-                return rec, about, None, None
-            if first is None and rec.value is None and any(matches(a) for a in rec.attestations):
-                first = rec
+        # DI-31 31-A: no load-order selection. Exact identity addresses one content per type; with several decided
+        # records (the asked type and a subtype with the same bindings, or parameterised content, GAP-SPATIAL-8),
+        # they are combined (`_combined`), never picked by the order they were loaded in
+        decided_ = sorted((rec for rec in recs.values() if rec.value is not None
+                           and any(matches(a) for a in rec.support)), key=lambda r: repr(r.key))
+        undecided_ = sorted((rec for rec in recs.values() if rec.value is None
+                             and any(matches(a) for a in rec.attestations)), key=lambda r: repr(r.key))
+        first = undecided_[0] if undecided_ else None
+        if decided_:
+            return (decided_[0] if len(decided_) == 1 else _combined(decided_, self.is_a)), about, None, None
         for decl, ks, v in keyed:          # root first: the most general constraint that settles it is cited
             if v in roles:
                 other = self._value(world, decl, {k: as_ids(roles[k])[0] for k in ks}, v, t, as_of, perspective)

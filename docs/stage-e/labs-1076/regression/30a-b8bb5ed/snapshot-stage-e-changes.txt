@@ -1,0 +1,6 @@
+{"answers": 106752, "changed": 30, "by_reader": {"measurements": 15, "compare_measurements": 15}}
+baseline: 30b-4003d0b. All 30 changes are one statement (sample-12, q-mass, accepted, attester qa) stated in unit
+u-kg, a second id for the kilogram (factor 1, probes/stage_e_entry_di.py): 15 measurements and 15
+compare_measurements answers. Field-level: unit "u-kg" -> "kg" (the dimension's SI unit, as every measure entry
+already reports) and the additive stated {"range": [3.5, 3.5], "unit": "u-kg"}. The range is unchanged. No other field
+or answer changed.
