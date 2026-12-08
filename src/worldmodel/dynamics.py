@@ -635,7 +635,11 @@ class DynamicsMixin:
             for ev in entry.stated_roles.get("event", []):
                 accounts = self._admissible_accounts(world, ev, as_of, perspective, _memo=memo)
                 span = _representative(accounts)            # start / end: compatibility presentation (DI-36 36-B)
-                out.append({"_starts": [occurrence_start(a) for a in accounts], "event": ev, "claim": claim_label(entry), "claim_status": entry.status,
+                # DI-29 29-A/29-B (additive): the claim's own attestations, each with its acceptance (`claims()`),
+                # and the ids its judgement rests on; a reader decides which of them it reports
+                out.append({"_starts": [occurrence_start(a) for a in accounts], "_attestations": entry.claims(),
+                            "_claim_support": entry.support_ids,
+                            "event": ev, "claim": claim_label(entry), "claim_status": entry.status,
                             "claimed_by": sorted({x["attester"] for x in entry.claims()}),
                             "start": span[0] if span else None, "end": span[1] if span else None,
                             "occurrences": sorted(self._established_occurrences(world, ev, t, as_of, perspective,
@@ -1023,10 +1027,14 @@ class DynamicsMixin:
         initiators, alternatives = [], []
         for ev in (self._events_claiming(world, pid, "initiates", t, as_of, perspective, memo) if pid else []):
             timing = b_time_across(ev.pop("_starts"), t, t)      # DI-36 36-B: B-time at t, across every account
+            # DI-29 29-A (DX-11, SD-CAU-2; additive): `attestations`, every attestation of the initiates claim with its
+            # acceptance, on both lists; `claim_support`, the attestations the accepted claim rests on, on
+            # `initiated_by` only. An alternative's attestations are reported, never as support for anything
+            attestations, claim_support = ev.pop("_attestations"), ev.pop("_claim_support")
             if timing is None:
                 continue                                         # certainly starts after t (under every account)
             if ev["claim"] != "accepted":
-                alternatives.append({**ev, "timing": timing})
+                alternatives.append({**ev, "timing": timing, "attestations": attestations})
                 continue
             causes, seen = [], set()
             for subject in [ev["event"], *ev["occurrences"]]:
@@ -1034,7 +1042,8 @@ class DynamicsMixin:
                     if (c["cause"], c["effect"]) not in seen:
                         seen.add((c["cause"], c["effect"]))
                         causes.append(c)
-            initiators.append({**ev, "timing": timing, "causes": causes})
+            initiators.append({**ev, "timing": timing, "causes": causes, "attestations": attestations,
+                               "claim_support": claim_support})
         return {"content": {"type": type, "roles": roles}, "holds": answer, "initiated_by": initiators,
                 "alternatives": alternatives}
 
