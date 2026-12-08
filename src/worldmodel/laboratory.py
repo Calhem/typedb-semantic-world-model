@@ -96,10 +96,9 @@ def _sampling_accounts(wm, world, sample, t, as_of, perspective):
         out.append({"event": e, "sampler": roles.get("sampler", []), "sampled": roles.get("sampled", []),
                     "account": "accepted" if span else "not accepted",
                     "start": span[0] if span else None, "end": span[1] if span else None,
-                    "occurrences": [{"occurrence": o,
-                                     "status": wm.occurrence_status(world, o, at, as_of, perspective,
-                                                                    details=False)["status"] if at else None}
-                                    for o in wm.occurrences_of(world, e, as_of, perspective)],
+                    # DI-39 39-A: every describes link visible in the context, with its judgement; a status only
+                    # through an ESTABLISHED link
+                    "occurrences": wm._occurrence_entries(world, e, at, as_of, perspective),
                     "claimed_effects": [{"kind": x["kind"], "outcome": x["outcome"]["type"], "claim": x["claim"],
                                          "claimed_by": x["claimed_by"],
                                          "after": x["state"]["after"].holds if x["state"] else None}

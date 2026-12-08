@@ -244,10 +244,9 @@ def official_act(wm, world, event, power=None, as_of=None, perspective=SYSTEM):
               "office": office, "context": context,
               "account": "accepted" if span else "not accepted", "start": span[0] if span else None,
               "end": span[1] if span else None,
-              "occurrences": [{"occurrence": o, "status": wm.occurrence_status(world, o, at, as_of, perspective,
-                                                                              details=False)["status"]
-                               if at is not None else None}
-                              for o in wm.occurrences_of(world, event, as_of, perspective)],
+              # DI-39 39-A: every describes link visible in the context, with its judgement; a status only through
+              # an ESTABLISHED link
+              "occurrences": wm._occurrence_entries(world, event, at, as_of, perspective),
               "office_held": None, "authority": None, "capability": None, "agent": None,
               "by_official": {o: {"office_held": None, "authority": None, "capability": None, "agent": None}
                               for o in officials}}

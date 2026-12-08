@@ -560,6 +560,34 @@ class DynamicsMixin:
         return {o: rec for d, o, rec in self._links(world, description, "description", t, as_of, perspective, memo)
                 if rec.judgement is Judgement.ESTABLISHED}
 
+    # ---- DI-39 39-A (LABS-1.077, owner decision (b)): describes links in listings and profile readers -----------------
+    def _description_links(self, world, description, at, as_of, perspective, memo):
+        """{occurrence: link report} for every describes link of `description` visible in the context (world,
+        knowledge time, perspective, supersession; any judgement), each judged canonically (DI-28, `link_report`) at
+        `at`. With no time (`at` None) every visible link is listed and none is judged (report None), as
+        `occurrence()` does for an account with no time. Listing a link never establishes it."""
+        visible = sorted({o for _, o, _ in self._links(world, description, "description", TIMELESS, as_of,
+                                                       perspective, memo)})
+        if at is None:
+            return {o: None for o in visible}
+        recs = {}
+        for _, o, rec in self._links(world, description, "description", at, as_of, perspective, memo):
+            recs.setdefault(o, rec)
+        return {o: link_report(description, o, recs.get(o)) for o in visible}
+
+    def _occurrence_entries(self, world, description, at, as_of=None, perspective=SYSTEM, _memo=None):
+        """A profile reader's `occurrences` (DI-39 39-A): one entry per describes link of the description visible in
+        the context, {occurrence, status, link}. `link` is the link report at `at`; `status` is the occurrence's own
+        status at `at`, given only through an ESTABLISHED link: through any other link, or with no time, it is None.
+        A profile reader draws no conclusion about an occurrence from a link that is not established."""
+        memo = _memo or _Memo(self, world, as_of, perspective)
+        out = []
+        for o, rep in self._description_links(world, description, at, as_of, perspective, memo).items():
+            est = rep is not None and rep["state"] == "established"
+            out.append({"occurrence": o, "status": self._status_at(world, o, at, as_of, perspective, memo)
+                        if est else None, "link": rep})
+        return out
+
     def _status_at(self, world, occurrence, t, as_of, perspective, memo):
         key = (occurrence, t)
         if key not in memo.statuses:
@@ -993,6 +1021,7 @@ class DynamicsMixin:
         each with its descriptions, interval, kinds and actors (from the perspective's accepted descriptions), and the
         judgement and status of its part-of content: established, or disputed (DI-1: listed, never dropped)."""
         kinds = {e["event"]: e for e in self.events(world, as_of=as_of, perspective=perspective)}
+        memo = _Memo(self, world, as_of, perspective)
         steps = []
         for f in self.facts_about(world, process, t, as_of, perspective):
             if not self.is_a(f["type"], "part-of") or process not in f["roles"].get("whole", []):
@@ -1011,15 +1040,26 @@ class DynamicsMixin:
                                                   for a in accounts[d]],
                               "kinds": sorted({k for d in descs if d in kinds for k in kinds[d]["kinds"]}),
                               "actors": sorted({x for d in descs if d in kinds for x in kinds[d]["roles"].get("actor", [])}),
-                              "support": f["support"], "judgement": f["judgement"], "status": f["status"]})
+                              "support": f["support"], "judgement": f["judgement"], "status": f["status"],
+                              # DI-39 39-A (additive): every describes link naming the occurrence (or its identity
+                              # class) visible in the context, judged canonically at t (DI-28)
+                              "description_links": [link_report(d, o, rec) for d, o, rec in sorted(
+                                  self._links(world, occ, "occurrence", t, as_of, perspective, memo),
+                                  key=lambda x: (x[0], x[1]))]})
         far = max((s["start"].earliest for s in steps if s["start"]), default=None)
         return sorted(steps, key=lambda s: (s["start"].earliest if s["start"] else far, s["occurrence"]))
 
     def actions_of(self, world, agent, as_of=None, perspective=SYSTEM):
         """Event descriptions in which `agent` is the actor and that are classified as actions, for the perspective.
         (v0.2 also requires the actor's agent capacity; capacities are Stage C, so this lists the classification.)"""
+        # DI-39 39-A (additive): `occurrence_links`, every describes link of the description visible in the context,
+        # judged canonically (DI-28) at this account's own start (each entry is one account); None without a start
+        memo = _Memo(self, world, as_of, perspective)
         return [{"event": e["event"], "kinds": e["kinds"], "start": e["start"], "end": e["end"],
-                 "occurrences": self.occurrences_of(world, e["event"], as_of, perspective), "attester": e["attester"]}
+                 "occurrences": self.occurrences_of(world, e["event"], as_of, perspective), "attester": e["attester"],
+                 "occurrence_links": self._description_links(world, e["event"],
+                                                             e["start"].earliest if e["start"] else None, as_of,
+                                                             perspective, memo)}
                 for e in self.events(world, participant=agent, as_of=as_of, perspective=perspective)
                 if "action" in e["kinds"] and agent in e["roles"].get("actor", [])]
 

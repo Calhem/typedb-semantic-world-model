@@ -109,7 +109,6 @@ class AgencyMixin:
                         for k in e["kinds"]})
         content = self.content(event) or {"roles": {}}
         at = span[0].earliest if span and span[0] else None
-        occs = self.occurrences_of(world, event, as_of, perspective)
         actors = []
         for actor in content["roles"].get("actor", []):
             entry = {"actor": actor, "agent": None, "capability": None}
@@ -121,9 +120,9 @@ class AgencyMixin:
         return {"event": event, "account": "accepted" if span else "not accepted",
                 "start": span[0] if span else None, "end": span[1] if span else None,
                 "kinds": kinds, "classified_action": "action" in kinds,
-                "occurrences": [{"occurrence": o, "status": self.occurrence_status(world, o, at, as_of, perspective,
-                                                                                   details=False)["status"]}
-                                for o in occs] if at is not None else [{"occurrence": o, "status": None} for o in occs],
+                # DI-39 39-A: every describes link visible in the context, with its judgement; a status only
+                # through an ESTABLISHED link
+                "occurrences": self._occurrence_entries(world, event, at, as_of, perspective),
                 "participants": content["roles"], "actors": actors, "capability": capability, "context": context}
 
     def agency_report(self, world, as_of=None, perspective=SYSTEM):
