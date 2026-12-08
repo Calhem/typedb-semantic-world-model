@@ -207,7 +207,7 @@ class PhysicalMixin:
         return out
 
     # ---- A2: frame chains and derived positions ------------------------------------------------------------------
-    def _frame_edges(self, world, t, as_of, perspective):
+    def _frame_edges(self, world, t, as_of, perspective, with_attestations=False):
         """The frame-transform contents judged for the perspective at t, as graph edges. Holding contents are usable;
         polarity-disputed ones are kept and marked, so any chain through them is DISPUTED."""
         if self.selective:
@@ -229,7 +229,8 @@ class PhysicalMixin:
                           "support": r.support_ids, "disputed": r.judgement is Judgement.DISPUTED,
                           # DI-29 29-D (additive): the deciding accepted attestations on each side of the transform
                           "sides": {"for": r.assertion_ids, "against": r.denial_ids}})
-        return sorted(edges, key=lambda e: (e["parent"], e["child"], e["support"]))
+        edges = sorted(edges, key=lambda e: (e["parent"], e["child"], e["support"]))
+        return (edges, list(atts.values())) if with_attestations else edges
 
     @staticmethod
     def _search(edges, source, target, limit):
@@ -353,14 +354,14 @@ class PhysicalMixin:
             return {"transform": Transform(), "status": None, "chain": [], "frames": [source], "reason": None,
                     "search": {"complete": True, "truncated": False, "limit": limit, "edges_examined": 0,
                                "frames_reached": 1, "edges_in_graph": len(edges), "hops": 0, "cycle": False,
-                               "relevant_edges": 0, "verified": True, "inconsistent": []}}
+                               "relevant_edges": 0, "verified": True, "inconsistent": [], "disputed": []}}
         pot, pred, adj, search = self._search(edges, source, target, limit)
         if target not in pot:
             reason = (f"search truncated after {search['edges_examined']} edge examinations (limit {limit}) without "
                       f"reaching {target}" if search["truncated"] else f"no frame chain from {source} to {target}")
             return {"transform": None, "status": Status.UNKNOWN, "chain": [], "frames": [], "reason": reason,
                     "search": {**search, "hops": None, "cycle": None, "relevant_edges": None, "verified": False,
-                               "inconsistent": []}}
+                               "inconsistent": [], "disputed": []}}
         steps, n = [], target
         while pred[n] is not None:
             prev, i, direction = pred[n]
@@ -370,8 +371,12 @@ class PhysicalMixin:
         frames = [source] + [edges[i]["parent"] if d == "forward" else edges[i]["child"] for _, i, d in steps]
         chain = self._describe(edges, steps)
         info = {**search, "hops": len(steps), "cycle": None, "relevant_edges": None, "verified": False,
-                "inconsistent": []}
+                "inconsistent": [], "disputed": []}
         if search["truncated"]:      # a candidate only: not authoritative until every route is checked (LABS-1.009)
+            # DI-29 29-F: only the reached chain was checked, so only its disputed transforms are listed
+            info["disputed"] = [{"parent": edges[i]["parent"], "child": edges[i]["child"],
+                                 "support": edges[i]["support"], "sides": edges[i].get("sides"), "on_chain": True}
+                                for _, i, _ in steps if edges[i]["disputed"]]
             if any(edges[i]["disputed"] for _, i, _ in steps):
                 # DI-25 C2 (SD-SPA-3): a disputed transform on the reached chain is an established dispute whatever
                 # the unchecked routes say, so truncation must not turn it into a usable (if unverified) transform
@@ -390,7 +395,13 @@ class PhysicalMixin:
                 bad.append({"parent": e["parent"], "child": e["child"], "support": e["support"],
                             "translation_gap_m": dt, "angle_gap_rad": da})
         info.update({"cycle": len(relevant) > len(steps), "relevant_edges": len(relevant), "verified": True,
-                     "inconsistent": bad})
+                     "inconsistent": bad,
+                     # DI-29 29-F (D-TB-3; additive): every disputed transform on any simple source-target chain,
+                     # on the shortest chain or off it, with its support and dispute sides
+                     "disputed": [{"parent": edges[i]["parent"], "child": edges[i]["child"],
+                                   "support": edges[i]["support"], "sides": edges[i].get("sides"),
+                                   "on_chain": any(i == j for _, j, _ in steps)}
+                                  for i in sorted(relevant) if edges[i]["disputed"]]})
         if bad:
             return {"transform": None, "status": Status.DISPUTED, "chain": chain, "frames": frames,
                     "reason": "chains disagree (ambiguous frame relationships)", "search": info}
@@ -429,10 +440,17 @@ class PhysicalMixin:
         no transform (the frame-transform rule never applies to a frame and itself, so `rule` is None in both cases).
         An id naming a stored thing that is not a frame is refused (a P-5 precondition).
         `chain_tolerance` is the fixed angular tolerance (rad) at which chains must agree (SD-SPA-1)."""
-        edges = self._frame_edges(world, t, as_of, perspective)
+        edges, atts = self._frame_edges(world, t, as_of, perspective, with_attestations=True)
         r = self._resolve(edges, source, target, limit)
+        # DI-29 29-F (D-TB-7, v0.2 6.2; additive): unreviewed frame-transform attestations by others that bear on the
+        # answer (relating the source, the target or any frame the search reached), as alternatives: never edges,
+        # never support
+        reached = set(r["frames"]) | {source, target} | set(self._search(edges, source, target, r["search"]["limit"])[0])
+        bearing = [a for a in atts if self.is_a(a.ctype, "frame-transform")
+                   and reached & {x for role in ("parent", "child") for x in a.roles.get(role, [])}]
         out = {"source": source, "target": target, "rule": RULE, **r, "basis": None,
-               "chain_tolerance": CHAIN_TOLERANCE}
+               "chain_tolerance": CHAIN_TOLERANCE, "alternatives": list(self._alternatives(bearing, t, perspective,
+                                                                                           as_of))}
         if source == target:
             with self._reading() as tx:
                 try:
