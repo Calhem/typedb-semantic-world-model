@@ -1,0 +1,23 @@
+2026-12-08T14:23:40Z new=f42c87d suite=f42c87d base=7ade247 clean: 0/0/0
+2026-12-08T14:23:40Z suite skipped: run at the same revision by 39b-f42c87d/suite4
+2026-12-08T14:59:36Z snap stage-e (base code) rc=0
+2026-12-08T15:31:31Z snap stage-e (new code) rc=0
+2026-12-08T15:31:35Z attr stage-e rc=0 {  "answers": 106752,  "changed": 175,  "counts": {   "explained 39-A listed link+DI-39 39-B usable_accounts / check_action": 3,   "explained 39-A listed link+DI-39 39-B usable_accounts / provenance": 5,   "explained 39-A listed link+DI-39 39-B usable_accounts / replacement": 10,   "explained DI-39 39-A description_links / process_steps": 23,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / check_action": 37,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / official_act": 2,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / provenance": 15,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / replacement": 10, 
+2026-12-08T15:32:24Z views stage-e rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-08T16:04:27Z snap mp-u (base code) rc=0
+2026-12-08T16:36:50Z snap mp-u (new code) rc=0
+2026-12-08T16:36:55Z attr mp-u rc=0 {  "answers": 106752,  "changed": 175,  "counts": {   "explained 39-A listed link+DI-39 39-B usable_accounts / check_action": 3,   "explained 39-A listed link+DI-39 39-B usable_accounts / provenance": 5,   "explained 39-A listed link+DI-39 39-B usable_accounts / replacement": 10,   "explained DI-39 39-A description_links / process_steps": 23,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / check_action": 37,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / official_act": 2,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / provenance": 15,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / replacement": 10, 
+2026-12-08T16:37:47Z views mp-u rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-08T16:37:54Z build fresh rc=0
+2026-12-08T17:11:13Z snap fresh (base code) rc=0
+2026-12-08T17:49:44Z snap fresh (new code) rc=0
+2026-12-08T17:49:49Z attr fresh rc=0 {  "answers": 106752,  "changed": 175,  "counts": {   "explained 39-A listed link+DI-39 39-B usable_accounts / check_action": 3,   "explained 39-A listed link+DI-39 39-B usable_accounts / provenance": 5,   "explained 39-A listed link+DI-39 39-B usable_accounts / replacement": 10,   "explained DI-39 39-A description_links / process_steps": 23,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / check_action": 37,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / official_act": 2,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / provenance": 15,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / replacement": 10, 
+2026-12-08T17:50:45Z views fresh rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-08T17:50:46Z dropped wm-probe-l1077-fresh rc=0
+2026-12-08T17:50:48Z copy+migrate rc=0
+2026-12-08T18:27:28Z snap copy (base code) rc=0
+2026-12-08T19:02:06Z snap copy (new code) rc=0
+2026-12-08T19:02:11Z attr copy rc=0 {  "answers": 106752,  "changed": 175,  "counts": {   "explained 39-A listed link+DI-39 39-B usable_accounts / check_action": 3,   "explained 39-A listed link+DI-39 39-B usable_accounts / provenance": 5,   "explained 39-A listed link+DI-39 39-B usable_accounts / replacement": 10,   "explained DI-39 39-A description_links / process_steps": 23,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / check_action": 37,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / official_act": 2,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / provenance": 15,   "explained DI-39 39-A link+DI-39 39-B usable_accounts / replacement": 10, 
+2026-12-08T19:02:57Z views copy rc=0   judgements different: 0   role-presentation changes different: 0 
+2026-12-08T19:02:59Z dropped wm-copy-pre-e-mp-u-migrated rc=0
+2026-12-08T19:02:59Z DONE

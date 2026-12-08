@@ -1,0 +1,29 @@
+E2 (192 questions, selective path), three alternating rounds each; per-question median of the rounds, then p50/p95 over questions.
+A = 7ade247 (LABS-1.077 start), B = f42c87d (DI-39 39-B)
+A all p50 63.2 p95 316.5 max 816
+   S 25 p50 11 p95 36
+   F 35 p50 32 p95 86
+   M 35 p50 100 p95 250
+   C 30 p50 81 p95 281
+   P 25 p50 78 p95 174
+   X 42 p50 180 p95 454
+B all p50 65.1 p95 427.1 max 999
+   S 25 p50 11 p95 38
+   F 35 p50 32 p95 82
+   M 35 p50 141 p95 389
+   C 30 p50 89 p95 243
+   P 25 p50 115 p95 248
+   X 42 p50 178 p95 629
+largest increases (median ms A -> B):
+  X-005 454 -> 717
+  X-016 377 -> 629
+  X-017 242 -> 460
+  X-030 329 -> 517
+  X-007 816 -> 999
+  X-006 460 -> 621
+  M-006 143 -> 299
+  X-018 278 -> 423
+  M-015 250 -> 389
+  M-007 189 -> 323
+  X-002 294 -> 428
+  M-002 316 -> 440
