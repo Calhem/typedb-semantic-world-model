@@ -1,0 +1,149 @@
+warning: `VIRTUAL_ENV=<path> does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+FFFFFFFFFF..                                                             [100%]
+=================================== FAILURES ===================================
+_______ test_defect_a_constraint_dispute_cites_the_constraint[selective] _______
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+
+    def test_defect_a_constraint_dispute_cites_the_constraint(model):
+        wm, w, c, apps, _ = model
+        f = entry(wm, w, "bea", "depot-7", T(5))
+        assert f["status"] == Status.DISPUTED
+>       (cs,) = f["constraint_support"]
+                ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:64: KeyError
+_________ test_defect_a_constraint_dispute_cites_the_constraint[full] __________
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+
+    def test_defect_a_constraint_dispute_cites_the_constraint(model):
+        wm, w, c, apps, _ = model
+        f = entry(wm, w, "bea", "depot-7", T(5))
+        assert f["status"] == Status.DISPUTED
+>       (cs,) = f["constraint_support"]
+                ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:64: KeyError
+___________________ test_the_same_record_as_holds[selective] ___________________
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+
+    def test_the_same_record_as_holds(model):
+        wm, w, c, apps, _ = model
+        f = entry(wm, w, "bea", "depot-7", T(5))
+        ans = wm.holds(w, "office-holding", {"classified": "bea", "class": "site-manager", "context": "depot-7"}, T(5))
+>       assert [dict(x) for x in ans.constraint_support] == f["constraint_support"]
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:72: KeyError
+_____________________ test_the_same_record_as_holds[full] ______________________
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+
+    def test_the_same_record_as_holds(model):
+        wm, w, c, apps, _ = model
+        f = entry(wm, w, "bea", "depot-7", T(5))
+        ans = wm.holds(w, "office-holding", {"classified": "bea", "class": "site-manager", "context": "depot-7"}, T(5))
+>       assert [dict(x) for x in ans.constraint_support] == f["constraint_support"]
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:72: KeyError
+____ test_no_applied_attested_constraint_no_entry[selective-bea-depot-9-5] _____
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+who = 'bea', ctx = 'depot-9', t = 5
+
+    @pytest.mark.parametrize("who,ctx,t", [("bea", "depot-9", 5), ("bea", "depot-7", 2)])
+    def test_no_applied_attested_constraint_no_entry(model, who, ctx, t):
+        wm, w, *_ = model
+>       assert entry(wm, w, who, ctx, T(t))["constraint_support"] == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:78: KeyError
+____ test_no_applied_attested_constraint_no_entry[selective-bea-depot-7-2] _____
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+who = 'bea', ctx = 'depot-7', t = 2
+
+    @pytest.mark.parametrize("who,ctx,t", [("bea", "depot-9", 5), ("bea", "depot-7", 2)])
+    def test_no_applied_attested_constraint_no_entry(model, who, ctx, t):
+        wm, w, *_ = model
+>       assert entry(wm, w, who, ctx, T(t))["constraint_support"] == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:78: KeyError
+_______ test_no_applied_attested_constraint_no_entry[full-bea-depot-9-5] _______
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+who = 'bea', ctx = 'depot-9', t = 5
+
+    @pytest.mark.parametrize("who,ctx,t", [("bea", "depot-9", 5), ("bea", "depot-7", 2)])
+    def test_no_applied_attested_constraint_no_entry(model, who, ctx, t):
+        wm, w, *_ = model
+>       assert entry(wm, w, who, ctx, T(t))["constraint_support"] == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:78: KeyError
+_______ test_no_applied_attested_constraint_no_entry[full-bea-depot-7-2] _______
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+who = 'bea', ctx = 'depot-7', t = 2
+
+    @pytest.mark.parametrize("who,ctx,t", [("bea", "depot-9", 5), ("bea", "depot-7", 2)])
+    def test_no_applied_attested_constraint_no_entry(model, who, ctx, t):
+        wm, w, *_ = model
+>       assert entry(wm, w, who, ctx, T(t))["constraint_support"] == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:78: KeyError
+_________________ test_a_declared_slot_adds_nothing[selective] _________________
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+
+    def test_a_declared_slot_adds_nothing(model):
+        wm, w, *_ = model
+        (f,) = [f for f in wm.facts_about(w, "box", T(5)) if wm.is_a(f["type"], "located-at")]
+>       assert f["constraint_support"] == []
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:84: KeyError
+___________________ test_a_declared_slot_adds_nothing[full] ____________________
+
+model = (<worldmodel.model.WorldModel object at 0x109a1fcb0>, 'w', 'att:ec58d734bac64156', {('bea', 'depot-7'): 'att:536434b132bf4b6a', ('cal', 'depot-7'): 'att:e9d718dfc01646cd', ('bea', 'depot-9'): 'att:3e6156909d9f443c'}, 'att:b6b208e2f5e9489e')
+
+    def test_a_declared_slot_adds_nothing(model):
+        wm, w, *_ = model
+        (f,) = [f for f in wm.facts_about(w, "box", T(5)) if wm.is_a(f["type"], "located-at")]
+>       assert f["constraint_support"] == []
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'constraint_support'
+
+tests/test_zz_di29_constraint_support.py:84: KeyError
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/typedb/common/promise.py:32
+  <worktree>/.venv/lib/python3.15/site-packages/typedb/common/promise.py:32: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+    once the ``Promise`` is ``resolve``\ d.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_zz_di29_constraint_support.py::test_defect_a_constraint_dispute_cites_the_constraint[selective]
+FAILED tests/test_zz_di29_constraint_support.py::test_defect_a_constraint_dispute_cites_the_constraint[full]
+FAILED tests/test_zz_di29_constraint_support.py::test_the_same_record_as_holds[selective]
+FAILED tests/test_zz_di29_constraint_support.py::test_the_same_record_as_holds[full]
+FAILED tests/test_zz_di29_constraint_support.py::test_no_applied_attested_constraint_no_entry[selective-bea-depot-9-5]
+FAILED tests/test_zz_di29_constraint_support.py::test_no_applied_attested_constraint_no_entry[selective-bea-depot-7-2]
+FAILED tests/test_zz_di29_constraint_support.py::test_no_applied_attested_constraint_no_entry[full-bea-depot-9-5]
+FAILED tests/test_zz_di29_constraint_support.py::test_no_applied_attested_constraint_no_entry[full-bea-depot-7-2]
+FAILED tests/test_zz_di29_constraint_support.py::test_a_declared_slot_adds_nothing[selective]
+FAILED tests/test_zz_di29_constraint_support.py::test_a_declared_slot_adds_nothing[full]
+10 failed, 2 passed, 1 warning in 1.78s

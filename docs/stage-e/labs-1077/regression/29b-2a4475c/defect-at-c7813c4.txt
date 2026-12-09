@@ -1,0 +1,97 @@
+warning: `VIRTUAL_ENV=<path> does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+..........FFFFFF..                                                       [100%]
+=================================== FAILURES ===================================
+______ test_defect_a_state_that_does_not_hold_cites_the_denial[selective] ______
+
+wm = <worldmodel.model.WorldModel object at 0x10b13fa10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10b13fa10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_defect_a_state_that_does_not_hold_cites_the_denial(wm, L):
+        tr = track(wm, "k8")
+        assert tr["before"]["holds"] is True and tr["after"]["holds"] is False
+        assert tr["after"]["support"] == []                                # unchanged (additive correction)
+        # the ended assertion's end and the denial both decide that it no longer holds (the answer's own support)
+>       assert tr["after"]["sides"] == {"for": [], "against": ids(L, "deny-k8", "h-k8")}
+               ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sides'
+
+tests/test_zz_di29_causal_provenance.py:155: KeyError
+________ test_defect_a_state_that_does_not_hold_cites_the_denial[full] _________
+
+wm = <worldmodel.model.WorldModel object at 0x10b13fa10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10b13fa10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_defect_a_state_that_does_not_hold_cites_the_denial(wm, L):
+        tr = track(wm, "k8")
+        assert tr["before"]["holds"] is True and tr["after"]["holds"] is False
+        assert tr["after"]["support"] == []                                # unchanged (additive correction)
+        # the ended assertion's end and the denial both decide that it no longer holds (the answer's own support)
+>       assert tr["after"]["sides"] == {"for": [], "against": ids(L, "deny-k8", "h-k8")}
+               ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sides'
+
+tests/test_zz_di29_causal_provenance.py:155: KeyError
+______________ test_a_disputed_state_cites_both_sides[selective] _______________
+
+wm = <worldmodel.model.WorldModel object at 0x10b13fa10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10b13fa10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_a_disputed_state_cites_both_sides(wm, L):
+        tr = track(wm, "k9")
+>       assert tr["after"]["sides"] == {"for": ids(L, "h-k9"), "against": ids(L, "deny-k9")}
+               ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sides'
+
+tests/test_zz_di29_causal_provenance.py:161: KeyError
+_________________ test_a_disputed_state_cites_both_sides[full] _________________
+
+wm = <worldmodel.model.WorldModel object at 0x10b13fa10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10b13fa10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_a_disputed_state_cites_both_sides(wm, L):
+        tr = track(wm, "k9")
+>       assert tr["after"]["sides"] == {"for": ids(L, "h-k9"), "against": ids(L, "deny-k9")}
+               ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sides'
+
+tests/test_zz_di29_causal_provenance.py:161: KeyError
+_____ test_defect_changes_explanations_cite_their_attestations[selective] ______
+
+wm = <worldmodel.model.WorldModel object at 0x10b13fa10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10b13fa10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_defect_changes_explanations_cite_their_attestations(wm, L):
+        tr = track(wm, "k8")
+        (e,) = tr["explanations"]
+>       assert e["event"] == "e-term" and att_ids(e["attestations"]) == ids(L, "ef-term")
+                                                  ^^^^^^^^^^^^^^^^^
+E       KeyError: 'attestations'
+
+tests/test_zz_di29_causal_provenance.py:167: KeyError
+________ test_defect_changes_explanations_cite_their_attestations[full] ________
+
+wm = <worldmodel.model.WorldModel object at 0x10b13fa10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10b13fa10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_defect_changes_explanations_cite_their_attestations(wm, L):
+        tr = track(wm, "k8")
+        (e,) = tr["explanations"]
+>       assert e["event"] == "e-term" and att_ids(e["attestations"]) == ids(L, "ef-term")
+                                                  ^^^^^^^^^^^^^^^^^
+E       KeyError: 'attestations'
+
+tests/test_zz_di29_causal_provenance.py:167: KeyError
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/typedb/common/promise.py:32
+  <worktree>/.venv/lib/python3.15/site-packages/typedb/common/promise.py:32: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+    once the ``Promise`` is ``resolve``\ d.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_zz_di29_causal_provenance.py::test_defect_a_state_that_does_not_hold_cites_the_denial[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_defect_a_state_that_does_not_hold_cites_the_denial[full]
+FAILED tests/test_zz_di29_causal_provenance.py::test_a_disputed_state_cites_both_sides[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_a_disputed_state_cites_both_sides[full]
+FAILED tests/test_zz_di29_causal_provenance.py::test_defect_changes_explanations_cite_their_attestations[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_defect_changes_explanations_cite_their_attestations[full]
+6 failed, 12 passed, 1 warning in 3.03s

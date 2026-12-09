@@ -1,0 +1,146 @@
+warning: `VIRTUAL_ENV=<path> does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+........................FFFFFFFFFF                                       [100%]
+=================================== FAILURES ===================================
+_________ test_defect_effects_of_lists_every_link_it_judged[selective] _________
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_defect_effects_of_lists_every_link_it_judged(wm):
+        (entry,) = wm.effects_of("w", "e-acc", T("T10"))
+>       assert states(entry["links_considered"]) == {("event", "e-acc", "o-acc"): "established",
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     ("event", "e-acc", "o-dis"): "disputed"}
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:207: KeyError
+___________ test_defect_effects_of_lists_every_link_it_judged[full] ____________
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_defect_effects_of_lists_every_link_it_judged(wm):
+        (entry,) = wm.effects_of("w", "e-acc", T("T10"))
+>       assert states(entry["links_considered"]) == {("event", "e-acc", "o-acc"): "established",
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                     ("event", "e-acc", "o-dis"): "disputed"}
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:207: KeyError
+___________ test_explain_initiators_list_the_links_judged[selective] ___________
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_explain_initiators_list_the_links_judged(wm):
+        inits, alts = ex(wm, "k4")
+>       assert states(inits["e-acc"]["links_considered"]) == {("event", "e-acc", "o-acc"): "established",
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                              ("event", "e-acc", "o-dis"): "disputed"}
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:214: KeyError
+_____________ test_explain_initiators_list_the_links_judged[full] ______________
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_explain_initiators_list_the_links_judged(wm):
+        inits, alts = ex(wm, "k4")
+>       assert states(inits["e-acc"]["links_considered"]) == {("event", "e-acc", "o-acc"): "established",
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                              ("event", "e-acc", "o-dis"): "disputed"}
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:214: KeyError
+__________________ test_causes_of_lists_both_sides[selective] __________________
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_causes_of_lists_both_sides(wm):
+        (c,) = [c for c in wm.causes_of("w", "e-acc", T("T10")) if c["cause"] == "e-cause"]
+>       assert states(c["links_considered"]) == {("cause", "e-cause", "o-cause"): "established",
+                      ^^^^^^^^^^^^^^^^^^^^^
+                                                 ("effect", "e-acc", "o-acc"): "established",
+                                                 ("effect", "e-acc", "o-dis"): "disputed"}
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:221: KeyError
+____________________ test_causes_of_lists_both_sides[full] _____________________
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_causes_of_lists_both_sides(wm):
+        (c,) = [c for c in wm.causes_of("w", "e-acc", T("T10")) if c["cause"] == "e-cause"]
+>       assert states(c["links_considered"]) == {("cause", "e-cause", "o-cause"): "established",
+                      ^^^^^^^^^^^^^^^^^^^^^
+                                                 ("effect", "e-acc", "o-acc"): "established",
+                                                 ("effect", "e-acc", "o-dis"): "disputed"}
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:221: KeyError
+_____________ test_lifted_claims_list_the_bridge_links[selective] ______________
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_lifted_claims_list_the_bridge_links(wm):
+        lifted = [c for c in wm.causes_of("w", "o-acc", T("T10")) if c["cause"] == "e-cause"]
+        (c,) = lifted
+        assert c["lifted"] is True
+>       got = states(c["links_considered"])
+                     ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:231: KeyError
+________________ test_lifted_claims_list_the_bridge_links[full] ________________
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_lifted_claims_list_the_bridge_links(wm):
+        lifted = [c for c in wm.causes_of("w", "o-acc", T("T10")) if c["cause"] == "e-cause"]
+        (c,) = lifted
+        assert c["lifted"] is True
+>       got = states(c["links_considered"])
+                     ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:231: KeyError
+____ test_a_considered_link_is_never_established_by_being_listed[selective] ____
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_a_considered_link_is_never_established_by_being_listed(wm):
+        (entry,) = wm.effects_of("w", "e-acc", T("T10"))
+>       dis = [r for r in entry["links_considered"] if r["occurrence"] == "o-dis"]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:237: KeyError
+______ test_a_considered_link_is_never_established_by_being_listed[full] _______
+
+wm = <worldmodel.model.WorldModel object at 0x1080478c0>
+
+    def test_a_considered_link_is_never_established_by_being_listed(wm):
+        (entry,) = wm.effects_of("w", "e-acc", T("T10"))
+>       dis = [r for r in entry["links_considered"] if r["occurrence"] == "o-dis"]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'links_considered'
+
+tests/test_zz_di29_causal_provenance.py:237: KeyError
+--------------------------- Captured stdout teardown ---------------------------
+
+[wm-runs] 1 test database(s) belong to other or earlier runs and are not deleted: ['wm-test-r243412f6f3e6-a2a5030464']
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/typedb/common/promise.py:32
+  <worktree>/.venv/lib/python3.15/site-packages/typedb/common/promise.py:32: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+    once the ``Promise`` is ``resolve``\ d.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_zz_di29_causal_provenance.py::test_defect_effects_of_lists_every_link_it_judged[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_defect_effects_of_lists_every_link_it_judged[full]
+FAILED tests/test_zz_di29_causal_provenance.py::test_explain_initiators_list_the_links_judged[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_explain_initiators_list_the_links_judged[full]
+FAILED tests/test_zz_di29_causal_provenance.py::test_causes_of_lists_both_sides[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_causes_of_lists_both_sides[full]
+FAILED tests/test_zz_di29_causal_provenance.py::test_lifted_claims_list_the_bridge_links[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_lifted_claims_list_the_bridge_links[full]
+FAILED tests/test_zz_di29_causal_provenance.py::test_a_considered_link_is_never_established_by_being_listed[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_a_considered_link_is_never_established_by_being_listed[full]
+10 failed, 24 passed, 1 warning in 6.83s

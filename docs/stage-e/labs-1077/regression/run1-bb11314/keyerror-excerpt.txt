@@ -1,0 +1,8 @@
+>                       "disputed": e["disputed"], "sides": e["sides"]})
+                                                            ^^^^^^^^^^
+E           KeyError: 'sides'
+
+src/worldmodel/physical.py:335: KeyError
+--
+>                       "disputed": e["disputed"], "sides": e["sides"]})
+                                                            ^^^^^^^^^^
