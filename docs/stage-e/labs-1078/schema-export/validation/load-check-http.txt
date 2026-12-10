@@ -1,0 +1,15 @@
+file: schema.tql sha256 34385aab028c26e9447155ffe08e5f6fcaab04e01ac7c1a8eebf11a5e072b8f7
+create wm-export-l1078-core-load: HTTP 200
+define (one schema transaction, committed): HTTP 200 {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+schema(): loaded == source (byte-identical, 10878 bytes)
+type schema: loaded == source (byte-identical)
+export file == loaded schema() text (byte-identical)
+functions in loaded schema: 2
+---
+file: schema.tql sha256 2fe8f3d16d3cb0a10fb63fbcb0b62cdc9dfe2a9b6eac6cfc0446228bc85fa2bc
+create wm-export-l1078-full-load: HTTP 200
+define (one schema transaction, committed): HTTP 200 {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+schema(): loaded == source (byte-identical, 12486 bytes)
+type schema: loaded == source (byte-identical)
+export file == loaded schema() text (byte-identical)
+functions in loaded schema: 2

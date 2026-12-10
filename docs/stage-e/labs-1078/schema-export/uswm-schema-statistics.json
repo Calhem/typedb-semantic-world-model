@@ -1,0 +1,210 @@
+{
+ "core": {
+  "entity types": 20,
+  "relation types": 27,
+  "attribute types": 70,
+  "types (all kinds)": 117,
+  "roles": 60,
+  "roles that specialise another (as)": 0,
+  "functions": 2,
+  "abstract types": 5,
+  "concrete types": 112,
+  "abstract / concrete by kind": {
+   "entity": {
+    "abstract": 3,
+    "concrete": 17
+   },
+   "relation": {
+    "abstract": 1,
+    "concrete": 26
+   },
+   "attribute": {
+    "abstract": 1,
+    "concrete": 69
+   }
+  },
+  "maximum inheritance depth (edges)": 1,
+  "a deepest chain": "anchored-to sub proposition",
+  "schema facts (owns, plays, relates, sub, annotations, value types)": 513,
+  "TypeQL lines (schema() text, excluding comments and blank lines)": 456,
+  "TypeQL characters (schema() text)": 10878,
+  "per module": {
+   "core": {
+    "attribute types introduced": 26,
+    "entity types introduced": 16,
+    "functions": 1,
+    "relation types introduced": 17,
+    "roles declared": 39,
+    "schema facts": 262
+   },
+   "core-0.4-a": {
+    "attribute types introduced": 13,
+    "existing types extended": 3,
+    "relation types introduced": 4,
+    "roles declared": 8,
+    "schema facts": 68
+   },
+   "core-0.4-a0": {
+    "attribute types introduced": 4,
+    "entity types introduced": 1,
+    "existing types extended": 1,
+    "schema facts": 19
+   },
+   "core-0.4-a2": {
+    "functions": 1,
+    "schema facts": 1
+   },
+   "core-0.4-b": {
+    "existing types extended": 2,
+    "relation types introduced": 1,
+    "roles declared": 2,
+    "schema facts": 8
+   },
+   "core-0.4-c": {
+    "attribute types introduced": 8,
+    "entity types introduced": 1,
+    "existing types extended": 6,
+    "relation types introduced": 4,
+    "roles declared": 8,
+    "schema facts": 54
+   },
+   "core-0.4-d": {
+    "existing types extended": 2,
+    "roles declared": 1,
+    "schema facts": 3
+   },
+   "core-0.4-e-instant": {
+    "attribute types introduced": 13,
+    "entity types introduced": 1,
+    "existing types extended": 2,
+    "relation types introduced": 1,
+    "roles declared": 2,
+    "schema facts": 70
+   },
+   "core-0.4-event-multiplicity": {
+    "attribute types introduced": 1,
+    "existing types extended": 2,
+    "schema facts": 7
+   },
+   "core-0.4-event-roles": {
+    "attribute types introduced": 5,
+    "entity types introduced": 1,
+    "schema facts": 21
+   }
+  }
+ },
+ "full": {
+  "entity types": 23,
+  "relation types": 36,
+  "attribute types": 70,
+  "types (all kinds)": 129,
+  "roles": 80,
+  "roles that specialise another (as)": 5,
+  "functions": 2,
+  "abstract types": 5,
+  "concrete types": 124,
+  "abstract / concrete by kind": {
+   "entity": {
+    "abstract": 3,
+    "concrete": 20
+   },
+   "relation": {
+    "abstract": 1,
+    "concrete": 35
+   },
+   "attribute": {
+    "abstract": 1,
+    "concrete": 69
+   }
+  },
+  "maximum inheritance depth (edges)": 2,
+  "a deepest chain": "office-holding sub classified-as sub proposition",
+  "schema facts (owns, plays, relates, sub, annotations, value types)": 588,
+  "TypeQL lines (schema() text, excluding comments and blank lines)": 520,
+  "TypeQL characters (schema() text)": 12486,
+  "per module": {
+   "core": {
+    "attribute types introduced": 26,
+    "entity types introduced": 16,
+    "functions": 1,
+    "relation types introduced": 17,
+    "roles declared": 39,
+    "schema facts": 262
+   },
+   "core-0.4-a": {
+    "attribute types introduced": 13,
+    "existing types extended": 3,
+    "relation types introduced": 4,
+    "roles declared": 8,
+    "schema facts": 68
+   },
+   "core-0.4-a0": {
+    "attribute types introduced": 4,
+    "entity types introduced": 1,
+    "existing types extended": 1,
+    "schema facts": 19
+   },
+   "core-0.4-a2": {
+    "functions": 1,
+    "schema facts": 1
+   },
+   "core-0.4-b": {
+    "existing types extended": 2,
+    "relation types introduced": 1,
+    "roles declared": 2,
+    "schema facts": 8
+   },
+   "core-0.4-c": {
+    "attribute types introduced": 8,
+    "entity types introduced": 1,
+    "existing types extended": 6,
+    "relation types introduced": 4,
+    "roles declared": 8,
+    "schema facts": 54
+   },
+   "core-0.4-d": {
+    "existing types extended": 2,
+    "roles declared": 1,
+    "schema facts": 3
+   },
+   "core-0.4-e-instant": {
+    "attribute types introduced": 13,
+    "entity types introduced": 1,
+    "existing types extended": 2,
+    "relation types introduced": 1,
+    "roles declared": 2,
+    "schema facts": 70
+   },
+   "core-0.4-event-multiplicity": {
+    "attribute types introduced": 1,
+    "existing types extended": 2,
+    "schema facts": 7
+   },
+   "core-0.4-event-roles": {
+    "attribute types introduced": 5,
+    "entity types introduced": 1,
+    "schema facts": 21
+   },
+   "profile:laboratory": {
+    "entity types introduced": 1,
+    "existing types extended": 3,
+    "relation types introduced": 2,
+    "roles declared": 5,
+    "schema facts": 20
+   },
+   "profile:mechanical": {
+    "existing types extended": 2,
+    "relation types introduced": 2,
+    "roles declared": 4,
+    "schema facts": 17
+   },
+   "profile:organisation": {
+    "entity types introduced": 2,
+    "existing types extended": 3,
+    "relation types introduced": 5,
+    "roles declared": 11,
+    "schema facts": 38
+   }
+  }
+ }
+}
