@@ -1,0 +1,18 @@
+2026-12-09T11:00:39Z rev 59c36c4 clean: 0
+2026-12-09T11:01:47Z focus sel1 rc=0 229 passed in 67.70s (0:01:07)
+2026-12-09T11:02:52Z focus sel0 rc=0 229 passed in 64.63s (0:01:04)
+2026-12-09T11:11:08Z sweep rc=0 5388 answers, path agreement 5388/5388, 496 s
+2026-12-09T11:16:24Z tsweep rc=0 8659 answers, path agreement 8659/8659, 316 s
+2026-12-09T11:47:26Z snap wm-probe-stage-e rc=0
+2026-12-09T11:48:34Z e1 original rc=0 267/272 correct in 67.7 s
+2026-12-09T11:49:38Z e1 revised rc=0 272/272 correct in 63.2 s
+2026-12-09T11:49:54Z dx rc=0
+2026-12-09T11:49:54Z before benchmark/e2/FREEZE-final.json rc=0
+2026-12-09T11:49:54Z before benchmark/e2s/FREEZE.json rc=0
+2026-12-09T11:49:54Z before FREEZE-r1 rc=0
+2026-12-09T11:51:27Z e2 rc=0 [e2-r1] 188/192 scored correct, 35 probes, 2/2 conformance checks pass, in 92.6 s
+2026-12-09T11:51:41Z e2s rc=0 [e2-r1] 29/29 scored correct, 2 probes, 0/0 conformance checks pass, in 14.0 s
+2026-12-09T11:51:41Z after benchmark/e2/FREEZE-final.json rc=0
+2026-12-09T11:51:41Z after benchmark/e2s/FREEZE.json rc=0
+2026-12-09T11:51:41Z after FREEZE-r1 rc=0
+2026-12-09T11:51:41Z DONE

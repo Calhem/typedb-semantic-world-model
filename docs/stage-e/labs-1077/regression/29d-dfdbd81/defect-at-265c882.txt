@@ -1,0 +1,128 @@
+warning: `VIRTUAL_ENV=<path> does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+___________ test_defect_a_disputed_pose_cites_both_sides[selective] ____________
+
+wm = <worldmodel.model.WorldModel object at 0x10b64b8c0>
+L = Loaded(scenario='di29-spatial', wm=<worldmodel.model.WorldModel object at 0x10b64b8c0>, marks={}, written={'rf-ab': ['...'], 'pos-box': ['pos-box'], 'pos-crate': ['pos-crate'], 'deny-crate': ['deny-crate'], 'anc-c': ['anc-c']}, contents={})
+
+    def test_defect_a_disputed_pose_cites_both_sides(wm, L):
+        (p,) = wm.poses("w", "crate", T("T5"))
+        assert p["support_status"] == Status.DISPUTED
+>       assert p["sides"] == {"for": ids(L, "pos-crate"), "against": ids(L, "deny-crate")}
+               ^^^^^^^^^^
+E       KeyError: 'sides'
+
+tests/test_zz_di29_spatial_provenance.py:66: KeyError
+______________ test_defect_a_disputed_pose_cites_both_sides[full] ______________
+
+wm = <worldmodel.model.WorldModel object at 0x10b64b8c0>
+L = Loaded(scenario='di29-spatial', wm=<worldmodel.model.WorldModel object at 0x10b64b8c0>, marks={}, written={'rf-ab': ['...'], 'pos-box': ['pos-box'], 'pos-crate': ['pos-crate'], 'deny-crate': ['deny-crate'], 'anc-c': ['anc-c']}, contents={})
+
+    def test_defect_a_disputed_pose_cites_both_sides(wm, L):
+        (p,) = wm.poses("w", "crate", T("T5"))
+        assert p["support_status"] == Status.DISPUTED
+>       assert p["sides"] == {"for": ids(L, "pos-crate"), "against": ids(L, "deny-crate")}
+               ^^^^^^^^^^
+E       KeyError: 'sides'
+
+tests/test_zz_di29_spatial_provenance.py:66: KeyError
+_______________ test_an_established_pose_has_one_side[selective] _______________
+
+wm = <worldmodel.model.WorldModel object at 0x10b64b8c0>
+L = Loaded(scenario='di29-spatial', wm=<worldmodel.model.WorldModel object at 0x10b64b8c0>, marks={}, written={'rf-ab': ['...'], 'pos-box': ['pos-box'], 'pos-crate': ['pos-crate'], 'deny-crate': ['deny-crate'], 'anc-c': ['anc-c']}, contents={})
+
+    def test_an_established_pose_has_one_side(wm, L):
+        (p,) = wm.poses("w", "box", T("T5"))
+>       assert p["sides"] == {"for": ids(L, "pos-box"), "against": []}
+               ^^^^^^^^^^
+E       KeyError: 'sides'
+
+tests/test_zz_di29_spatial_provenance.py:71: KeyError
+_________________ test_an_established_pose_has_one_side[full] __________________
+
+wm = <worldmodel.model.WorldModel object at 0x10b64b8c0>
+L = Loaded(scenario='di29-spatial', wm=<worldmodel.model.WorldModel object at 0x10b64b8c0>, marks={}, written={'rf-ab': ['...'], 'pos-box': ['pos-box'], 'pos-crate': ['pos-crate'], 'deny-crate': ['deny-crate'], 'anc-c': ['anc-c']}, contents={})
+
+    def test_an_established_pose_has_one_side(wm, L):
+        (p,) = wm.poses("w", "box", T("T5"))
+>       assert p["sides"] == {"for": ids(L, "pos-box"), "against": []}
+               ^^^^^^^^^^
+E       KeyError: 'sides'
+
+tests/test_zz_di29_spatial_provenance.py:71: KeyError
+_______ test_where_candidates_carry_position_and_chain_sides[selective] ________
+
+wm = <worldmodel.model.WorldModel object at 0x10b64b8c0>
+L = Loaded(scenario='di29-spatial', wm=<worldmodel.model.WorldModel object at 0x10b64b8c0>, marks={}, written={'rf-ab': ['...'], 'pos-box': ['pos-box'], 'pos-crate': ['pos-crate'], 'deny-crate': ['deny-crate'], 'anc-c': ['anc-c']}, contents={})
+
+    def test_where_candidates_carry_position_and_chain_sides(wm, L):
+        r = wm.where("w", "crate", "c", T("T5"))
+        (cand,) = r["candidates"]
+>       assert cand["position_sides"] == {"for": ids(L, "pos-crate"), "against": ids(L, "deny-crate")}
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'position_sides'
+
+tests/test_zz_di29_spatial_provenance.py:77: KeyError
+__________ test_where_candidates_carry_position_and_chain_sides[full] __________
+
+wm = <worldmodel.model.WorldModel object at 0x10b64b8c0>
+L = Loaded(scenario='di29-spatial', wm=<worldmodel.model.WorldModel object at 0x10b64b8c0>, marks={}, written={'rf-ab': ['...'], 'pos-box': ['pos-box'], 'pos-crate': ['pos-crate'], 'deny-crate': ['deny-crate'], 'anc-c': ['anc-c']}, contents={})
+
+    def test_where_candidates_carry_position_and_chain_sides(wm, L):
+        r = wm.where("w", "crate", "c", T("T5"))
+        (cand,) = r["candidates"]
+>       assert cand["position_sides"] == {"for": ids(L, "pos-crate"), "against": ids(L, "deny-crate")}
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'position_sides'
+
+tests/test_zz_di29_spatial_provenance.py:77: KeyError
+______ test_frame_info_cites_anchors_transforms_and_positions[selective] _______
+
+wm = <worldmodel.model.WorldModel object at 0x10b64b8c0>
+L = Loaded(scenario='di29-spatial', wm=<worldmodel.model.WorldModel object at 0x10b64b8c0>, marks={}, written={'rf-ab': ['...'], 'pos-box': ['pos-box'], 'pos-crate': ['pos-crate'], 'deny-crate': ['deny-crate'], 'anc-c': ['anc-c']}, contents={})
+
+    def test_frame_info_cites_anchors_transforms_and_positions(wm, L):
+        info = wm.frame_info("w", "c", T("T5"))
+>       assert info["anchored_to"] == [{"anchor": "bench", "status": info["anchored_to"][0]["status"],
+                                        "support": ids(L, "anc-c"), "sides": {"for": ids(L, "anc-c"), "against": []}}]
+E       AssertionError: assert [{'anchor': '... 'ASSERTED'>}] == [{'anchor': '...gainst': []}}]
+E         
+E         At index 0 diff: {'anchor': 'bench', 'status': <Status.ASSERTED: 'ASSERTED'>} != {'anchor': 'bench', 'status': <Status.ASSERTED: 'ASSERTED'>, 'support': ['anc-c'], 'sides': {'for': ['anc-c'], 'against': []}}
+E         Use -v to get more diff
+
+tests/test_zz_di29_spatial_provenance.py:87: AssertionError
+_________ test_frame_info_cites_anchors_transforms_and_positions[full] _________
+
+wm = <worldmodel.model.WorldModel object at 0x10b64b8c0>
+L = Loaded(scenario='di29-spatial', wm=<worldmodel.model.WorldModel object at 0x10b64b8c0>, marks={}, written={'rf-ab': ['...'], 'pos-box': ['pos-box'], 'pos-crate': ['pos-crate'], 'deny-crate': ['deny-crate'], 'anc-c': ['anc-c']}, contents={})
+
+    def test_frame_info_cites_anchors_transforms_and_positions(wm, L):
+        info = wm.frame_info("w", "c", T("T5"))
+>       assert info["anchored_to"] == [{"anchor": "bench", "status": info["anchored_to"][0]["status"],
+                                        "support": ids(L, "anc-c"), "sides": {"for": ids(L, "anc-c"), "against": []}}]
+E       AssertionError: assert [{'anchor': '... 'ASSERTED'>}] == [{'anchor': '...gainst': []}}]
+E         
+E         At index 0 diff: {'anchor': 'bench', 'status': <Status.ASSERTED: 'ASSERTED'>} != {'anchor': 'bench', 'status': <Status.ASSERTED: 'ASSERTED'>, 'support': ['anc-c'], 'sides': {'for': ['anc-c'], 'against': []}}
+E         Use -v to get more diff
+
+tests/test_zz_di29_spatial_provenance.py:87: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+
+[wm-runs] 1 test database(s) belong to other or earlier runs and are not deleted: ['wm-test-r243412f6f3e6-a2a5030464']
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/typedb/common/promise.py:32
+  <worktree>/.venv/lib/python3.15/site-packages/typedb/common/promise.py:32: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+    once the ``Promise`` is ``resolve``\ d.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_zz_di29_spatial_provenance.py::test_defect_a_disputed_pose_cites_both_sides[selective]
+FAILED tests/test_zz_di29_spatial_provenance.py::test_defect_a_disputed_pose_cites_both_sides[full]
+FAILED tests/test_zz_di29_spatial_provenance.py::test_an_established_pose_has_one_side[selective]
+FAILED tests/test_zz_di29_spatial_provenance.py::test_an_established_pose_has_one_side[full]
+FAILED tests/test_zz_di29_spatial_provenance.py::test_where_candidates_carry_position_and_chain_sides[selective]
+FAILED tests/test_zz_di29_spatial_provenance.py::test_where_candidates_carry_position_and_chain_sides[full]
+FAILED tests/test_zz_di29_spatial_provenance.py::test_frame_info_cites_anchors_transforms_and_positions[selective]
+FAILED tests/test_zz_di29_spatial_provenance.py::test_frame_info_cites_anchors_transforms_and_positions[full]
+8 failed, 1 warning in 2.76s

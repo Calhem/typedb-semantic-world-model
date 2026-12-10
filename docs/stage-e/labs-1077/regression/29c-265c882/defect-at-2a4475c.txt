@@ -1,0 +1,67 @@
+warning: `VIRTUAL_ENV=<path> does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+..................FFFF..                                                 [100%]
+=================================== FAILURES ===================================
+______ test_defect_an_initiation_cites_the_outcome_attestation[selective] ______
+
+wm = <worldmodel.model.WorldModel object at 0x10bf1ba10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10bf1ba10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_defect_an_initiation_cites_the_outcome_attestation(wm, L):
+        (entry,) = wm.effects_of("w", "e-init", T("T10"))
+        (tr,) = entry["transitions"]
+>       assert tr["support"] == ids(L, "att-k10")
+               ^^^^^^^^^^^^^
+E       KeyError: 'support'
+
+tests/test_zz_di29_causal_provenance.py:183: KeyError
+________ test_defect_an_initiation_cites_the_outcome_attestation[full] _________
+
+wm = <worldmodel.model.WorldModel object at 0x10bf1ba10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10bf1ba10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_defect_an_initiation_cites_the_outcome_attestation(wm, L):
+        (entry,) = wm.effects_of("w", "e-init", T("T10"))
+        (tr,) = entry["transitions"]
+>       assert tr["support"] == ids(L, "att-k10")
+               ^^^^^^^^^^^^^
+E       KeyError: 'support'
+
+tests/test_zz_di29_causal_provenance.py:183: KeyError
+___ test_a_termination_cites_what_decides_that_it_no_longer_holds[selective] ___
+
+wm = <worldmodel.model.WorldModel object at 0x10bf1ba10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10bf1ba10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_a_termination_cites_what_decides_that_it_no_longer_holds(wm, L):
+        (entry,) = wm.effects_of("w", "e-term", T("T10"))
+        (tr,) = entry["transitions"]
+>       assert tr["support"] == ids(L, "deny-k8", "h-k8")      # the denial and the ended assertion's end
+               ^^^^^^^^^^^^^
+E       KeyError: 'support'
+
+tests/test_zz_di29_causal_provenance.py:190: KeyError
+_____ test_a_termination_cites_what_decides_that_it_no_longer_holds[full] ______
+
+wm = <worldmodel.model.WorldModel object at 0x10bf1ba10>
+L = Loaded(scenario='di29-causal', wm=<worldmodel.model.WorldModel object at 0x10bf1ba10>, marks={'m1': datetime.datetime(...ny': ['lk-dis-deny'], 'lk-cause': ['lk-cause'], 'ex-acc': ['ex-acc'], 'cc': ['cc'], 'ef-new': ['ef-new']}, contents={})
+
+    def test_a_termination_cites_what_decides_that_it_no_longer_holds(wm, L):
+        (entry,) = wm.effects_of("w", "e-term", T("T10"))
+        (tr,) = entry["transitions"]
+>       assert tr["support"] == ids(L, "deny-k8", "h-k8")      # the denial and the ended assertion's end
+               ^^^^^^^^^^^^^
+E       KeyError: 'support'
+
+tests/test_zz_di29_causal_provenance.py:190: KeyError
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/typedb/common/promise.py:32
+  <worktree>/.venv/lib/python3.15/site-packages/typedb/common/promise.py:32: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+    once the ``Promise`` is ``resolve``\ d.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_zz_di29_causal_provenance.py::test_defect_an_initiation_cites_the_outcome_attestation[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_defect_an_initiation_cites_the_outcome_attestation[full]
+FAILED tests/test_zz_di29_causal_provenance.py::test_a_termination_cites_what_decides_that_it_no_longer_holds[selective]
+FAILED tests/test_zz_di29_causal_provenance.py::test_a_termination_cites_what_decides_that_it_no_longer_holds[full]
+4 failed, 20 passed, 1 warning in 3.80s

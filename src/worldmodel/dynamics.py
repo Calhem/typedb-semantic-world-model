@@ -20,7 +20,7 @@ from .operations import atomic
 from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
 from .semantics import (TIMELESS, Status, acceptance_state, answer_status, b_time_across, occurrence_start,
                         precedes_across,
-                        superseded, usable)
+                        superseded, usable, verdict)
 
 SYSTEM = "system"
 EPS = timedelta(microseconds=1)
@@ -270,6 +270,9 @@ class DynamicsMixin:
                         "claimed_by": sorted({x["attester"] for x in entry.claims()}),
                         "attestations": entry.claims(), "state": change,
                         "occurrence_status": dict(occ_status), "applies": applies,
+                        # DI-29 29-G (additive): every describes link of the event judged for `occurrence_status`
+                        "links_considered": self._links_considered(world, [("event", event, "description")], t,
+                                                                   as_of, perspective, memo),
                         "transitions": [{k: v for k, v in tr.items() if k != "established"} for tr in transitions],
                         # SD-CAU-1's reserved entry field (gaps.md): how this event's accepted claim is attributed
                         # by changes(): "unique" if it fits one activation of the outcome, "ambiguous" if several,
@@ -309,7 +312,13 @@ class DynamicsMixin:
             if timing is None:
                 continue                                    # certainly before the event started
             mine = [e for e in item["claimed_events"] if e["event"] == event]
-            out.append({"category": item["category"], "window": item["window"], "within": item["within"],
+            # DI-29 29-C (C-013; additive): `support`, the outcome's own attestations that decide the state the
+            # transition enters in the claimed direction: those saying it holds after an initiation, those saying it
+            # no longer holds (a denial or a stated end) after a termination. `sides` gives both states
+            after = item["sides"]["after"]
+            out.append({"support": after["for"] if kind == "initiates" else after["against"],
+                        "sides": item["sides"],
+                        "category": item["category"], "window": item["window"], "within": item["within"],
                         "timing": timing, "attribution": mine[0]["attribution"] if mine else None,
                         "explained_by": sorted({e["event"] for e in item["claimed_events"]}),
                         "established": item["category"] == "world-state" and timing == "consistent" and late <= t})
@@ -419,7 +428,18 @@ class DynamicsMixin:
                               answer_status(judged[c][1]))
                     sig = ("disputed" if disputed else "unknown" if val is None else "accepted", holds)
                     state = {"status": status, "holds": holds}
-                out[key] = (sig, {**state, "support": support, "conflicts": rivals}, held)
+                # DI-29 29-B (DX-13, D-CH-1; additive, `support` unchanged): the deciding attestations of every
+                # content of the track that is decided at s, by what each says at s: `for` (it holds) and `against`
+                # (it does not: an accepted denial, or a stated end). A state that does not hold cites what decides
+                # it; a disputed one cites both sides (the {for, against} form of DI-27's value_sides)
+                decided = [a for c in classes if judged[c][0] in (True, False, "disputed") for a in judged[c][1]]
+                sides = {"for": sorted({a.id for a in decided if verdict(a, s) is True}),
+                         "against": sorted({a.id for a in decided if verdict(a, s) is False})}
+                # DI-29 29-C (additive): the same sides per content of the track, for `began` / `ended`
+                per_class = {c: {"for": sorted({a.id for a in judged[c][1] if verdict(a, s) is True}),
+                                 "against": sorted({a.id for a in judged[c][1] if verdict(a, s) is False})}
+                             for c in classes if judged[c][0] in (True, False, "disputed")}
+                out[key] = (sig, {**state, "support": support, "conflicts": rivals, "sides": sides}, held, per_class)
             return out
 
         timeline = [(after_instant.get(s, s), state_at(s)) for s in samples]   # reported at the instant itself
@@ -488,7 +508,12 @@ class DynamicsMixin:
                         "class": cls, "claim": ev["claim"], "claim_status": ev["claim_status"],
                         "claimed_by": ev["claimed_by"], "start": ev["start"], "end": ev["end"],
                         "occurrences": ev["occurrences"], "attribution": "unique" if len(fits) == 1 else "ambiguous",
-                        "timing": tm, "occurrence_status": dict(occ_status), "applies": applies})
+                        "timing": tm, "occurrence_status": dict(occ_status), "applies": applies,
+                        # DI-29 29-B (SD-CAU-4, the reserved field; additive): every attestation of the explanation's
+                        # (accepted) effect claim with its acceptance, and the ids its judgement rests on
+                        "attestations": ev["_attestations"], "claim_support": ev["_claim_support"],
+                        # DI-29 29-G (additive): every describes link of the event judged for `occurrence_status`
+                        "links_considered": ev["_links_considered"]})
 
         def describe(cls):
             return {"type": cls[0], "roles": {r: list(i) for r, i in cls[1]}, "params": dict(cls[2])}
@@ -515,6 +540,10 @@ class DynamicsMixin:
                                 "category": cat, "within": within, "window": (early, late),
                                 "claimed_events": [{k: v for k, v in e.items() if k not in ("class", "content")}
                                                    for e in exps if e["class"] == cls and e["effect"] == kind],
+                                # DI-29 29-C (additive): this content's own deciding attestations before and after
+                                # the transition, by what each says ({for, against}; none: not decided there)
+                                "sides": {"before": before[3].get(cls, {"for": [], "against": []}),
+                                          "after": after[3].get(cls, {"for": [], "against": []})},
                                 "content": (cls[0], {r: list(i) for r, i in cls[1]})})
         transitions.sort(key=lambda x: (x["window"][0], x["window"][1], str(x["track"])))
         moved = {str(tr["track"]) for tr in transitions}
@@ -610,6 +639,20 @@ class DynamicsMixin:
             out.append(entry)
         return out
 
+    def _links_considered(self, world, sides, t, as_of, perspective, memo):
+        """DI-29 29-G (LABS-1.075 item 11; after DI-39): the describes links a causal reader judged for an answer, as
+        link reports (DI-28) at t: for each (side, id, role) in `sides`, every describes link visible in the context
+        with `id` in `role` ("description" or "occurrence"), whatever its state. Sorted by side, description and
+        occurrence. A considered link is reported, never established by being reported: only `state` "established"
+        lets a claim cross (DI-28)."""
+        out, seen = [], set()
+        for side, subject, role in sides:
+            for d, o, rec in self._links(world, subject, role, t, as_of, perspective, memo):
+                if (side, d, o) not in seen:
+                    seen.add((side, d, o))
+                    out.append(link_report(d, o, rec, side=side))
+        return sorted(out, key=lambda r: (r["side"], r["description"], r["occurrence"]))
+
     def _status_at(self, world, occurrence, t, as_of, perspective, memo):
         key = (occurrence, t)
         if key not in memo.statuses:
@@ -635,11 +678,17 @@ class DynamicsMixin:
             for ev in entry.stated_roles.get("event", []):
                 accounts = self._admissible_accounts(world, ev, as_of, perspective, _memo=memo)
                 span = _representative(accounts)            # start / end: compatibility presentation (DI-36 36-B)
-                out.append({"_starts": [occurrence_start(a) for a in accounts], "event": ev, "claim": claim_label(entry), "claim_status": entry.status,
+                # DI-29 29-A/29-B (additive): the claim's own attestations, each with its acceptance (`claims()`),
+                # and the ids its judgement rests on; a reader decides which of them it reports
+                out.append({"_starts": [occurrence_start(a) for a in accounts], "_attestations": entry.claims(),
+                            "_claim_support": entry.support_ids,
+                            "event": ev, "claim": claim_label(entry), "claim_status": entry.status,
                             "claimed_by": sorted({x["attester"] for x in entry.claims()}),
                             "start": span[0] if span else None, "end": span[1] if span else None,
                             "occurrences": sorted(self._established_occurrences(world, ev, t, as_of, perspective,
-                                                                                memo))})
+                                                                                memo)),
+                            "_links_considered": self._links_considered(world, [("event", ev, "description")], t,
+                                                                        as_of, perspective, memo)})
         return out
 
     def occurrences_of(self, world, description, as_of=None, perspective=SYSTEM, _memo=None):
@@ -987,8 +1036,15 @@ class DynamicsMixin:
                 if lifted:
                     via = [bridges[target]] + [link_report(cause, o, rec, side="cause")
                                                for o, rec in sorted(cause_links.items())]
+                # DI-29 29-G (additive): every describes link judged for this entry: of the queried effect when the
+                # claim is lifted (the bridge side), of the claim's effect and of its cause when they are descriptions
+                considered = ([("effect", effect, "occurrence" if occurrence else "description")] if lifted else []) + \
+                    ([] if effect_is_occ else [("effect", target, "description")]) + \
+                    ([] if cause_is_occ else [("cause", cause, "description")])
                 out.append({"cause": cause, "effect": target, "level": level, "lifted": lifted,
                             "occurrences": involved, "applies": applies, "lifted_via": via,
+                            "links_considered": self._links_considered(world, considered, t, as_of, perspective,
+                                                                       memo),
                             "cause_occurrences": cause_occs,
                             "judgement": claim_label(entry), "status": entry.status,
                             "claimed_by": sorted({x["attester"] for x in entry.claims()}),
@@ -1023,10 +1079,15 @@ class DynamicsMixin:
         initiators, alternatives = [], []
         for ev in (self._events_claiming(world, pid, "initiates", t, as_of, perspective, memo) if pid else []):
             timing = b_time_across(ev.pop("_starts"), t, t)      # DI-36 36-B: B-time at t, across every account
+            # DI-29 29-A (DX-11, SD-CAU-2; additive): `attestations`, every attestation of the initiates claim with its
+            # acceptance, on both lists; `claim_support`, the attestations the accepted claim rests on, on
+            # `initiated_by` only. An alternative's attestations are reported, never as support for anything
+            attestations, claim_support = ev.pop("_attestations"), ev.pop("_claim_support")
+            considered = ev.pop("_links_considered")     # DI-29 29-G: on initiated_by entries
             if timing is None:
                 continue                                         # certainly starts after t (under every account)
             if ev["claim"] != "accepted":
-                alternatives.append({**ev, "timing": timing})
+                alternatives.append({**ev, "timing": timing, "attestations": attestations})
                 continue
             causes, seen = [], set()
             for subject in [ev["event"], *ev["occurrences"]]:
@@ -1034,7 +1095,8 @@ class DynamicsMixin:
                     if (c["cause"], c["effect"]) not in seen:
                         seen.add((c["cause"], c["effect"]))
                         causes.append(c)
-            initiators.append({**ev, "timing": timing, "causes": causes})
+            initiators.append({**ev, "timing": timing, "causes": causes, "attestations": attestations,
+                               "claim_support": claim_support, "links_considered": considered})
         return {"content": {"type": type, "roles": roles}, "holds": answer, "initiated_by": initiators,
                 "alternatives": alternatives}
 

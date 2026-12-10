@@ -1,0 +1,28 @@
+E2 (selective path), three alternating rounds each; per-question median of the rounds, then p50/p95 over questions.
+A = c772d43, B = 7249684
+A all n=192 p50 64.7 p95 396.3 max 976
+   S 25 p50 11 p95 35
+   F 35 p50 32 p95 69
+   M 35 p50 139 p95 279
+   C 30 p50 78 p95 235
+   P 25 p50 98 p95 223
+   X 42 p50 177 p95 594
+B all n=192 p50 64.5 p95 410.4 max 1024
+   S 25 p50 10 p95 37
+   F 35 p50 32 p95 71
+   M 35 p50 138 p95 275
+   C 30 p50 75 p95 233
+   P 25 p50 101 p95 232
+   X 42 p50 175 p95 578
+largest changes (median ms A -> B):
+  X-004 393 -> 455
+  X-007 976 -> 1024
+  X-027 362 -> 391
+  P-004 252 -> 278
+  M-002 424 -> 448
+  P-019 162 -> 183
+  M-007 254 -> 272
+  X-029 401 -> 418
+  C-022 48 -> 62
+  M-001 236 -> 250
+Percentile: linear interpolation over the 192 scored (class H) questions' per-question medians. Applied to the DI-39 A/B data it gives A p95 322.3 ms where that record says 316.5 (different percentile method); compare only within one A/B.

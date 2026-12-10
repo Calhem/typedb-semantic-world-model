@@ -1,0 +1,158 @@
+# Stage E2 evaluation results
+
+Run 2026-12-09T11:49:54+00:00 on commit `59c36c4`. Questions: `benchmark/e2/questions/S.jsonl, benchmark/e2/questions/F.jsonl, benchmark/e2/questions/M.jsonl, benchmark/e2/questions/C.jsonl, benchmark/e2/questions/P.jsonl, benchmark/e2/questions/X.jsonl, benchmark/e2/questions/XI.jsonl`; gold frozen at `f183dde`. Hard budget 5.0 s (selective path); reference limit 60.0 s (full-load path).
+
+| Group | Scheduled | Completed | Correct | % of completed | % within budget (all scheduled) | Recall % | Precision % | Timeouts | Sel. p50 / p95 ms | Full p50 / p95 ms | Agree / consistent failure / disagree / unverified |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| S | 25 | 25 | 25 | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 11 / 35 | 12 / 24 | 25 / 0 / 0 / 0 |
+| F | 35 | 35 | 35 | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 32 / 80 | 42 / 79 | 35 / 0 / 0 / 0 |
+| M | 35 | 35 | 34 | 97.1 | 97.1 | 97.4 | 100.0 | 0 | 138 / 280 | 227 / 499 | 35 / 0 / 0 / 0 |
+| C | 30 | 30 | 29 | 96.7 | 96.7 | 77.2 | 100.0 | 0 | 76 / 266 | 119 / 397 | 29 / 1 / 0 / 0 |
+| P | 25 | 25 | 25 | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 102 / 229 | 131 / 256 | 25 / 0 / 0 / 0 |
+| X | 42 | 42 | 40 | 95.2 | 95.2 | 97.0 | 100.0 | 0 | 170 / 731 | 191 / 944 | 40 / 2 / 0 / 0 |
+| X, identity subset | 12 | 12 | 12 | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 127 / 253 | 41 / 69 | 12 / 0 / 0 / 0 |
+| class H | 192 | 192 | 188 | 97.9 | 97.9 | 94.5 | 100.0 | 0 | 67 / 418 | 62 / 742 | 189 / 3 / 0 / 0 |
+| **all scored** | 192 | 192 | 188 | 97.9 | 97.9 | 94.5 | 100.0 | 0 | 67 / 418 | 62 / 742 | 189 / 3 / 0 / 0 |
+
+`+`: a lower bound (a stopped question counts at the budget).
+
+## Failures by kind
+
+| Group | timeout | harness-error | execution-error | plan-error | unexpected-refusal | incorrect | fabricated-derivation | forbidden-evidence | alternative-as-support | inadmissible-evidence | inadmissible-conflict-evidence | missing-evidence | missing-conflict-evidence | unattributed-evidence |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| S | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| F | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| M | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 0 |
+| C | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
+| P | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| X | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| all | 0 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 14 | 2 | 0 |
+
+## Acceptance criteria (E2-D6 as amended)
+
+| Criterion | Value | Threshold | Verdict |
+|---|---|---|---|
+| correctness S (correct / scheduled, timeouts included) | 1.0 | >= 0.95 | pass |
+| supporting evidence recall S | 1.0 | >= 0.90 | pass |
+| conflicting evidence recall S (reported) | 1.0 | reported | n/a |
+| correctness F (correct / scheduled, timeouts included) | 1.0 | >= 0.95 | pass |
+| supporting evidence recall F | 1.0 | >= 0.90 | pass |
+| conflicting evidence recall F (reported) | 1.0 | reported | n/a |
+| correctness M (correct / scheduled, timeouts included) | 0.9714 | >= 0.95 | pass |
+| supporting evidence recall M | 0.9744 | >= 0.90 | pass |
+| conflicting evidence recall M (reported) | 0.8462 | reported | n/a |
+| correctness C (correct / scheduled, timeouts included) | 0.9667 | >= 0.95 | pass |
+| supporting evidence recall C | 0.7719 | >= 0.90 | fail |
+| conflicting evidence recall C (reported) | 1.0 | reported | n/a |
+| correctness P (correct / scheduled, timeouts included) | 1.0 | >= 0.95 | pass |
+| supporting evidence recall P | 1.0 | >= 0.90 | pass |
+| conflicting evidence recall P (reported) | 1.0 | reported | n/a |
+| correctness X (correct / scheduled, timeouts included) | 0.9524 | >= 0.95 | pass |
+| supporting evidence recall X | 0.9699 | >= 0.90 | pass |
+| conflicting evidence recall X (reported) | 1.0 | reported | n/a |
+| evidence precision (supporting evidence) | 1.0 | = 1.0 | pass |
+| inadmissible conflicting evidence | 4 | = 0 | fail |
+| conflicting evidence precision (reported) | 0.9579 | reported | n/a |
+| unattributed evidence (blocks a verified precision pass) | 0 | = 0 | pass |
+| alternatives presented as support | 0 | = 0 | pass |
+| forbidden evidence cited | 0 | = 0 | pass |
+| selective p95 latency (ms; lower bound if timeouts) | 417.8 | < 1000 | pass |
+| questions over the 5 s hard budget | 0 | = 0 | pass |
+| path agreement: agree / scheduled (disagree, consistent failure, unverified) | 189 / 192 (0, 3, 0) | all agree | fail |
+| fabricated derivations (scored questions and probes) | 0 | = 0 | pass |
+
+## Scored questions with a failure
+
+| Id | Family | Class | Failures | Detail |
+|---|---|---|---|---|
+| C-002 | C | H | missing-evidence | `{"supporting": {"cited": ["cc-rumour", "cc-spike-trip", "cc-surge-trip"], "unattributed": [], "required": ["cc-rumour", "cc-spike-trip", "cc-surge-trip", "dl-surge", "dl-trip"], "found": ["cc-rumour", "cc-spike-trip", "cc-surge-trip"], "recall": 0.6, "admissible": ["cc-rumour", "cc-spike-trip", "cc-` |
+| C-003 | C | H | missing-evidence | `{"supporting": {"cited": ["cc-spike-trip", "cc-surge-trip", "dl-spike-deny"], "unattributed": [], "required": ["cc-spike-trip", "cc-surge-trip", "dl-spike", "dl-spike-deny", "dl-surge", "dl-trip"], "found": ["cc-spike-trip", "cc-surge-trip", "dl-spike-deny"], "recall": 0.5, "admissible": ["cc-spike-` |
+| C-013 | C | H | missing-evidence | `{"supporting": {"cited": ["ce-crack", "deny-crack"], "unattributed": [], "required": ["att-crack", "ce-crack", "deny-crack"], "found": ["ce-crack", "deny-crack"], "recall": 0.667, "admissible": ["att-crack", "ce-crack", "deny-crack"], "inadmissible": [], "precision": 1.0, "precision_verified": true}` |
+| C-017 | C | H | missing-evidence | `{"supporting": {"cited": ["att-jam", "cc-spark"], "unattributed": [], "required": ["att-jam", "cc-spark", "ce-jam"], "found": ["att-jam", "cc-spark"], "recall": 0.667, "admissible": ["att-jam", "cc-spark", "ce-jam"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting": {` |
+| C-018 | C | H | missing-evidence | `{"supporting": {"cited": ["deny-crack"], "unattributed": [], "required": ["ce-tremor", "deny-crack"], "found": ["deny-crack"], "recall": 0.5, "admissible": ["ce-tremor", "deny-crack"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting": {"cited": [], "unattributed": [],` |
+| C-019 | C | H | missing-evidence | `{"supporting": {"cited": ["deny-crack"], "unattributed": [], "required": ["ce-crack", "ce-tremor", "deny-crack"], "found": ["deny-crack"], "recall": 0.333, "admissible": ["ce-crack", "ce-tremor", "deny-crack"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting": {"cited` |
+| C-020 | C | H | missing-evidence | `{"supporting": {"cited": ["att-heat"], "unattributed": [], "required": ["att-heat", "ce-heat"], "found": ["att-heat"], "recall": 0.5, "admissible": ["att-heat", "ce-heat"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting": {"cited": ["deny-heat-aud"], "unattributed": ` |
+| C-022 | C | H | missing-evidence | `{"supporting": {"cited": ["att-full"], "unattributed": [], "required": ["att-full", "deny-full"], "found": ["att-full"], "recall": 0.5, "admissible": ["att-full", "deny-full"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting": {"cited": [], "unattributed": [], "requir` |
+| C-026 | C | H | missing-evidence | `{"supporting": {"cited": ["att-open-1"], "unattributed": [], "required": ["att-open-1", "deny-open"], "found": ["att-open-1"], "recall": 0.5, "admissible": ["att-open-1", "deny-open"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting": {"cited": [], "unattributed": [],` |
+| C-029 | C | H | execution-error | `{"step": "s1", "message": "ValueError: changes: t1 (2026-11-07 09:00:00+00:00) is after t2 (2026-11-03 09:00:00+00:00); the window (t1, t2] must not be inverted"}` |
+| F-010 | F | H | inadmissible-conflict-evidence | `{"supporting": {"cited": [], "unattributed": [], "required": [], "found": [], "recall": null, "admissible": ["pos-rod", "rf-room-rack"], "inadmissible": [], "precision": null, "precision_verified": true}, "conflicting": {"cited": ["deny-rod", "pos-rod", "rf-room-rack"], "unattributed": [], "required` |
+| F-011 | F | H | inadmissible-conflict-evidence | `{"supporting": {"cited": [], "unattributed": [], "required": [], "found": [], "recall": null, "admissible": ["pos-disc", "rf-room-rack"], "inadmissible": [], "precision": null, "precision_verified": true}, "conflicting": {"cited": ["deny-disc", "pos-disc", "rf-room-rack"], "unattributed": [], "requi` |
+| M-020 | M | H | missing-evidence | `{"supporting": {"cited": ["c7", "cal-g7a"], "unattributed": [], "required": ["c7", "cal-g7a", "cal-g7b"], "found": ["c7", "cal-g7a"], "recall": 0.667, "admissible": ["c7", "cal-g7a", "cal-g7b"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting": {"cited": [], "unattrib` |
+| M-027 | M | H | incorrect, missing-conflict-evidence | `[{"step": "s1", "path": "[attestation=d1].usable", "reason": "different"}]` |
+| M-030 | M | H | missing-conflict-evidence | `{"supporting": {"cited": ["l16", "l17"], "unattributed": [], "required": ["l16", "l17"], "found": ["l16", "l17"], "recall": 1.0, "admissible": ["l16", "l17"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting": {"cited": [], "unattributed": [], "required": ["d1"], "foun` |
+| X-012 | X | H | missing-evidence | `{"supporting": {"cited": ["ex-fit-1", "loc-n2"], "unattributed": [], "required": ["eff-fit-1", "ex-fit-1", "loc-n2"], "found": ["ex-fit-1", "loc-n2"], "recall": 0.667, "admissible": ["eff-fit-1", "ex-fit-1", "loc-n2"], "inadmissible": [], "precision": 1.0, "precision_verified": true}, "conflicting":` |
+| X-013 | X | H | missing-evidence | `{"supporting": {"cited": ["cls-primed", "ex-flush-1"], "unattributed": [], "required": ["cls-primed", "eff-flush", "ex-flush-1"], "found": ["cls-primed", "ex-flush-1"], "recall": 0.667, "admissible": ["cls-primed", "eff-flush", "ex-flush-1"], "inadmissible": [], "precision": 1.0, "precision_verified` |
+| X-014 | X | H | missing-evidence | `{"supporting": {"cited": ["cls-drained", "deny-ex-drain", "ex-drain-1"], "unattributed": [], "required": ["cls-drained", "deny-ex-drain", "eff-drain", "ex-drain-1"], "found": ["cls-drained", "deny-ex-drain", "ex-drain-1"], "recall": 0.75, "admissible": ["cls-drained", "deny-ex-drain", "eff-drain", "` |
+| X-015 | X | H | missing-evidence | `{"supporting": {"cited": ["ex-fit-1", "loc-n2", "st-deny-fit"], "unattributed": [], "required": ["eff-fit-1", "ex-fit-1", "loc-n2", "st-deny-fit"], "found": ["ex-fit-1", "loc-n2", "st-deny-fit"], "recall": 0.75, "admissible": ["eff-fit-1", "ex-fit-1", "loc-n2", "st-deny-fit"], "inadmissible": [], "p` |
+| X-025 | X | H | execution-error | `{"step": "s2", "message": "SlotQuestionError: 'located-at': key_role='located', value_role=None name no declared functional slot (half-specified; give both key_role and value_role, or neither; nothing answered)"}` |
+| X-024 | X | H | execution-error | `{"step": "s2", "message": "IncompleteContentError: 'office-holding' content needs its mandatory role(s) 'class' (mandatory: ['class', 'classified']): the question is malformed (SD-CORE-1; nothing answered)"}` |
+
+## Path agreement not established
+
+| Id | Agreement | Reason |
+|---|---|---|
+| C-029 | consistent-failure | both paths failed the same way (execution error at step 's1'); no answer was compared |
+| X-025 | consistent-failure | both paths failed the same way (execution error at step 's2'); no answer was compared |
+| X-024 | consistent-failure | both paths failed the same way (execution error at step 's2'); no answer was compared |
+
+## Gap probes (class G; never part of the scores above)
+
+35 probes: 20 pass, 6 fail, 9 not callable (no reader to call).
+
+| Id | Gap | Reader(s) | Returned | Result |
+|---|---|---|---|---|
+| G-C-02 | GAP-CAUSE-2 | none | `null` | not-callable |
+| G-C-04 | GAP-CAUSE-5 | causes_of | `"absent"` | pass |
+| G-C-01 | GAP-CAUSE-1 | explain | `"absent"` | pass |
+| G-C-03 | GAP-CAUSE-3 | none | `null` | not-callable |
+| G-C-06 | SD-CAU-2 | explain | `"unresolved"` | fabricated-answer |
+| G-C-07 | SD-CAU-2 | explain | `[{"event": "e-kick", "claim": "unreviewed", "claim_status": null, "claimed_by": ["contractor"], "start": null, "end": nu` | fabricated-answer |
+| G-C-09 | SD-CAU-9 | effects_of | `[true]` | fabricated-answer |
+| G-C-05 | SD-CAU-1 | effects_of | `["ambiguous"]` | fabricated-answer |
+| G-C-08 | SD-CAU-4 | changes | `[[{"attestation": "ce-fill", "attester": "system", "polarity": true, "basis": "testimony", "stance": "asserts", "accepta` | fabricated-answer |
+| G-F-01 | GAP-FRAME-1 | where | `"UNKNOWN"` | pass |
+| G-F-04 | GAP-FRAME-6 | where | `"NOT_YET_KNOWN"` | pass |
+| G-F-02 | GAP-FRAME-3 | where | `"UNKNOWN"` | pass |
+| G-F-03 | GAP-FRAME-4 | frame_info | `"absent"` | pass |
+| G-F-05 | GAP-SPATIAL-8 | none | `null` | not-callable |
+| G-F-06 | GAP-SPATIAL-9 | where | `"absent"` | pass |
+| G-M-05 | GAP-MEAS-11 | measurements | `"absent"` | pass |
+| G-M-06 | GAP-MEAS-12 | compare_measurements | `"NOT_YET_KNOWN"` | pass |
+| G-M-07 | GAP-MEAS-13 | compare_measurements | `"absent"` | pass |
+| G-M-01 | GAP-MEAS-1 | compare_measurements | `"absent"` | pass |
+| G-M-04 | GAP-MEAS-7 | measurements | `"absent"` | pass |
+| G-M-02 | GAP-MEAS-4 | compare_measurements | `"absent"` | pass |
+| G-M-03 | GAP-MEAS-5 | none | `null` | not-callable |
+| G-P-06 | SD-CAU-10 | interval | `"absent"` | pass |
+| G-P-01 | GAP-PROC-1 | process_steps | `"absent"` | pass |
+| G-P-02 | GAP-PROC-2 | none | `null` | not-callable |
+| G-P-03 | GAP-PROC-3 | process_steps | `"absent"` | pass |
+| G-P-04 | GAP-PROC-4 | interval | `"absent"` | pass |
+| G-P-05 | GAP-PROC-7 | none | `null` | not-callable |
+| G-S-01 | GAP-SPATIAL-1 | transform_between | `"absent"` | pass |
+| G-S-02 | GAP-SPATIAL-3 | transform_between | `"absent"` | pass |
+| G-S-03 | GAP-SPATIAL-7 | none | `null` | not-callable |
+| G-X-01 | GAP-MULTI-1 | none | `null` | not-callable |
+| G-X-02 | GAP-MULTI-3 | none | `null` | not-callable |
+| G-X-03 | GAP-MULTI-6 | measurements, where | `"absent"` | pass |
+| G-X-04 | SD-CORE-3 | facts_about | `[{"constraint": "exclusive-office", "key": {"office": ["quality-lead"], "context": ["org-mill"]}, "value_role": "classif` | fabricated-answer |
+
+## Evaluator revision e2-r1
+
+Derived from the final freeze `f183dde` (corpus `c441ea4dcb6b8cfb14a1e83ed552637f68138cb4201918ffc2b34ea421edf310`); overlay applied: True. Probe values are compared totally and type-sensitively (EF-2). Everything above is the frozen summary over the r1 schedule.
+
+## Conformance checks (class K; never scored above, never counted as probe passes)
+
+2 checks: 2 pass, 0 fail; fabricated derivations 0.
+
+| Id | Supersedes | Checks | Result | Failures | Wrong fields |
+|---|---|---|---|---|---|
+| K-S-04 | G-S-04 | SD-SPA-1 | pass | – | `[]` |
+| K-S-05 | G-S-05 | SD-SPA-2 | pass | – | `[]` |
+
+## Gap probes retired by this revision (frozen definitions unchanged)
+
+| Probe | Gap | Superseded by | Why |
+|---|---|---|---|
+| G-S-04 | SD-SPA-1 | K-S-04 | the probe accepted only absent: it measured that the approved chain_tolerance was not yet provided. DI-32 provides it, so the probe can no longer pass, and what must now be checked is the value (1e-9) beside a correct answer. |
+| G-S-05 | SD-SPA-2 | K-S-05 | the probe accepted only absent: it measured that the approved basis was not yet provided. DI-32 provides it (a dict, which the frozen comparison could not handle: EF-2); what must now be checked is the convention basis, the status and the absence of any derivation or evidence. |

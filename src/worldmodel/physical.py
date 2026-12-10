@@ -111,7 +111,10 @@ class PhysicalMixin:
                         **{axis: (p[f"{axis}-min"], p[f"{axis}-max"]) for axis in AXES},
                         "orientation": tuple(p[k] for k in ("qw", "qx", "qy", "qz")) if "qw" in p else None,
                         "status": f["status"], "support": f["support"], "conflicts": f["conflicts"],
-                        "support_status": f["support_status"]})
+                        "support_status": f["support_status"],
+                        # DI-29 29-D (D-PO-2; additive): the deciding accepted attestations on each side, as
+                        # facts_about's `assertions` and `denials` (DI-1), in the {for, against} form of DI-27
+                        "sides": {"for": f["assertions"], "against": f["denials"]}})
         return sorted(out, key=lambda e: e["frame"])
 
     def frame_info(self, world, frame, t, as_of=None, perspective=SYSTEM):
@@ -122,18 +125,26 @@ class PhysicalMixin:
                 "children": [], "positioned": []}
         for f in facts:
             roles, p = f["roles"], f["params"]
+            # DI-29 29-D (D-FI-1; additive): each anchor, transform and positioned thing cites its support and its
+            # dispute sides ({for, against}: facts_about's assertions and denials)
+            sides = {"for": f["assertions"], "against": f["denials"]}
             if self.is_a(f["type"], "anchored-to"):
-                info["anchored_to"] += [{"anchor": a, "status": f["status"]} for a in roles["anchor"]]
+                info["anchored_to"] += [{"anchor": a, "status": f["status"], "support": f["support"], "sides": sides}
+                                        for a in roles["anchor"]]
             elif self.is_a(f["type"], "frame-transform"):
                 link = {"translation": (p["tx"], p["ty"], p["tz"]), "rotation": (p["qw"], p["qx"], p["qy"], p["qz"]),
-                        "status": f["status"], "support": f["support"]}
+                        "status": f["status"], "support": f["support"], "sides": sides}
                 if frame in roles["child"]:
                     info["parents"].append({"parent": roles["parent"][0], **link})
                 else:
                     info["children"].append({"child": roles["child"][0], **link})
             elif self.is_a(f["type"], "positioned-in"):
                 info["positioned"] += roles["positioned"]
+                info.setdefault("positions", []).extend(
+                    {"thing": x, "status": f["status"], "support": f["support"], "sides": sides}
+                    for x in roles["positioned"])
         info["positioned"] = sorted(set(info["positioned"]))
+        info["positions"] = sorted(info.get("positions", []), key=lambda e: (e["thing"], e["support"]))
         return info
 
     def composition(self, world, whole, t, as_of=None, perspective=SYSTEM):
@@ -196,7 +207,7 @@ class PhysicalMixin:
         return out
 
     # ---- A2: frame chains and derived positions ------------------------------------------------------------------
-    def _frame_edges(self, world, t, as_of, perspective):
+    def _frame_edges(self, world, t, as_of, perspective, with_attestations=False):
         """The frame-transform contents judged for the perspective at t, as graph edges. Holding contents are usable;
         polarity-disputed ones are kept and marked, so any chain through them is DISPUTED."""
         if self.selective:
@@ -215,8 +226,11 @@ class PhysicalMixin:
             roles, p = dict(cls[1]), dict(cls[2])
             edges.append({"parent": roles["parent"][0], "child": roles["child"][0],
                           "transform": Transform((p["qw"], p["qx"], p["qy"], p["qz"]), (p["tx"], p["ty"], p["tz"])),
-                          "support": r.support_ids, "disputed": r.judgement is Judgement.DISPUTED})
-        return sorted(edges, key=lambda e: (e["parent"], e["child"], e["support"]))
+                          "support": r.support_ids, "disputed": r.judgement is Judgement.DISPUTED,
+                          # DI-29 29-D (additive): the deciding accepted attestations on each side of the transform
+                          "sides": {"for": r.assertion_ids, "against": r.denial_ids}})
+        edges = sorted(edges, key=lambda e: (e["parent"], e["child"], e["support"]))
+        return (edges, list(atts.values())) if with_attestations else edges
 
     @staticmethod
     def _search(edges, source, target, limit):
@@ -319,7 +333,9 @@ class PhysicalMixin:
             e = edges[i]
             out.append({"parent": e["parent"], "child": e["child"], "direction": direction,
                         "translation": e["transform"].t, "rotation": e["transform"].q, "support": e["support"],
-                        "disputed": e["disputed"]})
+                        "disputed": e["disputed"],
+                        # .get: callers may pass edges without sides (the resolver's pre-DI-29 input)
+                        "sides": e.get("sides")})
         return out
 
     def _resolve(self, edges, source, target, limit=None):
@@ -338,14 +354,14 @@ class PhysicalMixin:
             return {"transform": Transform(), "status": None, "chain": [], "frames": [source], "reason": None,
                     "search": {"complete": True, "truncated": False, "limit": limit, "edges_examined": 0,
                                "frames_reached": 1, "edges_in_graph": len(edges), "hops": 0, "cycle": False,
-                               "relevant_edges": 0, "verified": True, "inconsistent": []}}
+                               "relevant_edges": 0, "verified": True, "inconsistent": [], "disputed": []}}
         pot, pred, adj, search = self._search(edges, source, target, limit)
         if target not in pot:
             reason = (f"search truncated after {search['edges_examined']} edge examinations (limit {limit}) without "
                       f"reaching {target}" if search["truncated"] else f"no frame chain from {source} to {target}")
             return {"transform": None, "status": Status.UNKNOWN, "chain": [], "frames": [], "reason": reason,
                     "search": {**search, "hops": None, "cycle": None, "relevant_edges": None, "verified": False,
-                               "inconsistent": []}}
+                               "inconsistent": [], "disputed": []}}
         steps, n = [], target
         while pred[n] is not None:
             prev, i, direction = pred[n]
@@ -355,8 +371,12 @@ class PhysicalMixin:
         frames = [source] + [edges[i]["parent"] if d == "forward" else edges[i]["child"] for _, i, d in steps]
         chain = self._describe(edges, steps)
         info = {**search, "hops": len(steps), "cycle": None, "relevant_edges": None, "verified": False,
-                "inconsistent": []}
+                "inconsistent": [], "disputed": []}
         if search["truncated"]:      # a candidate only: not authoritative until every route is checked (LABS-1.009)
+            # DI-29 29-F: only the reached chain was checked, so only its disputed transforms are listed
+            info["disputed"] = [{"parent": edges[i]["parent"], "child": edges[i]["child"],
+                                 "support": edges[i]["support"], "sides": edges[i].get("sides"), "on_chain": True}
+                                for _, i, _ in steps if edges[i]["disputed"]]
             if any(edges[i]["disputed"] for _, i, _ in steps):
                 # DI-25 C2 (SD-SPA-3): a disputed transform on the reached chain is an established dispute whatever
                 # the unchecked routes say, so truncation must not turn it into a usable (if unverified) transform
@@ -375,7 +395,13 @@ class PhysicalMixin:
                 bad.append({"parent": e["parent"], "child": e["child"], "support": e["support"],
                             "translation_gap_m": dt, "angle_gap_rad": da})
         info.update({"cycle": len(relevant) > len(steps), "relevant_edges": len(relevant), "verified": True,
-                     "inconsistent": bad})
+                     "inconsistent": bad,
+                     # DI-29 29-F (D-TB-3; additive): every disputed transform on any simple source-target chain,
+                     # on the shortest chain or off it, with its support and dispute sides
+                     "disputed": [{"parent": edges[i]["parent"], "child": edges[i]["child"],
+                                   "support": edges[i]["support"], "sides": edges[i].get("sides"),
+                                   "on_chain": any(i == j for _, j, _ in steps)}
+                                  for i in sorted(relevant) if edges[i]["disputed"]]})
         if bad:
             return {"transform": None, "status": Status.DISPUTED, "chain": chain, "frames": frames,
                     "reason": "chains disagree (ambiguous frame relationships)", "search": info}
@@ -414,10 +440,17 @@ class PhysicalMixin:
         no transform (the frame-transform rule never applies to a frame and itself, so `rule` is None in both cases).
         An id naming a stored thing that is not a frame is refused (a P-5 precondition).
         `chain_tolerance` is the fixed angular tolerance (rad) at which chains must agree (SD-SPA-1)."""
-        edges = self._frame_edges(world, t, as_of, perspective)
+        edges, atts = self._frame_edges(world, t, as_of, perspective, with_attestations=True)
         r = self._resolve(edges, source, target, limit)
+        # DI-29 29-F (D-TB-7, v0.2 6.2; additive): unreviewed frame-transform attestations by others that bear on the
+        # answer (relating the source, the target or any frame the search reached), as alternatives: never edges,
+        # never support
+        reached = set(r["frames"]) | {source, target} | set(self._search(edges, source, target, r["search"]["limit"])[0])
+        bearing = [a for a in atts if self.is_a(a.ctype, "frame-transform")
+                   and reached & {x for role in ("parent", "child") for x in a.roles.get(role, [])}]
         out = {"source": source, "target": target, "rule": RULE, **r, "basis": None,
-               "chain_tolerance": CHAIN_TOLERANCE}
+               "chain_tolerance": CHAIN_TOLERANCE, "alternatives": list(self._alternatives(bearing, t, perspective,
+                                                                                           as_of))}
         if source == target:
             with self._reading() as tx:
                 try:
@@ -489,6 +522,9 @@ class PhysicalMixin:
                 "status": p["support_status"] if direct else Status.DISPUTED if premise_disputed else r["status"],
                 "stated_in": p["frame"], "stated": box,
                 "orientation_stated": p["orientation"], "position_support": p["support"], "direct": direct,
+                # DI-29 29-D (DX-13 for space, D-25-3; additive): the position's dispute sides; each chain step
+                # carries its transform's sides (`chain[*].sides`)
+                "position_sides": p["sides"],
                 "rule": None if direct or premise_disputed else RULE, "chain": r["chain"],
                 "reason": r["reason"] or ("the position premise is disputed" if premise_disputed else None),
                 "search": r["search"],
