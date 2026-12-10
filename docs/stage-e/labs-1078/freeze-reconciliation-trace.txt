@@ -1,0 +1,58 @@
+== benchmark/e2/FREEZE.json frozen at 1da2020
+  benchmark/e2/fixtures/e2-f-workshop.json: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  benchmark/e2/fixtures/e2-m-calib-1.json: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  benchmark/e2/fixtures/e2-m-length-1.json: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  benchmark/e2/fixtures/e2-m-mass-1.json: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  benchmark/e2/fixtures/e2-m-thermal-1.json: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  benchmark/e2/fixtures/e2-x-lab-1.json: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  benchmark/e2/fixtures/e2-xi-chain-1.json: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  benchmark/e2/questions/F.jsonl: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  benchmark/e2/questions/S.jsonl: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  benchmark/e2/questions/X.jsonl: in final freeze=True, now==final-frozen=True; 2 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  benchmark/e2/spec/reader-contracts.md: in final freeze=True, now==final-frozen=True; 2 commits since freeze
+      2809874 docs(e2): final clarification register, review notes and added tests (LABS-1.068)
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  evaluation/loader.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  evaluation/e2/evidence.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  evaluation/e2/plan.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  evaluation/e2/readers.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  evaluation/e2/score.py: in final freeze=True, now==final-frozen=True; 2 commits since freeze
+      91fc128 fix(e2): withdraw CL-6 after independent review; fixture-load validation (LABS-1.067)
+      267addd feat(e2): apply approved clarifications and register DI-37, DI-38 (LABS-1.067)
+  evaluation/e2/values.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  evaluation/e2/worker.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+== benchmark/e2/FREEZE-clarified.json frozen at 510ea1b
+  benchmark/e2/questions/F.jsonl: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  benchmark/e2/questions/S.jsonl: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  benchmark/e2/questions/X.jsonl: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  benchmark/e2/spec/reader-contracts.md: in final freeze=True, now==final-frozen=True; 2 commits since freeze
+      2809874 docs(e2): final clarification register, review notes and added tests (LABS-1.068)
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  evaluation/loader.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  evaluation/e2/plan.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  evaluation/e2/values.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
+  evaluation/e2/worker.py: in final freeze=True, now==final-frozen=True; 1 commits since freeze
+      0472e57 feat(e2): final evaluation clarifications CL-6A, CL-8, CL-12, GE-2, GE-3, H-E (LABS-1.068)
