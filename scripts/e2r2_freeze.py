@@ -19,7 +19,7 @@ OWN = {"evaluator_r2": ["evaluation/e2r2/**/*.py"], "overlay_r2": ["benchmark/e2
        "tools_r2": ["scripts/e2r2_null_equivalence.py", "scripts/e2r2_compare.py"],
        # the verifiers this verification runs (implementation review D-6): no earlier manifest fixes them
        "verifiers": ["scripts/e2r2_freeze.py", "scripts/e2r1_freeze.py", "scripts/e2_freeze_verify.py"],
-       "specification_r2": ["docs/stage-e/labs-1078/e2-r2/specification.md", "docs/stage-e/labs-1078/e2-r2/spec-review.md"]}
+       "specification_r2": ["docs/stage-e/labs-1078/e2-r2/*.md"]}
 R1 = "benchmark/e2/FREEZE-r1.json"
 E2S = "benchmark/e2s/FREEZE.json"
 
