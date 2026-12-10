@@ -104,3 +104,12 @@ recorded as a USWM defect, and a USWM defect is never attributed to TypeDB witho
 - Semantics are fixed by the approved decisions and contracts: E3 changes how the semantics are implemented, never what
   they are. A semantic question found during E3 is raised as a decision for the owner, not resolved inside E3.
 - Retained reference databases are never modified; migrations are validated on disposable copies.
+
+## 7. Registered at LABS-1.078
+
+- Latency costs of DI-39 and DI-29 accepted for E2; investigations **E3-INV-1** (DI-39 performance and native
+  execution, high priority), **E3-INV-2** (DI-29 performance, lower priority) and **E3-INV-3** (data contracts and type
+  safety, from the 29-D incident): [../labs-1078/e3-preparation.md](../labs-1078/e3-preparation.md).
+- Preliminary baseline at the integrated DI-29 revision: [../labs-1078/e3-baseline.md](../labs-1078/e3-baseline.md).
+- The E3-A reviewer brief, with the Python-independent execution test:
+  [../labs-1078/e3a-reviewer-brief.md](../labs-1078/e3a-reviewer-brief.md). E3-A has not started.

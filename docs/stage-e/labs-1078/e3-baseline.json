@@ -1,0 +1,851 @@
+{
+ "python": {
+  "src/worldmodel/__init__.py": {
+   "physical_lines": 11,
+   "code_lines": 8,
+   "docstring_lines": 1,
+   "functions": 0,
+   "classes": 0,
+   "complexity_max": 0,
+   "complexity_mean": 0,
+   "functions_complexity_over_10": 0,
+   "functions_complexity_over_20": 0,
+   "most_complex": [],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/agency.py": {
+   "physical_lines": 155,
+   "code_lines": 93,
+   "docstring_lines": 45,
+   "functions": 9,
+   "classes": 1,
+   "complexity_max": 18,
+   "complexity_mean": 5.67,
+   "functions_complexity_over_10": 2,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "check_action (line 101): 18",
+    "capable (line 57): 11",
+    "roles_of (line 86): 6"
+   ],
+   "typeql_literals": 1,
+   "typeql_literal_lines": 1
+  },
+  "src/worldmodel/compatibility.py": {
+   "physical_lines": 448,
+   "code_lines": 306,
+   "docstring_lines": 80,
+   "functions": 18,
+   "classes": 7,
+   "complexity_max": 50,
+   "complexity_mean": 6.11,
+   "functions_complexity_over_10": 2,
+   "functions_complexity_over_20": 1,
+   "most_complex": [
+    "assess (line 325): 50",
+    "library_schema_differences (line 178): 13",
+    "expected_library_schema (line 159): 10"
+   ],
+   "typeql_literals": 5,
+   "typeql_literal_lines": 5
+  },
+  "src/worldmodel/dynamics.py": {
+   "physical_lines": 1194,
+   "code_lines": 801,
+   "docstring_lines": 209,
+   "functions": 51,
+   "classes": 2,
+   "complexity_max": 140,
+   "complexity_mean": 12.35,
+   "functions_complexity_over_10": 11,
+   "functions_complexity_over_20": 7,
+   "most_complex": [
+    "changes (line 327): 140",
+    "_event_roles (line 761): 106",
+    "state_at (line 396): 53"
+   ],
+   "typeql_literals": 2,
+   "typeql_literal_lines": 2
+  },
+  "src/worldmodel/examples/__init__.py": {
+   "physical_lines": 0,
+   "code_lines": 0,
+   "docstring_lines": 0,
+   "functions": 0,
+   "classes": 0,
+   "complexity_max": 0,
+   "complexity_mean": 0,
+   "functions_complexity_over_10": 0,
+   "functions_complexity_over_20": 0,
+   "most_complex": [],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/examples/gearbox.py": {
+   "physical_lines": 510,
+   "code_lines": 401,
+   "docstring_lines": 51,
+   "functions": 9,
+   "classes": 0,
+   "complexity_max": 16,
+   "complexity_mean": 7.78,
+   "functions_complexity_over_10": 3,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "build (line 89): 16",
+    "extend_mechanical (line 436): 11",
+    "extend_dynamics (line 202): 11"
+   ],
+   "typeql_literals": 2,
+   "typeql_literal_lines": 2
+  },
+  "src/worldmodel/examples/lab.py": {
+   "physical_lines": 105,
+   "code_lines": 80,
+   "docstring_lines": 13,
+   "functions": 4,
+   "classes": 0,
+   "complexity_max": 7,
+   "complexity_mean": 4.0,
+   "functions_complexity_over_10": 0,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "extend_lab_agency (line 76): 7",
+    "build_lab (line 19): 5",
+    "accept_measurement (line 68): 3"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/examples/laboratory.py": {
+   "physical_lines": 128,
+   "code_lines": 86,
+   "docstring_lines": 23,
+   "functions": 3,
+   "classes": 0,
+   "complexity_max": 11,
+   "complexity_mean": 5.0,
+   "functions_complexity_over_10": 1,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "extend_laboratory (line 41): 11",
+    "_accept_account (line 34): 3",
+    "build_laboratory (line 29): 1"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/examples/organisation.py": {
+   "physical_lines": 98,
+   "code_lines": 66,
+   "docstring_lines": 21,
+   "functions": 2,
+   "classes": 0,
+   "complexity_max": 19,
+   "complexity_mean": 10.0,
+   "functions_complexity_over_10": 1,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "build_organisation (line 28): 19",
+    "T (line 24): 1"
+   ],
+   "typeql_literals": 1,
+   "typeql_literal_lines": 1
+  },
+  "src/worldmodel/judgement.py": {
+   "physical_lines": 483,
+   "code_lines": 338,
+   "docstring_lines": 85,
+   "functions": 30,
+   "classes": 5,
+   "complexity_max": 38,
+   "complexity_mean": 7.2,
+   "functions_complexity_over_10": 7,
+   "functions_complexity_over_20": 2,
+   "most_complex": [
+    "_records (line 355): 38",
+    "_scope_rivals (line 423): 30",
+    "_attested_conflicts (line 303): 17"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/keys.py": {
+   "physical_lines": 57,
+   "code_lines": 28,
+   "docstring_lines": 13,
+   "functions": 6,
+   "classes": 0,
+   "complexity_max": 6,
+   "complexity_mean": 2.5,
+   "functions_complexity_over_10": 0,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "proposition_key (line 41): 6",
+    "check_id (line 14): 3",
+    "check_new_id (line 23): 2"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/laboratory.py": {
+   "physical_lines": 412,
+   "code_lines": 261,
+   "docstring_lines": 96,
+   "functions": 18,
+   "classes": 0,
+   "complexity_max": 29,
+   "complexity_mean": 8.28,
+   "functions_complexity_over_10": 4,
+   "functions_complexity_over_20": 2,
+   "most_complex": [
+    "provenance (line 112): 29",
+    "_calibration_over (line 242): 28",
+    "interpretations (line 378): 16"
+   ],
+   "typeql_literals": 4,
+   "typeql_literal_lines": 6
+  },
+  "src/worldmodel/mechanical.py": {
+   "physical_lines": 125,
+   "code_lines": 77,
+   "docstring_lines": 24,
+   "functions": 6,
+   "classes": 0,
+   "complexity_max": 11,
+   "complexity_mean": 5.67,
+   "functions_complexity_over_10": 1,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "replacement (line 100): 11",
+    "connections (line 61): 10",
+    "replace_part (line 74): 6"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/migration.py": {
+   "physical_lines": 359,
+   "code_lines": 239,
+   "docstring_lines": 62,
+   "functions": 22,
+   "classes": 3,
+   "complexity_max": 18,
+   "complexity_mean": 4.23,
+   "functions_complexity_over_10": 2,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "migrate (line 195): 18",
+    "verify (line 308): 16",
+    "plan (line 95): 7"
+   ],
+   "typeql_literals": 11,
+   "typeql_literal_lines": 25
+  },
+  "src/worldmodel/model.py": {
+   "physical_lines": 2087,
+   "code_lines": 1533,
+   "docstring_lines": 310,
+   "functions": 118,
+   "classes": 6,
+   "complexity_max": 46,
+   "complexity_mean": 6.97,
+   "functions_complexity_over_10": 22,
+   "functions_complexity_over_20": 6,
+   "most_complex": [
+    "_question (line 1608): 46",
+    "_level (line 1111): 41",
+    "attest (line 904): 37"
+   ],
+   "typeql_literals": 45,
+   "typeql_literal_lines": 87
+  },
+  "src/worldmodel/operations.py": {
+   "physical_lines": 73,
+   "code_lines": 36,
+   "docstring_lines": 17,
+   "functions": 8,
+   "classes": 3,
+   "complexity_max": 4,
+   "complexity_mean": 1.38,
+   "functions_complexity_over_10": 0,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "cardinality_error (line 33): 4",
+    "wrapper (line 70): 1",
+    "wrapper (line 61): 1"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/organisation.py": {
+   "physical_lines": 305,
+   "code_lines": 176,
+   "docstring_lines": 75,
+   "functions": 17,
+   "classes": 0,
+   "complexity_max": 18,
+   "complexity_mean": 4.76,
+   "functions_complexity_over_10": 3,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "official_act (line 224): 18",
+    "_official_at (line 275): 15",
+    "authorised (line 195): 11"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/physical.py": {
+   "physical_lines": 581,
+   "code_lines": 411,
+   "docstring_lines": 97,
+   "functions": 25,
+   "classes": 1,
+   "complexity_max": 56,
+   "complexity_mean": 9.76,
+   "functions_complexity_over_10": 8,
+   "functions_complexity_over_20": 2,
+   "most_complex": [
+    "where (line 475): 56",
+    "_resolve (line 341): 21",
+    "materials (line 175): 20"
+   ],
+   "typeql_literals": 2,
+   "typeql_literal_lines": 3
+  },
+  "src/worldmodel/profiles.py": {
+   "physical_lines": 505,
+   "code_lines": 358,
+   "docstring_lines": 95,
+   "functions": 22,
+   "classes": 4,
+   "complexity_max": 34,
+   "complexity_mean": 7.82,
+   "functions_complexity_over_10": 6,
+   "functions_complexity_over_20": 2,
+   "most_complex": [
+    "upgrade_profile (line 396): 34",
+    "install_profile (line 297): 26",
+    "_event_role_problems (line 195): 16"
+   ],
+   "typeql_literals": 16,
+   "typeql_literal_lines": 21
+  },
+  "src/worldmodel/qualities.py": {
+   "physical_lines": 356,
+   "code_lines": 262,
+   "docstring_lines": 49,
+   "functions": 21,
+   "classes": 1,
+   "complexity_max": 42,
+   "complexity_mean": 7.19,
+   "functions_complexity_over_10": 3,
+   "functions_complexity_over_20": 2,
+   "most_complex": [
+    "compare_measurements (line 273): 42",
+    "_measurement_entries (line 209): 25",
+    "measure (line 109): 18"
+   ],
+   "typeql_literals": 8,
+   "typeql_literal_lines": 16
+  },
+  "src/worldmodel/schema_export/__init__.py": {
+   "physical_lines": 6,
+   "code_lines": 2,
+   "docstring_lines": 2,
+   "functions": 0,
+   "classes": 0,
+   "complexity_max": 0,
+   "complexity_mean": 0,
+   "functions_complexity_over_10": 0,
+   "functions_complexity_over_20": 0,
+   "most_complex": [],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/schema_export/attribution.py": {
+   "physical_lines": 273,
+   "code_lines": 206,
+   "docstring_lines": 34,
+   "functions": 12,
+   "classes": 3,
+   "complexity_max": 84,
+   "complexity_mean": 9.92,
+   "functions_complexity_over_10": 1,
+   "functions_complexity_over_20": 1,
+   "most_complex": [
+    "attribute (line 132): 84",
+    "contributors (line 202): 7",
+    "registry (line 73): 6"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/schema_export/crosscheck.py": {
+   "physical_lines": 155,
+   "code_lines": 114,
+   "docstring_lines": 20,
+   "functions": 11,
+   "classes": 1,
+   "complexity_max": 10,
+   "complexity_mean": 5.09,
+   "functions_complexity_over_10": 0,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "as_answers (line 80): 10",
+    "__init__ (line 25): 10",
+    "round_trip (line 128): 7"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/schema_export/docs.py": {
+   "physical_lines": 104,
+   "code_lines": 83,
+   "docstring_lines": 12,
+   "functions": 3,
+   "classes": 0,
+   "complexity_max": 15,
+   "complexity_mean": 8.33,
+   "functions_complexity_over_10": 1,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "documentation (line 30): 15",
+    "module_data (line 73): 7",
+    "_clean (line 21): 3"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/schema_export/explorer.py": {
+   "physical_lines": 28,
+   "code_lines": 15,
+   "docstring_lines": 5,
+   "functions": 3,
+   "classes": 0,
+   "complexity_max": 2,
+   "complexity_mean": 1.33,
+   "functions_complexity_over_10": 0,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "render_explorer (line 17): 2",
+    "extract_json (line 24): 1",
+    "embedded_json (line 11): 1"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/schema_export/export.py": {
+   "physical_lines": 408,
+   "code_lines": 335,
+   "docstring_lines": 36,
+   "functions": 15,
+   "classes": 0,
+   "complexity_max": 40,
+   "complexity_mean": 7.8,
+   "functions_complexity_over_10": 3,
+   "functions_complexity_over_20": 1,
+   "most_complex": [
+    "_schema_section (line 103): 40",
+    "_attribution_section (line 188): 19",
+    "as_format (line 242): 18"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/schema_export/introspect.py": {
+   "physical_lines": 141,
+   "code_lines": 100,
+   "docstring_lines": 17,
+   "functions": 8,
+   "classes": 1,
+   "complexity_max": 14,
+   "complexity_mean": 5.12,
+   "functions_complexity_over_10": 1,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "read_answers (line 41): 14",
+    "read_module_data (line 74): 10",
+    "read_modules (line 61): 5"
+   ],
+   "typeql_literals": 13,
+   "typeql_literal_lines": 16
+  },
+  "src/worldmodel/schema_export/parse.py": {
+   "physical_lines": 237,
+   "code_lines": 170,
+   "docstring_lines": 34,
+   "functions": 10,
+   "classes": 6,
+   "complexity_max": 21,
+   "complexity_mean": 7.0,
+   "functions_complexity_over_10": 2,
+   "functions_complexity_over_20": 1,
+   "most_complex": [
+    "parse_schema (line 134): 21",
+    "facts (line 197): 11",
+    "_function (line 117): 10"
+   ],
+   "typeql_literals": 2,
+   "typeql_literal_lines": 15
+  },
+  "src/worldmodel/schema_export/sourcescan.py": {
+   "physical_lines": 220,
+   "code_lines": 178,
+   "docstring_lines": 18,
+   "functions": 8,
+   "classes": 2,
+   "complexity_max": 28,
+   "complexity_mean": 13.0,
+   "functions_complexity_over_10": 4,
+   "functions_complexity_over_20": 1,
+   "most_complex": [
+    "scan (line 175): 28",
+    "_clause_facts (line 80): 17",
+    "_statement (line 104): 16"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/schema_export/validate.py": {
+   "physical_lines": 131,
+   "code_lines": 98,
+   "docstring_lines": 17,
+   "functions": 6,
+   "classes": 0,
+   "complexity_max": 29,
+   "complexity_mean": 10.0,
+   "functions_complexity_over_10": 2,
+   "functions_complexity_over_20": 1,
+   "most_complex": [
+    "errors (line 33): 29",
+    "validate (line 81): 11",
+    "consumable (line 117): 8"
+   ],
+   "typeql_literals": 1,
+   "typeql_literal_lines": 1
+  },
+  "src/worldmodel/semantics.py": {
+   "physical_lines": 475,
+   "code_lines": 277,
+   "docstring_lines": 119,
+   "functions": 31,
+   "classes": 7,
+   "complexity_max": 29,
+   "complexity_mean": 5.58,
+   "functions_complexity_over_10": 5,
+   "functions_complexity_over_20": 1,
+   "most_complex": [
+    "__init__ (line 364): 29",
+    "decide (line 328): 19",
+    "in_interval (line 121): 14"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/spatial.py": {
+   "physical_lines": 126,
+   "code_lines": 61,
+   "docstring_lines": 34,
+   "functions": 15,
+   "classes": 1,
+   "complexity_max": 17,
+   "complexity_mean": 3.0,
+   "functions_complexity_over_10": 1,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "params_compatible (line 106): 17",
+    "map_box (line 90): 6",
+    "close_to (line 79): 3"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  },
+  "src/worldmodel/typeql.py": {
+   "physical_lines": 100,
+   "code_lines": 67,
+   "docstring_lines": 12,
+   "functions": 9,
+   "classes": 0,
+   "complexity_max": 14,
+   "complexity_mean": 4.33,
+   "functions_complexity_over_10": 1,
+   "functions_complexity_over_20": 0,
+   "most_complex": [
+    "run (line 53): 14",
+    "_value_type (line 23): 6",
+    "parse_datetime (line 90): 5"
+   ],
+   "typeql_literals": 0,
+   "typeql_literal_lines": 0
+  }
+ },
+ "typeql_files": {
+  "schema/core/core-0.3.tql": {
+   "physical_lines": 138,
+   "typeql_lines": 92,
+   "functions": 1
+  },
+  "schema/core/core-0.4-a.tql": {
+   "physical_lines": 33,
+   "typeql_lines": 17,
+   "functions": 0
+  },
+  "schema/core/core-0.4-a0-slots.tql": {
+   "physical_lines": 17,
+   "typeql_lines": 7,
+   "functions": 0
+  },
+  "schema/core/core-0.4-a0.tql": {
+   "physical_lines": 10,
+   "typeql_lines": 2,
+   "functions": 0
+  },
+  "schema/core/core-0.4-a2.tql": {
+   "physical_lines": 20,
+   "typeql_lines": 10,
+   "functions": 1
+  },
+  "schema/core/core-0.4-b.tql": {
+   "physical_lines": 15,
+   "typeql_lines": 4,
+   "functions": 0
+  },
+  "schema/core/core-0.4-c1.tql": {
+   "physical_lines": 46,
+   "typeql_lines": 24,
+   "functions": 0
+  },
+  "schema/core/core-0.4-c2.tql": {
+   "physical_lines": 7,
+   "typeql_lines": 2,
+   "functions": 0
+  },
+  "schema/core/core-0.4-d.tql": {
+   "physical_lines": 9,
+   "typeql_lines": 3,
+   "functions": 0
+  },
+  "schema/core/core-0.4-e-instant-basis.tql": {
+   "physical_lines": 10,
+   "typeql_lines": 1,
+   "functions": 0
+  },
+  "schema/core/core-0.4-e-instant.tql": {
+   "physical_lines": 32,
+   "typeql_lines": 26,
+   "functions": 0
+  },
+  "schema/core/core-0.4-event-multiplicity.tql": {
+   "physical_lines": 17,
+   "typeql_lines": 4,
+   "functions": 0
+  },
+  "schema/core/core-0.4-event-roles.tql": {
+   "physical_lines": 17,
+   "typeql_lines": 8,
+   "functions": 0
+  },
+  "schema/profiles/laboratory/laboratory-0.1.tql": {
+   "physical_lines": 21,
+   "typeql_lines": 9,
+   "functions": 0
+  },
+  "schema/profiles/laboratory/laboratory-0.2.tql": {
+   "physical_lines": 6,
+   "typeql_lines": 2,
+   "functions": 0
+  },
+  "schema/profiles/mechanical/mechanical-0.1.tql": {
+   "physical_lines": 15,
+   "typeql_lines": 6,
+   "functions": 0
+  },
+  "schema/profiles/mechanical/mechanical-0.3.tql": {
+   "physical_lines": 6,
+   "typeql_lines": 2,
+   "functions": 0
+  },
+  "schema/profiles/organisation/organisation-0.1.tql": {
+   "physical_lines": 32,
+   "typeql_lines": 17,
+   "functions": 0
+  },
+  "schema/profiles/organisation/organisation-0.3.tql": {
+   "physical_lines": 7,
+   "typeql_lines": 2,
+   "functions": 0
+  }
+ },
+ "inventory": {
+  "readers": {
+   "account_attestations": "dynamics.py (DynamicsMixin, line 211)",
+   "actions_of": "dynamics.py (DynamicsMixin, line 1136)",
+   "agency_report": "agency.py (AgencyMixin, line 140)",
+   "before": "dynamics.py (DynamicsMixin, line 702)",
+   "capable": "agency.py (AgencyMixin, line 57)",
+   "causes_of": "dynamics.py (DynamicsMixin, line 971)",
+   "changes": "dynamics.py (DynamicsMixin, line 327)",
+   "check_action": "agency.py (AgencyMixin, line 101)",
+   "compare_measurements": "qualities.py (QualitiesMixin, line 273)",
+   "composition": "physical.py (PhysicalMixin, line 150)",
+   "contents": "physical.py (PhysicalMixin, line 163)",
+   "dependencies": "model.py (WorldModel, line 2015)",
+   "describes_link": "dynamics.py (DynamicsMixin, line 574)",
+   "descriptions": "model.py (WorldModel, line 1776)",
+   "direct_dependencies": "model.py (WorldModel, line 2023)",
+   "effects_of": "dynamics.py (DynamicsMixin, line 222)",
+   "events": "model.py (WorldModel, line 1749)",
+   "exists": "model.py (WorldModel, line 1876)",
+   "explain": "dynamics.py (DynamicsMixin, line 1055)",
+   "facts_about": "model.py (WorldModel, line 1909)",
+   "find": "model.py (WorldModel, line 1988)",
+   "frame_info": "physical.py (PhysicalMixin, line 120)",
+   "frames_linked_in_database": "physical.py (PhysicalMixin, line 572)",
+   "history": "model.py (WorldModel, line 1669)",
+   "holds": "model.py (WorldModel, line 1540)",
+   "identity": "model.py (WorldModel, line 1312)",
+   "interval": "dynamics.py (DynamicsMixin, line 180)",
+   "is_agent": "agency.py (AgencyMixin, line 82)",
+   "judgement": "model.py (WorldModel, line 1557)",
+   "materials": "physical.py (PhysicalMixin, line 175)",
+   "measurements": "qualities.py (QualitiesMixin, line 197)",
+   "occurrence": "model.py (WorldModel, line 1789)",
+   "occurrence_status": "dynamics.py (DynamicsMixin, line 727)",
+   "occurrences_of": "dynamics.py (DynamicsMixin, line 694)",
+   "parts": "model.py (WorldModel, line 1999)",
+   "parts_in_database": "model.py (WorldModel, line 2082)",
+   "poses": "physical.py (PhysicalMixin, line 97)",
+   "process_steps": "dynamics.py (DynamicsMixin, line 1103)",
+   "roles_of": "agency.py (AgencyMixin, line 86)",
+   "temporal_accounts": "dynamics.py (DynamicsMixin, line 199)",
+   "transform_between": "physical.py (PhysicalMixin, line 427)",
+   "value_at": "model.py (WorldModel, line 1463)",
+   "value_of": "model.py (WorldModel, line 1486)",
+   "visible": "model.py (WorldModel, line 1308)",
+   "where": "physical.py (PhysicalMixin, line 475)",
+   "world_kind": "model.py (WorldModel, line 896)",
+   "mechanical.connections": "mechanical.py (profile function, line 61)",
+   "mechanical.replacement": "mechanical.py (profile function, line 100)",
+   "organisation.employment": "organisation.py (profile function, line 96)",
+   "organisation.office_holders": "organisation.py (profile function, line 139)",
+   "organisation.offices_of": "organisation.py (profile function, line 167)",
+   "organisation.authorised": "organisation.py (profile function, line 195)",
+   "organisation.official_act": "organisation.py (profile function, line 224)",
+   "laboratory.provenance": "laboratory.py (profile function, line 112)",
+   "laboratory.calibration_status": "laboratory.py (profile function, line 220)",
+   "laboratory.measurement_calibration": "laboratory.py (profile function, line 324)",
+   "laboratory.interpretations": "laboratory.py (profile function, line 378)"
+  },
+  "writers": {
+   "accept": "model.py (WorldModel, line 999)",
+   "account": "dynamics.py (DynamicsMixin, line 130)",
+   "add_entity": "model.py (WorldModel, line 740)",
+   "anchor_frame": "physical.py (PhysicalMixin, line 87)",
+   "attest": "model.py (WorldModel, line 904)",
+   "claim_cause": "dynamics.py (DynamicsMixin, line 713)",
+   "claim_effect": "dynamics.py (DynamicsMixin, line 155)",
+   "create_thing": "model.py (WorldModel, line 1847)",
+   "create_world": "model.py (WorldModel, line 754)",
+   "declare_existence": "model.py (WorldModel, line 1840)",
+   "declare_slot": "model.py (WorldModel, line 643)",
+   "define_capability": "agency.py (AgencyMixin, line 24)",
+   "define_quality_kind": "qualities.py (QualitiesMixin, line 60)",
+   "define_unit": "qualities.py (QualitiesMixin, line 50)",
+   "deny": "model.py (WorldModel, line 994)",
+   "depend": "model.py (WorldModel, line 2005)",
+   "describe_event": "model.py (WorldModel, line 851)",
+   "describe_occurrence": "dynamics.py (DynamicsMixin, line 148)",
+   "destroy": "model.py (WorldModel, line 1854)",
+   "end": "model.py (WorldModel, line 1029)",
+   "grant": "agency.py (AgencyMixin, line 27)",
+   "install_module": "model.py (WorldModel, line 381)",
+   "install_profile": "profiles.py (ProfileMixin, line 297)",
+   "measure": "qualities.py (QualitiesMixin, line 109)",
+   "move": "model.py (WorldModel, line 1717)",
+   "position": "physical.py (PhysicalMixin, line 65)",
+   "proposition": "model.py (WorldModel, line 845)",
+   "record_event": "model.py (WorldModel, line 1685)",
+   "relate_frames": "physical.py (PhysicalMixin, line 75)",
+   "upgrade_profile": "profiles.py (ProfileMixin, line 396)",
+   "upgrade_to_a0": "model.py (WorldModel, line 417)",
+   "upgrade_to_event_multiplicity": "model.py (WorldModel, line 488)",
+   "upgrade_to_event_roles": "model.py (WorldModel, line 466)",
+   "upgrade_to_instant": "model.py (WorldModel, line 442)",
+   "mechanical.connect": "mechanical.py (profile function, line 50)",
+   "mechanical.replace_part": "mechanical.py (profile function, line 74)",
+   "organisation.employ": "organisation.py (profile function, line 89)",
+   "organisation.appoint": "organisation.py (profile function, line 108)",
+   "organisation.declare_exclusive": "organisation.py (profile function, line 116)",
+   "organisation.authorise": "organisation.py (profile function, line 187)",
+   "organisation.act_in_office": "organisation.py (profile function, line 216)",
+   "laboratory.take_sample": "laboratory.py (profile function, line 68)",
+   "laboratory.register_certificate": "laboratory.py (profile function, line 184)",
+   "laboratory.calibrate": "laboratory.py (profile function, line 198)",
+   "laboratory.interpret": "laboratory.py (profile function, line 362)"
+  },
+  "administration and introspection": {
+   "ancestors": "model.py (WorldModel, line 562)",
+   "certainly_before": "model.py (WorldModel, line 1771)",
+   "check_complete": "model.py (WorldModel, line 629)",
+   "check_roles": "model.py (WorldModel, line 610)",
+   "compatibility": "model.py (WorldModel, line 270)",
+   "content": "model.py (WorldModel, line 868)",
+   "convert": "qualities.py (QualitiesMixin, line 96)",
+   "core_role": "model.py (WorldModel, line 584)",
+   "core_type": "model.py (WorldModel, line 580)",
+   "count": "model.py (WorldModel, line 891)",
+   "create": "model.py (WorldModel, line 349)",
+   "event_role_constraints": "model.py (WorldModel, line 517)",
+   "evidence_of": "qualities.py (QualitiesMixin, line 169)",
+   "has_instants": "model.py (WorldModel, line 435)",
+   "has_proposition_ids": "model.py (WorldModel, line 410)",
+   "is_a": "model.py (WorldModel, line 572)",
+   "is_a_any": "model.py (WorldModel, line 575)",
+   "mandatory_roles": "model.py (WorldModel, line 620)",
+   "modules": "model.py (WorldModel, line 542)",
+   "names": "physical.py (PhysicalMixin, line 197)",
+   "open": "model.py (WorldModel, line 372)",
+   "operation": "model.py (WorldModel, line 289)",
+   "profile_status": "profiles.py (ProfileMixin, line 283)",
+   "profiles": "profiles.py (ProfileMixin, line 279)",
+   "proposition_id": "model.py (WorldModel, line 839)",
+   "proposition_types": "model.py (WorldModel, line 702)",
+   "role_names": "model.py (WorldModel, line 595)",
+   "si_unit": "qualities.py (QualitiesMixin, line 84)",
+   "slots": "model.py (WorldModel, line 673)",
+   "upgrades_available": "profiles.py (ProfileMixin, line 495)"
+  }
+ },
+ "inventory_by_module": {
+  "readers": {
+   "dynamics.py": 13,
+   "agency.py": 5,
+   "qualities.py": 2,
+   "physical.py": 8,
+   "model.py": 18,
+   "mechanical.py": 2,
+   "organisation.py": 5,
+   "laboratory.py": 4
+  },
+  "writers": {
+   "model.py": 20,
+   "dynamics.py": 4,
+   "physical.py": 3,
+   "agency.py": 2,
+   "qualities.py": 3,
+   "profiles.py": 2,
+   "mechanical.py": 2,
+   "organisation.py": 5,
+   "laboratory.py": 4
+  },
+  "administration and introspection": {
+   "model.py": 23,
+   "qualities.py": 3,
+   "physical.py": 1,
+   "profiles.py": 3
+  }
+ }
+}
