@@ -1,0 +1,54 @@
+# scenario: e2-c-plant
+# define: functions.tql
+# Half-open validity: ex-trip holds over [T1, T30); asked at T30 (its end).
+# holds(existence (existent: o-trip), t=2026-11-30T09:00:00Z, perspective=system, as_of=2999-01-01T00:00:00Z) (contract: holds; identity ID-1..ID-9).
+# TL-P-1 workaround: the judgement query binds only wm-id after the disjunction; the bases come from a second query
+# without the disjunction (forms that crashed TypeDB 3.14.1 are kept in tlp/panicking-variants/).
+with fun deciding($t: datetime-tz) -> { attestation, boolean }:
+  match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "o-trip";
+    let $m1 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+    $c isa existence (existent: $m1);
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t);
+  return { $a, $v };
+match
+  let $a, $v in deciding(2026-11-30T09:00:00Z);
+  { not { let $a2, $v2 in deciding(2026-11-30T09:00:00Z); $v2 != $v; }; let $j = "holds-value"; } or
+  { let $a3, $v3 in deciding(2026-11-30T09:00:00Z); $v3 != $v; let $j = "disputed"; };
+  $a has wm-id $aid;
+select $aid, $v, $j;
+distinct;
+# ---
+# Bases of the deciding attestations (status: stipulated / asserted / inferred), no disjunction.
+with fun deciding($t: datetime-tz) -> { attestation, boolean }:
+  match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "o-trip";
+    let $m1 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+    $c isa existence (existent: $m1);
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t);
+  return { $a, $v };
+match
+  let $a, $v in deciding(2026-11-30T09:00:00Z);
+  $a has wm-id $aid, has basis $bs;
+select $aid, $bs;
+distinct;
+# ---
+# Alternatives (v0.2 section 6.2): unreviewed, not superseded attestations of the content with a verdict at t.
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "o-trip";
+  let $m1 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+  $c isa existence (existent: $m1);
+  $a isa attestation (content: $c, context: $w);
+  let $r = wm_unreviewed($a, "system", 2999-01-01T00:00:00Z); $r == true;
+  let $s = wm_superseded($a, "system", 2999-01-01T00:00:00Z); $s == false;
+  let $vv in wm_verdict($a, 2026-11-30T09:00:00Z);
+  $a has wm-id $aid;
+select $aid;
+distinct;

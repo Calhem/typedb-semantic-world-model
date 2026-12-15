@@ -1,0 +1,4 @@
+# scenario: e2-x-slot-1
+# Exploration (not a pilot question): the functional-slot records written by module installation.
+match $s isa functional-slot, has slot-id $id, has slot-predicate $pr, has slot-role $r, has value-role $v;
+select $id, $pr, $r, $v;

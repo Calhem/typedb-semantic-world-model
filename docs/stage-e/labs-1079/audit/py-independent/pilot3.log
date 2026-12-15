@@ -1,0 +1,53 @@
+##### REPRO standalone
+create database: 200 
+schema: 200 {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+data: 200
+control: one has-constraint after the disjunction: HTTP 200: {"queryType":"read","answerType":"conceptRows","answers":[{"data":{"c":{"iid":"0x200000086100000000000000000000000000000001","kind":"attribute","type":{"kind":"attributeType","label":"code","valueType":"string"},"value":"a","valueType":"string"},"j":{"kind":"value","value":"disputed","valueType":"st
+trigger: two has-constraints after the disjunction: HTTP 200: {"queryType":"read","answerType":"conceptRows","answers":[{"data":{"c":{"iid":"0x200000086100000000000000000000000000000001","kind":"attribute","type":{"kind":"attributeType","label":"code","valueType":"string"},"value":"a","valueType":"string"},"j":{"kind":"value","value":"disputed","valueType":"st
+delete database: 200
+##### PILOT3
+PI-01-record-lookup.tql[0] HTTP 200 rows=3 median=1.38 ms
+PRIVATE SERVER DIED:
+2026-12-15T16:42:38.587474Z ERROR ThreadId(63) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (758) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:42:40.203496Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PI-02c-judgement.tql[0] HTTP 200 rows=0 median=6.64 ms
+PI-02c-judgement.tql[1] HTTP 200 rows=0 median=2.51 ms
+PRIVATE SERVER DIED:
+2026-12-15T16:42:42.259390Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:42:44.013425Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:42:46.974478Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:42:49.746380Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (677) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:42:51.360876Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PI-05a-identity.tql[0] HTTP 200 rows=1 median=9.98 ms
+PI-05a-identity.tql[1] HTTP 200 rows=0 median=2.1 ms
+PRIVATE SERVER DIED:
+2026-12-15T16:42:53.362649Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:42:54.924918Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:42:57.582834Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PI-07a-before.tql[0] HTTP 200 rows=1 median=7.3 ms
+PI-07b-before.tql[0] HTTP 200 rows=1 median=5.89 ms
+PI-07c-before-as-of.tql[0] HTTP 200 rows=1 median=3.46 ms
+PI-07d-before-as-of.tql[0] HTTP 200 rows=1 median=6.26 ms
+PI-08-causal-lifting.tql[0] HTTP 200 rows=1 median=72.95 ms
+PI-09-spatial-chain.tql[0] HTTP 200 rows=1 median=41.3 ms
+PI-10-measurement-comparison.tql[0] HTTP 200 rows=1 median=1019.07 ms
+PI-10-measurement-comparison.tql[1] HTTP 200 rows=2 median=129.1 ms
+2026-12-15 14:57:09 +0000 Wake Requests       	[process=dasd request=SleepService deltaSecs=929 wakeAt=2026-12-15 15:12:37 info="com.apple.dasd:501:com.apple.transparencyd.dutycycle"] [process=powerd request=TCPKATurnOff deltaSecs=302837 wakeAt=2026-12-19 03:04:25] [*process=powerd request=CSPNEvaluation deltaSecs=552 wakeAt=2026-12-15 15:06:20] [process=powerd request=UserWake deltaSecs=14571 wak
+2026-12-15 14:57:53 +0000 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using BATT (Charge:84%)           

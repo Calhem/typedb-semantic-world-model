@@ -1,0 +1,7 @@
+<repo>/src/worldmodel/compatibility.py:325:5: C901 `assess` is too complex (25 > 20)
+<repo>/src/worldmodel/dynamics.py:327:9: C901 `changes` is too complex (36 > 20)
+<repo>/src/worldmodel/dynamics.py:761:9: C901 `_event_roles` is too complex (35 > 20)
+<repo>/src/worldmodel/profiles.py:396:9: C901 `upgrade_profile` is too complex (22 > 20)
+<repo>/src/worldmodel/schema_export/attribution.py:132:5: C901 `attribute` is too complex (37 > 20)
+<repo>/src/worldmodel/schema_export/export.py:103:5: C901 `_schema_section` is too complex (21 > 20)
+<repo>/src/worldmodel/Found 6 errors.

@@ -1,0 +1,2 @@
+# scenario: e2-x-core-1
+match $x isa person, has wm-id "pers-bex"; let $m in wm_same_reach($x, "w", "system", 2999-01-01T00:00:00Z); select $m;

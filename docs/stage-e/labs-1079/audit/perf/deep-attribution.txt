@@ -1,0 +1,58 @@
+Queries per question by mechanism frame (innermost frame of interest on the call stack), 7ade247 -> f42c87d
+frames recorded: 16 innermost worldmodel frames per query (perf/data/deep-*.jsonl)
+== M-002 (measurements...): 269 -> 411 queries (+142); DB-call ms 255 -> 336
+     dynamics._description_links                      0 ->  132  (   0.0 ->  107.4 ms)
+     dynamics._admissible_accounts                   30 ->   40  (  28.6 ->   32.9 ms)
+     laboratory._calibration_over                    26 ->   26  (  33.7 ->   19.9 ms)
+     model._contents                                132 ->  132  ( 101.7 ->  101.8 ms)
+     qualities._measurement_entries                  64 ->   64  (  79.2 ->   63.9 ms)
+== M-006 (compare_measurements...): 119 -> 185 queries (+66); DB-call ms 98 -> 166
+     dynamics._description_links                      0 ->   66  (   0.0 ->   62.5 ms)
+     model._contents                                 66 ->   66  (  55.7 ->   61.5 ms)
+     qualities._measurement_entries                  32 ->   32  (  25.4 ->   26.5 ms)
+== M-015 (measurements...): 200 -> 255 queries (+55); DB-call ms 171 -> 205
+     dynamics._description_links                      0 ->   55  (   0.0 ->   45.3 ms)
+     model._contents                                110 ->  110  (  92.0 ->   92.0 ms)
+     qualities._measurement_entries                  55 ->   55  (  46.1 ->   39.0 ms)
+     dynamics._admissible_accounts                   25 ->   25  (  25.0 ->   22.7 ms)
+== P-004 (process_steps...): 145 -> 215 queries (+70); DB-call ms 128 -> 215
+     model._contents                                  0 ->   70  (   0.0 ->   63.4 ms)
+     model.facts_about                               20 ->   20  (  19.4 ->   21.1 ms)
+     model.descriptions                              55 ->   55  (  46.4 ->   52.9 ms)
+     model.events                                    20 ->   20  (  15.2 ->   18.2 ms)
+     dynamics._admissible_accounts                   50 ->   50  (  47.5 ->   59.0 ms)
+== X-002 (measurements...): 279 -> 356 queries (+77); DB-call ms 222 -> 341
+     dynamics._description_links                      0 ->   77  (   0.0 ->   68.3 ms)
+     model._contents                                154 ->  154  ( 115.8 ->  144.0 ms)
+     qualities._measurement_entries                  47 ->   47  (  36.4 ->   50.7 ms)
+     dynamics._admissible_accounts                   35 ->   35  (  31.9 ->   39.8 ms)
+== X-005 (measurement_calibration...): 394 -> 506 queries (+112); DB-call ms 321 -> 480
+     dynamics._description_links                      0 ->   77  (   0.0 ->   55.5 ms)
+     dynamics._admissible_accounts                   35 ->   70  (  31.6 ->   87.5 ms)
+     laboratory._calibration_over                   132 ->  132  ( 120.7 ->  166.6 ms)
+     model._contents                                154 ->  154  ( 113.8 ->  114.5 ms)
+     qualities._measurement_entries                  47 ->   47  (  36.1 ->   35.5 ms)
+== X-007 (measurement_calibration...): 683 -> 875 queries (+192); DB-call ms 574 -> 735
+     dynamics._description_links                      0 ->  132  (   0.0 ->   93.6 ms)
+     dynamics._admissible_accounts                   60 ->  120  (  52.6 ->  119.2 ms)
+     laboratory._calibration_over                   238 ->  238  ( 242.5 ->  228.1 ms)
+     model._contents                                264 ->  264  ( 194.8 ->  200.3 ms)
+     qualities._measurement_entries                  84 ->   84  (  60.0 ->   68.1 ms)
+     dynamics.occurrences_of                         24 ->   24  (  14.3 ->   16.4 ms)
+== X-016 (process_steps...): 238 -> 413 queries (+175); DB-call ms 190 -> 318
+     model._contents                                  0 ->  175  (   0.0 ->  130.0 ms)
+     model.facts_about                               31 ->   31  (  32.9 ->   31.0 ms)
+     model.descriptions                             119 ->  119  (  84.9 ->   83.5 ms)
+     model.events                                    23 ->   23  (  16.2 ->   17.2 ms)
+     dynamics._admissible_accounts                   65 ->   65  (  55.5 ->   56.2 ms)
+
+Repeated identical queries among the DI-39-added calls (f42c87d), per question: a call is a repeat when the same
+query text and parameters already ran earlier in the same question
+  M-015: DI-39 paths 55 queries (45 ms), of which repeats 10 (7 ms)
+  M-002: DI-39 paths 142 queries (115 ms), of which repeats 115 (95 ms)
+  M-006: DI-39 paths 66 queries (62 ms), of which repeats 39 (42 ms)
+  P-004: DI-39 paths 70 queries (63 ms), of which repeats 25 (19 ms)
+  X-002: DI-39 paths 77 queries (68 ms), of which repeats 14 (12 ms)
+  X-005: DI-39 paths 112 queries (99 ms), of which repeats 49 (52 ms)
+  X-007: DI-39 paths 192 queries (152 ms), of which repeats 124 (100 ms)
+  X-016: DI-39 paths 175 queries (130 ms), of which repeats 93 (60 ms)

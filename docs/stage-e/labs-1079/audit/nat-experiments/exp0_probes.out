@@ -1,0 +1,21 @@
+server version: (see TypeDB 3.14.1 container)
+P1 return check: ok
+P1 use: [{'a': '0x1f000e0000000000000000', 'b': True, 'id': 'a1'}]
+P2 struct: ok
+P3 reduce max datetime: ok
+P3 use: [{'a': '0x1f000e0000000000000000', 'm': '2026-01-03T00:00:00.000000000+00:00', 'p': '0x1e00030000000000000001'}]
+P4 let in branches: ok
+P4 use: [{'a': '0x1f000e0000000000000000', 'v': 'holds'}]
+P5 duration arithmetic: [{'a': '0x1f000e0000000000000000', 'e': '2025-12-31T23:59:59.999999000+00:00', 's': '2026-01-01T00:00:00.000000000+00:00'}]
+P5b min() of datetimes: [CEX12] Built-in function 'std::math::min' cannot be applied to arguments of type 'datetime-tz'. Caused: [QUA3] Error inferring correct expression types. Caused: [QEX8] Error analysing query. Near 2:38 ----- match $a isa attestation, has valid-from-earliest $s, --> has valid-to-earliest $e; let $m = min($s, $e); ^ -----
+P5c min() of doubles: [{'m': 1.0}]
+P6 label from string: [TQL0] [TQL03] TypeQL Error: There is a syntax error parsing error: expected identifier Near 1:38: --> match let $n = "located-at"; $t label $n; ^ Caused: Error in usage of TypeQL. Caused: [QEX1] Failed to parse TypeQL query. Caused: [TSV11] Query failed.
+P6b type by name comparison: []
+P7 composite key syntax: [TQL0] [TQL03] TypeQL Error: There is a syntax error parsing error: expected annotation Near 2:56: define --> relation pair-test, relates l, relates r, owns name @key(l, r); ^ Caused: Error in usage of TypeQL. Caused: [QEX1] Failed to parse TypeQL query. Caused: [TSV11] Query failed.
+P7b @unique on relates: [ANN5] Annotation '@unique' is not supported for relates. Caused: [DEX24] Illegal annotation Caused: [QEX2] Failed to execute define query. Near 1:39 ----- --> define relation pair-test2, relates l @unique; ^ ----- Caused: [TSV10] Aborting transaction due to failed schema query.
+P8 plays card on located: [CNT5] Constraint '@card(0..1)' has been violated: found 2 instances. Caused: [DVL12] Instance [1E00 0200 0000 0000 0000 00] of type 'physical-object' violated constraint for playing role type 'located-at:located'. Caused: [COW5] Concept write failed due to a data validation error. Caused: [SCT2] Schema commit error. Caused: [SRV18] Schema commit failed. Caused: [TSV6] Schema transaction commit failed.
+P9 @range datetime: ok
+P9b @regex: ok
+P10 tuple + recursion + arithmetic: ok
+P10 use: [{'d': 0, 'w': '0x1e000f0000000000000000', 'x': '0x1e000f0000000000000000'}]
+P2b struct attribute: ok

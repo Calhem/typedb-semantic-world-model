@@ -1,0 +1,173 @@
+# E3-A pilot (LABS-1.079): candidate native function library, loaded ONLY into disposable wm-e3a-perf-* databases.
+# Not production. Each function mirrors one Python rule, cited by <repo>/path:line of src/worldmodel.
+# Knowledge time "now" is passed as 2999-01-01T00:00:00Z (no as_of). World: only the attestation's own world
+# (no branching inheritance; see the matrix, limitation of this pilot).
+define
+
+# acceptance_state(a, p, k) == "accepted"  (semantics.py:86-103)
+fun wm_accepted($a: attestation, $p: string, $k: datetime-tz) -> boolean:
+  match
+    { $a has stance "stipulates"; } or
+    { $acc isa acceptance (holder: $h, accepted: $a), has verdict "accepted", has recorded-at $r;
+      $h has wm-id == $p; $r <= $k;
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $k; $r2 > $r; };
+      not { $acc3 isa acceptance (holder: $h3, accepted: $a), has recorded-at $r3, has verdict $v3;
+            $h3 has wm-id == $p; $r3 == $r; $v3 != "accepted"; }; } or
+    { $a links (attester: $who); $who has wm-id == $p;
+      not { $acc4 isa acceptance (holder: $h4, accepted: $a), has recorded-at $r4; $h4 has wm-id == $p;
+            $r4 <= $k; }; };
+  return check;
+
+# acceptance_state(a, p, k) == "unreviewed"  (semantics.py:86-103)
+fun wm_unreviewed($a: attestation, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $a has stance $st; $st != "stipulates";
+    $a links (attester: $who); $who has wm-id $wid; $wid != $p;
+    not { $acc isa acceptance (holder: $h, accepted: $a), has recorded-at $r; $h has wm-id == $p; $r <= $k; };
+  return check;
+
+# superseded(a, p, k)  (semantics.py:106-112)
+fun wm_superseded($a: attestation, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $s isa supersession (old: $a, new: $n), has recorded-at $sr; $sr <= $k;
+    let $ok = wm_accepted($n, $p, $k); $ok == true;
+  return check;
+
+# usable(a, p, k) plus visibility at k  (semantics.py:115-118; model.py _filters $rec <= $klim)
+fun wm_usable($a: attestation, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $a has stance $st; { $st == "asserts"; } or { $st == "believes"; } or { $st == "stipulates"; };
+    $a has recorded-at $ra; $ra <= $k;
+    let $acc = wm_accepted($a, $p, $k); $acc == true;
+    let $sup = wm_superseded($a, $p, $k); $sup == false;
+  return check;
+
+# in_interval(a, t): true / false, nothing when silent  (semantics.py:121-146)
+fun wm_inside($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a has end-basis $eb;
+    { $eb == "instant"; $a has valid-from-earliest $se, has valid-from-latest $sl; $se == $t; $sl == $t;
+      let $v = true; } or
+    { $a isa attestation (content: $c), has polarity true; $c isa existence;
+      $a has valid-from-earliest $se2; $t < $se2; let $v = false; } or
+    { $eb != "instant";
+      { not { $a has valid-from-latest $x0; }; } or { $a has valid-from-latest $x1; $x1 <= $t; };
+      { $a has valid-to-earliest $te; $t < $te; let $v = true; } or
+      { $a has valid-to-earliest $te2, has valid-to-latest $tl; $te2 <= $t; $tl <= $t; let $v = false; } or
+      { not { $a has valid-to-earliest $te3; }; $eb == "until-superseded"; let $v = true; }; };
+  return { $v };
+
+# verdict(a, t)  (semantics.py:216-230); same-as is timeless (ID-3)
+fun wm_verdict($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a isa attestation (content: $c), has polarity $pol;
+    { $c isa same-as; $pol == true; let $v = true; } or
+    { $c isa same-as; $pol == false; let $v = false; } or
+    { not { $c isa same-as; }; $pol == true; let $i1 in wm_inside($a, $t); let $v = $i1; } or
+    { not { $c isa same-as; }; $pol == false; let $i in wm_inside($a, $t); $i == true; let $v = false; };
+  return { $v };
+
+# Identity (semantics.py:349-454): an identity link is ESTABLISHED for p at k when a usable positive attestation and no
+# usable negative one decide it (decide(), one world).
+fun wm_same_established($x: particular, $w: string, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    $c isa same-as (same: $x, same: $y); $x has wm-id $xid; $y has wm-id $yid; $xid != $yid;
+    $wo isa world, has wm-id == $w;
+    $a isa attestation (content: $c, context: $wo), has polarity true;
+    let $u = wm_usable($a, $p, $k); $u == true;
+    not { $a2 isa attestation (content: $c, context: $wo), has polarity false;
+          let $u2 = wm_usable($a2, $p, $k); $u2 == true; };
+  return { $y };
+
+# connected component through established links (ID-2, ID-4); recursive, like parts_in / frames_linked
+fun wm_same_reach($x: particular, $w: string, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { let $y in wm_same_established($x, $w, $p, $k); } or
+    { let $m in wm_same_established($x, $w, $p, $k); let $y in wm_same_reach($m, $w, $p, $k); };
+  return { $y };
+
+# ID-5: the component of $x contains two names whose own link is denied or disputed (a usable negative attestation)
+fun wm_identity_blocked($x: particular, $w: string, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $u in wm_same_reach($x, $w, $p, $k);
+    let $v in wm_same_reach($x, $w, $p, $k);
+    $c isa same-as (same: $u, same: $v);
+    $wo isa world, has wm-id == $w;
+    $a isa attestation (content: $c, context: $wo), has polarity false;
+    let $ok = wm_usable($a, $p, $k); $ok == true;
+  return check;
+
+# Identity.members(x): x, plus its component unless the component is in conflict
+fun wm_members($x: particular, $w: string, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { $m isa particular; $x has wm-id $xid; $m has wm-id $xid; } or
+    { let $b = wm_identity_blocked($x, $w, $p, $k); $b == false; let $m in wm_same_reach($x, $w, $p, $k); };
+  return { $m };
+
+# Admissible temporal accounts of an event description (dynamics.py:188-197): positive, usable.
+fun wm_accounts($d: event, $w: string, $p: string, $k: datetime-tz) -> { attestation }:
+  match
+    $wo isa world, has wm-id == $w;
+    $a isa attestation (content: $d, context: $wo), has polarity true;
+    let $u = wm_usable($a, $p, $k); $u == true;
+  return { $a };
+
+# temporal_kind(a) == "empty-interval"  (semantics.py:161-172)
+fun wm_empty_interval($a: attestation) -> boolean:
+  match
+    $a has end-basis "stated", has valid-from-earliest $s1, has valid-from-latest $s2, has valid-to-earliest $e1,
+      has valid-to-latest $e2; $s1 == $s2; $s2 == $e1; $e1 == $e2;
+  return check;
+
+# occurrence_precedes(a, b)  (semantics.py:241-260)
+fun wm_precedes($a: attestation, $b: attestation) -> boolean:
+  match
+    $b has valid-from-earliest $bs;
+    let $ea = wm_empty_interval($a); $ea == false;
+    let $eb = wm_empty_interval($b); $eb == false;
+    { $a has end-basis "instant", has valid-from-latest $asl; $asl < $bs; } or
+    { $a has end-basis "stated", has valid-to-latest $ael; $ael <= $bs; };
+  return check;
+
+# precedes_across(accounts_a, accounts_b) == True  (semantics.py:283-294)
+fun wm_before($da: event, $db: event, $w: string, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $a0 in wm_accounts($da, $w, $p, $k);
+    let $b0 in wm_accounts($db, $w, $p, $k);
+    not { let $a1 in wm_accounts($da, $w, $p, $k); let $b1 in wm_accounts($db, $w, $p, $k);
+          let $pr = wm_precedes($a1, $b1); $pr == false; };
+  return check;
+
+# DI-28 link_report state "established" (dynamics.py:63, 560-572; docs/readers/causal.md): the describes link
+# description $d -> occurrence $o (or a member of its identity class) is decided true at t.
+fun wm_link_established($d: event, $o: particular, $w: string, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> boolean:
+  match
+    $wo isa world, has wm-id == $w;
+    let $om in wm_members($o, $w, $p, $k);
+    $c isa describes (description: $d, occurrence: $om);
+    $a isa attestation (content: $c, context: $wo);
+    let $u = wm_usable($a, $p, $k); $u == true;
+    let $v in wm_verdict($a, $t); $v == true;
+    not { let $om2 in wm_members($o, $w, $p, $k);
+          $c2 isa describes (description: $d, occurrence: $om2);
+          $a2 isa attestation (content: $c2, context: $wo);
+          let $u2 = wm_usable($a2, $p, $k); $u2 == true;
+          let $v2 in wm_verdict($a2, $t); $v2 == false; };
+  return check;
+
+# occurrence_status == "accepted" at t (dynamics.py:727-737: from its own existence attestations only)
+fun wm_occurrence_accepted($o: particular, $w: string, $p: string, $k: datetime-tz, $t: datetime-tz) -> boolean:
+  match
+    $wo isa world, has wm-id == $w;
+    let $om in wm_members($o, $w, $p, $k);
+    $c isa existence (existent: $om);
+    $a isa attestation (content: $c, context: $wo);
+    let $u = wm_usable($a, $p, $k); $u == true;
+    let $v in wm_verdict($a, $t); $v == true;
+    not { let $om2 in wm_members($o, $w, $p, $k); $c2 isa existence (existent: $om2);
+          $a2 isa attestation (content: $c2, context: $wo);
+          let $u2 = wm_usable($a2, $p, $k); $u2 == true;
+          let $v2 in wm_verdict($a2, $t); $v2 == false; };
+  return check;

@@ -1,0 +1,684 @@
+{
+ "PI-01": {
+  "file": "PI-01-record-lookup.tql",
+  "round_trips": 1,
+  "native_ms": 1.38,
+  "python_ms": 6.59,
+  "python_queries": 8,
+  "python_transactions": 1,
+  "native_p95_ms": 1.7,
+  "python_p95_ms": 7.12,
+  "checks": {
+   "records": {
+    "native": [
+     "la",
+     "lb",
+     "lc"
+    ],
+    "python": [
+     "la",
+     "lb",
+     "lc"
+    ],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-02a": {
+  "file": "PI-02a-judgement.tql",
+  "round_trips": 3,
+  "native_ms": 12.86,
+  "python_ms": 10.02,
+  "python_queries": 10,
+  "python_transactions": 3,
+  "native_p95_ms": 16.67,
+  "python_p95_ms": 10.81,
+  "checks": {
+   "holds": {
+    "native": true,
+    "python": true,
+    "match": true
+   },
+   "status": {
+    "native": "ASSERTED",
+    "python": "ASSERTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "gr-bex"
+    ],
+    "python": [
+     "gr-bex"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [],
+    "python": [],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-02b": {
+  "file": "PI-02b-judgement.tql",
+  "round_trips": 3,
+  "native_ms": 12.24,
+  "python_ms": 10.31,
+  "python_queries": 11,
+  "python_transactions": 3,
+  "native_p95_ms": 13.87,
+  "python_p95_ms": 13.29,
+  "checks": {
+   "holds": {
+    "native": true,
+    "python": true,
+    "match": true
+   },
+   "status": {
+    "native": "ASSERTED",
+    "python": "ASSERTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "gr-arno"
+    ],
+    "python": [
+     "gr-arno"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [],
+    "python": [],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-02c": {
+  "file": "PI-02c-judgement.tql",
+  "round_trips": 3,
+  "native_ms": 8.35,
+  "python_ms": 9.77,
+  "python_queries": 10,
+  "python_transactions": 3,
+  "native_p95_ms": 9.9,
+  "python_p95_ms": 10.19,
+  "checks": {
+   "holds": {
+    "native": null,
+    "python": null,
+    "match": true
+   },
+   "status": {
+    "native": "NOT_YET_KNOWN or UNKNOWN",
+    "python": "NOT_YET_KNOWN or UNKNOWN",
+    "match": true
+   },
+   "support": {
+    "native": [],
+    "python": [],
+    "match": true
+   },
+   "alternatives": {
+    "native": [],
+    "python": [],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-02d": {
+  "file": "PI-02d-judgement-half-open.tql",
+  "round_trips": 3,
+  "native_ms": 71.14,
+  "python_ms": 7.76,
+  "python_queries": 8,
+  "python_transactions": 2,
+  "native_p95_ms": 78.6,
+  "python_p95_ms": 8.37,
+  "checks": {
+   "holds": {
+    "native": false,
+    "python": false,
+    "match": true
+   },
+   "status": {
+    "native": "ASSERTED",
+    "python": "ASSERTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "ex-trip"
+    ],
+    "python": [
+     "ex-trip"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [],
+    "python": [],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-03a": {
+  "file": "PI-03a-knowledge-time.tql",
+  "round_trips": 3,
+  "native_ms": 73.49,
+  "python_ms": 33.83,
+  "python_queries": 31,
+  "python_transactions": 5,
+  "native_p95_ms": 117.86,
+  "python_p95_ms": 56.87,
+  "checks": {
+   "holds": {
+    "native": null,
+    "python": null,
+    "match": true
+   },
+   "status": {
+    "native": "DISPUTED",
+    "python": "DISPUTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "m1d",
+     "m2",
+     "m4"
+    ],
+    "python": [
+     "m1d",
+     "m2",
+     "m4"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [],
+    "python": [],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-03b": {
+  "file": "PI-03b-knowledge-time.tql",
+  "round_trips": 3,
+  "native_ms": 65.96,
+  "python_ms": 32.27,
+  "python_queries": 31,
+  "python_transactions": 5,
+  "native_p95_ms": 70.05,
+  "python_p95_ms": 45.0,
+  "checks": {
+   "holds": {
+    "native": false,
+    "python": false,
+    "match": true
+   },
+   "status": {
+    "native": "ASSERTED",
+    "python": "ASSERTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "m1d"
+    ],
+    "python": [
+     "m1d"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [],
+    "python": [],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-04a": {
+  "file": "PI-04a-perspective.tql",
+  "round_trips": 3,
+  "native_ms": 78.16,
+  "python_ms": 33.79,
+  "python_queries": 31,
+  "python_transactions": 5,
+  "native_p95_ms": 93.03,
+  "python_p95_ms": 37.58,
+  "checks": {
+   "holds": {
+    "native": true,
+    "python": true,
+    "match": true
+   },
+   "status": {
+    "native": "ASSERTED",
+    "python": "ASSERTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "m2",
+     "m4"
+    ],
+    "python": [
+     "m2",
+     "m4"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [
+     "m1d"
+    ],
+    "python": [
+     "m1d"
+    ],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-04b": {
+  "file": "PI-04b-perspective.tql",
+  "round_trips": 3,
+  "native_ms": 52.14,
+  "python_ms": 8.27,
+  "python_queries": 9,
+  "python_transactions": 2,
+  "native_p95_ms": 60.91,
+  "python_p95_ms": 9.56,
+  "checks": {
+   "holds": {
+    "native": true,
+    "python": true,
+    "match": true
+   },
+   "status": {
+    "native": "ASSERTED",
+    "python": "ASSERTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "dl-spike"
+    ],
+    "python": [
+     "dl-spike"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [
+     "dl-spike-deny"
+    ],
+    "python": [
+     "dl-spike-deny"
+    ],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-05a": {
+  "file": "PI-05a-identity.tql",
+  "round_trips": 3,
+  "native_ms": 15.44,
+  "python_ms": 30.46,
+  "python_queries": 33,
+  "python_transactions": 3,
+  "native_p95_ms": 17.88,
+  "python_p95_ms": 32.59,
+  "checks": {
+   "holds": {
+    "native": false,
+    "python": false,
+    "match": true
+   },
+   "status": {
+    "native": "ASSERTED",
+    "python": "ASSERTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "x14"
+    ],
+    "python": [
+     "x14"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [],
+    "python": [],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-05b": {
+  "file": null,
+  "result": "no query"
+ },
+ "PI-06a": {
+  "file": "PI-06a-slot-conflict.tql",
+  "round_trips": 3,
+  "native_ms": 27.04,
+  "python_ms": 10.04,
+  "python_queries": 9,
+  "python_transactions": 3,
+  "native_p95_ms": 36.0,
+  "python_p95_ms": 11.79,
+  "checks": {
+   "values": {
+    "native": [
+     "bay-3",
+     "dock-a"
+    ],
+    "python": [
+     "bay-3",
+     "dock-a"
+    ],
+    "match": true
+   },
+   "slot judgement": {
+    "native": "DISPUTED",
+    "python": "DISPUTED",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "la",
+     "lb"
+    ],
+    "python": [
+     "la",
+     "lb"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [
+     "lc"
+    ],
+    "python": [
+     "lc"
+    ],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-06b": {
+  "file": "PI-06b-slot-conflict.tql",
+  "round_trips": 3,
+  "native_ms": 21.83,
+  "python_ms": 9.13,
+  "python_queries": 9,
+  "python_transactions": 3,
+  "native_p95_ms": 23.29,
+  "python_p95_ms": 9.61,
+  "checks": {
+   "values": {
+    "native": [
+     "dock-a"
+    ],
+    "python": [
+     "dock-a"
+    ],
+    "match": true
+   },
+   "slot judgement": {
+    "native": "not disputed",
+    "python": "not disputed",
+    "match": true
+   },
+   "support": {
+    "native": [
+     "la"
+    ],
+    "python": [
+     "la"
+    ],
+    "match": true
+   },
+   "alternatives": {
+    "native": [],
+    "python": [],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-07a": {
+  "file": "PI-07a-before.tql",
+  "round_trips": 1,
+  "native_ms": 7.3,
+  "python_ms": 15.13,
+  "python_queries": 10,
+  "python_transactions": 2,
+  "native_p95_ms": 11.4,
+  "python_p95_ms": 16.98,
+  "checks": {
+   "before": {
+    "native": true,
+    "python": true,
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-07b": {
+  "file": "PI-07b-before.tql",
+  "round_trips": 1,
+  "native_ms": 5.89,
+  "python_ms": 15.22,
+  "python_queries": 10,
+  "python_transactions": 2,
+  "native_p95_ms": 11.02,
+  "python_p95_ms": 16.42,
+  "checks": {
+   "before": {
+    "native": null,
+    "python": null,
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-07c": {
+  "file": "PI-07c-before-as-of.tql",
+  "round_trips": 1,
+  "native_ms": 3.46,
+  "python_ms": 13.66,
+  "python_queries": 10,
+  "python_transactions": 2,
+  "native_p95_ms": 6.29,
+  "python_p95_ms": 14.2,
+  "checks": {
+   "before": {
+    "native": null,
+    "python": null,
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-07d": {
+  "file": "PI-07d-before-as-of.tql",
+  "round_trips": 1,
+  "native_ms": 6.26,
+  "python_ms": 14.33,
+  "python_queries": 10,
+  "python_transactions": 2,
+  "native_p95_ms": 8.99,
+  "python_p95_ms": 17.14,
+  "checks": {
+   "before": {
+    "native": false,
+    "python": false,
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-08": {
+  "file": "PI-08-causal-lifting.tql",
+  "round_trips": 1,
+  "native_ms": 72.95,
+  "python_ms": 146.72,
+  "python_queries": 128,
+  "python_transactions": 40,
+  "native_p95_ms": 75.78,
+  "python_p95_ms": 225.36,
+  "checks": {
+   "entries (cause, lifted, level, applies)": {
+    "native": [
+     [
+      "a-surge",
+      true,
+      "description",
+      true
+     ]
+    ],
+    "python": [
+     [
+      "a-surge",
+      true,
+      "description",
+      true
+     ]
+    ],
+    "match": true
+   },
+   "cause occurrences": {
+    "native": [
+     [
+      "a-surge",
+      "o-surge"
+     ]
+    ],
+    "python": [
+     [
+      "a-surge",
+      "o-surge"
+     ]
+    ],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-09": {
+  "file": "PI-09-spatial-chain.tql",
+  "round_trips": 1,
+  "native_ms": 41.3,
+  "python_ms": 10.09,
+  "python_queries": 8,
+  "python_transactions": 1,
+  "native_p95_ms": 42.6,
+  "python_p95_ms": 14.25,
+  "checks": {
+   "transform": {
+    "native": [
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      4.0,
+      3.0,
+      0.5
+     ]
+    ],
+    "python": [
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      4.0,
+      3.0,
+      0.5
+     ]
+    ],
+    "match": true
+   }
+  },
+  "result": "match"
+ },
+ "PI-10": {
+  "file": "PI-10-measurement-comparison.tql",
+  "round_trips": 2,
+  "native_ms": 1148.17,
+  "python_ms": 139.84,
+  "python_queries": 124,
+  "python_transactions": 39,
+  "native_p95_ms": 1184.92,
+  "python_p95_ms": 173.64,
+  "checks": {
+   "pairs": {
+    "native": [
+     [
+      "l1",
+      "l2",
+      "incompatible"
+     ]
+    ],
+    "python": [
+     [
+      "l1",
+      "l2",
+      "incompatible"
+     ]
+    ],
+    "match": true
+   },
+   "measurements": {
+    "native": [
+     [
+      "l1",
+      11.98,
+      12.02
+     ],
+     [
+      "l2",
+      12.06,
+      12.14
+     ]
+    ],
+    "python": [
+     [
+      "l1",
+      11.98,
+      12.02
+     ],
+     [
+      "l2",
+      12.06,
+      12.14
+     ]
+    ],
+    "match": true
+   },
+   "status": {
+    "native": "DISPUTED",
+    "python": "DISPUTED",
+    "match": true
+   }
+  },
+  "result": "match"
+ }
+}

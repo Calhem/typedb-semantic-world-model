@@ -1,0 +1,10 @@
+# scenario: e2-s-gantry
+# TL-P-2 probe: can a TypeQL function carry a visited set (a list) through recursion, as a simple-path search
+# needs? Schema transaction; expected to be refused if list-typed parameters are unsupported in 3.14.1.
+define
+fun tlp_visit($f: spatial-frame, $seen: string[]) -> { spatial-frame }:
+  match
+    $c isa frame-transform (child: $f, parent: $g);
+    $g has wm-id $gid;
+    not { let $s in $seen; $s == $gid; };
+  return { $g };

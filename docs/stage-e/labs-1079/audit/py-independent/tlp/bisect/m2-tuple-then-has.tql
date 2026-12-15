@@ -1,0 +1,6 @@
+# scenario: e2-x-core-1
+with fun g() -> { attestation, boolean }:
+  match $a isa attestation;
+    { $a has polarity true; let $v = true; } or { $a has polarity false; let $v = false; };
+  return { $a, $v };
+match let $a, $v in g(); $a has basis $bs; select $bs, $v;

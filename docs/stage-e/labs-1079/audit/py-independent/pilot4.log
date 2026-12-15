@@ -1,0 +1,38 @@
+PRIVATE SERVER DIED:
+2026-12-15T16:44:04.899634Z ERROR ThreadId(60) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (680) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:44:07.768252Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (679) panicked at executor/instruction/checker.rs:485:83:
+PI-02c-judgement.tql[0] HTTP 200 rows=0 median=3.36 ms
+PI-02c-judgement.tql[1] HTTP 200 rows=0 median=2.9 ms
+PI-02c-judgement.tql[2] HTTP 200 rows=0 median=2.09 ms
+PRIVATE SERVER DIED:
+2026-12-15T16:44:10.036405Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PI-03a-knowledge-time.tql[0] HTTP 200 rows=3 median=33.12 ms
+PI-03a-knowledge-time.tql[1] HTTP 200 rows=3 median=37.08 ms
+PI-03a-knowledge-time.tql[2] HTTP 200 rows=0 median=3.29 ms
+PI-03b-knowledge-time.tql[0] HTTP 200 rows=1 median=25.22 ms
+PI-03b-knowledge-time.tql[1] HTTP 200 rows=1 median=37.9 ms
+PI-03b-knowledge-time.tql[2] HTTP 200 rows=0 median=2.84 ms
+PI-04a-perspective.tql[0] HTTP 200 rows=2 median=29.25 ms
+PI-04a-perspective.tql[1] HTTP 200 rows=2 median=33.57 ms
+PI-04a-perspective.tql[2] HTTP 200 rows=1 median=15.34 ms
+PRIVATE SERVER DIED:
+2026-12-15T16:44:15.926846Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PI-05a-identity.tql[0] HTTP 200 rows=1 median=6.73 ms
+PI-05a-identity.tql[1] HTTP 200 rows=1 median=6.85 ms
+PI-05a-identity.tql[2] HTTP 200 rows=0 median=1.86 ms
+PRIVATE SERVER DIED:
+2026-12-15T16:44:17.980160Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:44:19.520690Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+PRIVATE SERVER DIED:
+2026-12-15T16:44:21.090133Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+2026-12-15 14:57:09 +0000 Wake Requests       	[process=dasd request=SleepService deltaSecs=929 wakeAt=2026-12-15 15:12:37 info="com.apple.dasd:501:com.apple.transparencyd.dutycycle"] [process=powerd request=TCPKATurnOff deltaSecs=302837 wakeAt=2026-12-19 03:04:25] [*process=powerd request=CSPNEvalu
+2026-12-15 14:57:53 +0000 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using BATT (Charge:84%)           

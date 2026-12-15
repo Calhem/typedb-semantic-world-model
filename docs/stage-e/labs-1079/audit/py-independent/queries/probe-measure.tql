@@ -1,0 +1,10 @@
+# scenario: e2-m-length-1
+# Exploration (not a pilot question): how one measurement is stored (relations around the l1 content).
+match $a isa attestation (content: $c), has wm-id $aid; $c isa! $ct;
+  $x isa! $xt; $x links ($r: $a);
+select $aid, $ct, $xt, $r;
+limit 40;
+# ---
+match $c isa has-quality, has lower $lo, has upper $up; $c links (unit: $u); $u has wm-id $uid;
+  try { $c has coverage-level $cl; };
+select $lo, $up, $uid, $cl;

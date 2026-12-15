@@ -1,0 +1,21 @@
+7ade247: n=192 p50=56.2 p95=310.1 max=805 ms; queries=15885 tx=4359 rows=24192 payload~6931864 chars, duplicate queries 8495/15885; reader time 17731 ms of which DB 17068 ms (96 %); errors ['C-029', 'X-024', 'X-025']
+   C   n= 30 p50=82 p95=207
+   F   n= 35 p50=31 p95=60
+   M   n= 35 p50=103 p95=205
+   P   n= 25 p50=72 p95=143
+   S   n= 25 p50=10 p95=23
+   X   n= 42 p50=151 p95=490
+f42c87d: n=192 p50=59.6 p95=426.3 max=1193 ms; queries=19855 tx=5407 rows=27366 payload~7939862 chars, duplicate queries 10260/19855; reader time 22722 ms of which DB 21914 ms (96 %); errors ['C-029', 'X-024', 'X-025']
+   C   n= 30 p50=82 p95=207
+   F   n= 35 p50=31 p95=61
+   M   n= 35 p50=143 p95=292
+   P   n= 25 p50=105 p95=225
+   S   n= 25 p50=10 p95=22
+   X   n= 42 p50=188 p95=621
+7249684: n=192 p50=59.1 p95=409.2 max=1065 ms; queries=19855 tx=5407 rows=27366 payload~7939862 chars, duplicate queries 10260/19855; reader time 22138 ms of which DB 21338 ms (96 %); errors ['C-029', 'X-024', 'X-025']
+   C   n= 30 p50=82 p95=208
+   F   n= 35 p50=30 p95=63
+   M   n= 35 p50=150 p95=290
+   P   n= 25 p50=108 p95=223
+   S   n= 25 p50=11 p95=24
+   X   n= 42 p50=172 p95=617

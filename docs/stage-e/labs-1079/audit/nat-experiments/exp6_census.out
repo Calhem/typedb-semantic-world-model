@@ -1,0 +1,23 @@
+| reader | queries | ms | outcome |
+|---|---|---|---|
+| `holds(part-of)` | 12 | 23 | Answer |
+| `value_at(located-at)` | 9 | 29 | Answer |
+| `facts_about(gbx-100)` | 19 | 100 | list |
+| `parts(gbx-100)` | 9 | 24 | list |
+| `parts_in_database(gbx-100)` | 1 | 8 | list |
+| `exists(bearing-1)` | 14 | 25 | Answer |
+| `history(bearing-1)` | 13 | 22 | list |
+| `identity(bearing-1)` | 2 | 3 | Identity |
+| `changes(gbx-100, T0..AFTER)` | 95 | 162 | dict |
+| `transform_between(f-gearbox,f-workshop)` | 8 | 19 | dict |
+| `where(housing, f-workshop)` | 31 | 85 | dict |
+| `occurrence(o-bearing-replacement)` | 47 | 81 | dict |
+| `causes_of(o-test-run)` | 134 | 184 | list |
+| `effects_of(ev-worklog-replacement)` | 406 | 652 | list |
+| `explain(part-of bearing-3)` | 238 | 331 | dict |
+| `measurements(housing, mass)` | 104 | 149 | list |
+| `compare_measurements(housing, mass)` | 104 | 142 | dict |
+| `dependencies(output-shaft)` | 7 | 20 | list |
+| `mechanical.connections(housing)` | 11 | 20 | list |
+| `capable(technician, ...)` | 11 | 27 | dict |
+exit 0

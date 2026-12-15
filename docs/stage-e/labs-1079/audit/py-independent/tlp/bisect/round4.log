@@ -1,0 +1,34 @@
+== m2-tuple-then-has.tql
+HTTP 200
+{"queryType":"read","answerType":"conceptRows","answers":[{"data":{"bs":{"iid":"0x2000120874657374696d6f6e790000000000000009","kind":"attribute","type":{"kind":"attributeType","label":"basis","valueType":"string"},"value":"testimony","valueType":"string"},"v":{"kind":"value","value":true,"valueType":"boolean"}},"involvedBlocks":[0]},{"data":{"bs":{"iid":"0x2000120874657374696d6f6e79000000000000000
+== m3-tuple-disj-then-has.tql
+HTTP 200
+{"queryType":"read","answerType":"conceptRows","answers":[{"data":{"bs":{"iid":"0x2000120874657374696d6f6e790000000000000009","kind":"attribute","type":{"kind":"attributeType","label":"basis","valueType":"string"},"value":"testimony","valueType":"string"},"j":{"kind":"value","value":"one","valueType":"string"}},"involvedBlocks":[0,3]},{"data":{"bs":{"iid":"0x2000120874657374696d6f6e790000000000000
+== n1-no-members.tql
+PRIVATE SERVER DIED:
+2026-12-15T16:41:11.489359Z ERROR ThreadId(60) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (680) panicked at executor/instruction/checker.rs:485:83:
+== n2-no-notlinks.tql
+PRIVATE SERVER DIED:
+2026-12-15T16:41:13.115152Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+== n3-no-usable.tql
+HTTP 200
+{"queryType":"read","answerType":"conceptRows","answers":[{"data":{"aid":{"iid":"0x2000000867722d6265780000000000000000000006","kind":"attribute","type":{"kind":"attributeType","label":"wm-id","valueType":"string"},"value":"gr-bex","valueType":"string"},"bs":{"iid":"0x2000120874657374696d6f6e790000000000000009","kind":"attribute","type":{"kind":"attributeType","label":"basis","valueType":"string"}
+== n4-no-verdict.tql
+HTTP 400
+{"code":"FRP1","message":"[FRP1] Function argument variable 't' is unused.\n[REP5] Error translating function into intermediate representation.\n[QEX7] Error in provided query.\nNear 2:19\n-----\n    # scenario: e2-x-core-1\n--> with fun deciding($t: datetime-tz) -> { attestation, boolean }:\n                      ^\n      match\n        $w isa world, has wm-id \"w\";\n-----\n[TSV11] Query failed.
+== n5-no-disjunction.tql
+HTTP 200
+{"queryType":"read","answerType":"conceptRows","answers":[{"data":{"aid":{"iid":"0x2000000867722d6265780000000000000000000006","kind":"attribute","type":{"kind":"attributeType","label":"wm-id","valueType":"string"},"value":"gr-bex","valueType":"string"},"bs":{"iid":"0x2000120874657374696d6f6e790000000000000009","kind":"attribute","type":{"kind":"attributeType","label":"basis","valueType":"string"}
+== n6-basis-only.tql
+HTTP 200
+{"queryType":"read","answerType":"conceptRows","answers":[{"data":{"bs":{"iid":"0x2000120874657374696d6f6e790000000000000009","kind":"attribute","type":{"kind":"attributeType","label":"basis","valueType":"string"},"value":"testimony","valueType":"string"},"j":{"kind":"value","value":"holds-value","valueType":"string"},"v":{"kind":"value","value":true,"valueType":"boolean"}},"involvedBlocks":[0,3]}
+##### PILOT2
+define functions.tql into wm-e3a-perf-e2-c-plant-fd05180b: HTTP 400 b'{"code":"FUN5","message":"[FUN5] A function with name \'wm_accepted\' already exists\\n[DEX30] An error occurred by defining the function\\n[QEX2] Failed to execute define query.\\nNear 8:1\\n-----\\n    \\n    # acceptance_state(a, p, k) == \\"accepted\\"  (semantics.py:86-103)\\n--> fun wm_accepted($a: attestation, $p: string,
+PI-08-causal-lifting.tql[0] HTTP 200 rows=1 median=75.52 ms
+define functions.tql into wm-e3a-perf-e2-m-length-1-063d1a4b: HTTP 400 b'{"code":"FUN5","message":"[FUN5] A function with name \'wm_accepted\' already exists\\n[DEX30] An error occurred by defining the function\\n[QEX2] Failed to execute define query.\\nNear 8:1\\n-----\\n    \\n    # acceptance_state(a, p, k) == \\"accepted\\"  (semantics.py:86-103)\\n--> fun wm_accepted($a: attestation, $p: stri
+PI-10-measurement-comparison.tql[0] HTTP 200 rows=1 median=994.45 ms
+PI-10-measurement-comparison.tql[1] HTTP 200 rows=2 median=123.77 ms
+2026-12-15 14:57:09 +0000 Wake Requests       	[process=dasd request=SleepService deltaSecs=929 wakeAt=2026-12-15 15:12:37 info="com.apple.dasd:501:com.apple.transparencyd.dutycycle"] [process=powerd request=TCPKATurnOff deltaSecs=302837 wakeAt=2026-12-19 03:04:25] [*process=powerd request=CSPNEvaluation deltaSecs=552 wakeAt=2026-12-15 15:06:20] [process=powerd request=UserWake deltaSecs=14571 wak
+2026-12-15 14:57:53 +0000 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using BATT (Charge:84%)           

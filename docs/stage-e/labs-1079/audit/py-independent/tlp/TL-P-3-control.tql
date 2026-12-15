@@ -1,0 +1,6 @@
+# scenario: e2-x-core-1
+# TL-P-3 control: the same disjunction assigning literals in both branches is accepted.
+match
+  $a isa attestation;
+  { $a has polarity true; let $r = true; } or { $a has polarity false; let $r = false; };
+select $r;

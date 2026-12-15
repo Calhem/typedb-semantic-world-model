@@ -1,0 +1,46 @@
+== m1-fun-then-has.tql
+HTTP 200
+{"queryType":"read","answerType":"conceptRows","answers":[{"data":{"bs":{"iid":"0x2000120874657374696d6f6e790000000000000009","kind":"attribute","type":{"kind":"attributeType","label":"basis","valueType":"string"},"value":"testimony","valueType":"string"}},"involvedBlocks":[0]},{"data":{"bs":{"iid":"0x2000120874657374696d6f6e790000000000000009","kind":"attribute","type":{"kind":"attributeType","la
+== m2-tuple-then-has.tql
+HTTP 400
+{"code":"FIN4","message":"[FIN4] The types inferred for the return statement of function 'g' did not match those declared in the signature. Mismatching index: 1\n[QUA2] Type inference error while compiling query preamble functions.\n[QEX8] Error analysing query.\nNear 2:17\n-----\n    # scenario: e2-x-core-1\n--> with fun g() -> { attestation, boolean }:\n                    ^\n      match $a isa 
+== m3-tuple-disj-then-has.tql
+HTTP 400
+{"code":"FIN4","message":"[FIN4] The types inferred for the return statement of function 'g' did not match those declared in the signature. Mismatching index: 1\n[QUA2] Type inference error while compiling query preamble functions.\n[QEX8] Error analysing query.\nNear 2:17\n-----\n    # scenario: e2-x-core-1\n--> with fun g() -> { attestation, boolean }:\n                    ^\n      match $a isa 
+== m4-tuple-trivial-disj-then-has.tql
+HTTP 400
+{"code":"FIN4","message":"[FIN4] The types inferred for the return statement of function 'g' did not match those declared in the signature. Mismatching index: 1\n[QUA2] Type inference error while compiling query preamble functions.\n[QEX8] Error analysing query.\nNear 2:17\n-----\n    # scenario: e2-x-core-1\n--> with fun g() -> { attestation, boolean }:\n                    ^\n      match $a isa 
+== m5-tuple-neg-then-has.tql
+HTTP 400
+{"code":"FIN4","message":"[FIN4] The types inferred for the return statement of function 'g' did not match those declared in the signature. Mismatching index: 1\n[QUA2] Type inference error while compiling query preamble functions.\n[QEX8] Error analysing query.\nNear 2:17\n-----\n    # scenario: e2-x-core-1\n--> with fun g() -> { attestation, boolean }:\n                    ^\n      match $a isa 
+== m6-tuple-disj-fn-then-wmid.tql
+HTTP 400
+{"code":"FIN4","message":"[FIN4] The types inferred for the return statement of function 'g' did not match those declared in the signature. Mismatching index: 1\n[QUA2] Type inference error while compiling query preamble functions.\n[QEX8] Error analysing query.\nNear 2:17\n-----\n    # scenario: e2-x-core-1\n--> with fun g() -> { attestation, boolean }:\n                    ^\n      match $a isa 
+=== overfetch start 2026-12-15T16:39:12Z
+e2-c-plant: 10 questions; database wm-e3a-perf-e2-c-plant-a6470298 dropped; writes: 41 attest calls
+e2-c-press: 11 questions; database wm-e3a-perf-e2-c-press-c2abba41 dropped; writes: 33 attest calls
+e2-c-yard: 9 questions; database wm-e3a-perf-e2-c-yard-16f25713 dropped; writes: 18 attest calls
+e2-f-disputes: 11 questions; database wm-e3a-perf-e2-f-disputes-003827c1 dropped; writes: 23 attest calls
+e2-f-variant: 4 questions; database wm-e3a-perf-e2-f-variant-709f8f71 dropped; writes: 7 attest calls
+e2-f-workshop: 20 questions; database wm-e3a-perf-e2-f-workshop-e7176cea dropped; writes: 28 attest calls
+e2-m-calib-1: 6 questions; database wm-e3a-perf-e2-m-calib-1-3a9565a3 dropped; writes: 37 attest calls
+e2-m-length-1: 12 questions; database wm-e3a-perf-e2-m-length-1-ccd2d7e4 dropped; writes: 78 attest calls
+e2-m-mass-1: 4 questions; database wm-e3a-perf-e2-m-mass-1-4aea26b1 dropped; writes: 26 attest calls
+e2-m-thermal-1: 13 questions; database wm-e3a-perf-e2-m-thermal-1-ec96a158 dropped; writes: 23 attest calls
+e2-p-accounts: 2 questions; database wm-e3a-perf-e2-p-accounts-5c364cf0 dropped; writes: 4 attest calls
+e2-p-batch: 11 questions; database wm-e3a-perf-e2-p-batch-d3929afe dropped; writes: 36 attest calls
+e2-p-timing: 12 questions; database wm-e3a-perf-e2-p-timing-b43e9d22 dropped; writes: 25 attest calls
+e2-s-gantry: 13 questions; database wm-e3a-perf-e2-s-gantry-cd435639 dropped; writes: 10 attest calls
+e2-s-mesh: 2 questions; database wm-e3a-perf-e2-s-mesh-0ffdef74 dropped; writes: 10 attest calls
+e2-s-survey: 10 questions; database wm-e3a-perf-e2-s-survey-4d46769b dropped; writes: 14 attest calls
+e2-x-core-1: 1 questions; database wm-e3a-perf-e2-x-core-1-46f30c1a dropped; writes: 2 attest calls
+e2-x-lab-1: 12 questions; database wm-e3a-perf-e2-x-lab-1-2a679044 dropped; writes: 50 attest calls
+e2-x-plant-1: 8 questions; database wm-e3a-perf-e2-x-plant-1-83c7f47d dropped; writes: 30 attest calls
+e2-x-proc-1: 8 questions; database wm-e3a-perf-e2-x-proc-1-b78b8c09 dropped; writes: 29 attest calls
+e2-x-slot-1: 1 questions; database wm-e3a-perf-e2-x-slot-1-29a984df dropped; writes: 3 attest calls
+e2-xi-chain-1: 5 questions; database wm-e3a-perf-e2-xi-chain-1-7ddf7f75 dropped; writes: 7 attest calls
+e2-xi-cycle-1: 7 questions; database wm-e3a-perf-e2-xi-cycle-1-6b92353f dropped; writes: 22 attest calls
+created and dropped: wm-e3a-perf-e2-c-plant-a6470298, wm-e3a-perf-e2-c-press-c2abba41, wm-e3a-perf-e2-c-yard-16f25713, wm-e3a-perf-e2-f-disputes-003827c1, wm-e3a-perf-e2-f-variant-709f8f71, wm-e3a-perf-e2-f-workshop-e7176cea, wm-e3a-perf-e2-m-calib-1-3a9565a3, wm-e3a-perf-e2-m-length-1-ccd2d7e4, wm-e3a-perf-e2-m-mass-1-4aea26b1, wm-e3a-perf-e2-m-thermal-1-ec96a158, wm-e3a-perf-e2-p-accounts-5c364c
+=== overfetch end 2026-12-15T16:40:41Z
+2026-12-15 14:57:09 +0000 Wake Requests       	[process=dasd request=SleepService deltaSecs=929 wakeAt=2026-12-15 15:12:37 info="com.apple.dasd:501:com.apple.transparencyd.dutycycle"] [process=powerd request=TCPKATurnOff deltaSecs=302837 wakeAt=2026-12-19 03:04:25] [*process=powerd request=CSPNEvaluation deltaSecs=552 wakeAt=2026-12-15 15:06:20] [process=powerd request=UserWake deltaSecs=14571 wak
+2026-12-15 14:57:53 +0000 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using BATT (Charge:84%)           
