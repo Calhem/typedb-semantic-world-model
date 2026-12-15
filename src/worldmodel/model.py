@@ -7,7 +7,6 @@ Division of labour (v0.2 §8.1):
   time, identity closure, answer statuses.
 """
 
-import functools
 import os
 import re
 import uuid
@@ -70,7 +69,6 @@ CORE_MODULES = ("core", "core-0.4-a0", "core-0.4-a", "core-0.4-a2", "core-0.4-b"
 # A database created before increment D lacks the last two modules, one created before LABS-1.049 the last one; each
 # is added by its explicit upgrade (upgrade_to_event_roles, then upgrade_to_event_multiplicity)
 PROFILE_BASE_MODULES = CORE_MODULES[:7]                                   # (no instant module: it predates DI-33)
-ROLE_MULTIPLICITIES = ("one", "set")   # MP-3: a constraint without a declared multiplicity is "one"
 
 
 def _core_labels():
@@ -770,13 +768,6 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
                                                   "kat": knowledge_at or rec, "rec": rec})
         return wid
 
-    def find(self, name):
-        """Ids of particulars and concepts whose name or alt-name equals `name`. Every match, never resolved."""
-        with self._reading() as tx:
-            return sorted({q.opt(r, "id") for r in q.rows(tx, """match $x has wm-id $id;
-                { $x isa particular; } or { $x isa concept; };
-                { $x has name == $n; } or { $x has alt-name == $n; };""", {"n": name})})
-
     # ---- writing: content --------------------------------------------------------------------------------------
     def _kinds_of(self, tx, ids):
         """Exact type of each id among particulars, concepts, reference systems, event descriptions and (A0.1) propositions."""
@@ -1354,14 +1345,6 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         linked = self._linked_ids(players) if players else set()
         if linked:
             same, known = self._identity_links(world, as_of, perspective, linked, same, known)
-        return Identity(same.values(), perspective, as_of)
-        known, frontier, same = set(ids), sorted(set(ids)), {}
-        while frontier:
-            same.update(self._load(world, as_of, types=["same-as"], subjects=frontier, perspective=perspective))
-            ident = Identity(same.values(), perspective, as_of)
-            group = {m for i in ids for m in ident.members(i)}
-            frontier = sorted(group - known)
-            known |= group
         return Identity(same.values(), perspective, as_of)
 
     def _role_maps(self, scoped):

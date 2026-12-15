@@ -37,7 +37,6 @@ class QualitiesMixin:
     # ---- reference data --------------------------------------------------------------------------------------------
     def _set_attributes(self, thing, kind, attrs):
         from . import typeql as q
-        from .model import WRITE
         parts, params = [], {"id": thing}
         for i, (name, value) in enumerate(attrs):
             parts.append(f"has {name} == $v{i}")
@@ -66,7 +65,6 @@ class QualitiesMixin:
 
     def _unit(self, unit):
         from . import typeql as q
-        from .model import READ
         with self._reading() as tx:
             rows = q.rows(tx, """match $u isa unit, has wm-id == $id, has dimension $d, has si-factor $f,
                 has si-offset $o;""", {"id": unit})
@@ -76,7 +74,6 @@ class QualitiesMixin:
 
     def _dimension_of(self, quality):
         from . import typeql as q
-        from .model import READ
         with self._reading() as tx:
             rows = q.rows(tx, "match $k isa quality-kind, has wm-id == $id, has dimension $d;", {"id": quality})
         return q.opt(rows[0], "d") if rows else None
@@ -84,7 +81,6 @@ class QualitiesMixin:
     def si_unit(self, dimension):
         """The dimension's SI unit (si-factor 1, si-offset 0); one must be defined."""
         from . import typeql as q
-        from .model import READ
         with self._reading() as tx:
             rows = q.rows(tx, """match $u isa unit, has wm-id $id, has dimension == $d, has si-factor $f,
                 has si-offset $o;""", {"d": dimension})
@@ -169,7 +165,6 @@ class QualitiesMixin:
     def evidence_of(self, attestation):
         """The result records an attestation rests on (rests-on links; D-C-2). Structural: not judged."""
         from . import typeql as q
-        from .model import READ
         with self._reading() as tx:
             return sorted({q.opt(r, "rid") for r in q.rows(tx, """match $a isa attestation, has wm-id == $id;
                 rests-on (attestation: $a, record: $r); $r has wm-id $rid;""", {"id": attestation})})
@@ -179,7 +174,6 @@ class QualitiesMixin:
 
     def _record(self, record):
         from . import typeql as q
-        from .model import READ
         with self._reading() as tx:
             rows = q.rows(tx, """match $r isa information-object, has wm-id == $id, has raw-value $v,
                 has standard-uncertainty $u, has coverage-factor $k; expressed-in (record: $r, unit: $un);

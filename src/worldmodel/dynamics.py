@@ -20,7 +20,7 @@ from .operations import atomic
 from .judgement import DENIED, ENDED, NOT_YET_EFFECTIVE, SILENT, UNACCEPTED, Judgement, claim_label
 from .semantics import (TIMELESS, Status, acceptance_state, answer_status, b_time_across, occurrence_start,
                         precedes_across,
-                        superseded, usable, verdict)
+                        usable, verdict)
 
 SYSTEM = "system"
 EPS = timedelta(microseconds=1)
@@ -169,7 +169,6 @@ class DynamicsMixin:
     def _proposition_by_id(self, pid):
         """{type, roles, params, key} of a stored proposition, by its A0.1 id."""
         from . import typeql as q
-        from .model import READ
         with self._reading() as tx:
             rows = q.rows(tx, "match $p isa proposition, has wm-id == $id, has proposition-key $k;", {"id": pid})
         if not rows:
@@ -552,10 +551,6 @@ class DynamicsMixin:
                 "transitions": transitions, "began": began, "ended": ended,
                 "unchanged": sum(1 for info in tracks.values() if str(info) not in moved)}
 
-    def _key_of(self, fact):
-        from .keys import proposition_key
-        return proposition_key(fact["type"], fact["roles"], fact["params"] or None)
-
     # ---- DI-28 (LABS-1.074): describes links as the causal readers use them ------------------------------------------
     def _links(self, world, subject, side, t, as_of, perspective, memo):
         """[(description, occurrence, record)]: every describes content visible in the context with `subject` (or
@@ -720,7 +715,6 @@ class DynamicsMixin:
         return self.attest(world, "causes", {"cause": cause, "effect": effect}, polarity=polarity, **attest)
 
     def _kind_of_id(self, i):
-        from .model import READ
         with self._reading() as tx:
             return self._kinds_of(tx, [i])[i]
 

@@ -390,7 +390,6 @@ def extend_qualities_agency(wm, ids):
     wm._set_attributes("mass", "quality-kind", [("dimension", "mass")])
     g = wm.define_unit("gram", "mass", 0.001, id="g")
     from .. import typeql as q
-    from ..model import READ
     with wm._reading() as tx:              # extend_causality already adds the apprentice
         present = {i for i in ("scale-9", "apprentice") if q.rows(tx, "match $x has wm-id == $id;", {"id": i})}
     for i, n in (("scale-9", "Scale 9"), ("apprentice", "Apprentice J")):
@@ -447,7 +446,6 @@ def extend_mechanical(wm, ids):
     from .. import mechanical as m
     w = ids["world"]
     from .. import typeql as q
-    from ..model import READ
     with wm._reading() as tx:
         present = {i for i in ("rig-controller", "plc-2", "manual-gbx", "cmms")
                    if q.rows(tx, "match $x has wm-id == $id;", {"id": i})}

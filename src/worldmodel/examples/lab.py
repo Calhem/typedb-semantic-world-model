@@ -9,7 +9,7 @@ system has not accepted, a measurement at another temperature, one at another co
 capabilities in context, agency, and actions.
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 
 def T(h, m=0, day=10):

@@ -26,7 +26,7 @@ from .operations import atomic
 from . import typeql as q
 from .judgement import combine
 from .keys import check_new_id
-from .model import READ, SCHEMA_DIR, SYSTEM
+from .model import SCHEMA_DIR, SYSTEM
 from .dynamics import _account_view, admissible_starts
 from .profiles import PROFILES, Profile
 from .semantics import Status

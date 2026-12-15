@@ -13,7 +13,6 @@ planning or prediction.
 """
 
 from .judgement import combine, holding_label
-from .semantics import Status
 from .dynamics import _account_view, admissible_starts, agreed, judgement_label
 
 SYSTEM = "system"
@@ -86,7 +85,6 @@ class AgencyMixin:
     def roles_of(self, world, holder, t, as_of=None, perspective=SYSTEM):
         """The social roles `holder` is accepted as holding at t, each with its context."""
         from . import typeql as q
-        from .model import READ
         out = []
         for f in self.facts_about(world, holder, t, as_of, perspective):
             if not self.is_a(f["type"], "classified-as") or holder not in f["roles"].get("classified", []):

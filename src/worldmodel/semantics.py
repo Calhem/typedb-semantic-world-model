@@ -145,19 +145,6 @@ def in_interval(a, t):
     return True if a.end_basis == "until-superseded" else None
 
 
-def occupied_end(a):
-    """Where the attested interval ends, for readers that ask whether something has finished by t: the stated end
-    window, or, for an instant (DI-33), its start (an instant ends where it starts, as its pre-DI-33 form [s, s) did);
-    None when the end is not known (unknown, until-superseded)."""
-    if a.end is not None:
-        return a.end
-    return a.start if a.end_basis == "instant" else None
-
-
-TEMPORAL_KINDS = ("certain-instant", "uncertain-instant", "empty-interval", "bounded-interval", "open-unknown",
-                  "open-until-superseded")
-
-
 def temporal_kind(a):
     """Which case of the DI-33 temporal matrix an attestation's stored representation is (docs/stage-e/di33-instant):
     a certain instant, an uncertain instant window, an explicitly empty interval [s, s) (a stated end equal to an exact
