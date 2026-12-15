@@ -1,0 +1,47 @@
+{
+ "about": "LABS-1.078 freeze of evaluator revision e2-r2: a separately versioned revision of e2-r1 (evidence extraction R-1 to R-7, documented refusals R-8, conformance transitions R-9 gated by ancestry). It adds evaluation/e2r2, the overlay benchmark/e2/revisions/r2, its self-test and specification, and changes no file of any earlier freeze.",
+ "revision": "e2-r2",
+ "evaluator_commit": "32c3116",
+ "derived_from": {
+  "manifest": "benchmark/e2/FREEZE-r1.json",
+  "manifest_sha256": "29be4b0c6e13e4a96a6681b06a2c947b4f2f01c298c69e804e174b0a765e5159",
+  "supplemental_manifest": "benchmark/e2s/FREEZE.json",
+  "supplemental_manifest_sha256": "d026f9b59c3d3f76af58606aa671d6aa10daa17b826f40bc65d29d6c049c7647"
+ },
+ "specification": "docs/stage-e/labs-1078/e2-r2/specification.md",
+ "unchanged": "every question, fixture, gold value, evidence requirement and threshold; the frozen evaluators e2 and e2-r1; every historical result",
+ "files": {
+  "evaluator_r2": {
+   "evaluation/e2r2/__init__.py": "50b4ed26043fe51614915dcd76231402a1e6b779446c48197b5aa817df913981",
+   "evaluation/e2r2/check.py": "383d908e9e4f2242ffd59329edaa0411dab1a7b9d2be323c29861c4283cf8a20",
+   "evaluation/e2r2/evidence.py": "e5013b11bf3475e0639b925489c4f9f4621bf7983326480c784dc6194a051af5",
+   "evaluation/e2r2/readers.py": "07ac3244a7cfa3323431216e921793eb8b16c3026807928fa41e6b3b19da60bd",
+   "evaluation/e2r2/report.py": "c31d0170e6cde8b8634f62425f8a0de31ccefde5f5b214c03b7fc2c3d263de31",
+   "evaluation/e2r2/run.py": "c962a55d5de90d2523b0c7b0b71f36f487ab87d8021396c9e8968b4b1834d277",
+   "evaluation/e2r2/score.py": "4fc9bdbcc90b66dda6f3e378cac9ed360b07963087a0de8fc50af9255fdad8f4",
+   "evaluation/e2r2/worker.py": "659a49febd52015a6e2adcb088d59ff93fe95bb69155069f377f4e309128d4e5"
+  },
+  "overlay_r2": {
+   "benchmark/e2/revisions/r2/conformance.jsonl": "41f1886927aeeddbf8a9af3fd73b7cc531bd564a99c77dd47f35a4a50c719c08",
+   "benchmark/e2/revisions/r2/transitions.json": "69cdc87d6801f6e134f53ac13ebeeeadf82ff76ad974b2a494b84161a9363e6c"
+  },
+  "selftest_r2": {
+   "tests/test_zz_e2r2.py": "73b7a158267d0e9405ee9b3c44464910cea1863284ce35c659ad1703a27cb6ca"
+  },
+  "tools_r2": {
+   "scripts/e2r2_null_equivalence.py": "09842bbbe258ef0114a7d233796868e50870854daf04e7cd5ff8b462c27ddf7f",
+   "scripts/e2r2_compare.py": "48cc7ba83f71b2bec3c8b80b63925cf2ece968889bc0b7b7c72d1be5dc91667d"
+  },
+  "verifiers": {
+   "scripts/e2r2_freeze.py": "54581dc8142c6975f6c0821bb6462c43024caacb34d50df62f66e55927f90500",
+   "scripts/e2r1_freeze.py": "0053bf9f1bda0c004b94fbafb781161dc65fef9bf5831795a356e013b2e6b319",
+   "scripts/e2_freeze_verify.py": "0ff3a311e9256a7bf6a1e9bad8dc8f1aee5554ad4d112b6b222ae18bbf2ce8fc"
+  },
+  "specification_r2": {
+   "docs/stage-e/labs-1078/e2-r2/implementation-recheck.md": "67b4eae0ad69cf7900dafad0b4f2e650d136510ed2f9df4ad411cb5ae21590cf",
+   "docs/stage-e/labs-1078/e2-r2/implementation-review.md": "0ecaed0dedae0022e8e46449a94a1aabd1928f015515238dca05ef6c38e1eb2b",
+   "docs/stage-e/labs-1078/e2-r2/spec-review.md": "3cff62d4c355edb15bedec49a87561c3b15f76bfd741ecbd54323e85149b52cb",
+   "docs/stage-e/labs-1078/e2-r2/specification.md": "c746f6ada558f4b94fd95c44c8da4e613289452ceb046f1f8deb550233ab213f"
+  }
+ }
+}

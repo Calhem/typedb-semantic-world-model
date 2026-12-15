@@ -1,0 +1,142 @@
+{
+ "revision": "e2-r2",
+ "about": "LABS-1.078 R-9 (EF-5): five gap probes become conformance checks, each only on revisions where its capability is implemented (the evaluated revision descends from `production`). The frozen probe definitions are unchanged (their line hashes below). `di` keeps the blocked.json key; `production` is the commit that implemented the field. Kept as probes (isolated review): G-C-09 (a conformance value needs the owner's confirmation) and G-P-06 (usable_accounts is implemented on temporal_accounts, not on the probed interval reader).",
+ "implemented": [
+  {
+   "id": "SD-CAU-1",
+   "di": "DI-35",
+   "production": "d932e16",
+   "paths": [
+    "*attribution",
+    "*transition"
+   ]
+  },
+  {
+   "id": "SD-CAU-2",
+   "di": "DI-35",
+   "production": "3aa75d5",
+   "paths": [
+    "initiated_by*timing"
+   ]
+  },
+  {
+   "id": "SD-CAU-2",
+   "di": "DI-29",
+   "production": "6e0986e",
+   "paths": [
+    "alternatives"
+   ]
+  },
+  {
+   "id": "SD-CAU-4",
+   "di": "DI-29",
+   "production": "2a4475c",
+   "paths": [
+    "transitions*attestations",
+    "began*attestations",
+    "ended*attestations"
+   ]
+  },
+  {
+   "id": "SD-CORE-3",
+   "di": "DI-29",
+   "production": "59c36c4",
+   "paths": [
+    "*constraint_support"
+   ]
+  }
+ ],
+ "retired": [
+  {
+   "probe": "G-C-05",
+   "gap": "SD-CAU-1",
+   "superseded_by": "K-C-05",
+   "production": "d932e16",
+   "implemented_by": "DI-35 35-B (attribution)",
+   "frozen_definition": "benchmark/e2/questions/C.jsonl",
+   "frozen_line_sha256": "aa51d823e5b12566527042bec8aa403776e063143e9c195f41ed93deed7aadbf",
+   "frozen_probe": {
+    "accept": [
+     "absent"
+    ],
+    "path": "[*].attribution"
+   },
+   "why": "the probe accepted only absent: it measured that the approved effects_of attribution was not yet provided. 35-B provides it; what must now be checked is the approved value (ambiguous: the claim fits the beginnings at T4 and T9)."
+  },
+  {
+   "probe": "G-C-06",
+   "gap": "SD-CAU-2",
+   "superseded_by": "K-C-06",
+   "production": "3aa75d5",
+   "implemented_by": "DI-35 35-C (initiators under B-time with timing)",
+   "frozen_definition": "benchmark/e2/questions/C.jsonl",
+   "frozen_line_sha256": "8a3217d32e80a611302ad8c689157ea6055cbfe8609f9724d5a1675a2e50cc2a",
+   "frozen_probe": {
+    "accept": [
+     "absent"
+    ],
+    "path": "initiated_by[event=e-tremor].timing"
+   },
+   "why": "the probe accepted only absent: it measured that the approved initiator timing was not yet provided. 35-C provides it; what must now be checked is that e-tremor is kept with timing unresolved at T9."
+  },
+  {
+   "probe": "G-C-07",
+   "gap": "SD-CAU-2",
+   "superseded_by": "K-C-07",
+   "production": "6e0986e",
+   "implemented_by": "DI-35 35-C (alternatives; OD-4)",
+   "frozen_definition": "benchmark/e2/questions/C.jsonl",
+   "frozen_line_sha256": "44e55b5efe9437c38c21f1a6f4c0fed3a73bb9aa8ff5f70f2c136309103d96d8",
+   "frozen_probe": {
+    "accept": [
+     "absent"
+    ],
+    "path": "alternatives"
+   },
+   "why": "the probe accepted only absent: it measured that explain's approved top-level alternatives were not yet provided. 35-C provides them; what must now be checked is that the unaccepted ce-kick (e-kick) is listed there and never as an explanation."
+  },
+  {
+   "probe": "G-C-08",
+   "gap": "SD-CAU-4",
+   "superseded_by": "K-C-08",
+   "production": "2a4475c",
+   "implemented_by": "DI-29 29-B (explanation attestations)",
+   "frozen_definition": "benchmark/e2/questions/C.jsonl",
+   "frozen_line_sha256": "4c1ced022d50683ccdfd1b1b3d59107122a807b6690def3376ef7598b40849bf",
+   "frozen_probe": {
+    "accept": [
+     "absent"
+    ],
+    "path": "transitions[category=world-state].explanations[*].attestations"
+   },
+   "why": "the probe accepted only absent: it measured that the approved attestations of changes explanations were not yet provided. 29-B provides them; what must now be checked is the exact list (ce-fill) and that it is never cited as evidence of the change."
+  },
+  {
+   "probe": "G-X-04",
+   "gap": "SD-CORE-3",
+   "superseded_by": "K-X-04",
+   "production": "59c36c4",
+   "implemented_by": "DI-29 29-E (facts_about constraint_support)",
+   "frozen_definition": "benchmark/e2/questions/X.jsonl",
+   "frozen_line_sha256": "dda38d6e6789cf0b83451220e9ca3730cbb05cd4de176fb3eec90bcb50b5fc91",
+   "frozen_probe": {
+    "accept": [
+     "absent"
+    ],
+    "path": "[type=office-holding].constraint_support"
+   },
+   "why": "the probe accepted only absent: it measured that the approved facts_about constraint_support was not yet provided. 29-E provides it; what must now be checked is the applied constraint (ex-ql)."
+  }
+ ],
+ "kept_as_probes": [
+  {
+   "probe": "G-C-09",
+   "why": "the reviewer's value (applies true, occurrence_status {}) follows the [E] rule 'True otherwise' but reads differently from the frozen probe's prohibited text; owner confirmation needed, so no transition"
+  },
+  {
+   "probe": "G-P-06",
+   "why": "SD-CAU-10's usable_accounts is implemented on the temporal_accounts reader (CC-13), not on interval; a conformance check would need a new reader template (evaluator scope, owner approval)"
+  }
+ ],
+ "equivalence": "A conformance pass is not a probe pass and not equivalent to one; neither is counted as the other, and neither is in the 192 scored questions."
+}
