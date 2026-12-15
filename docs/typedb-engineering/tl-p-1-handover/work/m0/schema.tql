@@ -1,0 +1,6 @@
+define
+attribute code, value string; attribute kind, value string; attribute flag, value boolean;
+entity item, owns code, owns kind, owns flag;
+fun ok($i: item) -> boolean:
+  match $i has flag $f; $f == true;
+  return check;

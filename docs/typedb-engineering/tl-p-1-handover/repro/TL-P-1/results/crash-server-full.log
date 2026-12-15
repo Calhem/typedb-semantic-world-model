@@ -1,0 +1,2808 @@
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:07:47.051120Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:07:47.053813Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (4 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:09:45.951938Z  INFO ThreadId(09) server/service/grpc/migration/export_service.rs:134: Export 'b0-tlp-e2-x-core-1-1182ee64' from TypeDB 3.14.1 finished successfully. 126 items exported in 0 seconds.
+2026-12-15T17:09:47.250827Z  INFO ThreadId(12) server/service/grpc/migration/export_service.rs:134: Export 'b0-tlp-e2-c-plant-750fa1c5' from TypeDB 3.14.1 finished successfully. 440 items exported in 0 seconds.
+2026-12-15T17:09:47.864890Z  INFO ThreadId(12) server/service/grpc/migration/export_service.rs:134: Export 'b0-tlp-e2-xi-chain-1-3c0c89bb' from TypeDB 3.14.1 finished successfully. 167 items exported in 0 seconds.
+2026-12-15T17:09:48.407991Z  INFO ThreadId(10) server/service/grpc/migration/export_service.rs:134: Export 'b0-tlp-e2-x-slot-1-c6ffa1c5' from TypeDB 3.14.1 finished successfully. 119 items exported in 0 seconds.
+2026-12-15T17:11:10.556860Z ERROR ThreadId(55) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (525) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:11:12.457872Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:12.466064Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (4 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:24.073009Z ERROR ThreadId(50) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (520) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:26.249938Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:26.258480Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (4 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:26.849634Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:28.740771Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:28.746545Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (4 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:29.440845Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:31.362028Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:31.367516Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:32.025034Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+2026-12-15T17:11:33.862659Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:33.869520Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:34.886612Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:36.720835Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:36.727961Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:37.421706Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+2026-12-15T17:11:39.202541Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:39.208593Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:39.940865Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:11:41.715481Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:41.720672Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:42.620637Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:44.399996Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:44.406570Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:45.325617Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+2026-12-15T17:11:47.120489Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:47.125537Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:47.917701Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:49.866018Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:49.874427Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:50.550521Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:52.288347Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:52.294689Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:53.127544Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:54.941324Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:54.947895Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:55.895260Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:11:57.736817Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:11:57.742889Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:11:58.398693Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (598) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:00.274381Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:12:00.280059Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:00.910993Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:12:02.656734Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:02.663776Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:03.401086Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+2026-12-15T17:12:05.302175Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:05.310329Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:05.909790Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:12:07.851858Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:07.857302Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:08.501757Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+2026-12-15T17:12:10.418427Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:10.425005Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:11.070855Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:12.931853Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:12:12.937060Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:14.020375Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:16.129181Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:12:16.136525Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:17.146984Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (600) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+2026-12-15T17:12:19.079388Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:19.085013Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:19.754502Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:21.822144Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:12:21.829461Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:22.407770Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+2026-12-15T17:12:24.289105Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:24.296131Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:24.949583Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:26.728120Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:12:26.734527Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:53.360537Z ERROR ThreadId(54) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (599) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+2026-12-15T17:12:55.389516Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:55.393082Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:55.890296Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:12:57.920549Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:12:57.923696Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:12:58.586555Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:00.641283Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:00.645419Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:01.316059Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:03.534532Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:03.538912Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:03.935772Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (679) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+2026-12-15T17:13:05.871681Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:05.874748Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:08.320225Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+2026-12-15T17:13:10.263327Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:10.266205Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:10.874806Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:13:12.953496Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:12.957840Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:13.461630Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:15.462354Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:15.465951Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:15.991741Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+2026-12-15T17:13:18.084973Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:18.088506Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:18.525364Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:13:20.641232Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:20.652105Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:25.785312Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:27.913838Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:27.917008Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:28.445908Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:13:30.305438Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:30.310150Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:31.013383Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:33.024567Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:33.028048Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:33.566815Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:35.484028Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:35.486861Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:36.200281Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+2026-12-15T17:13:38.146978Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:38.150783Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:45.429585Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:47.795264Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:47.800095Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:48.265964Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+2026-12-15T17:13:50.145490Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:50.160377Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:50.731821Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:52.558597Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:52.562279Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:53.281091Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:55.506841Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:13:55.512632Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:13:55.929180Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:13:57.880208Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:13:57.883897Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:00.487705Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:14:02.527102Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:02.531324Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:03.189042Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+2026-12-15T17:14:05.165263Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:05.170710Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:05.794505Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:07.761833Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:07.765601Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:08.349963Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:14:10.301582Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:10.304524Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:10.886502Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:12.917539Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:12.920122Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:15.006824Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (677) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:16.986051Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:16.990527Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:17.580043Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:19.714326Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:19.717445Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:20.146715Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:22.051273Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:22.054389Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:22.679720Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:24.657270Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:24.660380Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:25.231847Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+2026-12-15T17:14:27.094300Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:27.097481Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:29.607066Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:14:31.624491Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:31.628313Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:32.184084Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:34.098633Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:34.101409Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:34.751504Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:36.704970Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:36.708266Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:37.258612Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:14:39.264689Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:39.269249Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:39.822669Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+2026-12-15T17:14:41.660426Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:41.662929Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:46.430977Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+2026-12-15T17:14:48.905590Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:48.910376Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:50.328600Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:52.443192Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:52.446819Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:53.553987Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:55.570333Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:55.573271Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:56.311143Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:14:58.300751Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:14:58.304719Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:14:58.872238Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:00.966245Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:15:00.970018Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:03.092019Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:05.004083Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:15:05.008046Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:05.598166Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:15:07.522410Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:07.526246Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:08.057973Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:15:10.050769Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:10.057639Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:10.552656Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:12.464773Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:15:12.469118Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:13.090107Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+2026-12-15T17:15:15.074386Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:15.078409Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:16.849891Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+2026-12-15T17:15:18.693854Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:18.696736Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:19.403715Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-15T17:15:21.317000Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:21.321496Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:21.918517Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+2026-12-15T17:15:23.853206Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:23.856440Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:24.400195Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:26.290597Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:15:26.294225Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:26.878802Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (678) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:15:28.928817Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:15:28.933432Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:15:57.595393Z  INFO ThreadId(04) server/service/grpc/migration/import_service.rs:343: Import to 'b0-tlp-imp' finished successfully. 126 items imported in 0 seconds.
+2026-12-15T17:15:57.992863Z ERROR ThreadId(79) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (1074) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:16:01.083942Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:16:01.088535Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)
+2026-12-15T17:16:01.356488Z ERROR ThreadId(94) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (1389) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-15T17:16:04.048919Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-15T17:16:04.054612Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (3 GB free), data directory: 452 GB (388 GB free)

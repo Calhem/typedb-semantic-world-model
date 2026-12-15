@@ -1,0 +1,144 @@
+{"run": 1, "query": "PI-02a-judgement.q1.tql", "ms": 194.5, "time": "17:12:53", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-02a-judgement.q1.tql", "ms": 127.2, "time": "17:12:55", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-02a-judgement.q1.tql", "ms": 368.0, "time": "17:12:58", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-02a-judgement.q1.tql", "ms": 238.2, "time": "17:13:01", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-02a-judgement.q1.tql", "ms": 145.0, "time": "17:13:03", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-02a-judgement.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-02a-judgement.q2.tql", "ms": 39.7, "time": "17:13:06", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-02a-judgement.q2.tql", "ms": 42.3, "time": "17:13:06", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-02a-judgement.q2.tql", "ms": 36.7, "time": "17:13:07", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-02a-judgement.q2.tql", "ms": 41.6, "time": "17:13:07", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-02a-judgement.q2.tql", "ms": 42.8, "time": "17:13:07", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-02a-judgement.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-02b-judgement.q1.tql", "ms": 438.0, "time": "17:13:08", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-02b-judgement.q1.tql", "ms": 134.2, "time": "17:13:10", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-02b-judgement.q1.tql", "ms": 144.3, "time": "17:13:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-02b-judgement.q1.tql", "ms": 132.6, "time": "17:13:16", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-02b-judgement.q1.tql", "ms": 153.9, "time": "17:13:18", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-02b-judgement.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-02b-judgement.q2.tql", "ms": 44.8, "time": "17:13:21", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-02b-judgement.q2.tql", "ms": 46.5, "time": "17:13:21", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-02b-judgement.q2.tql", "ms": 49.8, "time": "17:13:21", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-02b-judgement.q2.tql", "ms": 45.1, "time": "17:13:22", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-02b-judgement.q2.tql", "ms": 45.3, "time": "17:13:22", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-02b-judgement.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-02c-judgement.q1.tql", "ms": 60.2, "time": "17:13:22", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-02c-judgement.q1.tql", "ms": 47.6, "time": "17:13:23", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-02c-judgement.q1.tql", "ms": 50.9, "time": "17:13:23", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-02c-judgement.q1.tql", "ms": 52.0, "time": "17:13:23", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-02c-judgement.q1.tql", "ms": 53.5, "time": "17:13:23", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-02c-judgement.q1.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-02c-judgement.q2.tql", "ms": 39.0, "time": "17:13:24", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-02c-judgement.q2.tql", "ms": 38.2, "time": "17:13:24", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-02c-judgement.q2.tql", "ms": 38.6, "time": "17:13:24", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-02c-judgement.q2.tql", "ms": 66.5, "time": "17:13:24", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-02c-judgement.q2.tql", "ms": 39.4, "time": "17:13:25", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-02c-judgement.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-02d-judgement-half-open.q1.tql", "ms": 198.9, "time": "17:13:25", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-02d-judgement-half-open.q1.tql", "ms": 150.3, "time": "17:13:28", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-02d-judgement-half-open.q1.tql", "ms": 163.5, "time": "17:13:31", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-02d-judgement-half-open.q1.tql", "ms": 114.5, "time": "17:13:33", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-02d-judgement-half-open.q1.tql", "ms": 243.3, "time": "17:13:36", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-02d-judgement-half-open.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-02d-judgement-half-open.q2.tql", "ms": 37.1, "time": "17:13:38", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-02d-judgement-half-open.q2.tql", "ms": 41.1, "time": "17:13:39", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-02d-judgement-half-open.q2.tql", "ms": 211.6, "time": "17:13:41", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-02d-judgement-half-open.q2.tql", "ms": 623.8, "time": "17:13:43", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-02d-judgement-half-open.q2.tql", "ms": 35.5, "time": "17:13:44", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-02d-judgement-half-open.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-03a-knowledge-time.q1.tql", "ms": 324.1, "time": "17:13:45", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-03a-knowledge-time.q1.tql", "ms": 256.6, "time": "17:13:48", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-03a-knowledge-time.q1.tql", "ms": 150.5, "time": "17:13:50", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-03a-knowledge-time.q1.tql", "ms": 222.6, "time": "17:13:53", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-03a-knowledge-time.q1.tql", "ms": 162.5, "time": "17:13:55", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-03a-knowledge-time.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-03a-knowledge-time.q2.tql", "ms": 40.0, "time": "17:13:58", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-03a-knowledge-time.q2.tql", "ms": 39.3, "time": "17:13:58", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-03a-knowledge-time.q2.tql", "ms": 40.3, "time": "17:13:59", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-03a-knowledge-time.q2.tql", "ms": 39.9, "time": "17:13:59", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-03a-knowledge-time.q2.tql", "ms": 42.7, "time": "17:13:59", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-03a-knowledge-time.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-03b-knowledge-time.q1.tql", "ms": 586.0, "time": "17:14:00", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-03b-knowledge-time.q1.tql", "ms": 270.9, "time": "17:14:03", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-03b-knowledge-time.q1.tql", "ms": 219.0, "time": "17:14:05", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-03b-knowledge-time.q1.tql", "ms": 194.8, "time": "17:14:08", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-03b-knowledge-time.q1.tql", "ms": 184.7, "time": "17:14:10", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-03b-knowledge-time.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-03b-knowledge-time.q2.tql", "ms": 43.4, "time": "17:14:13", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-03b-knowledge-time.q2.tql", "ms": 44.7, "time": "17:14:13", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-03b-knowledge-time.q2.tql", "ms": 57.8, "time": "17:14:13", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-03b-knowledge-time.q2.tql", "ms": 41.5, "time": "17:14:14", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-03b-knowledge-time.q2.tql", "ms": 44.6, "time": "17:14:14", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-03b-knowledge-time.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-04a-perspective.q1.tql", "ms": 208.5, "time": "17:14:15", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-04a-perspective.q1.tql", "ms": 165.1, "time": "17:14:17", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-04a-perspective.q1.tql", "ms": 171.0, "time": "17:14:20", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-04a-perspective.q1.tql", "ms": 168.8, "time": "17:14:22", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-04a-perspective.q1.tql", "ms": 164.4, "time": "17:14:25", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-04a-perspective.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-04a-perspective.q2.tql", "ms": 75.9, "time": "17:14:27", "outcome": "answered", "rows": 1, "sig": "c20d93438d"}
+{"run": 2, "query": "PI-04a-perspective.q2.tql", "ms": 88.3, "time": "17:14:28", "outcome": "answered", "rows": 1, "sig": "c20d93438d"}
+{"run": 3, "query": "PI-04a-perspective.q2.tql", "ms": 62.4, "time": "17:14:28", "outcome": "answered", "rows": 1, "sig": "c20d93438d"}
+{"run": 4, "query": "PI-04a-perspective.q2.tql", "ms": 69.2, "time": "17:14:28", "outcome": "answered", "rows": 1, "sig": "c20d93438d"}
+{"run": 5, "query": "PI-04a-perspective.q2.tql", "ms": 61.0, "time": "17:14:28", "outcome": "answered", "rows": 1, "sig": "c20d93438d"}
+{"summary": {"query": "PI-04a-perspective.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/c20d93438d": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-04b-perspective.q1.tql", "ms": 115.7, "time": "17:14:29", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-04b-perspective.q1.tql", "ms": 124.9, "time": "17:14:32", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-04b-perspective.q1.tql", "ms": 152.7, "time": "17:14:34", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-04b-perspective.q1.tql", "ms": 108.7, "time": "17:14:37", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-04b-perspective.q1.tql", "ms": 130.4, "time": "17:14:39", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-04b-perspective.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-04b-perspective.q2.tql", "ms": 43.9, "time": "17:14:42", "outcome": "answered", "rows": 1, "sig": "b312b979cd"}
+{"run": 2, "query": "PI-04b-perspective.q2.tql", "ms": 38.1, "time": "17:14:42", "outcome": "answered", "rows": 1, "sig": "b312b979cd"}
+{"run": 3, "query": "PI-04b-perspective.q2.tql", "ms": 46.1, "time": "17:14:43", "outcome": "answered", "rows": 1, "sig": "b312b979cd"}
+{"run": 4, "query": "PI-04b-perspective.q2.tql", "ms": 40.0, "time": "17:14:43", "outcome": "answered", "rows": 1, "sig": "b312b979cd"}
+{"run": 5, "query": "PI-04b-perspective.q2.tql", "ms": 46.0, "time": "17:14:43", "outcome": "answered", "rows": 1, "sig": "b312b979cd"}
+{"summary": {"query": "PI-04b-perspective.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/b312b979cd": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-05a-identity.q1.tql", "ms": 38.6, "time": "17:14:43", "outcome": "answered", "rows": 1, "sig": "9634fe8a2a"}
+{"run": 2, "query": "PI-05a-identity.q1.tql", "ms": 32.0, "time": "17:14:44", "outcome": "answered", "rows": 1, "sig": "9634fe8a2a"}
+{"run": 3, "query": "PI-05a-identity.q1.tql", "ms": 31.7, "time": "17:14:44", "outcome": "answered", "rows": 1, "sig": "9634fe8a2a"}
+{"run": 4, "query": "PI-05a-identity.q1.tql", "ms": 33.4, "time": "17:14:44", "outcome": "answered", "rows": 1, "sig": "9634fe8a2a"}
+{"run": 5, "query": "PI-05a-identity.q1.tql", "ms": 34.7, "time": "17:14:44", "outcome": "answered", "rows": 1, "sig": "9634fe8a2a"}
+{"summary": {"query": "PI-05a-identity.q1.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/9634fe8a2a": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-05a-identity.q2.tql", "ms": 22.6, "time": "17:14:44", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-05a-identity.q2.tql", "ms": 22.7, "time": "17:14:45", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-05a-identity.q2.tql", "ms": 25.5, "time": "17:14:45", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-05a-identity.q2.tql", "ms": 22.1, "time": "17:14:45", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-05a-identity.q2.tql", "ms": 22.5, "time": "17:14:45", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-05a-identity.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-05b-identity.q1.tql", "ms": 440.2, "time": "17:14:46", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-05b-identity.q1.tql", "ms": 651.0, "time": "17:14:50", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-05b-identity.q1.tql", "ms": 636.5, "time": "17:14:53", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-05b-identity.q1.tql", "ms": 342.8, "time": "17:14:56", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-05b-identity.q1.tql", "ms": 189.5, "time": "17:14:58", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-05b-identity.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-05b-identity.q2.tql", "ms": 44.2, "time": "17:15:01", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-05b-identity.q2.tql", "ms": 40.3, "time": "17:15:01", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-05b-identity.q2.tql", "ms": 42.0, "time": "17:15:02", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-05b-identity.q2.tql", "ms": 41.3, "time": "17:15:02", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-05b-identity.q2.tql", "ms": 43.5, "time": "17:15:02", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-05b-identity.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-06a-slot-conflict.q1.tql", "ms": 245.9, "time": "17:15:03", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-06a-slot-conflict.q1.tql", "ms": 138.6, "time": "17:15:05", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-06a-slot-conflict.q1.tql", "ms": 127.6, "time": "17:15:08", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-06a-slot-conflict.q1.tql", "ms": 134.7, "time": "17:15:10", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-06a-slot-conflict.q1.tql", "ms": 155.0, "time": "17:15:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-06a-slot-conflict.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-06a-slot-conflict.q2.tql", "ms": 18.5, "time": "17:15:15", "outcome": "answered", "rows": 1, "sig": "a2f71901e0"}
+{"run": 2, "query": "PI-06a-slot-conflict.q2.tql", "ms": 18.7, "time": "17:15:15", "outcome": "answered", "rows": 1, "sig": "a2f71901e0"}
+{"run": 3, "query": "PI-06a-slot-conflict.q2.tql", "ms": 17.9, "time": "17:15:16", "outcome": "answered", "rows": 1, "sig": "a2f71901e0"}
+{"run": 4, "query": "PI-06a-slot-conflict.q2.tql", "ms": 19.3, "time": "17:15:16", "outcome": "answered", "rows": 1, "sig": "a2f71901e0"}
+{"run": 5, "query": "PI-06a-slot-conflict.q2.tql", "ms": 18.0, "time": "17:15:16", "outcome": "answered", "rows": 1, "sig": "a2f71901e0"}
+{"summary": {"query": "PI-06a-slot-conflict.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/a2f71901e0": 5}, "died_on_runs": []}}
+{"run": 1, "query": "PI-06b-slot-conflict.q1.tql", "ms": 139.8, "time": "17:15:16", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "PI-06b-slot-conflict.q1.tql", "ms": 198.7, "time": "17:15:19", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "PI-06b-slot-conflict.q1.tql", "ms": 141.0, "time": "17:15:21", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "PI-06b-slot-conflict.q1.tql", "ms": 129.4, "time": "17:15:24", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "PI-06b-slot-conflict.q1.tql", "ms": 132.8, "time": "17:15:26", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "PI-06b-slot-conflict.q1.tql", "runs": 5, "died": 5, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5]}}
+{"run": 1, "query": "PI-06b-slot-conflict.q2.tql", "ms": 20.6, "time": "17:15:29", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "PI-06b-slot-conflict.q2.tql", "ms": 21.5, "time": "17:15:29", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "PI-06b-slot-conflict.q2.tql", "ms": 19.7, "time": "17:15:29", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "PI-06b-slot-conflict.q2.tql", "ms": 17.3, "time": "17:15:30", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "PI-06b-slot-conflict.q2.tql", "ms": 18.5, "time": "17:15:30", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "PI-06b-slot-conflict.q2.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": []}}

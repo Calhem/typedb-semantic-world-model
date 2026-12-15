@@ -1,0 +1,15 @@
+# scenario: e2-xi-chain-1
+# Alternatives (v0.2 section 6.2): unreviewed, not superseded attestations of the content with a verdict at t.
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "d1"; $x2 isa particular, has wm-id "fleet-north";
+  let $m1 in wm_members($x1, "w", "system", 2030-01-01T00:00:12Z);
+  let $m2 in wm_members($x2, "w", "system", 2030-01-01T00:00:12Z);
+  $c isa member-of (member: $m1, group: $m2);
+  $a isa attestation (content: $c, context: $w);
+  let $r = wm_unreviewed($a, "system", 2030-01-01T00:00:12Z); $r == true;
+  let $s = wm_superseded($a, "system", 2030-01-01T00:00:12Z); $s == false;
+  let $vv in wm_verdict($a, 2026-11-10T09:00:00Z);
+  $a has wm-id $aid;
+select $aid;
+distinct;

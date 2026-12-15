@@ -1,0 +1,37 @@
+# scenario: e2-x-slot-1
+# define: functions.tql
+# Functional-slot conflict (contract: value_at; A0 F-4, declared slot located-at: located -> place, read from the
+# functional-slot record): value_at(located-at, c-7, t=T6, key located, value place), system, now.
+# Query 1 rows: each value held at t with its deciding attestation and the slot judgement (single / disputed).
+# Query 2 rows: alternatives (unreviewed, not superseded, with a verdict at t).
+# TL-P-1 workaround: the query-local function returns the ids and basis, so the main query binds no attributes
+# (has-constraints beside the disjunction over this function crash TypeDB 3.14.1; see py-independent-matrix.md).
+with fun holding($t: datetime-tz) -> { attestation, particular, wm-id, wm-id }:
+  match
+    $fs isa functional-slot, has slot-predicate "located-at", has slot-role $kr, has value-role $vr;
+    $w isa world, has wm-id "w"; $x isa particular, has wm-id "c-7";
+    let $m in wm_members($x, "w", "system", 2999-01-01T00:00:00Z);
+    $c isa located-at (located: $m, place: $pl);
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t); $v == true;
+    not { $a2 isa attestation (content: $c, context: $w);
+          let $u2 = wm_usable($a2, "system", 2999-01-01T00:00:00Z); $u2 == true;
+          let $v2 in wm_verdict($a2, $t); $v2 == false; };
+    $a has wm-id $aid0; $pl has wm-id $plid0;
+  return { $a, $pl, $aid0, $plid0 };
+match
+  let $a, $pl, $aid, $plid in holding(2026-11-06T09:00:00Z);
+  { let $a2, $pl2, $i2, $p2 in holding(2026-11-06T09:00:00Z); $p2 != $plid; let $j = "disputed"; } or
+  { not { let $a3, $pl3, $i3, $p3 in holding(2026-11-06T09:00:00Z); $p3 != $plid; }; let $j = "single"; };
+select $plid, $aid, $j;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w"; $x isa particular, has wm-id "c-7";
+  $c isa located-at (located: $x, place: $pl);
+  $a isa attestation (content: $c, context: $w), has wm-id $aid;
+  let $r = wm_unreviewed($a, "system", 2999-01-01T00:00:00Z); $r == true;
+  let $s = wm_superseded($a, "system", 2999-01-01T00:00:00Z); $s == false;
+  let $v in wm_verdict($a, 2026-11-06T09:00:00Z);
+select $aid;

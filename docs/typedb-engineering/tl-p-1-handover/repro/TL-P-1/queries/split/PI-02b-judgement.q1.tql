@@ -1,0 +1,26 @@
+# scenario: e2-x-core-1
+# define: functions.tql
+# Judgement at t (contract: holds, reader-contracts.md section "holds", SD-CORE-1 exact content): classified-as
+# (classified: pers-arno, class: forklift-certified, context: org-depot) at 2026-11-10T09:00:00Z, system perspective, now.
+# Rows: each deciding attestation, its verdict, basis, and the judgement (holds-value / disputed). No rows: nothing
+# decides (holds None).
+# TL-P-1 workaround: the query-local function returns the ids and basis, so the main query binds no attributes
+# (has-constraints beside the disjunction over this function crash TypeDB 3.14.1; see py-independent-matrix.md).
+with fun deciding($t: datetime-tz) -> { attestation, boolean, wm-id, basis }:
+  match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "pers-arno"; $x2 isa concept, has wm-id "forklift-certified";
+    let $m1 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+    $c isa classified-as (classified: $m1, class: $x2);
+    $cx isa particular, has wm-id "org-depot"; $c links (context: $cx);
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t);
+    $a has wm-id $aid0, has basis $bs0;
+  return { $a, $v, $aid0, $bs0 };
+match
+  let $a, $v, $aid, $bs in deciding(2026-11-10T09:00:00Z);
+  { not { let $a2, $v2, $i2, $b2 in deciding(2026-11-10T09:00:00Z); $v2 != $v; }; let $j = "holds-value"; } or
+  { let $a3, $v3, $i3, $b3 in deciding(2026-11-10T09:00:00Z); $v3 != $v; let $j = "disputed"; };
+select $aid, $v, $j, $bs;
+distinct;

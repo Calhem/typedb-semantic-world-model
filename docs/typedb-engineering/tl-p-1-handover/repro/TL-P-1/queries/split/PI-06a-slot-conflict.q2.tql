@@ -1,0 +1,9 @@
+# scenario: e2-x-slot-1
+match
+  $w isa world, has wm-id "w"; $x isa particular, has wm-id "c-7";
+  $c isa located-at (located: $x, place: $pl);
+  $a isa attestation (content: $c, context: $w), has wm-id $aid;
+  let $r = wm_unreviewed($a, "system", 2999-01-01T00:00:00Z); $r == true;
+  let $s = wm_superseded($a, "system", 2999-01-01T00:00:00Z); $s == false;
+  let $v in wm_verdict($a, 2026-11-06T09:00:00Z);
+select $aid;

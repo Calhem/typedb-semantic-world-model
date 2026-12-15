@@ -1,0 +1,8 @@
+with fun pick() -> { item, boolean }:
+  match $i isa item; let $u = ok($i); $u == true;
+    { $i has kind "k1"; let $v = true; } or { $i has kind "k2"; let $v = false; };
+  return { $i, $v };
+match let $i, $v in pick();
+  { not { let $i2, $v2 in pick(); $v2 != $v; }; let $j = "agreed"; } or
+  { let $i3, $v3 in pick(); $v3 != $v; let $j = "disputed"; };
+  $i has code $c, has kind $k; select $c, $k, $v, $j;
