@@ -1,0 +1,15 @@
+# scenario: e2-x-core-1
+with fun deciding($t: datetime-tz) -> { attestation, boolean }:
+  match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "pers-bex"; $x2 isa concept, has wm-id "forklift-certified";
+    $c isa classified-as (classified: $x1, class: $x2);
+    not { $c links (context: $cx); };
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t);
+  return { $a, $v };
+match let $a, $v in deciding(2026-11-10T09:00:00Z);
+  { not { let $a2, $v2 in deciding(2026-11-10T09:00:00Z); $v2 != $v; }; let $j = "holds-value"; } or
+  { let $a3, $v3 in deciding(2026-11-10T09:00:00Z); $v3 != $v; let $j = "disputed"; };
+  $a has wm-id $aid, has basis $bs; select $aid, $v, $j, $bs;

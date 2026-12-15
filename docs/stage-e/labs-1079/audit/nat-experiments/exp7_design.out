@@ -1,0 +1,25 @@
+Q1 put without optional role: [{'n': 1}]
+Q2 duplicate content stored: [{'n': 2}]
+Q3 concat: [REP4] Could not resolve function with name 'concat'. Caused: [QEX7] Error in provided query. Near 1:16 ----- --> match let $s = concat("a", "b"); ^ -----
+Q3b type label compared with string attribute: [REP1] The variable 't' cannot be declared as both a 'AttributeOrValue' and as a 'Type'. Caused: [QEX7] Error in provided query.
+Q3c label() of a type: [{'s': 'located-at', 't': 'located-at'}]
+Q4 sqrt: [REP4] Could not resolve function with name 'sqrt'. Caused: [QEX7] Error in provided query. Near 1:16 ----- --> match let $x = sqrt(2.0); ^ -----
+Q4b abs/round/floor: [{'x': 2.5, 'y': 2, 'z': 2}]
+Q4d erf/atan2: ("[REP4] Could not resolve function with name 'erf'. Caused: [QEX7] Error in provided query. Near 1:16 ----- --> match let $x = erf(1.0); ^ -----", "[REP4] Could not resolve function with name 'atan2'. Caused: [QEX7] Error in provided query. Near 1:16 ----- --> match let $x = atan2(1.0, 1.0); ^ -----")
+Q4c list literal: [REP1] The variable 'l' cannot be declared as both a 'ValueList' and as a 'Value'. Caused: [CEX20] Error building expression reprentation. Caused: [QUA3] Error inferring correct expression types. Caused: [QEX8] Error analysing query.
+Q9 same wm-id on a particular and a concept: [{'n': 2}]
+Q10 attestation without stance, polarity, basis, end-basis, recorded-at: accepted (committed)
+Q10b located-at with two places: [CNT5] Constraint '@card(0..1)' has been violated: found 2 instances. Caused: [DVL11] Instance [1F00 0300 0000 0000 0000 02] of relation type 'located-at' has a relates constraint violation for role type 'located-at:place'. Caused: [COW5] Concept write failed due to a data validation error. Caused: 
+Q10c @card(1..1) on attestation attributes (existing bare record present): [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL10] Instance [1F00 0E00 0000 0000 0000 00] of type 'attestation' has an attribute ownership constraint violation for attribute ownership of type 'recorded-at'. Caused: [COW5] Concept write failed due to a data validation error. Caused: [SCT2] Schema commit error. Caused: [SRV18] Schema commit failed. Caused: [TSV6] Schema transaction commit failed.
+Q5 struct define: ok
+Q5 struct insert form 0: [TQL0] [TQL03] TypeQL Error: There is a syntax error parsing error: expected PLUS, MINUS, TIMES, DIVIDE, POWER, MODULO, or NAMESPACE_SEP Near 1:81: --> match $w isa world; insert $x isa world, has wm-id "w2", has probe-window window { earliest: 2026-01-01T00:00:00Z }; ^ Caused: Error in usage of Typ
+Q5 struct insert form 1: [TQL0] [TQL03] TypeQL Error: There is a syntax error parsing error: expected comparator, expression_base, or var Near 1:44: --> insert $x isa attestation, has probe-window { earliest: 2026-01-01T00:00:00Z, latest: 2026-01-02T00:00:00Z }; ^ Caused: Error in usage of TypeQL. Caused: [QEX1] Failed to p
+Q6 define: ok
+Q6 generic rivals: [('p:f1', 'p:f2'), ('p:f2', 'p:f1'), ('p:f3', 'p:f4'), ('p:f4', 'p:f3')]
+Q7 define composition: ok
+Q7 native f3 in f0: ((2.2033494577965147, 2.6801768472950878, 2.0901201280414963), (0.90270109637546, -0.07736548146578168, 0.3816559020950483, 0.18298657129998708))
+Q7 python f3 in f0: ((2.2033494577965147, 2.6801768472950878, 2.0901201280414963), (0.90270109637546, -0.07736548146578168, 0.3816559020950483, 0.18298657129998708))
+Q7 max abs difference: 0.0
+Q7 ms: 46.7
+Q8 cyclic composition, limit 50: 50 answers in 163 ms; distinct x: 50
+exit 0

@@ -1,0 +1,9 @@
+# scenario: e2-s-gantry
+# define: functions.tql functions-spatial.tql
+# Spatial frame chain (contract: transform_between, Part B; rule frame-transform/v1): fr-carriage -> fr-hall at T5,
+# system, now. Every chain of at most 3 edges, composed in the database. Expected one distinct transform.
+match
+  $s isa spatial-frame, has wm-id "fr-carriage"; $g isa spatial-frame, has wm-id "fr-hall";
+  let $qw, $qx, $qy, $qz, $tx, $ty, $tz in wm_tf_path($s, $g, 3, "w", "system", 2999-01-01T00:00:00Z,
+                                                    2026-11-05T09:00:00Z);
+select $qw, $qx, $qy, $qz, $tx, $ty, $tz;

@@ -1,0 +1,167 @@
+=== set 1 rev 7ade247 start 2026-12-15T16:04:32Z
+warning: `VIRTUAL_ENV=<main-repo>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+e2-c-plant: load 1769 ms, 10 questions, database wm-e3a-perf-e2-c-plant-a3c9062a dropped
+e2-c-press: load 1381 ms, 11 questions, database wm-e3a-perf-e2-c-press-cc699e9a dropped
+e2-c-yard: load 1128 ms, 9 questions, database wm-e3a-perf-e2-c-yard-ad65602e dropped
+e2-f-disputes: load 1523 ms, 11 questions, database wm-e3a-perf-e2-f-disputes-8d2f92e3 dropped
+e2-f-variant: load 917 ms, 4 questions, database wm-e3a-perf-e2-f-variant-6dfc2cc3 dropped
+e2-f-workshop: load 1406 ms, 20 questions, database wm-e3a-perf-e2-f-workshop-d6df7704 dropped
+e2-m-calib-1: load 1670 ms, 6 questions, database wm-e3a-perf-e2-m-calib-1-5b6d5a17 dropped
+e2-m-length-1: load 2346 ms, 12 questions, database wm-e3a-perf-e2-m-length-1-dbe352eb dropped
+e2-m-mass-1: load 1508 ms, 4 questions, database wm-e3a-perf-e2-m-mass-1-5724dd70 dropped
+e2-m-thermal-1: load 1688 ms, 13 questions, database wm-e3a-perf-e2-m-thermal-1-47f256ae dropped
+e2-p-accounts: load 894 ms, 2 questions, database wm-e3a-perf-e2-p-accounts-bb12909f dropped
+e2-p-batch: load 1400 ms, 11 questions, database wm-e3a-perf-e2-p-batch-285ace76 dropped
+e2-p-timing: load 1441 ms, 12 questions, database wm-e3a-perf-e2-p-timing-b19a8a2b dropped
+e2-s-gantry: load 879 ms, 13 questions, database wm-e3a-perf-e2-s-gantry-ed6ad754 dropped
+e2-s-mesh: load 850 ms, 2 questions, database wm-e3a-perf-e2-s-mesh-4112d872 dropped
+e2-s-survey: load 1046 ms, 10 questions, database wm-e3a-perf-e2-s-survey-19561592 dropped
+e2-x-core-1: load 760 ms, 1 questions, database wm-e3a-perf-e2-x-core-1-0d94395b dropped
+e2-x-lab-1: load 1806 ms, 12 questions, database wm-e3a-perf-e2-x-lab-1-c0f00cd9 dropped
+e2-x-plant-1: load 1129 ms, 8 questions, database wm-e3a-perf-e2-x-plant-1-8d0cf193 dropped
+e2-x-proc-1: load 1161 ms, 8 questions, database wm-e3a-perf-e2-x-proc-1-be6305da dropped
+e2-x-slot-1: load 457 ms, 1 questions, database wm-e3a-perf-e2-x-slot-1-298f11ee dropped
+e2-xi-chain-1: load 499 ms, 5 questions, database wm-e3a-perf-e2-xi-chain-1-47083d7f dropped
+e2-xi-cycle-1: load 650 ms, 7 questions, database wm-e3a-perf-e2-xi-cycle-1-0bc5fdfa dropped
+created and dropped: wm-e3a-perf-e2-c-plant-a3c9062a, wm-e3a-perf-e2-c-press-cc699e9a, wm-e3a-perf-e2-c-yard-ad65602e, wm-e3a-perf-e2-f-disputes-8d2f92e3, wm-e3a-perf-e2-f-variant-6dfc2cc3, wm-e3a-perf-e2-f-workshop-d6df7704, wm-e3a-perf-e2-m-calib-1-5b6d5a17, wm-e3a-perf-e2-m-length-1-dbe352eb, wm-e3a-perf-e2-m-mass-1-5724dd70, wm-e3a-perf-e2-m-thermal-1-47f256ae, wm-e3a-perf-e2-p-accounts-bb12909f, wm-e3a-perf-e2-p-batch-285ace76, wm-e3a-perf-e2-p-timing-b19a8a2b, wm-e3a-perf-e2-s-gantry-ed6ad754, wm-e3a-perf-e2-s-mesh-4112d872, wm-e3a-perf-e2-s-survey-19561592, wm-e3a-perf-e2-x-core-1-0d94395b, wm-e3a-perf-e2-x-lab-1-c0f00cd9, wm-e3a-perf-e2-x-plant-1-8d0cf193, wm-e3a-perf-e2-x-proc-1-be6305da, wm-e3a-perf-e2-x-slot-1-298f11ee, wm-e3a-perf-e2-xi-chain-1-47083d7f, wm-e3a-perf-e2-xi-cycle-1-0bc5fdfa
+=== set 1 rev 7ade247 end 2026-12-15T16:06:45Z
+=== set 1 rev f42c87d start 2026-12-15T16:06:45Z
+warning: `VIRTUAL_ENV=<main-repo>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+e2-c-plant: load 1185 ms, 10 questions, database wm-e3a-perf-e2-c-plant-8694f024 dropped
+e2-c-press: load 1107 ms, 11 questions, database wm-e3a-perf-e2-c-press-9f451b8a dropped
+e2-c-yard: load 999 ms, 9 questions, database wm-e3a-perf-e2-c-yard-86d3a319 dropped
+e2-f-disputes: load 1195 ms, 11 questions, database wm-e3a-perf-e2-f-disputes-91ca05a0 dropped
+e2-f-variant: load 659 ms, 4 questions, database wm-e3a-perf-e2-f-variant-912e7890 dropped
+e2-f-workshop: load 1002 ms, 20 questions, database wm-e3a-perf-e2-f-workshop-5cd24f43 dropped
+e2-m-calib-1: load 1638 ms, 6 questions, database wm-e3a-perf-e2-m-calib-1-43f3855d dropped
+e2-m-length-1: load 1963 ms, 12 questions, database wm-e3a-perf-e2-m-length-1-4fa7fcad dropped
+e2-m-mass-1: load 1475 ms, 4 questions, database wm-e3a-perf-e2-m-mass-1-3a7ec1d2 dropped
+e2-m-thermal-1: load 1466 ms, 13 questions, database wm-e3a-perf-e2-m-thermal-1-371c0b1a dropped
+e2-p-accounts: load 830 ms, 2 questions, database wm-e3a-perf-e2-p-accounts-3125a4e5 dropped
+e2-p-batch: load 1346 ms, 11 questions, database wm-e3a-perf-e2-p-batch-7473f912 dropped
+e2-p-timing: load 1263 ms, 12 questions, database wm-e3a-perf-e2-p-timing-715ad33f dropped
+e2-s-gantry: load 991 ms, 13 questions, database wm-e3a-perf-e2-s-gantry-0d503071 dropped
+e2-s-mesh: load 828 ms, 2 questions, database wm-e3a-perf-e2-s-mesh-b8222213 dropped
+e2-s-survey: load 883 ms, 10 questions, database wm-e3a-perf-e2-s-survey-bcd9989e dropped
+e2-x-core-1: load 730 ms, 1 questions, database wm-e3a-perf-e2-x-core-1-c51741ce dropped
+e2-x-lab-1: load 1807 ms, 12 questions, database wm-e3a-perf-e2-x-lab-1-b6fc996b dropped
+e2-x-plant-1: load 1605 ms, 8 questions, database wm-e3a-perf-e2-x-plant-1-296c82ba dropped
+e2-x-proc-1: load 1349 ms, 8 questions, database wm-e3a-perf-e2-x-proc-1-0c16895e dropped
+e2-x-slot-1: load 508 ms, 1 questions, database wm-e3a-perf-e2-x-slot-1-d7c343db dropped
+e2-xi-chain-1: load 561 ms, 5 questions, database wm-e3a-perf-e2-xi-chain-1-1e3090e2 dropped
+e2-xi-cycle-1: load 646 ms, 7 questions, database wm-e3a-perf-e2-xi-cycle-1-4820660b dropped
+created and dropped: wm-e3a-perf-e2-c-plant-8694f024, wm-e3a-perf-e2-c-press-9f451b8a, wm-e3a-perf-e2-c-yard-86d3a319, wm-e3a-perf-e2-f-disputes-91ca05a0, wm-e3a-perf-e2-f-variant-912e7890, wm-e3a-perf-e2-f-workshop-5cd24f43, wm-e3a-perf-e2-m-calib-1-43f3855d, wm-e3a-perf-e2-m-length-1-4fa7fcad, wm-e3a-perf-e2-m-mass-1-3a7ec1d2, wm-e3a-perf-e2-m-thermal-1-371c0b1a, wm-e3a-perf-e2-p-accounts-3125a4e5, wm-e3a-perf-e2-p-batch-7473f912, wm-e3a-perf-e2-p-timing-715ad33f, wm-e3a-perf-e2-s-gantry-0d503071, wm-e3a-perf-e2-s-mesh-b8222213, wm-e3a-perf-e2-s-survey-bcd9989e, wm-e3a-perf-e2-x-core-1-c51741ce, wm-e3a-perf-e2-x-lab-1-b6fc996b, wm-e3a-perf-e2-x-plant-1-296c82ba, wm-e3a-perf-e2-x-proc-1-0c16895e, wm-e3a-perf-e2-x-slot-1-d7c343db, wm-e3a-perf-e2-xi-chain-1-1e3090e2, wm-e3a-perf-e2-xi-cycle-1-4820660b
+=== set 1 rev f42c87d end 2026-12-15T16:09:19Z
+=== set 1 rev 7249684 start 2026-12-15T16:09:19Z
+warning: `VIRTUAL_ENV=<main-repo>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+e2-c-plant: load 1129 ms, 10 questions, database wm-e3a-perf-e2-c-plant-8674456b dropped
+e2-c-press: load 1195 ms, 11 questions, database wm-e3a-perf-e2-c-press-5bcd865c dropped
+e2-c-yard: load 1107 ms, 9 questions, database wm-e3a-perf-e2-c-yard-621e736f dropped
+e2-f-disputes: load 1018 ms, 11 questions, database wm-e3a-perf-e2-f-disputes-f2255112 dropped
+e2-f-variant: load 498 ms, 4 questions, database wm-e3a-perf-e2-f-variant-cfaec0af dropped
+e2-f-workshop: load 1161 ms, 20 questions, database wm-e3a-perf-e2-f-workshop-96f2c566 dropped
+e2-m-calib-1: load 1667 ms, 6 questions, database wm-e3a-perf-e2-m-calib-1-359da176 dropped
+e2-m-length-1: load 1925 ms, 12 questions, database wm-e3a-perf-e2-m-length-1-b197afb2 dropped
+e2-m-mass-1: load 1648 ms, 4 questions, database wm-e3a-perf-e2-m-mass-1-5c9ea69f dropped
+e2-m-thermal-1: load 2159 ms, 13 questions, database wm-e3a-perf-e2-m-thermal-1-70b47616 dropped
+e2-p-accounts: load 866 ms, 2 questions, database wm-e3a-perf-e2-p-accounts-5f27ca1f dropped
+e2-p-batch: load 1438 ms, 11 questions, database wm-e3a-perf-e2-p-batch-68cd2d11 dropped
+e2-p-timing: load 1291 ms, 12 questions, database wm-e3a-perf-e2-p-timing-c3518e30 dropped
+e2-s-gantry: load 882 ms, 13 questions, database wm-e3a-perf-e2-s-gantry-32cc02a3 dropped
+e2-s-mesh: load 834 ms, 2 questions, database wm-e3a-perf-e2-s-mesh-ef511b8b dropped
+e2-s-survey: load 830 ms, 10 questions, database wm-e3a-perf-e2-s-survey-05c9b827 dropped
+e2-x-core-1: load 777 ms, 1 questions, database wm-e3a-perf-e2-x-core-1-eeb627eb dropped
+e2-x-lab-1: load 1663 ms, 12 questions, database wm-e3a-perf-e2-x-lab-1-6ed3525d dropped
+e2-x-plant-1: load 1123 ms, 8 questions, database wm-e3a-perf-e2-x-plant-1-89a08616 dropped
+e2-x-proc-1: load 1086 ms, 8 questions, database wm-e3a-perf-e2-x-proc-1-a4057257 dropped
+e2-x-slot-1: load 468 ms, 1 questions, database wm-e3a-perf-e2-x-slot-1-79fa1793 dropped
+e2-xi-chain-1: load 496 ms, 5 questions, database wm-e3a-perf-e2-xi-chain-1-e7bd235e dropped
+e2-xi-cycle-1: load 635 ms, 7 questions, database wm-e3a-perf-e2-xi-cycle-1-fd969999 dropped
+created and dropped: wm-e3a-perf-e2-c-plant-8674456b, wm-e3a-perf-e2-c-press-5bcd865c, wm-e3a-perf-e2-c-yard-621e736f, wm-e3a-perf-e2-f-disputes-f2255112, wm-e3a-perf-e2-f-variant-cfaec0af, wm-e3a-perf-e2-f-workshop-96f2c566, wm-e3a-perf-e2-m-calib-1-359da176, wm-e3a-perf-e2-m-length-1-b197afb2, wm-e3a-perf-e2-m-mass-1-5c9ea69f, wm-e3a-perf-e2-m-thermal-1-70b47616, wm-e3a-perf-e2-p-accounts-5f27ca1f, wm-e3a-perf-e2-p-batch-68cd2d11, wm-e3a-perf-e2-p-timing-c3518e30, wm-e3a-perf-e2-s-gantry-32cc02a3, wm-e3a-perf-e2-s-mesh-ef511b8b, wm-e3a-perf-e2-s-survey-05c9b827, wm-e3a-perf-e2-x-core-1-eeb627eb, wm-e3a-perf-e2-x-lab-1-6ed3525d, wm-e3a-perf-e2-x-plant-1-89a08616, wm-e3a-perf-e2-x-proc-1-a4057257, wm-e3a-perf-e2-x-slot-1-79fa1793, wm-e3a-perf-e2-xi-chain-1-e7bd235e, wm-e3a-perf-e2-xi-cycle-1-fd969999
+=== set 1 rev 7249684 end 2026-12-15T16:11:47Z
+=== set 2 rev 7249684 start 2026-12-15T16:11:47Z
+warning: `VIRTUAL_ENV=<main-repo>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+e2-c-plant: load 1114 ms, 10 questions, database wm-e3a-perf-e2-c-plant-5937259b dropped
+e2-c-press: load 1112 ms, 11 questions, database wm-e3a-perf-e2-c-press-4ed0bf1d dropped
+e2-c-yard: load 2409 ms, 9 questions, database wm-e3a-perf-e2-c-yard-3023d9c0 dropped
+e2-f-disputes: load 1092 ms, 11 questions, database wm-e3a-perf-e2-f-disputes-52eb21b2 dropped
+e2-f-variant: load 511 ms, 4 questions, database wm-e3a-perf-e2-f-variant-77b5a042 dropped
+e2-f-workshop: load 1025 ms, 20 questions, database wm-e3a-perf-e2-f-workshop-94c06a44 dropped
+e2-m-calib-1: load 1850 ms, 6 questions, database wm-e3a-perf-e2-m-calib-1-818f2363 dropped
+e2-m-length-1: load 1940 ms, 12 questions, database wm-e3a-perf-e2-m-length-1-edb5f60c dropped
+e2-m-mass-1: load 1462 ms, 4 questions, database wm-e3a-perf-e2-m-mass-1-dd7c3fe8 dropped
+e2-m-thermal-1: load 1327 ms, 13 questions, database wm-e3a-perf-e2-m-thermal-1-d21c2adb dropped
+e2-p-accounts: load 878 ms, 2 questions, database wm-e3a-perf-e2-p-accounts-cc103cfc dropped
+e2-p-batch: load 1784 ms, 11 questions, database wm-e3a-perf-e2-p-batch-f37ce8eb dropped
+e2-p-timing: load 1357 ms, 12 questions, database wm-e3a-perf-e2-p-timing-3a858ff9 dropped
+e2-s-gantry: load 1126 ms, 13 questions, database wm-e3a-perf-e2-s-gantry-6710b8e7 dropped
+e2-s-mesh: load 1197 ms, 2 questions, database wm-e3a-perf-e2-s-mesh-c14cfa14 dropped
+e2-s-survey: load 903 ms, 10 questions, database wm-e3a-perf-e2-s-survey-1491359a dropped
+e2-x-core-1: load 734 ms, 1 questions, database wm-e3a-perf-e2-x-core-1-6f97fa94 dropped
+e2-x-lab-1: load 1745 ms, 12 questions, database wm-e3a-perf-e2-x-lab-1-fd7893d5 dropped
+e2-x-plant-1: load 1166 ms, 8 questions, database wm-e3a-perf-e2-x-plant-1-13322bf2 dropped
+e2-x-proc-1: load 1213 ms, 8 questions, database wm-e3a-perf-e2-x-proc-1-0c6e5971 dropped
+e2-x-slot-1: load 481 ms, 1 questions, database wm-e3a-perf-e2-x-slot-1-f3205979 dropped
+e2-xi-chain-1: load 514 ms, 5 questions, database wm-e3a-perf-e2-xi-chain-1-a1160335 dropped
+e2-xi-cycle-1: load 752 ms, 7 questions, database wm-e3a-perf-e2-xi-cycle-1-3894c894 dropped
+created and dropped: wm-e3a-perf-e2-c-plant-5937259b, wm-e3a-perf-e2-c-press-4ed0bf1d, wm-e3a-perf-e2-c-yard-3023d9c0, wm-e3a-perf-e2-f-disputes-52eb21b2, wm-e3a-perf-e2-f-variant-77b5a042, wm-e3a-perf-e2-f-workshop-94c06a44, wm-e3a-perf-e2-m-calib-1-818f2363, wm-e3a-perf-e2-m-length-1-edb5f60c, wm-e3a-perf-e2-m-mass-1-dd7c3fe8, wm-e3a-perf-e2-m-thermal-1-d21c2adb, wm-e3a-perf-e2-p-accounts-cc103cfc, wm-e3a-perf-e2-p-batch-f37ce8eb, wm-e3a-perf-e2-p-timing-3a858ff9, wm-e3a-perf-e2-s-gantry-6710b8e7, wm-e3a-perf-e2-s-mesh-c14cfa14, wm-e3a-perf-e2-s-survey-1491359a, wm-e3a-perf-e2-x-core-1-6f97fa94, wm-e3a-perf-e2-x-lab-1-fd7893d5, wm-e3a-perf-e2-x-plant-1-13322bf2, wm-e3a-perf-e2-x-proc-1-0c6e5971, wm-e3a-perf-e2-x-slot-1-f3205979, wm-e3a-perf-e2-xi-chain-1-a1160335, wm-e3a-perf-e2-xi-cycle-1-3894c894
+=== set 2 rev 7249684 end 2026-12-15T16:13:54Z
+=== set 2 rev f42c87d start 2026-12-15T16:13:54Z
+warning: `VIRTUAL_ENV=<main-repo>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+e2-c-plant: load 1471 ms, 10 questions, database wm-e3a-perf-e2-c-plant-aab8e0ca dropped
+e2-c-press: load 1161 ms, 11 questions, database wm-e3a-perf-e2-c-press-3f20465e dropped
+e2-c-yard: load 966 ms, 9 questions, database wm-e3a-perf-e2-c-yard-c598a093 dropped
+e2-f-disputes: load 1058 ms, 11 questions, database wm-e3a-perf-e2-f-disputes-ddbb1192 dropped
+e2-f-variant: load 625 ms, 4 questions, database wm-e3a-perf-e2-f-variant-3767173d dropped
+e2-f-workshop: load 1149 ms, 20 questions, database wm-e3a-perf-e2-f-workshop-3d64188e dropped
+e2-m-calib-1: load 1563 ms, 6 questions, database wm-e3a-perf-e2-m-calib-1-e75c1c74 dropped
+e2-m-length-1: load 2145 ms, 12 questions, database wm-e3a-perf-e2-m-length-1-7545a51b dropped
+e2-m-mass-1: load 1437 ms, 4 questions, database wm-e3a-perf-e2-m-mass-1-6a4f81fe dropped
+e2-m-thermal-1: load 1545 ms, 13 questions, database wm-e3a-perf-e2-m-thermal-1-05fa40c4 dropped
+e2-p-accounts: load 829 ms, 2 questions, database wm-e3a-perf-e2-p-accounts-c9d2849f dropped
+e2-p-batch: load 1457 ms, 11 questions, database wm-e3a-perf-e2-p-batch-8fd53281 dropped
+e2-p-timing: load 1262 ms, 12 questions, database wm-e3a-perf-e2-p-timing-c73fcf62 dropped
+e2-s-gantry: load 865 ms, 13 questions, database wm-e3a-perf-e2-s-gantry-9d820d25 dropped
+e2-s-mesh: load 846 ms, 2 questions, database wm-e3a-perf-e2-s-mesh-3b189353 dropped
+e2-s-survey: load 1158 ms, 10 questions, database wm-e3a-perf-e2-s-survey-ce6b2b64 dropped
+e2-x-core-1: load 752 ms, 1 questions, database wm-e3a-perf-e2-x-core-1-a386f312 dropped
+e2-x-lab-1: load 1720 ms, 12 questions, database wm-e3a-perf-e2-x-lab-1-16b604e4 dropped
+e2-x-plant-1: load 1180 ms, 8 questions, database wm-e3a-perf-e2-x-plant-1-3976cd60 dropped
+e2-x-proc-1: load 1191 ms, 8 questions, database wm-e3a-perf-e2-x-proc-1-2ef56043 dropped
+e2-x-slot-1: load 512 ms, 1 questions, database wm-e3a-perf-e2-x-slot-1-f8bef3ea dropped
+e2-xi-chain-1: load 513 ms, 5 questions, database wm-e3a-perf-e2-xi-chain-1-1565d147 dropped
+e2-xi-cycle-1: load 697 ms, 7 questions, database wm-e3a-perf-e2-xi-cycle-1-794b3542 dropped
+created and dropped: wm-e3a-perf-e2-c-plant-aab8e0ca, wm-e3a-perf-e2-c-press-3f20465e, wm-e3a-perf-e2-c-yard-c598a093, wm-e3a-perf-e2-f-disputes-ddbb1192, wm-e3a-perf-e2-f-variant-3767173d, wm-e3a-perf-e2-f-workshop-3d64188e, wm-e3a-perf-e2-m-calib-1-e75c1c74, wm-e3a-perf-e2-m-length-1-7545a51b, wm-e3a-perf-e2-m-mass-1-6a4f81fe, wm-e3a-perf-e2-m-thermal-1-05fa40c4, wm-e3a-perf-e2-p-accounts-c9d2849f, wm-e3a-perf-e2-p-batch-8fd53281, wm-e3a-perf-e2-p-timing-c73fcf62, wm-e3a-perf-e2-s-gantry-9d820d25, wm-e3a-perf-e2-s-mesh-3b189353, wm-e3a-perf-e2-s-survey-ce6b2b64, wm-e3a-perf-e2-x-core-1-a386f312, wm-e3a-perf-e2-x-lab-1-16b604e4, wm-e3a-perf-e2-x-plant-1-3976cd60, wm-e3a-perf-e2-x-proc-1-2ef56043, wm-e3a-perf-e2-x-slot-1-f8bef3ea, wm-e3a-perf-e2-xi-chain-1-1565d147, wm-e3a-perf-e2-xi-cycle-1-794b3542
+=== set 2 rev f42c87d end 2026-12-15T16:16:00Z
+=== set 2 rev 7ade247 start 2026-12-15T16:16:00Z
+warning: `VIRTUAL_ENV=<main-repo>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+e2-c-plant: load 1216 ms, 10 questions, database wm-e3a-perf-e2-c-plant-cb99d5de dropped
+e2-c-press: load 1219 ms, 11 questions, database wm-e3a-perf-e2-c-press-8c9b9711 dropped
+e2-c-yard: load 1013 ms, 9 questions, database wm-e3a-perf-e2-c-yard-bde1d4e9 dropped
+e2-f-disputes: load 1029 ms, 11 questions, database wm-e3a-perf-e2-f-disputes-85339440 dropped
+e2-f-variant: load 513 ms, 4 questions, database wm-e3a-perf-e2-f-variant-07f3c3ea dropped
+e2-f-workshop: load 1001 ms, 20 questions, database wm-e3a-perf-e2-f-workshop-771dcebf dropped
+e2-m-calib-1: load 1544 ms, 6 questions, database wm-e3a-perf-e2-m-calib-1-c5ec7553 dropped
+e2-m-length-1: load 2248 ms, 12 questions, database wm-e3a-perf-e2-m-length-1-8b5b2a10 dropped
+e2-m-mass-1: load 1458 ms, 4 questions, database wm-e3a-perf-e2-m-mass-1-0bba701d dropped
+e2-m-thermal-1: load 1290 ms, 13 questions, database wm-e3a-perf-e2-m-thermal-1-dd045917 dropped
+e2-p-accounts: load 867 ms, 2 questions, database wm-e3a-perf-e2-p-accounts-5f18d084 dropped
+e2-p-batch: load 1442 ms, 11 questions, database wm-e3a-perf-e2-p-batch-5f1e3875 dropped
+e2-p-timing: load 1324 ms, 12 questions, database wm-e3a-perf-e2-p-timing-5affba1d dropped
+e2-s-gantry: load 881 ms, 13 questions, database wm-e3a-perf-e2-s-gantry-ca6d9b53 dropped
+e2-s-mesh: load 807 ms, 2 questions, database wm-e3a-perf-e2-s-mesh-1d735f75 dropped
+e2-s-survey: load 888 ms, 10 questions, database wm-e3a-perf-e2-s-survey-d54b363e dropped
+e2-x-core-1: load 784 ms, 1 questions, database wm-e3a-perf-e2-x-core-1-dad5b2c4 dropped
+e2-x-lab-1: load 1824 ms, 12 questions, database wm-e3a-perf-e2-x-lab-1-237c01b0 dropped
+e2-x-plant-1: load 1254 ms, 8 questions, database wm-e3a-perf-e2-x-plant-1-4a0a14e3 dropped
+e2-x-proc-1: load 1397 ms, 8 questions, database wm-e3a-perf-e2-x-proc-1-5ceb8a67 dropped
+e2-x-slot-1: load 478 ms, 1 questions, database wm-e3a-perf-e2-x-slot-1-8c20f9e0 dropped
+e2-xi-chain-1: load 627 ms, 5 questions, database wm-e3a-perf-e2-xi-chain-1-c3be8d7f dropped
+e2-xi-cycle-1: load 728 ms, 7 questions, database wm-e3a-perf-e2-xi-cycle-1-fdc3bdef dropped
+created and dropped: wm-e3a-perf-e2-c-plant-cb99d5de, wm-e3a-perf-e2-c-press-8c9b9711, wm-e3a-perf-e2-c-yard-bde1d4e9, wm-e3a-perf-e2-f-disputes-85339440, wm-e3a-perf-e2-f-variant-07f3c3ea, wm-e3a-perf-e2-f-workshop-771dcebf, wm-e3a-perf-e2-m-calib-1-c5ec7553, wm-e3a-perf-e2-m-length-1-8b5b2a10, wm-e3a-perf-e2-m-mass-1-0bba701d, wm-e3a-perf-e2-m-thermal-1-dd045917, wm-e3a-perf-e2-p-accounts-5f18d084, wm-e3a-perf-e2-p-batch-5f1e3875, wm-e3a-perf-e2-p-timing-5affba1d, wm-e3a-perf-e2-s-gantry-ca6d9b53, wm-e3a-perf-e2-s-mesh-1d735f75, wm-e3a-perf-e2-s-survey-d54b363e, wm-e3a-perf-e2-x-core-1-dad5b2c4, wm-e3a-perf-e2-x-lab-1-237c01b0, wm-e3a-perf-e2-x-plant-1-4a0a14e3, wm-e3a-perf-e2-x-proc-1-5ceb8a67, wm-e3a-perf-e2-x-slot-1-8c20f9e0, wm-e3a-perf-e2-xi-chain-1-c3be8d7f, wm-e3a-perf-e2-xi-cycle-1-fdc3bdef
+=== set 2 rev 7ade247 end 2026-12-15T16:17:47Z
+2026-12-15 14:53:19 +0000 Wake Requests       	[process=dasd request=SleepService deltaSecs=1000 wakeAt=2026-12-15 15:09:59 info="com.apple.dasd:501:com.apple.searchd.heartbeat"] [process=powerd request=TCPKATurnOff deltaSecs=303066 wakeAt=2026-12-19 03:04:25] [*process=powerd request=CSPNEvaluation deltaSecs=781 wakeAt=2026-12-15 15:06:20] [process=powerd request=UserWake deltaSecs=14801 wakeAt=2026-12-15 19:00:00 info="com.apple.alarm.user-visible-com.apple.donotdisturb.server.ScheduleLifetimeMonitor.timer,408"]           
+2026-12-15 14:56:54 +0000 DarkWake            	DarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty/ Using BATT (Charge:84%) 12 secs   
+2026-12-15 14:57:06 +0000 Sleep               	Entering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using Batt (Charge:84%) 47 secs   
+2026-12-15 14:57:09 +0000 Wake Requests       	[process=dasd request=SleepService deltaSecs=929 wakeAt=2026-12-15 15:12:37 info="com.apple.dasd:501:com.apple.transparencyd.dutycycle"] [process=powerd request=TCPKATurnOff deltaSecs=302837 wakeAt=2026-12-19 03:04:25] [*process=powerd request=CSPNEvaluation deltaSecs=552 wakeAt=2026-12-15 15:06:20] [process=powerd request=UserWake deltaSecs=14571 wakeAt=2026-12-15 19:00:00 info="com.apple.alarm.user-visible-com.apple.donotdisturb.server.ScheduleLifetimeMonitor.timer,408"]           
+2026-12-15 14:57:53 +0000 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using BATT (Charge:84%)           

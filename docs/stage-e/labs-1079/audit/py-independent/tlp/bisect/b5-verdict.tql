@@ -1,0 +1,2 @@
+# scenario: e2-x-core-1
+match $a isa attestation, has wm-id "gr-bex"; let $r in wm_verdict($a, 2026-11-10T09:00:00Z); select $r;

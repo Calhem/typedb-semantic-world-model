@@ -1,0 +1,5 @@
+seed 11: compared
+seed 12: compared
+RESULT (compared, mismatches): {'parts': [240, 0], 'parts_in_differs_from_parts': 220, 'value_at': [160, 0], 'holds': [640, 0], 'support': [640, 0], 'conflicts': [640, 0]}
+per question context (6 parts + 4 value_at + 16 holds): python median 605 ms; native (6 queries) median 2137 ms; n=40
+exit 0

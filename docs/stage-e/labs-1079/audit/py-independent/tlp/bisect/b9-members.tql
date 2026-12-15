@@ -1,0 +1,2 @@
+# scenario: e2-x-core-1
+match $x isa particular, has wm-id "pers-bex"; let $m in wm_members($x, "w", "system", 2999-01-01T00:00:00Z); $m has wm-id $id; select $id;

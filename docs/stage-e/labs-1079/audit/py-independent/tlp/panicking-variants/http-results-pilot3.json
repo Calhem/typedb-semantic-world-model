@@ -1,0 +1,285 @@
+{
+ "PI-01-record-lookup.tql": {
+  "scenario": "e2-x-slot-1",
+  "database": "wm-e3a-perf-e2-x-slot-1-225683cb",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "aid": "la"
+     },
+     {
+      "aid": "lb"
+     },
+     {
+      "aid": "lc"
+     }
+    ],
+    "error": null,
+    "median_ms": 1.38,
+    "p95_ms": 1.7,
+    "bytes": 2336
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 1.38
+ },
+ "PI-02c-judgement.tql": {
+  "scenario": "e2-x-core-1",
+  "database": "wm-e3a-perf-e2-x-core-1-f18afdb7",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [],
+    "error": null,
+    "median_ms": 6.64,
+    "p95_ms": 6.99,
+    "bytes": 2682
+   },
+   {
+    "part": 1,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [],
+    "error": null,
+    "median_ms": 2.51,
+    "p95_ms": 3.05,
+    "bytes": 6801
+   }
+  ],
+  "round_trips": 2,
+  "total_median_ms": 9.15
+ },
+ "PI-05a-identity.tql": {
+  "scenario": "e2-xi-chain-1",
+  "database": "wm-e3a-perf-e2-xi-chain-1-63d76e92",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "aid": "x14",
+      "bs": "testimony",
+      "j": "holds-value",
+      "v": false
+     }
+    ],
+    "error": null,
+    "median_ms": 9.98,
+    "p95_ms": 10.8,
+    "bytes": 2575
+   },
+   {
+    "part": 1,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [],
+    "error": null,
+    "median_ms": 2.1,
+    "p95_ms": 2.51,
+    "bytes": 5682
+   }
+  ],
+  "round_trips": 2,
+  "total_median_ms": 12.08
+ },
+ "PI-07a-before.tql": {
+  "scenario": "e2-p-timing",
+  "database": "wm-e3a-perf-e2-p-timing-253fb2e4",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "ans": "true"
+     }
+    ],
+    "error": null,
+    "median_ms": 7.3,
+    "p95_ms": 11.4,
+    "bytes": 4874
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 7.3
+ },
+ "PI-07b-before.tql": {
+  "scenario": "e2-p-timing",
+  "database": "wm-e3a-perf-e2-p-timing-253fb2e4",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "ans": "null"
+     }
+    ],
+    "error": null,
+    "median_ms": 5.89,
+    "p95_ms": 11.02,
+    "bytes": 4874
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 5.89
+ },
+ "PI-07c-before-as-of.tql": {
+  "scenario": "e2-p-timing",
+  "database": "wm-e3a-perf-e2-p-timing-253fb2e4",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "ans": "null"
+     }
+    ],
+    "error": null,
+    "median_ms": 3.46,
+    "p95_ms": 6.29,
+    "bytes": 4873
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 3.46
+ },
+ "PI-07d-before-as-of.tql": {
+  "scenario": "e2-p-timing",
+  "database": "wm-e3a-perf-e2-p-timing-253fb2e4",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "ans": "false"
+     }
+    ],
+    "error": null,
+    "median_ms": 6.26,
+    "p95_ms": 8.99,
+    "bytes": 4874
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 6.26
+ },
+ "PI-08-causal-lifting.tql": {
+  "scenario": "e2-c-plant",
+  "database": "wm-e3a-perf-e2-c-plant-fd05180b",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "aid": "cc-surge-trip",
+      "app": true,
+      "coid": "o-surge",
+      "level": "description",
+      "lifted": true,
+      "xid": "a-surge"
+     }
+    ],
+    "error": null,
+    "median_ms": 72.95,
+    "p95_ms": 75.78,
+    "bytes": 14312
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 72.95
+ },
+ "PI-09-spatial-chain.tql": {
+  "scenario": "e2-s-gantry",
+  "database": "wm-e3a-perf-e2-s-gantry-63e748d6",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "qw": 0.5000000000000001,
+      "qx": 0.5000000000000001,
+      "qy": 0.5000000000000001,
+      "qz": 0.5000000000000001,
+      "tx": 4.0,
+      "ty": 3.0,
+      "tz": 0.5
+     }
+    ],
+    "error": null,
+    "median_ms": 41.3,
+    "p95_ms": 42.6,
+    "bytes": 3682
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 41.3
+ },
+ "PI-10-measurement-comparison.tql": {
+  "scenario": "e2-m-length-1",
+  "database": "wm-e3a-perf-e2-m-length-1-063d1a4b",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "lx": 11.98,
+      "ly": 12.06,
+      "rel": "incompatible",
+      "ux": 12.02,
+      "uy": 12.139999999999999,
+      "xid": "att:a5c2712e043149e5",
+      "yid": "att:bc5290526d7e4a47"
+     }
+    ],
+    "error": null,
+    "median_ms": 1019.07,
+    "p95_ms": 1050.24,
+    "bytes": 20176
+   },
+   {
+    "part": 1,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "lo": 11.98,
+      "up": 12.02,
+      "xid": "att:a5c2712e043149e5"
+     },
+     {
+      "lo": 12.06,
+      "up": 12.139999999999999,
+      "xid": "att:bc5290526d7e4a47"
+     }
+    ],
+    "error": null,
+    "median_ms": 129.1,
+    "p95_ms": 134.68,
+    "bytes": 3106
+   }
+  ],
+  "round_trips": 2,
+  "total_median_ms": 1148.17
+ }
+}

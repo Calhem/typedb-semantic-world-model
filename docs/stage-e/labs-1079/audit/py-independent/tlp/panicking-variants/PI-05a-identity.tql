@@ -1,0 +1,35 @@
+# scenario: e2-xi-chain-1
+# define: functions.tql
+# Identity link question (contract: holds; ID-1: a same-as question is judged by its stated names, timelessly, ID-3):
+# holds(same-as (same: d1, same: d4)), system, now.
+# TL-P-1 workaround: the query-local function returns the ids and basis, so the main query binds no attributes
+# (has-constraints beside the disjunction over this function crash TypeDB 3.14.1; see py-independent-matrix.md).
+with fun deciding() -> { attestation, boolean, wm-id, basis }:
+  match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "d1"; $x2 isa particular, has wm-id "d4";
+    $c isa same-as (same: $x1, same: $x2);
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, 2026-11-10T09:00:00Z);
+    $a has wm-id $aid0, has basis $bs0;
+  return { $a, $v, $aid0, $bs0 };
+match
+  let $a, $v, $aid, $bs in deciding();
+  { not { let $a2, $v2, $i2, $b2 in deciding(); $v2 != $v; }; let $j = "holds-value"; } or
+  { let $a3, $v3, $i3, $b3 in deciding(); $v3 != $v; let $j = "disputed"; };
+select $aid, $v, $j, $bs;
+distinct;
+# ---
+# Alternatives (v0.2 section 6.2): unreviewed, not superseded attestations of the content with a verdict at t.
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "d1"; $x2 isa particular, has wm-id "d4";
+  $c isa same-as (same: $x1, same: $x2);
+  $a isa attestation (content: $c, context: $w);
+  let $r = wm_unreviewed($a, "system", 2999-01-01T00:00:00Z); $r == true;
+  let $s = wm_superseded($a, "system", 2999-01-01T00:00:00Z); $s == false;
+  let $vv in wm_verdict($a, 2026-11-10T09:00:00Z);
+  $a has wm-id $aid;
+select $aid;
+distinct;

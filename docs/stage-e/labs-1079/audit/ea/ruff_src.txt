@@ -1,0 +1,50 @@
+<repo>/src/worldmodel/agency.py:16:24: F401 [*] `.semantics.Status` imported but unused
+<repo>/src/worldmodel/agency.py:89:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/dynamics.py:23:25: F401 [*] `.semantics.superseded` imported but unused
+<repo>/src/worldmodel/dynamics.py:172:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/dynamics.py:447:18: B007 Loop control variable `info` not used within loop body
+<repo>/src/worldmodel/dynamics.py:487:17: B007 Loop control variable `key` not used within loop body
+<repo>/src/worldmodel/dynamics.py:487:50: B007 Loop control variable `cat` not used within loop body
+<repo>/src/worldmodel/dynamics.py:723:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/examples/gearbox.py:292:16: RET504 Unnecessary assignment to `eid` before `return` statement
+<repo>/src/worldmodel/examples/gearbox.py:393:25: F401 [*] `..model.READ` imported but unused
+<repo>/src/worldmodel/examples/gearbox.py:450:25: F401 [*] `..model.READ` imported but unused
+<repo>/src/worldmodel/examples/lab.py:12:32: F401 [*] `datetime.timedelta` imported but unused
+<repo>/src/worldmodel/examples/organisation.py:33:25: F401 [*] `..model.READ` imported but unused
+<repo>/src/worldmodel/judgement.py:481:44: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/laboratory.py:29:20: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/model.py:10:8: F401 [*] `functools` imported but unused
+<repo>/src/worldmodel/model.py:849:16: RET504 Unnecessary assignment to `key` before `return` statement
+<repo>/src/worldmodel/model.py:1358:37: F821 Undefined name `ids`
+<repo>/src/worldmodel/model.py:1358:54: F821 Undefined name `ids`
+<repo>/src/worldmodel/model.py:1362:33: F821 Undefined name `ids`
+<repo>/src/worldmodel/model.py:1420:24: B007 Loop control variable `support` not used within loop body
+<repo>/src/worldmodel/model.py:1584:59: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/model.py:1988:9: F811 Redefinition of unused `find` from line 773: `find` redefined here
+<repo>/src/worldmodel/organisation.py:294:5: F821 Undefined name `report`
+<repo>/src/worldmodel/organisation.py:300:9: F821 Undefined name `report`
+<repo>/src/worldmodel/organisation.py:303:9: F821 Undefined name `report`
+<repo>/src/worldmodel/organisation.py:304:5: F821 Undefined name `report`
+<repo>/src/worldmodel/organisation.py:305:12: F821 Undefined name `report`
+<repo>/src/worldmodel/physical.py:69:28: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/physical.py:72:27: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/physical.py:200:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/physical.py:332:13: B007 Loop control variable `frame` not used within loop body
+<repo>/src/worldmodel/physical.py:576:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/profiles.py:263:12: F541 [*] f-string without any placeholders
+<repo>/src/worldmodel/qualities.py:40:28: F401 [*] `.model.WRITE` imported but unused
+<repo>/src/worldmodel/qualities.py:69:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/qualities.py:79:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/qualities.py:87:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/qualities.py:172:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/qualities.py:182:28: F401 [*] `.model.READ` imported but unused
+<repo>/src/worldmodel/schema_export/attribution.py:249:9: B007 Loop control variable `rec` not used within loop body
+<repo>/src/worldmodel/schema_export/crosscheck.py:141:53: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/schema_export/parse.py:166:21: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/schema_export/parse.py:174:49: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/semantics.py:396:13: B007 Loop control variable `root` not used within loop body
+<repo>/src/worldmodel/spatial.py:69:40: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/spatial.py:73:73: B905 `zip()` without an explicit `strict=` parameter
+<repo>/src/worldmodel/spatial.py:80:96: B905 `zip()` without an explicit `strict=` parameter
+Found 48 errors.
+[*] 20 fixable with `--fix` (16 unsafe fixes available with `--fix --unsafe-fixes`).

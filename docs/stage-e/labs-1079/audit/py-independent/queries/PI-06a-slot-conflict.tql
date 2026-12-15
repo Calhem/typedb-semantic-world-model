@@ -1,0 +1,56 @@
+# scenario: e2-x-slot-1
+# define: functions.tql
+# Functional-slot conflict (contract: value_at; A0 F-4, declared slot located-at: located -> place, read from the
+# functional-slot record): value_at(located-at, c-7, t=T6, key located, value place), system, now.
+# Query 1 rows: each value held at t with its deciding attestation and the slot judgement (single / disputed).
+# Query 2 rows: alternatives (unreviewed, not superseded, with a verdict at t).
+# TL-P-1 workaround: the slot query compares places by identity (is) and binds one attribute; the attestation ids come
+# from a second query without the disjunction (forms that crashed TypeDB 3.14.1: tlp/panicking-variants/).
+with fun holding($t: datetime-tz) -> { attestation, particular }:
+  match
+    $fs isa functional-slot, has slot-predicate "located-at", has slot-role $kr, has value-role $vr;
+    $w isa world, has wm-id "w"; $x isa particular, has wm-id "c-7";
+    let $m in wm_members($x, "w", "system", 2999-01-01T00:00:00Z);
+    $c isa located-at (located: $m, place: $pl);
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t); $v == true;
+    not { $a2 isa attestation (content: $c, context: $w);
+          let $u2 = wm_usable($a2, "system", 2999-01-01T00:00:00Z); $u2 == true;
+          let $v2 in wm_verdict($a2, $t); $v2 == false; };
+  return { $a, $pl };
+match
+  let $a, $pl in holding(2026-11-06T09:00:00Z);
+  { let $a2, $pl2 in holding(2026-11-06T09:00:00Z); not { $pl2 is $pl; }; let $j = "disputed"; } or
+  { not { let $a3, $pl3 in holding(2026-11-06T09:00:00Z); not { $pl3 is $pl; }; }; let $j = "single"; };
+  $pl has wm-id $plid;
+select $plid, $j;
+distinct;
+# ---
+# The holding attestations and their places, no disjunction.
+with fun holding($t: datetime-tz) -> { attestation, particular }:
+  match
+    $fs isa functional-slot, has slot-predicate "located-at", has slot-role $kr, has value-role $vr;
+    $w isa world, has wm-id "w"; $x isa particular, has wm-id "c-7";
+    let $m in wm_members($x, "w", "system", 2999-01-01T00:00:00Z);
+    $c isa located-at (located: $m, place: $pl);
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t); $v == true;
+    not { $a2 isa attestation (content: $c, context: $w);
+          let $u2 = wm_usable($a2, "system", 2999-01-01T00:00:00Z); $u2 == true;
+          let $v2 in wm_verdict($a2, $t); $v2 == false; };
+  return { $a, $pl };
+match
+  let $a, $pl in holding(2026-11-06T09:00:00Z);
+  $a has wm-id $aid; $pl has wm-id $plid;
+select $aid, $plid;
+# ---
+match
+  $w isa world, has wm-id "w"; $x isa particular, has wm-id "c-7";
+  $c isa located-at (located: $x, place: $pl);
+  $a isa attestation (content: $c, context: $w), has wm-id $aid;
+  let $r = wm_unreviewed($a, "system", 2999-01-01T00:00:00Z); $r == true;
+  let $s = wm_superseded($a, "system", 2999-01-01T00:00:00Z); $s == false;
+  let $v in wm_verdict($a, 2026-11-06T09:00:00Z);
+select $aid;

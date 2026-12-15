@@ -1,0 +1,39 @@
+# scenario: e2-xi-chain-1
+# define: functions.tql
+# Perspective fleet-desk: x14 and m1d are unreviewed for it.
+# holds(member-of (member: d1, group: fleet-north), t=2026-11-10T09:00:00Z, perspective=fleet-desk, as_of=2999-01-01T00:00:00Z) (contract: holds; identity ID-1..ID-9).
+# TL-P-1 workaround: the query-local function returns the ids and basis, so the main query binds no attributes
+# (has-constraints beside the disjunction over this function crash TypeDB 3.14.1; see py-independent-matrix.md).
+with fun deciding($t: datetime-tz) -> { attestation, boolean, wm-id, basis }:
+  match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "d1"; $x2 isa particular, has wm-id "fleet-north";
+    let $m1 in wm_members($x1, "w", "fleet-desk", 2999-01-01T00:00:00Z);
+    let $m2 in wm_members($x2, "w", "fleet-desk", 2999-01-01T00:00:00Z);
+    $c isa member-of (member: $m1, group: $m2);
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "fleet-desk", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t);
+    $a has wm-id $aid0, has basis $bs0;
+  return { $a, $v, $aid0, $bs0 };
+match
+  let $a, $v, $aid, $bs in deciding(2026-11-10T09:00:00Z);
+  { not { let $a2, $v2, $i2, $b2 in deciding(2026-11-10T09:00:00Z); $v2 != $v; }; let $j = "holds-value"; } or
+  { let $a3, $v3, $i3, $b3 in deciding(2026-11-10T09:00:00Z); $v3 != $v; let $j = "disputed"; };
+select $aid, $v, $j, $bs;
+distinct;
+# ---
+# Alternatives (v0.2 section 6.2): unreviewed, not superseded attestations of the content with a verdict at t.
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "d1"; $x2 isa particular, has wm-id "fleet-north";
+  let $m1 in wm_members($x1, "w", "fleet-desk", 2999-01-01T00:00:00Z);
+  let $m2 in wm_members($x2, "w", "fleet-desk", 2999-01-01T00:00:00Z);
+  $c isa member-of (member: $m1, group: $m2);
+  $a isa attestation (content: $c, context: $w);
+  let $r = wm_unreviewed($a, "fleet-desk", 2999-01-01T00:00:00Z); $r == true;
+  let $s = wm_superseded($a, "fleet-desk", 2999-01-01T00:00:00Z); $s == false;
+  let $vv in wm_verdict($a, 2026-11-10T09:00:00Z);
+  $a has wm-id $aid;
+select $aid;
+distinct;

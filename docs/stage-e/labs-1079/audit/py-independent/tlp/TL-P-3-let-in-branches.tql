@@ -1,0 +1,7 @@
+# scenario: e2-x-core-1
+# TL-P-3 probe: the same variable assigned from a function call in two branches of a disjunction (needs functions.tql).
+match
+  $a isa attestation;
+  { $a has polarity true; let $r = wm_usable($a, "system", 2999-01-01T00:00:00Z); } or
+  { $a has polarity false; let $r = wm_superseded($a, "system", 2999-01-01T00:00:00Z); };
+select $r;

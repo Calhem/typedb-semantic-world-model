@@ -1,0 +1,12 @@
+== TL-P-3-let-in-branches.tql
+HTTP 400
+{"code":"CEX7","message":"[CEX7] Variable 'r' cannot be assigned to multiple times in the same branch.\n[QUA3] Error inferring correct expression types.\n[QEX8] Error analysing query.\nNear 6:37\n-----\n      $a isa attestation;\n      { $a has polarity true; let $r = wm_usable($a, \"system\", 2999-01-01T00:00:00Z); } or\n-->   { $a has polarity false; let $r = wm_superseded($a, \"system\", 2999-01-01T00:00:00Z); };\n                                        ^\n    select $r;\n-----\n[TSV11] Query failed.\n[HSR16] Transaction error."}
+== TL-P-3-control.tql
+HTTP 200
+{"queryType":"read","answerType":"conceptRows","answers":[{"data":{"r":{"kind":"value","value":true,"valueType":"boolean"}},"involvedBlocks":[0,2]},{"data":{"r":{"kind":"value","value":true,"valueType":"boolean"}},"involvedBlocks":[0,2]}],"query":{"conjunctions":[{"constraints":[{"textSpan":{"begin":160,"end":164},"tag":"comparison","lhs":{"tag":"variable","id":"1"},"rhs":{"tag":"value","kind":"value","value":true,"valueType":"boolean"},"comparator":"=="},{"textSpan":{"begin":147,"end":164},"tag":"has","owner":{"tag":"variable","id":"0"},"attribute":{"tag":"variable","id":"1"}},{"textSpan":{"b
+== TL-P-1 fixture repro x3
+fixture trigger: None RemoteDisconnected: Remote end closed connection without response
+PRIVATE SERVER DIED:
+2026-12-15T16:45:38.563773Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+fixture trigger: 200 {"queryType":"read","answerType":"conceptRows","answers":[{"data":{"aid":{"iid":"0x2000000867722d6265780000000000000000000006","kind":"attribute","type":{"kind":"attributeType","label":"wm-id","valueType":"string"},"value":"gr-bex","valueT
+fixture trigger: 200 {"queryType":"read","answerType":"conceptRows","answers":[{"data":{"aid":{"iid":"0x2000000867722d6265780000000000000000000006","kind":"attribute","type":{"kind":"attributeType","label":"wm-id","valueType":"string"},"value":"gr-bex","valueT

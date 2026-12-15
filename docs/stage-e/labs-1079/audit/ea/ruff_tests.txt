@@ -1,0 +1,30 @@
+tests/test_h_b6_causal_timing.py:6:32: F401 [*] `datetime.timedelta` imported but unused
+tests/test_i_c1_measurements.py:9:22: F401 [*] `datetime.timedelta` imported but unused
+tests/test_p_operations.py:11:32: F401 [*] `datetime.timedelta` imported but unused
+tests/test_r_aggregate.py:16:32: F401 [*] `datetime.timedelta` imported but unused
+tests/test_zz_di33_export.py:19:70: F811 Redefinition of unused `dbs` from line 7: `dbs` redefined here
+tests/test_zz_di33_export.py:52:71: F811 Redefinition of unused `dbs` from line 7: `dbs` redefined here
+tests/test_zz_di33_export.py:64:63: F811 Redefinition of unused `dbs` from line 7: `dbs` redefined here
+tests/test_zz_di33_instant.py:95:75: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:105:73: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:115:65: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:130:53: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:139:57: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:152:85: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:183:71: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:205:78: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:219:68: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:238:33: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:247:68: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:263:61: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_instant.py:285:81: F811 Redefinition of unused `dbs` from line 13: `dbs` redefined here
+tests/test_zz_di33_migration.py:41:73: F811 Redefinition of unused `dbs` from line 11: `dbs` redefined here
+tests/test_zz_di33_migration.py:65:85: F811 Redefinition of unused `dbs` from line 11: `dbs` redefined here
+tests/test_zz_di33_migration.py:81:69: F811 Redefinition of unused `dbs` from line 11: `dbs` redefined here
+tests/test_zz_di33_migration.py:101:71: F811 Redefinition of unused `dbs` from line 11: `dbs` redefined here
+tests/test_zz_di33_migration.py:113:65: F811 Redefinition of unused `dbs` from line 11: `dbs` redefined here
+tests/test_zz_di33_migration.py:121:32: F811 Redefinition of unused `dbs` from line 11: `dbs` redefined here
+tests/test_zz_di33_migration.py:145:69: F811 Redefinition of unused `dbs` from line 11: `dbs` redefined here
+tests/test_zz_e2_clarifications.py:12:8: F401 [*] `json` imported but unused
+Found 28 errors.
+[*] 5 fixable with `--fix`.

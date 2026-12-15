@@ -1,0 +1,7 @@
+functions defined
+seed 1: 160 attestations, 70 acceptances, 12 supersessions
+seed 2: 160 attestations, 70 acceptances, 14 supersessions
+seed 3: 160 attestations, 70 acceptances, 13 supersessions
+RESULT {'cases': 108, 'mismatch_cases': 0, 'contents_compared': 3240}
+query latency ms (one query judges all 30 contents): median 261.7, max 790.4, n=108
+exit 0

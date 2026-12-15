@@ -1,0 +1,51 @@
+# E3-A pilot: candidate spatial functions (disposable databases only). Convention (Plan 9.6, physical.py RULE
+# frame-transform/v1): p_parent = R(q) p_child + t, q = (qw, qx, qy, qz).
+define
+
+# One usable frame-transform edge leaving $f at t: forward (child $f -> parent $g) as stored, or inverse (parent $f ->
+# child $g): q* and -R(q*) t. Undisputed: no usable attestation of the same content says it does not hold at t.
+fun wm_tf_edge($f: spatial-frame, $w: string, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { spatial-frame, double, double, double, double, double, double, double }:
+  match
+    $wo isa world, has wm-id == $w;
+    $c isa frame-transform, has qw $qw, has qx $qx, has qy $qy, has qz $qz, has tx $tx, has ty $ty, has tz $tz;
+    $a isa attestation (content: $c, context: $wo);
+    let $u = wm_usable($a, $p, $k); $u == true;
+    let $v in wm_verdict($a, $t); $v == true;
+    not { $a2 isa attestation (content: $c, context: $wo); let $u2 = wm_usable($a2, $p, $k); $u2 == true;
+          let $v2 in wm_verdict($a2, $t); $v2 == false; };
+    { $c links (child: $f, parent: $g);
+      let $rw = $qw; let $rx = $qx; let $ry = $qy; let $rz = $qz; let $sx = $tx; let $sy = $ty; let $sz = $tz; } or
+    { $c links (parent: $f, child: $g);
+      let $rw = $qw; let $rx = 0.0 - $qx; let $ry = 0.0 - $qy; let $rz = 0.0 - $qz;
+      # -R(q*) t, with u = (rx, ry, rz): v' = v + 2 w (u x v) + 2 u x (u x v)
+      let $c1x = $ry * $tz - $rz * $ty; let $c1y = $rz * $tx - $rx * $tz; let $c1z = $rx * $ty - $ry * $tx;
+      let $c2x = $ry * $c1z - $rz * $c1y; let $c2y = $rz * $c1x - $rx * $c1z; let $c2z = $rx * $c1y - $ry * $c1x;
+      let $sx = 0.0 - ($tx + 2.0 * $rw * $c1x + 2.0 * $c2x);
+      let $sy = 0.0 - ($ty + 2.0 * $rw * $c1y + 2.0 * $c2y);
+      let $sz = 0.0 - ($tz + 2.0 * $rw * $c1z + 2.0 * $c2z); };
+  return { $g, $rw, $rx, $ry, $rz, $sx, $sy, $sz };
+
+# Composed transforms from $f to $to over chains of at most $depth edges (one row per chain; no visited set).
+fun wm_tf_path($f: spatial-frame, $to: spatial-frame, $depth: integer, $w: string, $p: string, $k: datetime-tz,
+               $t: datetime-tz) -> { double, double, double, double, double, double, double }:
+  match
+    $to has wm-id $toid;
+    let $g, $ew, $ex, $ey, $ez, $etx, $ety, $etz in wm_tf_edge($f, $w, $p, $k, $t);
+    $g has wm-id $gid;
+    { $gid == $toid;
+      let $qw = $ew; let $qx = $ex; let $qy = $ey; let $qz = $ez; let $px = $etx; let $py = $ety; let $pz = $etz; } or
+    { $gid != $toid; $depth > 1; let $d2 = $depth - 1;
+      let $aw, $ax, $ay, $az, $atx, $aty, $atz in wm_tf_path($g, $to, $d2, $w, $p, $k, $t);
+      # q = q_rest (a) x q_edge (e)
+      let $qw = $aw * $ew - $ax * $ex - $ay * $ey - $az * $ez;
+      let $qx = $aw * $ex + $ax * $ew + $ay * $ez - $az * $ey;
+      let $qy = $aw * $ey - $ax * $ez + $ay * $ew + $az * $ex;
+      let $qz = $aw * $ez + $ax * $ey - $ay * $ex + $az * $ew;
+      # t = R(q_rest) t_edge + t_rest
+      let $d1x = $ay * $etz - $az * $ety; let $d1y = $az * $etx - $ax * $etz; let $d1z = $ax * $ety - $ay * $etx;
+      let $d2x = $ay * $d1z - $az * $d1y; let $d2y = $az * $d1x - $ax * $d1z; let $d2z = $ax * $d1y - $ay * $d1x;
+      let $px = $etx + 2.0 * $aw * $d1x + 2.0 * $d2x + $atx;
+      let $py = $ety + 2.0 * $aw * $d1y + 2.0 * $d2y + $aty;
+      let $pz = $etz + 2.0 * $aw * $d1z + 2.0 * $d2z + $atz; };
+  return { $qw, $qx, $qy, $qz, $px, $py, $pz };

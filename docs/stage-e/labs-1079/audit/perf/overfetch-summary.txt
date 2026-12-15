@@ -1,0 +1,38 @@
+_load calls over all 192+ class-H questions (7249684, selective path, one measured pass after warm-up): 3451
+questions 192; their queries 25670, of which inside _load 17554 (68 %), rows 25104, payload 7643003, DB ms 14714
+
+1. Loads by kind
+  subject/contents-filtered          calls  2143  queries   8187  rows   7129  payload   2130073  DB ms    6542  attestations returned   1596  used -
+  contents-all-types                 calls   866  queries   6996  rows   6481  payload   2185755  DB ms    5723  attestations returned   2049  used 663
+  admissible-accounts-whole-world    calls   349  queries   1802  rows   9148  payload   2670346  DB ms    1867  attestations returned   2711  used 341
+  whole-world                        calls    93  queries    569  rows   2346  payload    656829  DB ms     581  attestations returned    680  used -
+
+2. Whole-world and over-wide loads by call site (with the filtered alternative replayed on the same database)
+  model._contents:1948                       contents-all-types              calls  866 q  6996 rows  6481 payload  2185755 ms   5723 returned  2049 used   663 | ALT q  4058 rows  2640 payload   780109 ms   3157 returned   663  [95 questions, e.g. C-001, C-002, C-003, C-004]
+  dynamics._admissible_accounts:195          admissible-accounts-whole-world calls  349 q  1802 rows  9148 payload  2670346 ms   1867 returned  2711 used   341 | ALT q  1757 rows  1194 payload   347763 ms   1348 returned   341  [76 questions, e.g. C-011, C-012, C-013, C-014]
+  physical._frame_edges:214                  whole-world                     calls   43 q   306 rows  1313 payload   336750 ms    322 returned   311  [42 questions, e.g. F-007, F-008, F-009, F-010]
+  model.events:1755                          whole-world                     calls   24 q   131 rows   626 payload   190092 ms    137 returned   195  [20 questions, e.g. P-001, P-002, P-003, P-004]
+  dynamics.events:102                        whole-world                     calls   26 q   132 rows   407 payload   129987 ms    122 returned   174  [18 questions, e.g. C-011, C-012, C-013, C-014]
+
+3. Queries per _load call by number of (type, subject) pairs (selective subject loads)
+  pairs 1: calls  2816 queries/call median 3.0 p95 8 mean 4.8
+  pairs 2: calls   132 queries/call median 11.0 p95 13 mean 8.0
+  pairs 3: calls    18 queries/call median 16.0 p95 16 mean 10.7
+  pairs 4: calls     9 queries/call median 21 p95 21 mean 21.0
+  pairs >=5: calls    25 queries/call median 9 p95 26 mean 11.8
+  one type, one subject: calls 1809, queries/call median 2, min 2, max 15
+  all types (type None), one subject: calls 1007, queries/call median 8, max 18
+
+4. Write side (fixture loading of 23 scenarios)
+  attest calls 556: queries/call median 6.0, max 12, total 2994, DB ms 2469
+  _kinds_of calls 698: ids 1231, queries 1231 (one per id), DB ms 785, share of attest queries 41 %
+
+5. Whole-world event loads in _admissible_accounts per question (memoised once per question instead)
+  questions 76; calls 349; queries 1802 -> 385 if loaded once per question; DB ms 1867 -> 380
+  most calls: X-007 24 (120 q, 148 att. returned, 24 used), X-005 14 (70 q, 98 att. returned, 14 used), X-006 14 (70 q, 98 att. returned, 14 used), X-018 12 (72 q, 48 att. returned, 8 used), X-016 11 (65 q, 46 att. returned, 8 used), X-017 11 (65 q, 46 att. returned, 8 used), M-002 8 (40 q, 24 att. returned, 8 used), P-018 8 (40 q, 112 att. returned, 8 used), X-008 8 (40 q, 56 att. returned, 8 used), P-022 7 (35 q, 56 att. returned, 7 used)
+  by E2 reader: {'process_steps': 115, 'measurement_calibration': 82, 'measurements': 82, 'before': 32, 'compare_measurements': 25, 'effects_of': 8, 'interval': 5}
+
+6. _contents all-types loads per question (repeats of the same subject load)
+  most queries: X-007 52 calls/416 q (192 returned, 53 used; ALT 260 q), X-005 30 calls/240 q (111 returned, 30 used; ALT 148 q), X-006 30 calls/240 q (111 returned, 30 used; ALT 148 q), M-002 26 calls/208 q (52 returned, 14 used; ALT 108 q), X-008 22 calls/176 q (46 returned, 16 used; ALT 104 q), X-001 21 calls/168 q (42 returned, 14 used; ALT 98 q), X-002 21 calls/168 q (42 returned, 14 used; ALT 98 q), X-004 21 calls/168 q (42 returned, 14 used; ALT 98 q), X-027 21 calls/168 q (42 returned, 14 used; ALT 98 q), X-028 21 calls/168 q (42 returned, 14 used; ALT 98 q)
+  by E2 reader: {'measurements': 267, 'measurement_calibration': 194, 'process_steps': 129, 'compare_measurements': 98, 'causes_of': 58, 'explain': 46, 'effects_of': 28, 'occurrence_status': 18, 'changes': 15, 'occurrence': 9, 'office_holders': 4}
+  requested types: {('describes',): 430, ('reports',): 152, ('produced',): 152, ('calibration-of',): 47, ('causes',): 43, ('initiates',): 17, ('existence',): 9, ('initiates', 'terminates'): 8}

@@ -1,0 +1,340 @@
+{
+ "probe-slots.tql": {
+  "scenario": "e2-x-slot-1",
+  "database": "wm-e3a-perf-e2-x-slot-1-83b61017",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "id": "anchored-to|frame|anchor",
+      "pr": "anchored-to",
+      "r": "frame",
+      "v": "anchor"
+     },
+     {
+      "id": "frame-transform|child,parent|@params",
+      "pr": "frame-transform",
+      "r": "child",
+      "v": "@params"
+     },
+     {
+      "id": "frame-transform|child,parent|@params",
+      "pr": "frame-transform",
+      "r": "parent",
+      "v": "@params"
+     },
+     {
+      "id": "located-at|located|place",
+      "pr": "located-at",
+      "r": "located",
+      "v": "place"
+     },
+     {
+      "id": "positioned-in|frame,positioned|@params",
+      "pr": "positioned-in",
+      "r": "frame",
+      "v": "@params"
+     },
+     {
+      "id": "positioned-in|frame,positioned|@params",
+      "pr": "positioned-in",
+      "r": "positioned",
+      "v": "@params"
+     }
+    ],
+    "error": null,
+    "median_ms": 2.56,
+    "p95_ms": 2.56,
+    "bytes": 6749
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 2.56
+ },
+ "probe-measure.tql": {
+  "scenario": "e2-m-length-1",
+  "database": "wm-e3a-perf-e2-m-length-1-41303931",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "aid": "cat2",
+      "ct": "has-quality",
+      "r": "acceptance:accepted",
+      "xt": "acceptance"
+     },
+     {
+      "aid": "att:956ef3d096f645b6",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:534cfb30393249ee",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:f7efe8ea1ea14cd0",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:0c3c4a8d093b4880",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:2ca1df30bbf24ac8",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:2063271710284297",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:8a6031a1f65c4322",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:6fe1a8d357bc46e0",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:4c5ebfe7a0154030",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:f5467597754b4da7",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:1d476f8d60604ffe",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:41850d0007994a3a",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:cf680d608d994629",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:1c53fbe895c34777",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     },
+     {
+      "aid": "att:74bdf0a24987464d",
+      "ct": "has-quality",
+      "r": "rests-on:attestation",
+      "xt": "rests-on"
+     }
+    ],
+    "error": null,
+    "median_ms": 1.81,
+    "p95_ms": 1.81,
+    "bytes": 7678
+   },
+   {
+    "part": 1,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "cl": 0.9544997361036416,
+      "lo": 11.98,
+      "uid": "metre",
+      "up": 12.02
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 12.38,
+      "uid": "metre",
+      "up": 12.42
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 11.75,
+      "uid": "metre",
+      "up": 12.25
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 12.0,
+      "uid": "metre",
+      "up": 12.5
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 11.98,
+      "uid": "metre",
+      "up": 12.02
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 12.06,
+      "uid": "metre",
+      "up": 12.139999999999999
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 12.25,
+      "uid": "metre",
+      "up": 12.75
+     },
+     {
+      "cl": 0.9973002039367398,
+      "lo": 12.270000000000001,
+      "uid": "metre",
+      "up": 12.33
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 12.280000000000001,
+      "uid": "metre",
+      "up": 12.32
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 12.18,
+      "uid": "metre",
+      "up": 12.219999999999999
+     },
+     {
+      "cl": 0.9544997361036416,
+      "lo": 12.08,
+      "uid": "metre",
+      "up": 12.12
+     }
+    ],
+    "error": null,
+    "median_ms": 1.81,
+    "p95_ms": 1.81,
+    "bytes": 10214
+   }
+  ],
+  "round_trips": 2,
+  "total_median_ms": 3.62
+ },
+ "PI-01-record-lookup.tql": {
+  "scenario": "e2-x-slot-1",
+  "database": "wm-e3a-perf-e2-x-slot-1-83b61017",
+  "queries": [
+   {
+    "part": 0,
+    "http": 200,
+    "answerType": "conceptRows",
+    "rows": [
+     {
+      "aid": "la"
+     },
+     {
+      "aid": "lb"
+     },
+     {
+      "aid": "lc"
+     }
+    ],
+    "error": null,
+    "median_ms": 1.81,
+    "p95_ms": 1.81,
+    "bytes": 2336
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 1.81
+ },
+ "PI-02a-judgement.tql": {
+  "scenario": "e2-x-core-1",
+  "database": "wm-e3a-perf-e2-x-core-1-ef74a2a8",
+  "queries": [
+   {
+    "part": 0,
+    "http": 400,
+    "answerType": null,
+    "rows": null,
+    "error": {
+     "code": "REP4",
+     "message": "[REP4] Could not resolve function with name 'wm_members'.\n[FRP4] Function pattern contains an error.\n[REP5] Error translating function into intermediate representation.\n[QEX7] Error in provided query.\nNear 11:16\n-----\n        $w isa world, has wm-id \"w\";\n        $x1 has wm-id \"pers-bex\"; $x2 has wm-id \"forklift-certified\";\n-->     let $m1 in wm_members($x1, \"w\", \"system\", 2999-01-01T00:00:00Z);\n                   ^\n        $c isa classified-as (classified: $m1, class: $x2);\n        not { $c links (context: $cx); };\n-----\n[TSV11] Query failed.\n[HSR16] Transaction error."
+    },
+    "median_ms": null,
+    "p95_ms": null,
+    "bytes": 627
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 0
+ },
+ "PI-02b-judgement.tql": {
+  "scenario": "e2-x-core-1",
+  "database": "wm-e3a-perf-e2-x-core-1-ef74a2a8",
+  "queries": [
+   {
+    "part": 0,
+    "http": 400,
+    "answerType": null,
+    "rows": null,
+    "error": {
+     "code": "REP4",
+     "message": "[REP4] Could not resolve function with name 'wm_members'.\n[FRP4] Function pattern contains an error.\n[REP5] Error translating function into intermediate representation.\n[QEX7] Error in provided query.\nNear 11:16\n-----\n        $w isa world, has wm-id \"w\";\n        $x1 has wm-id \"pers-arno\"; $x2 has wm-id \"forklift-certified\";\n-->     let $m1 in wm_members($x1, \"w\", \"system\", 2999-01-01T00:00:00Z);\n                   ^\n        $c isa classified-as (classified: $m1, class: $x2);\n        $cx has wm-id \"org-depot\"; $c links (context: $cx);\n-----\n[TSV11] Query failed.\n[HSR16] Transaction error."
+    },
+    "median_ms": null,
+    "p95_ms": null,
+    "bytes": 648
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 0
+ },
+ "PI-02c-judgement.tql": {
+  "scenario": "e2-x-core-1",
+  "database": "wm-e3a-perf-e2-x-core-1-ef74a2a8",
+  "queries": [
+   {
+    "part": 0,
+    "http": 400,
+    "answerType": null,
+    "rows": null,
+    "error": {
+     "code": "REP4",
+     "message": "[REP4] Could not resolve function with name 'wm_members'.\n[FRP4] Function pattern contains an error.\n[REP5] Error translating function into intermediate representation.\n[QEX7] Error in provided query.\nNear 11:16\n-----\n        $w isa world, has wm-id \"w\";\n        $x1 has wm-id \"pers-arno\"; $x2 has wm-id \"forklift-certified\";\n-->     let $m1 in wm_members($x1, \"w\", \"system\", 2999-01-01T00:00:00Z);\n                   ^\n        $c isa classified-as (classified: $m1, class: $x2);\n        not { $c links (context: $cx); };\n-----\n[TSV11] Query failed.\n[HSR16] Transaction error."
+    },
+    "median_ms": null,
+    "p95_ms": null,
+    "bytes": 628
+   }
+  ],
+  "round_trips": 1,
+  "total_median_ms": 0
+ }
+}

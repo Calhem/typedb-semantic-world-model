@@ -1,0 +1,17 @@
+PI-02a-judgement.tql[0] HTTP 200 rows=1 median=5.75 ms
+PI-02a-judgement.tql[1] HTTP 200 rows=1 median=4.62 ms
+PI-02a-judgement.tql[2] HTTP 200 rows=0 median=2.49 ms
+PRIVATE SERVER DIED:
+2026-12-15T16:44:42.480571Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs
+PRIVATE SERVER DIED:
+2026-12-15T16:44:44.119370Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs
+PRIVATE SERVER DIED:
+2026-12-15T16:44:45.609186Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs
+PRIVATE SERVER DIED:
+2026-12-15T16:44:47.157945Z ERROR ThreadId(58) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs
+PI-06a-slot-conflict.tql[0] HTTP 200 rows=2 median=18.62 ms
+PI-06a-slot-conflict.tql[1] HTTP 200 rows=2 median=6.16 ms
+PI-06a-slot-conflict.tql[2] HTTP 200 rows=1 median=2.26 ms
+PI-06b-slot-conflict.tql[0] HTTP 200 rows=1 median=13.81 ms
+PI-06b-slot-conflict.tql[1] HTTP 200 rows=1 median=5.97 ms
+PI-06b-slot-conflict.tql[2] HTTP 200 rows=0 median=2.05 ms

@@ -1,0 +1,6 @@
+label of a role type: [{'c': '0x1f00030000000000000000', 'm': '0x1e00020000000000000000', 'n': 'located-at:located', 'r': 'located-at:located'}, {'c': '0x1f00030000000000000000', 'm': '0x1e00040000000000000000', 'n': 'located-at:place', 'r': 'located-at:place'}]
+label of exact type via isa!: [{'c': '0x1f00030000000000000000', 'n': 'located-at', 't': 'located-at'}]
+define generic: ok
+generic rivals (stored unscoped role names): []
+generic rivals (scoped role labels): [('p:1', 'p:2'), ('p:2', 'p:1')]
+exit 0

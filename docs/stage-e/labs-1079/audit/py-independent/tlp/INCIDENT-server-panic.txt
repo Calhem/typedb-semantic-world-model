@@ -1,0 +1,24 @@
+Incident (LABS-1.079 E3-A perf auditor), 2026-12-15
+
+What: the first run of the pilot query PI-02a (queries/PI-02a-judgement.tql, as it was then: a query-local `with fun`
+calling the candidate functions in queries/functions.tql, which had just been committed into the disposable database
+wm-e3a-perf-e2-x-core-1-ef74a2a8) made the shared TypeDB CE 3.14.1 server (container wm-typedb) panic and exit.
+The HTTP client saw "Remote end closed connection without response".
+
+Server log (verbatim, `docker logs wm-typedb`):
+2026-12-15T16:19:38.665422Z ERROR ThreadId(614414) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (3736824) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+
+Container state after: exited, exit code 1, OOMKilled false, finished 2026-12-15T16:19:39Z, restart policy "no".
+
+Recovery: `docker start wm-typedb` at about 16:20:00Z (same container, same data volume, no configuration change);
+"Ready!" at 16:20:03Z. All 23 databases were listed afterwards, the retained wm-probe-*, wm-reference-*, wm-eval-*,
+wm-test-* ones included. The run held the INFRA-1 exclusive lock (label e3a-perf) when it happened, so no other
+locked run was in flight. Other users of the server between 16:19:39Z and 16:20:03Z would have seen connection
+refusals.
+
+Follow-up: no query that might reach the panic is run against the shared server again. The panic is bisected on a
+private, disposable TypeDB 3.14.1 container (same image digest) bound to 127.0.0.1 only (TL-P-1 in
+py-independent-matrix.md), and the remaining pilot queries run there too.

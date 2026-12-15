@@ -1,0 +1,26 @@
+# scenario: e2-c-plant
+# define: functions.tql
+# Causal lifting through describes links (contract: causes_of; DI-28, docs/readers/causal.md; SD-CAU-7 claims judged
+# timelessly): causes_of(world w, effect o-trip, t T15), system, now.
+# Rows: cause, claim attestation, lifted, level, the cause's occurrence (description causes) and whether that
+# occurrence is accepted at t (applies). Claim judged "accepted": a usable positive attestation and no usable denial.
+match
+  $w isa world, has wm-id "w";
+  $o isa occurrence, has wm-id "o-trip";
+  { $o has wm-id $oid; $e has wm-id $oid; let $lifted = false; } or
+  { $e isa event; let $l = wm_link_established($e, $o, "w", "system", 2999-01-01T00:00:00Z, 2026-11-15T09:00:00Z);
+    $l == true; let $lifted = true; };
+  $c isa causes (cause: $x, effect: $e);
+  $a isa attestation (content: $c, context: $w), has polarity true, has wm-id $aid;
+  let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+  not { $a2 isa attestation (content: $c, context: $w), has polarity false;
+        let $u2 = wm_usable($a2, "system", 2999-01-01T00:00:00Z); $u2 == true; };
+  $x has wm-id $xid;
+  { $x isa event; let $level = "description";
+    $co isa occurrence, has wm-id $coid;
+    let $cl = wm_link_established($x, $co, "w", "system", 2999-01-01T00:00:00Z, 2026-11-15T09:00:00Z); $cl == true; } or
+  { $x isa occurrence; let $level = "occurrence"; $x has wm-id $coid; };
+  # one function call after the disjunction: TypeDB refuses `let $app = f(...)` in two branches (CEX7, TL-P-3)
+  $occ isa occurrence, has wm-id $coid;
+  let $app = wm_occurrence_accepted($occ, "w", "system", 2999-01-01T00:00:00Z, 2026-11-15T09:00:00Z);
+select $xid, $aid, $lifted, $level, $coid, $app;

@@ -1,0 +1,8 @@
+# scenario: e2-x-slot-1
+# Record lookup (contract: common 0.2 visibility; reader WorldModel.visible, model.py:1312): every attestation
+# visible in world w now. No branching in this world.
+match
+  $w isa world, has wm-id "w";
+  $a isa attestation (context: $w), has wm-id $aid;
+select $aid;
+sort $aid;
