@@ -31,6 +31,12 @@ def iso(t):
     return t.isoformat() if isinstance(t, datetime) else None
 
 
+def plain(e):
+    """One evidence entry as JSON: windows as [earliest, latest], times in ISO format."""
+    win = lambda w: None if w is None else [iso(w.earliest), iso(w.latest)]      # noqa: E731
+    return {**e, "start": win(e["start"]), "end": win(e["end"]), "recorded_at": iso(e["recorded_at"])}
+
+
 def main():
     guard()
     from evaluation import loader, run as e1
@@ -144,7 +150,10 @@ def main():
                 ans = wm.holds(w, type, roles, t, as_of, p)
                 rec["answer"] = {"status": ans.status.value, "holds": ans.holds, "support": sorted(ans.support),
                                  "conflicts": sorted(ans.conflicts), "alternatives": sorted(ans.alternatives),
-                                 "constraint_support": json.loads(json.dumps(ans.constraint_support, default=str))}
+                                 "constraint_support": [{"constraint": e["constraint"], "key": {r: list(v) for r, v in e["key"].items()},
+                                                          "value_role": e["value_role"], "support": sorted(e["support"])}
+                                                         for e in ans.constraint_support],
+                                 "evidence": [plain(e) for e in ans.evidence]}
             except Exception as e:
                 rec["error"] = f"{e.__class__.__name__}: {str(e)[:200]}"
             rows.append(rec)

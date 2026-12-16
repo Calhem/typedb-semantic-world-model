@@ -1,0 +1,122 @@
+{
+ "fixtures": [
+  "nx-constraints"
+ ],
+ "questions": 145,
+ "mutants": {
+  "(no change)": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "branch point hides later base records": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "knowledge limit of the inherited world": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "a later rejection undoes an acceptance": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "a supersession needs the perspective's acceptance": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "doubts never support": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "half-open end": {
+   "different": 1,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": true
+  },
+  "existence begins at creation": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "a restart cancels an ended attestation": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "the nearest world wins": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "a conflict in a group blocks merging (ID-5)": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "identity is transitive": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "a denied link is no link": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "a replacement is listed only once visible": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  },
+  "one value per slot": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 4,
+   "noticed": false
+  },
+  "a nearer world overrides a slot": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 4,
+   "noticed": false
+  },
+  "attested constraints need to be established": {
+   "different": 5,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": true
+  },
+  "stipulation outranks testimony": {
+   "different": 2,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": true
+  },
+  "alternatives leave out superseded claims": {
+   "different": 0,
+   "errors": 0,
+   "text_found": 1,
+   "noticed": false
+  }
+ }
+}

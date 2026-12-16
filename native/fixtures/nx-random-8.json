@@ -1,0 +1,2004 @@
+{
+ "id": "nx-random-8",
+ "description": "A random world: see native/b1/harness/random_worlds.py.",
+ "profiles": [
+  "organisation"
+ ],
+ "steps": [
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "ana"
+  },
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "bo"
+  },
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "cy"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "auditor"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "u0"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "u1"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "u2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "u3"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "u4"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "u5"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "yard"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "dock"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "shed"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "cat-hot"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "cat-cold"
+  },
+  {
+   "op": "entity",
+   "kind": "organisation",
+   "id": "acme"
+  },
+  {
+   "op": "entity",
+   "kind": "social-role",
+   "id": "chief"
+  },
+  {
+   "op": "entity",
+   "kind": "social-role",
+   "id": "clerk"
+  },
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "attest",
+   "id": "r1",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "chief",
+    "context": "acme"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "start": [
+    "T12",
+    "T14"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r2",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u1",
+    "class": "cat-cold"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": "T12",
+   "end": [
+    "T19",
+    "T22"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "r3",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u0",
+    "class": "cat-hot"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": [
+    "T5",
+    "T9"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "r4",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u0",
+    "class": "cat-cold"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": [
+    "T9",
+    "T13"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r3",
+   "holder": "auditor",
+   "verdict": "retracted"
+  },
+  {
+   "op": "accept",
+   "target": "r4",
+   "holder": "auditor",
+   "verdict": "rejected"
+  },
+  {
+   "op": "accept",
+   "target": "r1",
+   "holder": "system",
+   "verdict": "accepted"
+  },
+  {
+   "op": "attest",
+   "id": "r5",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "chief",
+    "context": "acme"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": [
+    "T19",
+    "T22"
+   ]
+  },
+  {
+   "op": "deny",
+   "id": "r6",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "dock"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": [
+    "T18",
+    "T20"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r7",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u0",
+     "u1"
+    ]
+   },
+   "attester": "cy",
+   "stance": "believes",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r7",
+   "holder": "system",
+   "verdict": "accepted"
+  },
+  {
+   "op": "correct",
+   "id": "r8",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u5",
+     "u4"
+    ]
+   },
+   "attester": "cy",
+   "until_superseded": true,
+   "target": "r7"
+  },
+  {
+   "op": "deny",
+   "id": "r9",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "dock"
+   },
+   "attester": "bo",
+   "stance": "asserts",
+   "start": [
+    "T13",
+    "T14"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "r10",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u2",
+    "whole": "u3"
+   },
+   "attester": "ana",
+   "stance": "hypothesises",
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "r11",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "dock"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "start": "T10",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r11",
+   "holder": "system",
+   "verdict": "rejected"
+  },
+  {
+   "op": "accept",
+   "target": "r10",
+   "holder": "system",
+   "verdict": "accepted"
+  },
+  {
+   "op": "accept",
+   "target": "r7",
+   "holder": "system",
+   "verdict": "rejected"
+  },
+  {
+   "op": "deny",
+   "id": "r12",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u5",
+     "u2"
+    ]
+   },
+   "attester": "auditor",
+   "stance": "asserts",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r13",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "dock"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": "T7",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r14",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u2",
+     "u1"
+    ]
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "hypothesises",
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "r15",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u2",
+    "whole": "u5"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": [
+    "T13",
+    "T15"
+   ],
+   "end": "T20"
+  },
+  {
+   "op": "deny",
+   "id": "r16",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u2",
+    "place": "dock"
+   },
+   "attester": "cy",
+   "stance": "asserts",
+   "start": "T18",
+   "end": "T19"
+  },
+  {
+   "op": "attest",
+   "id": "r17",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "shed"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "start": "T15",
+   "end": "T16"
+  },
+  {
+   "op": "accept",
+   "target": "r2",
+   "holder": "system",
+   "verdict": "accepted"
+  },
+  {
+   "op": "attest",
+   "id": "r18",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "chief",
+    "context": "acme"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": "T9"
+  },
+  {
+   "op": "deny",
+   "id": "r19",
+   "world": "w",
+   "type": "existence",
+   "roles": {
+    "existent": "u2"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": "T6",
+   "end": [
+    "T18",
+    "T21"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "r20",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u2",
+    "class": "cat-cold"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "believes",
+   "start": [
+    "T9",
+    "T11"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r21",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u1",
+    "class": "cat-cold"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "start": "T5",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r22",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "shed"
+   },
+   "attester": "ana",
+   "stance": "asserts",
+   "start": "T18",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r14",
+   "holder": "auditor",
+   "verdict": "rejected"
+  },
+  {
+   "op": "accept",
+   "target": "r4",
+   "holder": "auditor",
+   "verdict": "accepted"
+  },
+  {
+   "op": "attest",
+   "id": "r23",
+   "world": "w",
+   "type": "existence",
+   "roles": {
+    "existent": "u1"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "believes",
+   "start": [
+    "T2",
+    "T6"
+   ],
+   "end": [
+    "T11",
+    "T15"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "r24",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "dock"
+   },
+   "attester": "ana",
+   "stance": "asserts",
+   "start": [
+    "T9",
+    "T11"
+   ],
+   "end": "T20"
+  },
+  {
+   "op": "accept",
+   "target": "r11",
+   "holder": "auditor",
+   "verdict": "accepted"
+  },
+  {
+   "op": "attest",
+   "id": "r25",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "cy",
+    "class": "chief",
+    "context": "acme"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": "T3"
+  },
+  {
+   "op": "deny",
+   "id": "r26",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "chief",
+    "context": "acme"
+   },
+   "attester": "ana",
+   "stance": "asserts",
+   "start": "T4",
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "r27",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u3",
+     "u5"
+    ]
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "asserts",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r10",
+   "holder": "system",
+   "verdict": "accepted"
+  },
+  {
+   "op": "accept",
+   "target": "r4",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "accept",
+   "target": "r3",
+   "holder": "system",
+   "verdict": "rejected"
+  },
+  {
+   "op": "attest",
+   "id": "r28",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u2",
+    "place": "shed"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "start": [
+    "T8",
+    "T11"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "correct",
+   "id": "r29",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u0",
+    "whole": "u4"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": [
+    "T5",
+    "T7"
+   ],
+   "until_superseded": true,
+   "target": "r19"
+  },
+  {
+   "op": "attest",
+   "id": "r30",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u0",
+     "u2"
+    ]
+   },
+   "attester": "ana",
+   "stance": "believes",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r31",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u0",
+     "u5"
+    ]
+   },
+   "attester": "ana",
+   "stance": "believes",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r32",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u2",
+    "place": "shed"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": [
+    "T4",
+    "T5"
+   ],
+   "end": [
+    "T18",
+    "T22"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "r33",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "clerk",
+    "context": "acme"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": [
+    "T11",
+    "T13"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "r34",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u1",
+    "whole": "u5"
+   },
+   "attester": "ana",
+   "stance": "believes",
+   "start": "T8"
+  },
+  {
+   "op": "accept",
+   "target": "r34",
+   "holder": "auditor",
+   "verdict": "accepted"
+  },
+  {
+   "op": "attest",
+   "id": "r35",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u2",
+    "place": "yard"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "believes",
+   "start": "T4",
+   "end": "T16"
+  },
+  {
+   "op": "attest",
+   "id": "r36",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u1",
+    "whole": "u4"
+   },
+   "attester": "bo",
+   "stance": "believes",
+   "start": [
+    "T13",
+    "T17"
+   ],
+   "end": "T18"
+  },
+  {
+   "op": "correct",
+   "id": "r37",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "chief",
+    "context": "acme"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T20",
+   "until_superseded": true,
+   "target": "r22"
+  },
+  {
+   "op": "attest",
+   "id": "r38",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "yard"
+   },
+   "attester": "auditor",
+   "stance": "believes",
+   "start": "T2",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r3",
+   "holder": "system",
+   "verdict": "rejected"
+  },
+  {
+   "op": "accept",
+   "target": "r30",
+   "holder": "system",
+   "verdict": "accepted"
+  },
+  {
+   "op": "correct",
+   "id": "r39",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u2",
+    "class": "cat-hot"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "system"
+   ],
+   "start": [
+    "T15",
+    "T17"
+   ],
+   "until_superseded": true,
+   "target": "r19"
+  },
+  {
+   "op": "deny",
+   "id": "r40",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u1",
+    "whole": "u5"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "doubts",
+   "start": "T14",
+   "end": "T15"
+  },
+  {
+   "op": "deny",
+   "id": "r41",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u5",
+     "u0"
+    ]
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "asserts",
+   "until_superseded": true
+  },
+  {
+   "op": "correct",
+   "id": "r42",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "dock"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system"
+   ],
+   "start": "T19",
+   "until_superseded": true,
+   "target": "r23"
+  },
+  {
+   "op": "attest",
+   "id": "r43",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "cy",
+     "ana"
+    ]
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "hypothesises",
+   "until_superseded": true
+  },
+  {
+   "op": "mark",
+   "name": "m-v1"
+  },
+  {
+   "op": "world",
+   "id": "v1",
+   "kind": "hypothetical",
+   "base": "w",
+   "branch_at": "T12",
+   "knowledge_at": "@m-v1"
+  },
+  {
+   "op": "attest",
+   "id": "r44",
+   "world": "v1",
+   "type": "part-of",
+   "roles": {
+    "part": "u1",
+    "whole": "u4"
+   },
+   "attester": "auditor",
+   "stance": "stipulates",
+   "start": [
+    "T4",
+    "T5"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r45",
+   "world": "v1",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "dock"
+   },
+   "attester": "ana",
+   "stance": "asserts",
+   "start": "T18",
+   "end": "T20"
+  },
+  {
+   "op": "attest",
+   "id": "r46",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u1",
+    "class": "cat-hot"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "believes",
+   "start": "T9",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r37",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "attest",
+   "id": "r47",
+   "world": "v1",
+   "type": "office-holding",
+   "roles": {
+    "classified": "cy",
+    "class": "clerk",
+    "context": "acme"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "stipulates",
+   "start": "T8"
+  },
+  {
+   "op": "attest",
+   "id": "r48",
+   "world": "v1",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u2",
+    "class": "cat-cold"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": [
+    "T11",
+    "T14"
+   ],
+   "end": "T17"
+  },
+  {
+   "op": "deny",
+   "id": "r49",
+   "world": "v1",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "shed"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "doubts",
+   "start": "T18",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r50",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "bo",
+     "ana"
+    ]
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r51",
+   "world": "v1",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "clerk",
+    "context": "acme"
+   },
+   "attester": "ana",
+   "stance": "stipulates",
+   "start": "T14",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r52",
+   "world": "v1",
+   "type": "existence",
+   "roles": {
+    "existent": "u1"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "stipulates",
+   "start": "T9",
+   "end": [
+    "T11",
+    "T15"
+   ]
+  },
+  {
+   "op": "deny",
+   "id": "r53",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u1",
+    "class": "cat-hot"
+   },
+   "attester": "ana",
+   "stance": "asserts",
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r54",
+   "world": "v1",
+   "type": "located-at",
+   "roles": {
+    "located": "u2",
+    "place": "shed"
+   },
+   "attester": "bo",
+   "stance": "hypothesises",
+   "start": [
+    "T7",
+    "T8"
+   ],
+   "end": [
+    "T14",
+    "T15"
+   ]
+  },
+  {
+   "op": "accept",
+   "target": "r33",
+   "holder": "system",
+   "verdict": "accepted"
+  },
+  {
+   "op": "attest",
+   "id": "r55",
+   "world": "v1",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u5",
+     "u0"
+    ]
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "stipulates",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r56",
+   "world": "v1",
+   "type": "part-of",
+   "roles": {
+    "part": "u1",
+    "whole": "u4"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "stipulates",
+   "start": "T19",
+   "end": "T24"
+  },
+  {
+   "op": "accept",
+   "target": "r12",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "accept",
+   "target": "r43",
+   "holder": "auditor",
+   "verdict": "retracted"
+  },
+  {
+   "op": "deny",
+   "id": "r57",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "dock"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": "T19"
+  },
+  {
+   "op": "attest",
+   "id": "r58",
+   "world": "v1",
+   "type": "part-of",
+   "roles": {
+    "part": "u1",
+    "whole": "u4"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "doubts",
+   "start": [
+    "T14",
+    "T15"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "r59",
+   "world": "v1",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u4",
+     "u2"
+    ]
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "stipulates",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r60",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "cy",
+     "ana"
+    ]
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "believes",
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "r61",
+   "world": "v1",
+   "type": "part-of",
+   "roles": {
+    "part": "u1",
+    "whole": "u4"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "op": "accept",
+   "target": "r9",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "correct",
+   "id": "r62",
+   "world": "v1",
+   "type": "existence",
+   "roles": {
+    "existent": "u2"
+   },
+   "attester": "auditor",
+   "start": "T7",
+   "target": "r56"
+  },
+  {
+   "op": "attest",
+   "id": "r63",
+   "world": "v1",
+   "type": "existence",
+   "roles": {
+    "existent": "u2"
+   },
+   "attester": "auditor",
+   "stance": "doubts",
+   "start": [
+    "T8",
+    "T9"
+   ],
+   "end": "T16"
+  },
+  {
+   "op": "attest",
+   "id": "r64",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "yard"
+   },
+   "attester": "cy",
+   "stance": "believes",
+   "start": "T2",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r65",
+   "world": "v1",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u5",
+     "u0"
+    ]
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "stipulates",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r66",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "chief",
+    "context": "acme"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "believes",
+   "start": "T16",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r67",
+   "world": "v1",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "dock"
+   },
+   "attester": "ana",
+   "stance": "stipulates",
+   "start": "T20",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r68",
+   "world": "v1",
+   "type": "part-of",
+   "roles": {
+    "part": "u1",
+    "whole": "u4"
+   },
+   "attester": "auditor",
+   "stance": "hypothesises",
+   "start": "T1",
+   "until_superseded": true
+  },
+  {
+   "op": "deny",
+   "id": "r69",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u2",
+    "whole": "u5"
+   },
+   "attester": "bo",
+   "stance": "believes",
+   "start": [
+    "T4",
+    "T7"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r63",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "attest",
+   "id": "r70",
+   "world": "v1",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "dock"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "start": "T6",
+   "end": [
+    "T8",
+    "T9"
+   ]
+  },
+  {
+   "op": "correct",
+   "id": "r71",
+   "world": "v1",
+   "type": "office-holding",
+   "roles": {
+    "classified": "ana",
+    "class": "clerk",
+    "context": "acme"
+   },
+   "attester": "auditor",
+   "start": "T5",
+   "end": "T19",
+   "target": "r68"
+  },
+  {
+   "op": "correct",
+   "id": "r72",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u2",
+    "whole": "u3"
+   },
+   "attester": "ana",
+   "start": "T10",
+   "end": [
+    "T12",
+    "T14"
+   ],
+   "target": "r10"
+  },
+  {
+   "op": "mark",
+   "name": "m-v2"
+  },
+  {
+   "op": "world",
+   "id": "v2",
+   "kind": "hypothetical",
+   "base": "v1",
+   "branch_at": "T12",
+   "knowledge_at": "@m-v2"
+  },
+  {
+   "op": "accept",
+   "target": "r64",
+   "holder": "auditor",
+   "verdict": "accepted"
+  },
+  {
+   "op": "attest",
+   "id": "r73",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "clerk",
+    "context": "acme"
+   },
+   "attester": "bo",
+   "stance": "asserts",
+   "start": "T19",
+   "end": "T24"
+  },
+  {
+   "op": "deny",
+   "id": "r74",
+   "world": "v2",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "yard"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "hypothesises",
+   "start": [
+    "T19",
+    "T20"
+   ]
+  },
+  {
+   "op": "deny",
+   "id": "r75",
+   "world": "v2",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u1",
+    "class": "cat-hot"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "stipulates",
+   "start": "T9",
+   "end": [
+    "T16",
+    "T20"
+   ]
+  },
+  {
+   "op": "correct",
+   "id": "r76",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "clerk",
+    "context": "acme"
+   },
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ],
+   "start": [
+    "T1",
+    "T2"
+   ],
+   "end": "T6",
+   "target": "r30"
+  },
+  {
+   "op": "attest",
+   "id": "r77",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "ana",
+     "cy"
+    ]
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "asserts",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r52",
+   "holder": "system",
+   "verdict": "accepted"
+  },
+  {
+   "op": "attest",
+   "id": "r78",
+   "world": "v2",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "yard"
+   },
+   "attester": "auditor",
+   "stance": "stipulates",
+   "start": "T7",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r8",
+   "holder": "auditor",
+   "verdict": "rejected"
+  },
+  {
+   "op": "accept",
+   "target": "r28",
+   "holder": "system",
+   "verdict": "rejected"
+  },
+  {
+   "op": "accept",
+   "target": "r13",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "attest",
+   "id": "r79",
+   "world": "v2",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u0",
+     "u5"
+    ]
+   },
+   "attester": "bo",
+   "stance": "doubts",
+   "until_superseded": true
+  },
+  {
+   "op": "correct",
+   "id": "r80",
+   "world": "v1",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u1",
+    "class": "cat-hot"
+   },
+   "attester": "auditor",
+   "start": "T16",
+   "until_superseded": true,
+   "target": "r68"
+  },
+  {
+   "op": "deny",
+   "id": "r81",
+   "world": "v2",
+   "type": "located-at",
+   "roles": {
+    "located": "u1",
+    "place": "dock"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "believes",
+   "start": "T8",
+   "end": [
+    "T9",
+    "T10"
+   ]
+  },
+  {
+   "op": "accept",
+   "target": "r68",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "accept",
+   "target": "r20",
+   "holder": "system",
+   "verdict": "rejected"
+  },
+  {
+   "op": "correct",
+   "id": "r82",
+   "world": "v1",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u5",
+     "u0"
+    ]
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "until_superseded": true,
+   "target": "r58"
+  },
+  {
+   "op": "attest",
+   "id": "r83",
+   "world": "v2",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "chief",
+    "context": "acme"
+   },
+   "attester": "cy",
+   "stance": "believes",
+   "start": "T12",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r84",
+   "world": "v2",
+   "type": "located-at",
+   "roles": {
+    "located": "u2",
+    "place": "dock"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "start": "T13",
+   "end": "T14"
+  },
+  {
+   "op": "attest",
+   "id": "r85",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u4",
+     "u1"
+    ]
+   },
+   "attester": "ana",
+   "stance": "believes",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r86",
+   "world": "v1",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u0",
+     "u2"
+    ]
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "stipulates",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r67",
+   "holder": "auditor",
+   "verdict": "accepted"
+  },
+  {
+   "op": "accept",
+   "target": "r82",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "attest",
+   "id": "r87",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u3",
+     "u1"
+    ]
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "asserts",
+   "until_superseded": true
+  },
+  {
+   "op": "correct",
+   "id": "r88",
+   "world": "v1",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u1",
+     "u5"
+    ]
+   },
+   "attester": "auditor",
+   "until_superseded": true,
+   "target": "r68"
+  },
+  {
+   "op": "deny",
+   "id": "r89",
+   "world": "v2",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "u5",
+     "u1"
+    ]
+   },
+   "attester": "cy",
+   "stance": "stipulates",
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r1",
+   "holder": "system",
+   "verdict": "rejected"
+  },
+  {
+   "op": "attest",
+   "id": "r90",
+   "world": "v1",
+   "type": "classified-as",
+   "roles": {
+    "classified": "u2",
+    "class": "cat-hot"
+   },
+   "attester": "auditor",
+   "stance": "believes",
+   "start": "T6",
+   "end": "T10"
+  },
+  {
+   "op": "attest",
+   "id": "r91",
+   "world": "v2",
+   "type": "office-holding",
+   "roles": {
+    "classified": "ana",
+    "class": "chief",
+    "context": "acme"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": [
+    "T18",
+    "T22"
+   ],
+   "until_superseded": true
+  },
+  {
+   "op": "accept",
+   "target": "r84",
+   "holder": "system",
+   "verdict": "retracted"
+  },
+  {
+   "op": "attest",
+   "id": "r92",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u2",
+    "place": "yard"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "asserts",
+   "start": "T4",
+   "end": [
+    "T11",
+    "T12"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "r93",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "u2",
+    "whole": "u5"
+   },
+   "attester": "cy",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": "T10",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r94",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "ana",
+     "cy"
+    ]
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "believes",
+   "until_superseded": true
+  },
+  {
+   "op": "attest",
+   "id": "r95",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "u0",
+    "place": "dock"
+   },
+   "attester": "bo",
+   "accepted_by": [
+    "auditor"
+   ],
+   "stance": "asserts",
+   "start": "T13",
+   "end": "T18"
+  },
+  {
+   "op": "attest",
+   "id": "r96",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "ana",
+    "class": "chief",
+    "context": "acme"
+   },
+   "attester": "auditor",
+   "accepted_by": [
+    "system"
+   ],
+   "stance": "doubts",
+   "start": "T18",
+   "end": "T20"
+  }
+ ]
+}

@@ -31,7 +31,7 @@ def quoted(s):
 class Native:
     """ask(text) -> rows as {variable: value}. One object per database."""
 
-    def __init__(self, ask, slots):
+    def __init__(self, ask, slots, scopes=()):
         self.ask, self.round_trips = ask, 0
         self.roles = {}                # type -> {role: {True if particulars play it (they have identity), False if others do}}
         for r in self._run("""match relation $T sub proposition; $T relates $r; $q plays $r; $q sub $top;
@@ -44,6 +44,7 @@ class Native:
         for r in self._run("match relation $T sub proposition; $T sub $S; select $T, $S;"):
             self.super.setdefault(r["T"], set()).add(r["S"])
         self.slots = [s for s in slots if s[2] != "@params"]
+        self.scopes = list(scopes)           # library.scopes_for(modules): [(function name part, declaration)]
 
     def _run(self, text):
         self.round_trips += 1
@@ -149,3 +150,57 @@ reduce $all = sum($n);
 match {{ $all > 0; let $s = "UNKNOWN"; }} or {{ $all == 0; let $s = "NOT_YET_KNOWN"; }};
 select $s;""")
         return {"status": n[0]["s"], "holds": None, "support": []}
+
+    # ---- detail on request: what Answer.evidence and Answer.constraint_support carry ----------------------------------
+    def evidence(self, world, ids, as_of=None):
+        """The stored fields of the cited attestations, and their visible replacements (decided in TypeDB)."""
+        if not ids:
+            return []
+        self.world, k = world, stamp(as_of)
+        any_ = " or ".join(f"{{ $a has wm-id {quoted(i)}; }}" for i in sorted(ids))
+        rows = {r["id"]: r for r in self._run(f"""match
+  $a isa attestation (attester: $who, context: $in), has wm-id $id, has stance $stance, has basis $basis,
+    has polarity $polarity, has recorded-at $recorded;
+  {any_};
+  $who has wm-id $attester; $in has wm-id $world;
+  try {{ $a has valid-from-earliest $se; }}; try {{ $a has valid-from-latest $sl; }};
+  try {{ $a has valid-to-earliest $ee; }}; try {{ $a has valid-to-latest $el; }};
+select $id, $stance, $basis, $polarity, $recorded, $attester, $world, $se, $sl, $ee, $el;""")}
+        later = {}
+        for r in self._run(f"""match
+  $w isa world, has wm-id {quoted(world)}; $a isa attestation, has wm-id $id;
+  {any_};
+match let $n in wm_replacements($a, $w, {k});
+match $n has wm-id $by;
+select $id, $by; distinct;"""):
+            later.setdefault(r["id"], []).append(r["by"])
+        window = lambda a, b: None if a is None else [a, b]      # noqa: E731
+        return [{"attestation": i, "attester": r["attester"], "stance": r["stance"], "basis": r["basis"],
+                 "polarity": r["polarity"], "world": r["world"], "start": window(r.get("se"), r.get("sl")),
+                 "end": window(r.get("ee"), r.get("el")), "recorded_at": r["recorded"],
+                 "superseded_by_source": sorted(later.get(i, []))} for i, r in sorted(rows.items())]
+
+    def constraint_support(self, world, type, roles, t, as_of=None, perspective="system"):
+        """The attested constraints that put the answer in conflict, each with its key and its support."""
+        self.world = world
+        roles = {r: sorted({v} if isinstance(v, str) else set(v)) for r, v in roles.items() if v}
+        p, k = quoted(perspective), stamp(as_of)
+        ctx, out = f"{p}, {k}, {stamp(t, TIMELESS)}", []
+        for name, (constraint, constrained, _, value, _) in self.scopes:
+            if constrained not in self.super[type] and type not in self.super[constrained]:
+                continue                     # the asked type, a more special one, or a more general one
+            rows = self._run(f"""match
+  {self.head(type, roles, p, k)}
+select $c, $w; distinct;
+match let $st in wm_statement($c, $w, {p}, {k});
+select $st, $w; distinct;
+match let $a in wm_scope_{name}_cited($st, $w, {ctx});
+match let $role, $player in wm_scope_{name}_key($st, $w, {p}, {k}); $a has wm-id $id; $st has wm-id $cid;
+select $cid, $id, $role, $player; distinct;""")
+            for c in sorted({r["cid"] for r in rows}):
+                mine, key = [r for r in rows if r["cid"] == c], {}
+                for r in mine:
+                    key.setdefault(r["role"], set()).add(r["player"])
+                out.append({"constraint": constraint, "key": {r: sorted(v) for r, v in key.items()},
+                            "value_role": value, "support": sorted({r["id"] for r in mine})})
+        return sorted(out, key=lambda e: (e["constraint"], repr(sorted(e["key"].items()))))

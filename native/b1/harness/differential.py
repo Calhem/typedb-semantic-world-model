@@ -50,7 +50,7 @@ def native(c, x):
         if st != 200:
             raise QueryError((b.get("message") if isinstance(b, dict) else str(b))[:600])
         return rows(b)
-    return native_holds.Native(ask, [tuple(s) for s in x["slots"]])
+    return native_holds.Native(ask, [tuple(s) for s in x["slots"]], library.scopes_for(x["modules"]))
 
 
 def params(q):
@@ -58,11 +58,35 @@ def params(q):
     return q["world"], q["type"], q["roles"], at(q["t"]), at(q["as_of"]), q["perspective"]
 
 
+def utc(entries):
+    """Times written one way: both sides give the same instants in different spellings."""
+    def one(v):
+        if isinstance(v, list):
+            return [one(x) for x in v]
+        if isinstance(v, str) and re.match(r"\d{4}-\d\d-\d\dT", v):
+            d = re.sub(r"(\.\d{6})\d+", r"\1", v.split(" ")[0].replace("Z", "+00:00"))
+            return datetime.fromisoformat(re.sub(r"(\.\d+)", lambda m: m[1].ljust(7, "0"), d)).timestamp()
+        return v
+    return [{k: one(v) for k, v in e.items()} for e in entries]
+
+
+def detail(n, q, got):
+    """The differences in evidence and constraint_support."""
+    world, _, _, _, as_of, _ = params(q)
+    more = {"evidence": utc(n.evidence(world, got["support"] + got["conflicts"], as_of)),
+            "constraint_support": n.constraint_support(*params(q))}
+    # As a set: when two disputing contents cite each other, production lists the same entry twice.
+    once = {e["attestation"]: e for e in q["answer"]["evidence"]}
+    want = {**q["answer"], "evidence": utc([once[i] for i in sorted(once)])}
+    return {k: [v, want[k]] for k, v in more.items() if v != want[k]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--source", default="asked,judged,generated")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--detail", action="store_true", help="also compare evidence and constraint_support")
     ap.add_argument("--skip-install", action="store_true")
     ap.add_argument("--out", default="differential")
     a = ap.parse_args()
@@ -89,6 +113,8 @@ def main():
                 continue
             times.append((time.perf_counter() - s) * 1000)
             diff = {k: [got[k], q["answer"][k]] for k in FIELDS if got[k] != q["answer"][k]}
+            if a.detail:
+                diff.update(detail(n, q, got))
             if diff:
                 bad.append({"fixture": i, "question": {k: v for k, v in q.items() if k != "answer"}, "native_vs_python": diff})
         per[i] = {"questions": total - n0, "errors": sum(e["fixture"] == i for e in errors), "different": len(bad) - b0, "seconds": round(time.perf_counter() - t0, 1)}

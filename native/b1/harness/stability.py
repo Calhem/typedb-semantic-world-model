@@ -64,9 +64,9 @@ def client():
     return Client(DF.HTTP, timeout=120, tx_timeout_ms=60000)
 
 
-def wrong(n, q):
+def wrong(n, q, detail=False):
     got = n.holds(*DF.params(q))
-    return any(got[k] != q["answer"][k] for k in DF.FIELDS)
+    return any(got[k] != q["answer"][k] for k in DF.FIELDS) or detail and bool(DF.detail(n, q, got))
 
 
 def kind(q):

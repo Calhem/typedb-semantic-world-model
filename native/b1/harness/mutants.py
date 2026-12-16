@@ -25,7 +25,10 @@ MUTANTS = {                                     # rule: (text, replacement, ever
     "the nearest world wins": ("sort $d asc; limit 1;\n  match\n    { $np > 0; $nn == 0; let $j = \"holds\"; } or { $np == 0; $nn > 0; let $j = \"does-not-hold\"; } or\n    { $np > 0; $nn > 0; let $j = \"disputed\"; };\n  return { $j, $d, $r };",
                                "sort $d desc; limit 1;\n  match\n    { $np > 0; $nn == 0; let $j = \"holds\"; } or { $np == 0; $nn > 0; let $j = \"does-not-hold\"; } or\n    { $np > 0; $nn > 0; let $j = \"disputed\"; };\n  return { $j, $d, $r };"),
     "a conflict in a group blocks merging (ID-5)": ("let $n = wm_identity_conflicts($x, $w, $p, $k); $n == 0;", "let $n = wm_identity_conflicts($x, $w, $p, $k); $n >= 0;"),
-    "identity is transitive": ("not { $m is $x; }; let $y in wm_same_established($m, $w, $p, $k);", "$m is $x; let $y in wm_same_established($m, $w, $p, $k);"),
+    "identity is transitive": ("let $m in wm_reach($x, $w, $p, $k); let $y in wm_same_established($m, $w, $p, $k); };",
+                               "let $m in wm_reach($x, $w, $p, $k); $m is $x; let $y in wm_same_established($m, $w, $p, $k); };"),
+    "a denied link is no link": ('let $j in wm_link_state($c, $w, $p, $k); $j == "holds";', 'let $j in wm_link_state($c, $w, $p, $k);'),
+    "a replacement is listed only once visible": ("$sr <= $kl;\n  return { $n };", "$sr > 0001-01-01T00:00:00Z; $kl > $sr;\n  return { $n };"),
     "one value per slot": ("$sn == 0; $sr > 0; let $s = \"conflict\";", "$sn == 0; $sr > 0; let $s = \"holds\";"),
     "a nearer world overrides a slot": ("$sn > 0; let $s = \"overridden\";", "$sn > 0; let $s = \"holds\";"),
     "attested constraints need to be established": ('match let $j, $d, $r in wm_decision($s, $w, $p, $k, $t); $j == "holds";', 'match let $j, $d, $r in wm_decision($s, $w, $p, $k, $t);'),
@@ -36,28 +39,32 @@ MUTANTS = {                                     # rule: (text, replacement, ever
 
 def main():
     databases.guard()
-    ids = (sys.argv[1] if len(sys.argv) > 1 else stability.FIXTURES + ",id-2,world-agents,e2-f-variant,org-authority").split(",")
-    ids = [i for i in ids if any((B1.parents[1] / d / f"{i}.json").exists() for d in
-           ("benchmark/e1/fixtures", "benchmark/e2/fixtures", "benchmark/e2s/fixtures", "native/fixtures"))]
-    dbs, qs = stability.prepare(ids)
-    c, real, out = stability.client(), DF.text_for, {}
-    for name, (old, new) in {"(no change)": ("", ""), **MUTANTS}.items():
-        hits, different, errors = 0, 0, 0
-        for i in ids:
-            text = real(dbs[i])
-            hits += text.count(old) if old else 1
-            DF.text_for = lambda x, t=text: t.replace(old, new) if old else t
+    ids = (sys.argv[1] if len(sys.argv) > 1 else "nx-lineage,nx-random-1,nx-random-2,nx-random-5,nx-identity-5,conf-location,x-reorg").split(",")
+    c, real, asked = stability.client(), DF.text_for, 0
+    only = sys.argv[2:]                                 # rule names, to run some mutants only
+    out = {m: {"different": 0, "errors": 0, "text_found": 0} for m in ("(no change)", *MUTANTS) if not only or m in only}
+    from worldmodel import connect
+    for i in ids:                                       # one database at a time: each library version costs memory
+        dbs, qs = stability.prepare([i])
+        asked, text = asked + len(qs[i]), real(dbs[i])
+        for name, r in out.items():
+            old, new = MUTANTS.get(name, ("", ""))
+            r["text_found"] += text.count(old) if old else 1
+            DF.text_for = lambda x, t=text.replace(old, new) if old else text: t
             DF.install(c, dbs[i])
             n = DF.native(c, dbs[i])
             for q in qs[i]:
                 try:
-                    different += stability.wrong(n, q)
+                    r["different"] += stability.wrong(n, q, detail=True)
                 except DF.QueryError:
-                    errors += 1
-        assert hits, f"mutant text not found: {name}"
-        out[name] = {"noticed": different + errors > 0, "different": different, "errors": errors}
-        print(name, out[name], flush=True)
-    (B1 / "results/mutants.json").write_text(json.dumps({"fixtures": ids, "questions": sum(map(len, qs.values())), "mutants": out}, indent=1) + "\n")
+                    r["errors"] += 1
+        connect().databases.get(dbs[i]["database"]).delete()
+        print(i, {m: r["different"] + r["errors"] for m, r in out.items()}, flush=True)
+    for m, r in out.items():
+        assert r["text_found"], f"mutant text not found: {m}"
+        r["noticed"] = r["different"] + r["errors"] > 0
+        print(r["noticed"], m, r)
+    (B1 / "results/mutants.json").write_text(json.dumps({"fixtures": ids, "questions": asked, "mutants": out}, indent=1) + "\n")
 
 
 if __name__ == "__main__":

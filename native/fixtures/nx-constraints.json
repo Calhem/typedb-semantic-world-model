@@ -1,0 +1,475 @@
+{
+ "id": "nx-constraints",
+ "description": "Attested constraints that are established, denied, ended, disputed and unreviewed, each over two holders of the office; one holder under two names; and a place overridden in a nearer world.",
+ "profiles": [
+  "organisation"
+ ],
+ "steps": [
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "ana"
+  },
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "bo"
+  },
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "cy"
+  },
+  {
+   "op": "entity",
+   "kind": "person",
+   "id": "di"
+  },
+  {
+   "op": "entity",
+   "kind": "organisation",
+   "id": "acme"
+  },
+  {
+   "op": "entity",
+   "kind": "organisation",
+   "id": "bolt"
+  },
+  {
+   "op": "entity",
+   "kind": "social-role",
+   "id": "chief"
+  },
+  {
+   "op": "entity",
+   "kind": "social-role",
+   "id": "clerk"
+  },
+  {
+   "op": "entity",
+   "kind": "social-role",
+   "id": "guard"
+  },
+  {
+   "op": "entity",
+   "kind": "social-role",
+   "id": "cook"
+  },
+  {
+   "op": "entity",
+   "kind": "social-role",
+   "id": "porter"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "crate"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "crate-x"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "yard"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "dock"
+  },
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "attest",
+   "id": "h-chief-bo",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "chief",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-chief-cy",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "cy",
+    "class": "chief",
+    "context": "acme"
+   },
+   "start": "T3",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-clerk-bo",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "clerk",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-clerk-cy",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "cy",
+    "class": "clerk",
+    "context": "acme"
+   },
+   "start": "T3",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-guard-bo",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "guard",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-guard-cy",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "cy",
+    "class": "guard",
+    "context": "acme"
+   },
+   "start": "T3",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-cook-bo",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "cook",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-cook-cy",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "cy",
+    "class": "cook",
+    "context": "acme"
+   },
+   "start": "T3",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-porter-bo",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "porter",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-porter-cy",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "cy",
+    "class": "porter",
+    "context": "acme"
+   },
+   "start": "T3",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "x-chief",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "chief",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "deny",
+   "id": "x-clerk",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "clerk",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "x-guard",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "guard",
+    "context": "acme"
+   },
+   "start": "T1",
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ],
+   "end": "T8"
+  },
+  {
+   "op": "attest",
+   "id": "x-cook",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "cook",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "deny",
+   "id": "x-cook-no",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "cook",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "x-porter",
+   "world": "w",
+   "type": "exclusive-office",
+   "roles": {
+    "office": "porter",
+    "context": "acme"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": []
+  },
+  {
+   "op": "attest",
+   "id": "h-chief-bo-bolt",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "bo",
+    "class": "chief",
+    "context": "bolt"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-chief-di-bolt",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "di",
+    "class": "chief",
+    "context": "bolt"
+   },
+   "start": "T3",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "same-cy",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "cy",
+     "di"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "h-chief-di",
+   "world": "w",
+   "type": "office-holding",
+   "roles": {
+    "classified": "di",
+    "class": "chief",
+    "context": "acme"
+   },
+   "start": "T5",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "l-yard",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "crate",
+    "place": "yard"
+   },
+   "start": "T1",
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "same-crate",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "crate",
+     "crate-x"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "ana",
+   "accepted_by": [
+    "system"
+   ]
+  },
+  {
+   "op": "world",
+   "id": "v",
+   "kind": "hypothetical",
+   "base": "w",
+   "branch_at": "T12"
+  },
+  {
+   "op": "attest",
+   "id": "l-dock",
+   "world": "v",
+   "type": "located-at",
+   "roles": {
+    "located": "crate-x",
+    "place": "dock"
+   },
+   "start": "T6",
+   "until_superseded": true,
+   "attester": "ana",
+   "stance": "stipulates"
+  }
+ ]
+}
