@@ -1,0 +1,5 @@
+match $x isa node; let $u in component($x);
+  $c isa link (same: $u, same: $v); not { $u is $v; };
+  let $b = link_bad($c); $b == true;
+  let $v2 in component($x); $v2 is $v;
+reduce $n = count;

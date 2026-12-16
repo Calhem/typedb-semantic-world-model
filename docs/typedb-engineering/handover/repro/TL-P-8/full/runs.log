@@ -1,0 +1,32 @@
+== full bob 11:47:36Z
+of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+{"run": 3, "query": "query.tql", "ms": 419.3, "time": "11:47:40", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (204) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+{"run": 4, "query": "query.tql", "ms": 382.0, "time": "11:47:42", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (204) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+{"run": 5, "query": "query.tql", "ms": 434.5, "time": "11:47:44", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (204) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 1, "died": 4, "death_rate": 0.8, "answer_signatures": {"1 rows/10791b7af7": 1}, "died_on_runs": [2, 3, 4, 5]}
+
+== full bob fresh-each-run 11:47:46Z
+{"run": 2, "query": "query.tql", "ms": 319.0, "time": "11:47:47", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (283) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+SUMMARY {"query": "query.tql", "runs": 3, "answered": 2, "died": 1, "death_rate": 0.333, "answer_signatures": {"1 rows/10791b7af7": 2}, "died_on_runs": [2]}
+
+== full system 11:47:50Z
+SUMMARY {"query": "query-system.tql", "runs": 3, "answered": 3, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 3}, "died_on_runs": []}
+
+== f1-one-call bob 11:47:51Z
+SUMMARY {"query": "query.tql", "runs": 3, "answered": 3, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 3}, "died_on_runs": []}
+
+== f2-no-not bob 11:47:52Z
+{"run": 1, "query": "query.tql", "ms": 340.7, "time": "11:47:53", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (283) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+{"run": 2, "query": "query.tql", "ms": 520.0, "time": "11:47:55", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (204) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+{"run": 3, "query": "query.tql", "ms": 482.6, "time": "11:47:57", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (204) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+SUMMARY {"query": "query.tql", "runs": 3, "died": 3, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3]}
+
+== f3-reach-second bob 11:47:59Z
+SUMMARY {"query": "query.tql", "runs": 3, "answered": 3, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 3}, "died_on_runs": []}
+
+== f4-holds-not-bad bob 11:48:00Z
+{"run": 1, "query": "query.tql", "ms": 386.6, "time": "11:48:01", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (283) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+{"run": 2, "query": "query.tql", "ms": 389.2, "time": "11:48:03", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (205) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+{"run": 3, "query": "query.tql", "ms": 310.6, "time": "11:48:05", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response", "server_log": "thread 'tokio-rt-worker' (204) panicked at executor/read/immediate_executor.rs:318:51:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"}
+SUMMARY {"query": "query.tql", "runs": 3, "died": 3, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3]}
+

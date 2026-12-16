@@ -36,7 +36,10 @@ Final version, 2026-12-16, for the TypeDB core team. It replaces v1 (2026-12-15,
    - Most are limitations or questions of intent: lists, cycle-safe value recursion, composite keys, struct literals,
      error messages.
    - Two earlier claims are corrected (TL-3): string `+` and `^ 0.5` exist.
-5. **Positive.** The whole USWM judgement semantics is expressible in TypeQL 3.14.1 functions and gives the same
+5. **TL-P-8, a second server panic (CONFIRMED engine defect, high).** `immediate_executor.rs:318:51`, index out
+   of bounds, when a recursive function is evaluated twice in one conjunction and joined with `is` (§2b, added
+   2026-12-16).
+6. **Positive.** The whole USWM judgement semantics is expressible in TypeQL 3.14.1 functions and gives the same
    answers as the reference implementation. Several operations are 2-4× faster natively, with 1-3 round trips
    instead of 8-128.
 
@@ -258,6 +261,38 @@ runs" bounds the per-run panic rate below about 3/N (95%, rule of three).
 - **Severity: critical** for a native architecture: a process crash that needs only small data and is
   nondeterministic.
 - **Classification:** engine defect, CONFIRMED (two panic sites, standalone reproduction).
+
+## 2b. TL-P-8: a second server panic (`immediate_executor.rs:318:51`). CONFIRMED engine defect
+Added 2026-12-16 after the final version; found by the native performance harness. Files: `repro/TL-P-8/`
+(`NOTE.md` has the full record, reduction tables and run commands).
+
+- **Panic (verbatim):** `panic.payload="index out of bounds: the len is 0 but the index is 0"
+  panic.location="executor/read/immediate_executor.rs:318:51"`. The server process exits with code 1 (not an OOM).
+  This is a different site from TL-P-1.
+- **Reproduction without USWM code:** `repro/TL-P-8/full/` holds the schema (14 attribute, 4 entity and 6 relation
+  types and the epistemic and identity functions), the failing database as one TypeQL insert (`data-20-2.tql`, 153
+  inserts, 27 KB) and the query:
+  ```
+  python3 -I tools/run_repro.py --url http://127.0.0.1:8000 --database tlp8 \
+    --schema repro/TL-P-8/full/schema.tql --data repro/TL-P-8/full/data-20-2.tql --query repro/TL-P-8/full/query.tql \
+    --runs 5 --restart-cmd "docker start tlp1"
+  ```
+  Observed: 4 of 5 and 1 of 3 (fresh database each run) in the finding run; rechecked independently on 2026-12-16:
+  **5 of 5** died.
+- **Minimal known trigger (observed):**
+  - two evaluations of the same recursive stream function (`component1`) in one conjunction, joined with `is`;
+    one evaluation does not panic (0/3), nor does a different second function (0/3);
+  - the link judgement inside the recursion must be **computed** by the function chain (with negations); the same
+    shape over stored judgements answered in all 495 runs;
+  - the `not { $u is $v; }` is not needed (3/3 without it);
+  - data dependence: 5 and 10 names never failed; 20 names failed for some seeds and perspectives; 40 names failed
+    for all seeds in one perspective. The outcome per (data, perspective) was the same in two harness runs.
+- **Not yet reduced:** which part of `deciding` and whether the recursion are needed. **Suspected (unconfirmed):** an
+  empty intermediate batch or row indexed at position 0 when a recursive function's result is joined to a second
+  evaluation of the same function.
+- **Avoidance used by USWM:** evaluate the closure once and bind both sides from it (row-returning queries), which
+  is also much faster (see §3.2).
+- **Impact:** identity closure in-database. Classification: engine defect, **CONFIRMED**, high.
 
 ## 3. Resource and performance items (TL-P-4 to TL-P-7)
 
@@ -698,6 +733,7 @@ Section 3 covers where native execution is slower.
 | Rank | Id | Item | Class | Status | Severity |
 |---|---|---|---|---|---|
 | 1 | TL-P-1 | read query panics the server (`checker.rs:485:83`, `:493:83`), nondeterministic on first execution | engine defect | **CONFIRMED defect** (standalone reproduction, 40/100) | critical |
+| 1b | TL-P-8 | read query panics the server (`immediate_executor.rs:318:51`, index out of bounds) when a recursive function is evaluated twice and joined with `is` | engine defect | **CONFIRMED defect** (standalone reproduction, 5/5 on recheck) | high |
 | 2 | TL-P-6 | memory from compiling composed-function queries retained; schema commit recompiles without freeing; database delete does not reliably free | resource problem | reproduced; NEEDS CLARIFICATION (unbounded cache? allocator?) | high |
 | 3 | TL-P-5 | one query over composed negations allocates about 1.3 GB on about 20 attestations; OOM kills in combination with TL-P-6; transaction timeout reported not to stop it (unverified here) | resource / performance problem | reproduced (memory); NEEDS CLARIFICATION | high |
 | 4 | TL-P-7 | first execution 5-120× slower than warm (up to 291 s) | performance problem | reproduced; NEEDS CLARIFICATION | medium-high |
@@ -714,7 +750,7 @@ Section 3 covers where native execution is slower.
 | 15 | TL-7 | `@card` counts stored instances | by design | CONFIRMED as intended; no action | informational |
 
 **Questions for the engineers, in priority order.**
-1. Is TL-P-1 known? A backtrace with `RUST_BACKTRACE=1` on `repro-minimal/` would locate the plan variant.
+1. Are TL-P-1 and TL-P-8 known? A backtrace with `RUST_BACKTRACE=1` on `repro-minimal/` would locate the plan variant.
 2. Is plan or compiled-function memory bounded, and what releases it (TL-P-5..7)?
 3. Are function calls with equal arguments shared or tabled within a query (TL-P-4)?
 4. What is the intended idiom for "holds unless a deciding fact disagrees"? We currently use count helpers.

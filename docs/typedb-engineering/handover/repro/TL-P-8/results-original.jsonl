@@ -1,0 +1,16 @@
+{"n": 20, "seed": 1, "persp": "system", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 472.9400409851223}
+{"n": 20, "seed": 1, "persp": "system", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 351.41029208898544}
+{"n": 20, "seed": 1, "persp": "bob", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 224.58095895126462}
+{"n": 20, "seed": 1, "persp": "bob", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 222.77491609565914}
+{"n": 20, "seed": 2, "persp": "system", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 387.795832939446}
+{"n": 20, "seed": 2, "persp": "system", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 424.6232910081744}
+{"n": 20, "seed": 2, "persp": "bob", "query": "in_conflict1 probe", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:15:49.065134421Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+{"n": 20, "seed": 2, "persp": "bob", "query": "same_class1 (B-tally)", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:16:53.109924881Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+{"n": 20, "seed": 3, "persp": "system", "query": "in_conflict1 probe", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:17:57.656754592Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+{"n": 20, "seed": 3, "persp": "system", "query": "same_class1 (B-tally)", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:19:01.638623385Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+{"n": 20, "seed": 3, "persp": "bob", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 418.0171249900013}
+{"n": 20, "seed": 3, "persp": "bob", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 256.75433315336704}
+{"n": 40, "seed": 1, "persp": "system", "query": "in_conflict1 probe", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:20:06.989594596Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+{"n": 40, "seed": 1, "persp": "system", "query": "same_class1 (B-tally)", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:21:10.987678Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+{"n": 40, "seed": 1, "persp": "bob", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 966.9917500577867}
+{"n": 40, "seed": 1, "persp": "bob", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 676.2847919017076}

@@ -1,0 +1,123 @@
+# TL-P-8 full-form repro (TypeDB 3.14.1), self-contained: only the types the functions and data use (reduced from the
+# USWM schema export) plus the audit's epistemic functions (is_accepted .. deciding) and the experimental identity
+# functions (tally, link_holds1, link_bad1, linked1, reach1, component1, in_conflict1). No USWM code is needed.
+define
+attribute wm-id, value string;
+attribute world-kind, value string;
+attribute stance, value string;
+attribute polarity, value boolean;
+attribute end-basis, value string;
+attribute basis, value string;
+attribute verdict, value string;
+attribute proposition-key, value string;
+attribute time-point @abstract, value datetime-tz;
+attribute recorded-at, sub time-point;
+attribute valid-from-earliest, sub time-point;
+attribute valid-from-latest, sub time-point;
+attribute valid-to-earliest, sub time-point;
+attribute valid-to-latest, sub time-point;
+entity particular @abstract, owns wm-id @key, plays same-as:same, plays existence:existent;
+entity physical-object, sub particular, plays acceptance:holder, plays attestation:attester;
+entity social-object, sub particular, plays acceptance:holder, plays attestation:attester;
+entity world, owns wm-id @key, owns world-kind, plays attestation:context;
+relation proposition @abstract, owns proposition-key @key, owns wm-id @key, plays attestation:content;
+relation existence, sub proposition, relates existent;
+relation same-as, sub proposition, relates same @card(2..2);
+relation attestation, relates attester @card(1..1), relates content @card(1..1), relates context @card(1..1),
+  owns basis, owns end-basis, owns polarity, owns recorded-at, owns stance, owns valid-from-earliest,
+  owns valid-from-latest, owns valid-to-earliest, owns valid-to-latest, owns wm-id @key,
+  plays acceptance:accepted, plays supersession:new, plays supersession:old;
+relation supersession, relates new @card(1..1), relates old @card(1..1), owns recorded-at;
+relation acceptance, relates accepted @card(1..1), relates holder @card(1..1), owns recorded-at, owns verdict,
+  owns wm-id @key;
+
+fun is_accepted($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match
+    { $a has stance "stipulates"; } or
+    { $d isa acceptance (accepted: $a, holder: $p), has verdict "accepted", has recorded-at $r; $r <= $k;
+      not { acceptance (accepted: $a, holder: $p), has recorded-at $r2; $r2 <= $k; $r2 > $r; };
+      not { acceptance (accepted: $a, holder: $p), has verdict $v3, has recorded-at $r3; $r3 == $r; $v3 != "accepted"; }; } or
+    { $a links (attester: $p);
+      not { acceptance (accepted: $a, holder: $p), has recorded-at $r4; $r4 <= $k; }; };
+  return check;
+
+fun is_superseded($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match supersession (old: $a, new: $n), has recorded-at $r; $r <= $k;
+    let $ok = is_accepted($n, $p, $k); $ok == true;
+  return check;
+
+fun is_usable($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match $a has stance $s; { $s == "asserts"; } or { $s == "believes"; } or { $s == "stipulates"; };
+    let $acc = is_accepted($a, $p, $k); $acc == true;
+    let $sup = is_superseded($a, $p, $k); $sup == false;
+  return check;
+
+fun inside($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    { $a has valid-from-latest $sl; $t < $sl; $a has valid-from-earliest $se; $t < $se; $a has polarity true;
+      $a links (content: $c); $c isa existence; let $v = false; } or
+    { $a has end-basis "instant", has valid-from-earliest $ie, has valid-from-latest $il; $ie == $il; $il == $t;
+      let $v = true; } or
+    { { not { $a has valid-from-latest $s0; }; } or { $a has valid-from-latest $s1; $s1 <= $t; };
+      not { $a has end-basis "instant"; };
+      { $a has valid-to-earliest $te; $t < $te; let $v = true; } or
+      { $a has valid-to-earliest $te2, has valid-to-latest $tl; $t >= $te2; $t >= $tl; let $v = false; } or
+      { not { $a has valid-to-earliest $te3; }; $a has end-basis "until-superseded"; let $v = true; }; };
+  return { $v };
+
+fun verdict_at($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    { $a links (content: $c1); $c1 isa same-as; $a has polarity $pol; let $v = $pol; } or
+    { $a links (content: $c2); not { $c2 isa same-as; }; $a has polarity true; let $i2 in inside($a, $t); let $v = $i2; } or
+    { $a links (content: $c3); not { $c3 isa same-as; }; $a has polarity false; let $i3 in inside($a, $t); $i3 == true;
+      let $v = false; };
+  return { $v };
+
+fun deciding($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { attestation, boolean }:
+  match
+    $a isa attestation (content: $c, context: $w), has recorded-at $r; $r <= $k;
+    let $u = is_usable($a, $p, $k); $u == true;
+    let $v in verdict_at($a, $t);
+    not { $v == false; $a has polarity true, has valid-to-latest $el;
+          $a2 isa attestation (content: $c, context: $w), has recorded-at $r2, has polarity true,
+            has valid-from-earliest $se2, has valid-from-latest $sl2;
+          $r2 <= $k; $se2 >= $el; $sl2 <= $t;
+          let $u2 = is_usable($a2, $p, $k); $u2 == true;
+          let $v2 in verdict_at($a2, $t); };
+  return { $a, $v };
+
+fun tally($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> integer, integer:
+  match let $a, $v in deciding($c, $w, $p, $k, $t);
+    { $v == true; let $pos = 1; let $neg = 0; } or { $v == false; let $pos = 0; let $neg = 1; };
+  return sum($pos), sum($neg);
+
+fun link_holds1($c: same-as, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $np, $nn = tally($c, $w, $p, $k, 2000-01-01T00:00:00Z); $np > 0; $nn == 0;
+  return check;
+
+fun link_bad1($c: same-as, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $np, $nn = tally($c, $w, $p, $k, 2000-01-01T00:00:00Z); $nn > 0;
+  return check;
+
+fun linked1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match $c isa same-as (same: $x, same: $y); not { $x is $y; };
+    let $h = link_holds1($c, $w, $p, $k); $h == true;
+  return { $y };
+
+fun reach1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { let $y in linked1($x, $w, $p, $k); } or
+    { let $m in linked1($x, $w, $p, $k); let $y in reach1($m, $w, $p, $k); };
+  return { $y };
+
+fun component1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular; $y is $x; } or
+    { let $y in reach1($x, $w, $p, $k); };
+  return { $y };
+
+fun in_conflict1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $u in component1($x, $w, $p, $k);
+    $c isa same-as (same: $u, same: $v); not { $u is $v; };
+    let $b = link_bad1($c, $w, $p, $k); $b == true;
+  return check;

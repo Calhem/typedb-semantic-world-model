@@ -1,0 +1,1 @@
+match $x isa node; let $b = in_conflict($x); reduce $n = count;
