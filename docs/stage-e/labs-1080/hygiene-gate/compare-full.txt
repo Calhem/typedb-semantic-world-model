@@ -1,0 +1,18 @@
+## base vs hygiene
+e1-original: 272 full records; differing in order only or more: []; differing beyond order: []; differing minted-id counts: []
+e1-revised: 272 full records; differing in order only or more: []; differing beyond order: []; differing minted-id counts: []
+e2: 229 full records; differing in order only or more: ['M-032', 'M-034', 'M-015', 'M-016', 'M-017', 'G-M-04', 'M-001', 'M-002', 'M-003', 'M-004', 'X-004']; differing beyond order: []; differing minted-id counts: []
+e2s: 31 full records; differing in order only or more: []; differing beyond order: []; differing minted-id counts: []
+fields dropped as timing: ['full_ms', 'latency_censored', 'latency_ms', 'ms']
+## base vs control1
+e2: 229 full records; differing in order only or more: ['M-034', 'M-015', 'M-016', 'M-017', 'G-M-04', 'M-001', 'M-002', 'M-003', 'M-004']; differing beyond order: []; differing minted-id counts: []
+fields dropped as timing: ['full_ms', 'latency_censored', 'latency_ms', 'ms']
+## control1 vs control2
+e2: 229 full records; differing in order only or more: ['M-033', 'M-034', 'M-015', 'M-016', 'M-017', 'G-M-04', 'X-004']; differing beyond order: []; differing minted-id counts: []
+fields dropped as timing: ['full_ms', 'latency_censored', 'latency_ms', 'ms']
+## control2 vs control3
+e2: 229 full records; differing in order only or more: ['M-015', 'M-016', 'M-017', 'G-M-04', 'M-001', 'M-002', 'M-003', 'X-004']; differing beyond order: []; differing minted-id counts: []
+fields dropped as timing: ['full_ms', 'latency_censored', 'latency_ms', 'ms']
+## hygiene vs control1
+e2: 229 full records; differing in order only or more: ['M-032', 'M-015', 'M-016', 'M-017', 'G-M-04', 'M-001', 'M-002', 'M-003', 'M-004', 'X-004']; differing beyond order: []; differing minted-id counts: []
+fields dropped as timing: ['full_ms', 'latency_censored', 'latency_ms', 'ms']
