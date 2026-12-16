@@ -123,14 +123,23 @@ fun wm_slot_{n}_rivals($c: {t}, $d: integer, {CTX}, $t: datetime-tz) -> {{ {t}, 
   match let $same = wm_slot_{n}_agree($c, $c2{extra}); $same == 0;
   return {{ $c2, $d2 }};
 """ + same_value(t, n, value) + ("" if value == PARAMS_VALUE else f"""
-# The slot's contents for named players, each with its final judgement.
-fun wm_slot_{n}_asked({xs}, {CTX}, $t: datetime-tz) -> {{ {t}, string, integer }}:
+# The slot's statements for named players, each once, with its final judgement.
+fun wm_slot_{n}_asked_once({xs}, {CTX}, $t: datetime-tz) -> {{ proposition, string, integer }}:
   match
 {bind_keys(t, keys)}
     $c isa {t}, links ({links(keys, "$m")});
   select $c, $w, $p, $k, $t; distinct;
-  match let $j, $d, $r in wm_judged($c, $w, $p, $k, $t);
-  return {{ $c, $j, $d }};
+  match let $s in wm_statement($c, $w, $p, $k);
+  select $s, $w, $p, $k, $t; distinct;
+  match let $j, $d, $r in wm_judged($s, $w, $p, $k, $t);
+  return {{ $s, $j, $d }};
+
+# The same, shared. The second branch is the WORKAROUND explained at wm_link_state; intended design: without it.
+fun wm_slot_{n}_asked({xs}, {CTX}, $t: datetime-tz) -> {{ proposition, string, integer }}:
+  match
+    {{ let $s, $j1, $d1 in wm_slot_{n}_asked_once({xv}, $w, $p, $k, $t); let $j = $j1; let $d = $d1; }} or
+    {{ let $s, $j2, $d2 in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); let $j = $j2; let $d = $d2; }};
+  return {{ $s, $j, $d }};
 
 # How many of them are in dispute.
 fun wm_slot_{n}_unsettled({xs}, {CTX}, $t: datetime-tz) -> integer:
@@ -139,12 +148,12 @@ fun wm_slot_{n}_unsettled({xs}, {CTX}, $t: datetime-tz) -> integer:
 
 # The contents that give the slot one undisputed value other than $v: they make "the value is $v" false.
 # Mirrors model.py _question (the value_of fallback).
-fun wm_slot_{n}_excluding({xs}, $v: particular, {CTX}, $t: datetime-tz) -> {{ {t}, integer }}:
+fun wm_slot_{n}_excluding({xs}, $v: particular, {CTX}, $t: datetime-tz) -> {{ proposition, integer }}:
   match
     let $u = wm_slot_{n}_unsettled({xv}, $w, $p, $k, $t); $u == 0;
   match let $c, $j, $d in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); $j == "holds";
   match
-    $c links ({value}: $v2);
+    $c isa {t}, links ({value}: $v2);
     let $n = wm_slot_{n}_is($v, $v2, $w, $p, $k); $n == 0;
   return {{ $c, $d }};
 

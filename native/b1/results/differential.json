@@ -1,15 +1,15 @@
 {
  "summary": {
-  "fixtures": 65,
-  "questions": 6521,
+  "fixtures": 69,
+  "questions": 7091,
   "different": 0,
   "errors": 0,
   "failed": 0,
-  "equal": 6521,
+  "equal": 7091,
   "ms": {
-   "p50": 25.0,
-   "p95": 92.9,
-   "max": 380.0
+   "p50": 11.7,
+   "p95": 70.5,
+   "max": 748.6
   }
  },
  "fixtures": {
@@ -17,79 +17,79 @@
    "questions": 132,
    "errors": 0,
    "different": 0,
-   "seconds": 3.6
+   "seconds": 2.0
   },
   "conf-location": {
    "questions": 142,
    "errors": 0,
    "different": 0,
-   "seconds": 7.5
+   "seconds": 3.6
   },
   "e2-c-plant": {
    "questions": 176,
    "errors": 0,
    "different": 0,
-   "seconds": 5.2
+   "seconds": 2.5
   },
   "e2-c-press": {
    "questions": 141,
    "errors": 0,
    "different": 0,
-   "seconds": 4.1
+   "seconds": 1.8
   },
   "e2-c-yard": {
    "questions": 78,
    "errors": 0,
    "different": 0,
-   "seconds": 2.2
+   "seconds": 1.1
   },
   "e2-f-anchor-assembly": {
    "questions": 40,
    "errors": 0,
    "different": 0,
-   "seconds": 1.4
+   "seconds": 0.9
   },
   "e2-f-disputes": {
    "questions": 138,
    "errors": 0,
    "different": 0,
-   "seconds": 6.1
+   "seconds": 3.2
   },
   "e2-f-variant": {
    "questions": 66,
    "errors": 0,
    "different": 0,
-   "seconds": 1.8
+   "seconds": 1.0
   },
   "e2-f-workshop": {
    "questions": 180,
    "errors": 0,
    "different": 0,
-   "seconds": 5.9
+   "seconds": 2.9
   },
   "e2-m-calib-1": {
    "questions": 153,
    "errors": 0,
    "different": 0,
-   "seconds": 4.8
+   "seconds": 2.6
   },
   "e2-m-length-1": {
    "questions": 175,
    "errors": 0,
    "different": 0,
-   "seconds": 6.3
+   "seconds": 4.0
   },
   "e2-m-mass-1": {
    "questions": 133,
    "errors": 0,
    "different": 0,
-   "seconds": 5.4
+   "seconds": 3.4
   },
   "e2-m-thermal-1": {
    "questions": 134,
    "errors": 0,
    "different": 0,
-   "seconds": 4.8
+   "seconds": 2.8
   },
   "e2-p-accounts": {
    "questions": 0,
@@ -101,61 +101,61 @@
    "questions": 213,
    "errors": 0,
    "different": 0,
-   "seconds": 6.1
+   "seconds": 2.8
   },
   "e2-p-timing": {
    "questions": 94,
    "errors": 0,
    "different": 0,
-   "seconds": 2.6
+   "seconds": 1.3
   },
   "e2-s-gantry": {
    "questions": 126,
    "errors": 0,
    "different": 0,
-   "seconds": 3.6
+   "seconds": 1.7
   },
   "e2-s-mesh": {
    "questions": 86,
    "errors": 0,
    "different": 0,
-   "seconds": 1.9
+   "seconds": 1.0
   },
   "e2-s-survey": {
    "questions": 186,
    "errors": 0,
    "different": 0,
-   "seconds": 4.7
+   "seconds": 2.0
   },
   "e2-sup-a-alias": {
    "questions": 52,
    "errors": 0,
    "different": 0,
-   "seconds": 1.8
+   "seconds": 1.1
   },
   "e2-sup-a-calib": {
    "questions": 33,
    "errors": 0,
    "different": 0,
-   "seconds": 0.8
+   "seconds": 0.5
   },
   "e2-sup-a-meas": {
    "questions": 103,
    "errors": 0,
    "different": 0,
-   "seconds": 2.6
+   "seconds": 1.6
   },
   "e2-sup-a-meascal": {
    "questions": 128,
    "errors": 0,
    "different": 0,
-   "seconds": 3.2
+   "seconds": 1.9
   },
   "e2-sup-a-spatial": {
    "questions": 60,
    "errors": 0,
    "different": 0,
-   "seconds": 1.9
+   "seconds": 1.2
   },
   "e2-sup-cip-line": {
    "questions": 0,
@@ -167,241 +167,265 @@
    "questions": 107,
    "errors": 0,
    "different": 0,
-   "seconds": 4.1
+   "seconds": 1.9
   },
   "e2-sup-pumphall-causes": {
    "questions": 66,
    "errors": 0,
    "different": 0,
-   "seconds": 1.5
+   "seconds": 1.0
   },
   "e2-sup-substation-lifting": {
    "questions": 95,
    "errors": 0,
    "different": 0,
-   "seconds": 2.0
+   "seconds": 1.2
   },
   "e2-sup-tank-farm": {
    "questions": 82,
    "errors": 0,
    "different": 0,
-   "seconds": 1.6
+   "seconds": 1.0
   },
   "e2-x-core-1": {
    "questions": 19,
    "errors": 0,
    "different": 0,
-   "seconds": 0.6
+   "seconds": 0.4
   },
   "e2-x-lab-1": {
    "questions": 241,
    "errors": 0,
    "different": 0,
-   "seconds": 7.7
+   "seconds": 4.7
   },
   "e2-x-plant-1": {
    "questions": 171,
    "errors": 0,
    "different": 0,
-   "seconds": 5.1
+   "seconds": 2.6
   },
   "e2-x-proc-1": {
    "questions": 254,
    "errors": 0,
    "different": 0,
-   "seconds": 7.5
+   "seconds": 4.0
   },
   "e2-x-slot-1": {
    "questions": 27,
    "errors": 0,
    "different": 0,
-   "seconds": 1.8
+   "seconds": 0.7
   },
   "e2-xi-chain-1": {
    "questions": 69,
    "errors": 0,
    "different": 0,
-   "seconds": 3.2
+   "seconds": 1.4
   },
   "e2-xi-cycle-1": {
    "questions": 159,
    "errors": 0,
    "different": 0,
-   "seconds": 7.6
+   "seconds": 2.8
   },
   "id-1": {
    "questions": 36,
    "errors": 0,
    "different": 0,
-   "seconds": 0.7
+   "seconds": 0.4
   },
   "id-2": {
    "questions": 103,
    "errors": 0,
    "different": 0,
-   "seconds": 1.8
+   "seconds": 1.1
   },
   "id-3": {
    "questions": 52,
    "errors": 0,
    "different": 0,
-   "seconds": 1.0
+   "seconds": 0.7
   },
   "id-4": {
    "questions": 139,
    "errors": 0,
    "different": 0,
-   "seconds": 5.8
+   "seconds": 2.4
   },
   "lab-1": {
    "questions": 172,
    "errors": 0,
    "different": 0,
-   "seconds": 5.4
+   "seconds": 2.8
   },
   "lab-2": {
    "questions": 135,
    "errors": 0,
    "different": 0,
-   "seconds": 4.9
+   "seconds": 1.9
   },
   "mech-1": {
    "questions": 155,
    "errors": 0,
    "different": 0,
-   "seconds": 4.0
+   "seconds": 2.3
   },
   "mech-2": {
    "questions": 97,
    "errors": 0,
    "different": 0,
-   "seconds": 2.5
+   "seconds": 1.5
   },
   "mech-3": {
    "questions": 140,
    "errors": 0,
    "different": 0,
-   "seconds": 2.9
+   "seconds": 1.7
   },
   "mech-4": {
    "questions": 95,
    "errors": 0,
    "different": 0,
-   "seconds": 2.7
+   "seconds": 1.7
+  },
+  "nx-identity-10": {
+   "questions": 138,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.9
+  },
+  "nx-identity-20": {
+   "questions": 142,
+   "errors": 0,
+   "different": 0,
+   "seconds": 7.7
+  },
+  "nx-identity-40": {
+   "questions": 152,
+   "errors": 0,
+   "different": 0,
+   "seconds": 9.9
+  },
+  "nx-identity-5": {
+   "questions": 138,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.1
   },
   "nx-lineage": {
    "questions": 144,
    "errors": 0,
    "different": 0,
-   "seconds": 4.1
+   "seconds": 2.2
   },
   "org-acts": {
    "questions": 93,
    "errors": 0,
    "different": 0,
-   "seconds": 2.3
+   "seconds": 1.1
   },
   "org-authority": {
    "questions": 61,
    "errors": 0,
    "different": 0,
-   "seconds": 2.1
+   "seconds": 1.0
   },
   "org-capability": {
    "questions": 59,
    "errors": 0,
    "different": 0,
-   "seconds": 1.8
+   "seconds": 0.9
   },
   "org-offices": {
    "questions": 129,
    "errors": 0,
    "different": 0,
-   "seconds": 4.1
+   "seconds": 2.1
   },
   "temp-1": {
    "questions": 31,
    "errors": 0,
    "different": 0,
-   "seconds": 1.6
+   "seconds": 0.6
   },
   "temp-2": {
    "questions": 59,
    "errors": 0,
    "different": 0,
-   "seconds": 3.3
+   "seconds": 1.0
   },
   "temp-3": {
    "questions": 17,
    "errors": 0,
    "different": 0,
-   "seconds": 1.2
+   "seconds": 0.5
   },
   "temp-4": {
    "questions": 14,
    "errors": 0,
    "different": 0,
-   "seconds": 0.6
+   "seconds": 0.3
   },
   "temp-5": {
    "questions": 29,
    "errors": 0,
    "different": 0,
-   "seconds": 0.8
+   "seconds": 0.4
   },
   "temp-6": {
    "questions": 120,
    "errors": 0,
    "different": 0,
-   "seconds": 8.6
+   "seconds": 2.3
   },
   "world-agents": {
    "questions": 43,
    "errors": 0,
    "different": 0,
-   "seconds": 1.1
+   "seconds": 0.6
   },
   "world-nested": {
    "questions": 73,
    "errors": 0,
    "different": 0,
-   "seconds": 2.0
+   "seconds": 1.4
   },
   "world-snapshot": {
    "questions": 101,
    "errors": 0,
    "different": 0,
-   "seconds": 3.2
+   "seconds": 1.7
   },
   "x-identity": {
    "questions": 28,
    "errors": 0,
    "different": 0,
-   "seconds": 0.9
+   "seconds": 0.6
   },
   "x-move": {
    "questions": 45,
    "errors": 0,
    "different": 0,
-   "seconds": 4.3
+   "seconds": 1.2
   },
   "x-reorg": {
    "questions": 101,
    "errors": 0,
    "different": 0,
-   "seconds": 3.7
+   "seconds": 2.0
   },
   "x-replace": {
    "questions": 116,
    "errors": 0,
    "different": 0,
-   "seconds": 2.8
+   "seconds": 1.6
   },
   "x-sample": {
    "questions": 75,
    "errors": 0,
    "different": 0,
-   "seconds": 2.4
+   "seconds": 1.3
   }
  },
  "different": [],

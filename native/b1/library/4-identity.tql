@@ -16,11 +16,20 @@ fun wm_link_judged($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { str
     { $np > 0; $nn > 0; let $j = "disputed"; };
   return { $j };
 
+# The same judgement, shared. WORKAROUND (TL-P-9): the second branch adds no answers; it only makes the function
+# recursive, because TypeDB 3.14.1 keeps the results of recursive functions and evaluates any other function again at
+# every call. Intended design: delete this function and call wm_link_judged.
+fun wm_link_state($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match
+    { let $j1 in wm_link_judged($c, $w, $p, $k); let $j = $j1; } or
+    { let $j2 in wm_link_state($c, $w, $p, $k); let $j = $j2; };
+  return { $j };
+
 # Names joined to $x by one established link.
 fun wm_same_established($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
   match
     $c isa same-as (same: $x, same: $y); not { $x is $y; };
-    let $j in wm_link_judged($c, $w, $p, $k); $j == "holds";
+    let $j in wm_link_state($c, $w, $p, $k); $j == "holds";
   return { $y };
 
 # Every name reachable from $x through established links, $x included, whether or not the group merges. Grows from the
@@ -40,16 +49,14 @@ fun wm_identity_conflicts($x: particular, $w: world, $p: string, $k: datetime-tz
   reduce $n = count($y) groupby $c, $w, $p, $k;
   match
     $n == 2;
-    let $j in wm_link_judged($c, $w, $p, $k); $j != "holds";
+    let $j in wm_link_state($c, $w, $p, $k); $j != "holds";
   return count($c);
 
-# The names that count as $x: itself, and its group unless the group is in conflict. The conflict check guards only the
-# first step away from $x. Mirrors Identity.members.
-# Written as a recursion on purpose: TypeDB 3.14.1 shares the results of a recursive function between all its calls in
-# one query, and evaluates any other function again at every call (TL-P-9). Nearly everything above this layer calls it.
+# The names that count as $x: itself, and its group unless the group is in conflict. Mirrors Identity.members.
+# The third branch is the same WORKAROUND as in wm_link_state: nearly everything above this layer calls wm_members.
 fun wm_members($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
   match
     { $y isa particular, has wm-id $xid; $x has wm-id $xid; } or
-    { let $n = wm_identity_conflicts($x, $w, $p, $k); $n == 0; let $y in wm_same_established($x, $w, $p, $k); } or
-    { let $m in wm_members($x, $w, $p, $k); not { $m is $x; }; let $y in wm_same_established($m, $w, $p, $k); };
+    { let $n = wm_identity_conflicts($x, $w, $p, $k); $n == 0; let $y in wm_reach($x, $w, $p, $k); } or
+    { let $y in wm_members($x, $w, $p, $k); };
   return { $y };

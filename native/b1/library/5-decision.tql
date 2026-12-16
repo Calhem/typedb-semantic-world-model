@@ -14,6 +14,18 @@ fun wm_unmatched($c: proposition, $c2: proposition, $w: world, $p: string, $k: d
   match $m1 == 0;
   return count($x);
 
+# The same check the other way round: player bindings of $c2 with no counterpart in $c. Identity is symmetric, so it
+# asks only for the other names of $c's players, which wm_unmatched already needed.
+fun wm_unmatched_back($c2: proposition, $c: proposition, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    $c2 links ($r: $x);
+    { $c links ($r: $x); let $e = 1; } or
+    { $c links ($r: $y); $y isa particular; $x isa particular; let $m in wm_members($y, $w, $p, $k); $m is $x; let $e = 1; } or
+    { let $e = 0; };
+  reduce $m1 = max($e) groupby $r, $x;
+  match $m1 == 0;
+  return count($x);
+
 # The other contents that state the same thing as $c under $p's identity: the same type, the same players by any of
 # their names, the same parameters. A content without co-named players has none. An identity link is keyed by its
 # stated names (ID-1), so it never has any. Mirrors model.py _class.
@@ -28,7 +40,7 @@ fun wm_restatements($c: proposition, $w: world, $p: string, $k: datetime-tz) -> 
     not { $c has $v1; not { $v1 isa wm-id; }; not { $v1 isa proposition-key; }; not { $c2 has $v1; }; };
     not { $c2 has $v2; not { $v2 isa wm-id; }; not { $v2 isa proposition-key; }; not { $c has $v2; }; };
     let $n1 = wm_unmatched($c, $c2, $w, $p, $k); $n1 == 0;
-    let $n2 = wm_unmatched($c2, $c, $w, $p, $k); $n2 == 0;
+    let $n2 = wm_unmatched_back($c2, $c, $w, $p, $k); $n2 == 0;
   return { $c2 };
 
 # The statement's contents: $c and its restatements.
@@ -37,6 +49,14 @@ fun wm_class_of($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { pr
     { $c2 isa proposition, has proposition-key $key; $c has proposition-key $key; } or
     { let $c2 in wm_restatements($c, $w, $p, $k); };
   select $c2; distinct;
+  return { $c2 };
+
+# One content to stand for the statement: the smallest key among its contents. Every content of a statement gives the
+# same answer, so a question judges each statement once. Mirrors the class key of model.py _class.
+fun wm_statement($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $c2 has proposition-key $key;
+  sort $key asc; limit 1;
   return { $c2 };
 
 # Restarts after an ended attestation: usable positive attestations of the same statement that say something at $t,
@@ -54,7 +74,7 @@ fun wm_restarts($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: dat
 # Every attestation the decision considers: usable, with something to say at $t, restarts applied. Returns the
 # attestation, its verdict and its world depth.
 # One costly call per stage: in a single stage TypeDB 3.14.1 chose orders that cost about three times as much.
-fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+fun wm_considered_once($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
     -> { attestation, boolean, integer }:
   match let $c2 in wm_class_of($c, $w, $p, $k); $a isa attestation (content: $c2);
   select $a, $w, $p, $k, $t; distinct;
@@ -64,6 +84,15 @@ fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: d
     $a has polarity $pol;
     { $v == true; } or { $v == false; $pol == false; } or
     { $v == false; $pol == true; let $n = wm_restarts($a, $w, $p, $k, $t); $n == 0; };
+  return { $a, $v, $d };
+
+# The considered attestations, shared: the decision and its support both read them. The second branch adds no answers; it
+# is the WORKAROUND explained at wm_link_state. Intended design: delete this function and rename wm_considered_once.
+fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    { let $a, $v1, $d1 in wm_considered_once($c, $w, $p, $k, $t); let $v = $v1; let $d = $d1; } or
+    { let $a, $v2, $d2 in wm_considered($c, $w, $p, $k, $t); let $v = $v2; let $d = $d2; };
   return { $a, $v, $d };
 
 # The decision at the nearest world that says anything: "holds", "does-not-hold" or "disputed"; that world's depth; and

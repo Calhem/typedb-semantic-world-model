@@ -87,8 +87,10 @@ class Native:
         rows = self._run(f"""match
   {head}
 select $c, $w; distinct;
-match let $s, $h, $a, $role in wm_answer($c, $w, {ctx});
-match $a has wm-id $id; $c has wm-id $cid;
+match let $st in wm_statement($c, $w, {p}, {k});
+select $st, $w; distinct;
+match let $s, $h, $a, $role in wm_answer($st, $w, {ctx});
+match $a has wm-id $id; $st has wm-id $cid;
 select $s, $h, $role, $id, $cid; distinct;""")
         # a query of its own: one `or` over two function calls crashes TypeDB 3.14.1 (TL-P-1)
         alternatives = sorted({r["id"] for r in self._run(f"""match
@@ -98,24 +100,28 @@ match let $a in wm_alternatives($c, $w, {ctx});
 match $a has wm-id $id;
 select $id; distinct;""")})
         if len({r["cid"] for r in rows}) > 1:            # several decided contents: TypeDB combines them
-            rows = self.combined(head, self.head(type, roles, p, k, "b"), ctx)
+            rows = self.combined(head, self.head(type, roles, p, k, "b"), ctx, p, k)
         if not rows:
             return {**self.undecided(type, roles, head, ctx, p, k), "conflicts": [], "alternatives": alternatives}
         return {"status": rows[0]["s"], "holds": {"true": True, "false": False, "null": None}[rows[0]["h"]],
                 "support": sorted({r["id"] for r in rows if r["role"] == "support"}),
                 "conflicts": sorted({r["id"] for r in rows if r["role"] == "conflict"}), "alternatives": alternatives}
 
-    def combined(self, head, again, ctx):
+    def combined(self, head, again, ctx, p, k):
         return self._run(f"""match
   {head}
 select $c, $w; distinct;
-match let $nd, $nh, $nn, $nx, $rh, $rn in wm_contribution($c, $w, {ctx});
+match let $st in wm_statement($c, $w, {p}, {k});
+select $st, $w; distinct;
+match let $nd, $nh, $nn, $nx, $rh, $rn in wm_contribution($st, $w, {ctx});
 reduce $d = sum($nd), $h1 = sum($nh), $n1 = sum($nn), $x1 = sum($nx), $r1 = max($rh), $r2 = max($rn);
 match $d + $h1 + $n1 > 0; let $s, $h, $o in wm_combined($d, $h1, $n1, $x1, $r1, $r2);
 match
   {again}
 select $s, $h, $o, $cb, $wb; distinct;
-match let $a, $role in wm_combined_cites($cb, $o, $wb, {ctx}); $a has wm-id $id;
+match let $sb in wm_statement($cb, $wb, {p}, {k});
+select $s, $h, $o, $sb, $wb; distinct;
+match let $a, $role in wm_combined_cites($sb, $o, $wb, {ctx}); $a has wm-id $id;
 select $s, $h, $role, $id; distinct;""")
 
     def undecided(self, type, roles, head, ctx, p, k):
@@ -128,6 +134,7 @@ select $s, $h, $role, $id; distinct;""")
   $w isa world, has wm-id {quoted(self.world)};
   {xs}
   $v isa particular, has wm-id {quoted(roles[value][0])};
+match
   let $c, $d in wm_slot_{decl.replace('-', '_')}_excluding({', '.join(f'$x{i}' for i in range(len(keys)))}, $v, $w, {ctx});
 select $c, $d, $w; distinct;
 match let $a in wm_support($c, $d, $w, {ctx}); $a has wm-id $id;
