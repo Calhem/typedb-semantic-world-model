@@ -83,47 +83,62 @@ class Native:
             raise Unsupported(f"{type} {sorted(roles)}")
         p, k, t = quoted(perspective), stamp(as_of), stamp(t, TIMELESS)
         ctx = f"{p}, {k}, {t}"
+        head = self.head(type, roles, p, k)
         rows = self._run(f"""match
-  {self.head(type, roles, p, k)}
+  {head}
+select $c, $w; distinct;
+match let $s, $h, $a, $role in wm_answer($c, $w, {ctx});
+match $a has wm-id $id; $c has wm-id $cid;
+select $s, $h, $role, $id, $cid; distinct;""")
+        # a query of its own: one `or` over two function calls crashes TypeDB 3.14.1 (TL-P-1)
+        alternatives = sorted({r["id"] for r in self._run(f"""match
+  {head}
+select $c, $w; distinct;
+match let $a in wm_alternatives($c, $w, {ctx});
+match $a has wm-id $id;
+select $id; distinct;""")})
+        if len({r["cid"] for r in rows}) > 1:            # several decided contents: TypeDB combines them
+            rows = self.combined(head, self.head(type, roles, p, k, "b"), ctx)
+        if not rows:
+            return {**self.undecided(type, roles, head, ctx, p, k), "conflicts": [], "alternatives": alternatives}
+        return {"status": rows[0]["s"], "holds": {"true": True, "false": False, "null": None}[rows[0]["h"]],
+                "support": sorted({r["id"] for r in rows if r["role"] == "support"}),
+                "conflicts": sorted({r["id"] for r in rows if r["role"] == "conflict"}), "alternatives": alternatives}
+
+    def combined(self, head, again, ctx):
+        return self._run(f"""match
+  {head}
 select $c, $w; distinct;
 match let $nd, $nh, $nn, $nx, $rh, $rn in wm_contribution($c, $w, {ctx});
 reduce $d = sum($nd), $h1 = sum($nh), $n1 = sum($nn), $x1 = sum($nx), $r1 = max($rh), $r2 = max($rn);
-match $d + $h1 + $n1 > 0; let $s, $h, $o in wm_outcome($d, $h1, $n1, $x1, $r1, $r2);
+match $d + $h1 + $n1 > 0; let $s, $h, $o in wm_combined($d, $h1, $n1, $x1, $r1, $r2);
 match
-  {self.head(type, roles, p, k, "b")}
+  {again}
 select $s, $h, $o, $cb, $wb; distinct;
-match let $a, $role in wm_cites($cb, $o, $wb, {ctx}); $a has wm-id $id;
+match let $a, $role in wm_combined_cites($cb, $o, $wb, {ctx}); $a has wm-id $id;
 select $s, $h, $role, $id; distinct;""")
-        answer = {"status": None, "holds": None, "support": [], "conflicts": [], "alternatives": self.alternatives(type, roles, ctx, p, k)}
-        if rows:
-            answer["status"], answer["holds"] = rows[0]["s"], {"true": True, "false": False, "null": None}[rows[0]["h"]]
-            answer["support"] = sorted({r["id"] for r in rows if r["role"] == "support"})
-            answer["conflicts"] = sorted({r["id"] for r in rows if r["role"] == "conflict"})
-            return answer
-        return {**answer, **self.undecided(type, roles, ctx, p, k)}
 
-    def alternatives(self, type, roles, ctx, p, k):
-        return sorted({r["id"] for r in self._run(f"""match
-  {self.head(type, roles, p, k)}
-select $c, $w; distinct;
-match let $a in wm_alternatives($c, $w, {ctx}); $a has wm-id $id;
-select $id; distinct;""")})
-
-    def undecided(self, type, roles, ctx, p, k):
-        """Nothing decides: is the slot's value something else (then "no"), is it unknown, or not yet known?"""
+    def undecided(self, type, roles, head, ctx, p, k):
+        """Nothing decides the statement itself: does its slot hold another value (then "no")? Otherwise TypeDB says
+        whether it is unknown or not yet known."""
         for decl, keys, value in self.slots:
             if decl in self.super[type] and set(keys) <= set(roles) and value in roles:
-                ks = [roles[r][0] for r in keys]
-                found = self._run("match\n  " + f"$w isa world, has wm-id {quoted(self.world)};\n  "
-                                  + "\n  ".join(f"$x{i} has wm-id {quoted(x)};" for i, x in enumerate(ks))
-                                  + f"\n  $v isa particular, has wm-id {quoted(roles[value][0])};\n  "
-                                  f"let $c in wm_slot_{decl.replace('-', '_')}_excluding({', '.join(f'$x{i}' for i in range(len(ks)))}, $v, $w, {ctx});\n"
-                                  f"select $c, $w; distinct;\nmatch let $a in wm_support($c, $w, {ctx}); $a has wm-id $id;\nselect $id; distinct;")
+                xs = "\n  ".join(f"$x{i} has wm-id {quoted(roles[r][0])};" for i, r in enumerate(keys))
+                found = self._run(f"""match
+  $w isa world, has wm-id {quoted(self.world)};
+  {xs}
+  $v isa particular, has wm-id {quoted(roles[value][0])};
+  let $c, $d in wm_slot_{decl.replace('-', '_')}_excluding({', '.join(f'$x{i}' for i in range(len(keys)))}, $v, $w, {ctx});
+select $c, $d, $w; distinct;
+match let $a in wm_support($c, $d, $w, {ctx}); $a has wm-id $id;
+select $id; distinct;""")
                 if found:
                     return {"status": "INFERRED", "holds": False, "support": sorted({r["id"] for r in found})}
         n = self._run(f"""match
-  {self.head(type, roles, p, k)}
+  {head}
 select $c, $w; distinct;
-match let $n = wm_recorded($c, $w, {k}); $n > 0; let $s = "UNKNOWN";
-select $s; distinct;""")
-        return {"status": n[0]["s"] if n else "NOT_YET_KNOWN", "holds": None}
+match let $n = wm_recorded($c, $w, {k});
+reduce $all = sum($n);
+match {{ $all > 0; let $s = "UNKNOWN"; }} or {{ $all == 0; let $s = "NOT_YET_KNOWN"; }};
+select $s;""")
+        return {"status": n[0]["s"], "holds": None, "support": []}

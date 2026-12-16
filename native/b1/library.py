@@ -105,7 +105,8 @@ fun wm_slot_{n}_fillers($c: {t}{"" if plain else ", " + CTX}) -> {{ {t} }}:
 fun wm_slot_{n}_state($c: {t}, $d: integer, {CTX}, $t: datetime-tz) -> {{ string }}:
   match
     let $c2 in wm_slot_{n}_fillers($c{"" if plain else ", $w, $p, $k"});
-    let $j2, $d2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds";
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds";
+  match
     {{ $d2 < $d; let $near = 1; let $riv = 0; }} or {{ $d2 > $d; let $near = 0; let $riv = 0; }} or
     {{ $d2 == $d; let $near = 0; let $same = wm_slot_{n}_agree($c, $c2{extra}); let $riv = 1 - $same; }};
   reduce $sn = sum($near), $sr = sum($riv);
@@ -114,38 +115,38 @@ fun wm_slot_{n}_state($c: {t}, $d: integer, {CTX}, $t: datetime-tz) -> {{ string
     {{ $sn == 0; $sr == 0; let $s = "holds"; }};
   return {{ $s }};
 
-# The contents $c conflicts with.
-fun wm_slot_{n}_rivals($c: {t}, {CTX}, $t: datetime-tz) -> {{ {t} }}:
+# The contents $c, which holds at depth $d, conflicts with; each with its depth.
+fun wm_slot_{n}_rivals($c: {t}, $d: integer, {CTX}, $t: datetime-tz) -> {{ {t}, integer }}:
   match
-    let $j, $d in wm_decision($c, $w, $p, $k, $t); $j == "holds";
     let $c2 in wm_slot_{n}_fillers($c{"" if plain else ", $w, $p, $k"});
-    let $j2, $d2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds"; $d2 == $d;
-    let $same = wm_slot_{n}_agree($c, $c2{extra}); $same == 0;
-  return {{ $c2 }};
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds"; $d2 == $d;
+  match let $same = wm_slot_{n}_agree($c, $c2{extra}); $same == 0;
+  return {{ $c2, $d2 }};
 """ + same_value(t, n, value) + ("" if value == PARAMS_VALUE else f"""
 # The slot's contents for named players, each with its final judgement.
-fun wm_slot_{n}_asked({xs}, {CTX}, $t: datetime-tz) -> {{ {t}, string }}:
+fun wm_slot_{n}_asked({xs}, {CTX}, $t: datetime-tz) -> {{ {t}, string, integer }}:
   match
 {bind_keys(t, keys)}
     $c isa {t}, links ({links(keys, "$m")});
   select $c, $w, $p, $k, $t; distinct;
-  match let $j in wm_judged($c, $w, $p, $k, $t);
-  return {{ $c, $j }};
+  match let $j, $d, $r in wm_judged($c, $w, $p, $k, $t);
+  return {{ $c, $j, $d }};
 
 # How many of them are in dispute.
 fun wm_slot_{n}_unsettled({xs}, {CTX}, $t: datetime-tz) -> integer:
-  match let $c, $j in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); {{ $j == "disputed"; }} or {{ $j == "conflict"; }};
+  match let $c, $j, $d in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); {{ $j == "disputed"; }} or {{ $j == "conflict"; }};
   return count($c);
 
 # The contents that give the slot one undisputed value other than $v: they make "the value is $v" false.
 # Mirrors model.py _question (the value_of fallback).
-fun wm_slot_{n}_excluding({xs}, $v: particular, {CTX}, $t: datetime-tz) -> {{ {t} }}:
+fun wm_slot_{n}_excluding({xs}, $v: particular, {CTX}, $t: datetime-tz) -> {{ {t}, integer }}:
   match
     let $u = wm_slot_{n}_unsettled({xv}, $w, $p, $k, $t); $u == 0;
-    let $c, $j in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); $j == "holds";
+  match let $c, $j, $d in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); $j == "holds";
+  match
     $c links ({value}: $v2);
     let $n = wm_slot_{n}_is($v, $v2, $w, $p, $k); $n == 0;
-  return {{ $c }};
+  return {{ $c, $d }};
 
 fun wm_slot_{n}_is($v: particular, $v2: particular, {CTX}) -> integer:
   match let $m in wm_members($v, $w, $p, $k); $m is $v2;
@@ -180,15 +181,14 @@ fun wm_scope_{n}_applying($c: {t}, {CTX}, $t: datetime-tz) -> {{ {ctype} }}:
 {bind_keys(t, keys)}
     $s isa {ctype}, links ({links(ck, "$m")});
   select $s, $w, $p, $k, $t; distinct;
-  match let $j, $d in wm_decision($s, $w, $p, $k, $t); $j == "holds";
+  match let $j, $d, $r in wm_decision($s, $w, $p, $k, $t); $j == "holds";
   return {{ $s }};
 
-fun wm_scope_{n}_rivals($c: {t}, {CTX}, $t: datetime-tz) -> {{ {t} }}:
-  match
-    let $s in wm_scope_{n}_applying($c, $w, $p, $k, $t);
-    let $c2 in wm_scope_{n}_others($c, $w, $p, $k);
-    let $j, $d in wm_decision($c2, $w, $p, $k, $t); $j == "holds";
-  return {{ $c2 }};
+fun wm_scope_{n}_rivals($c: {t}, {CTX}, $t: datetime-tz) -> {{ {t}, integer }}:
+  match let $c2 in wm_scope_{n}_others($c, $w, $p, $k);
+  match let $s in wm_scope_{n}_applying($c, $w, $p, $k, $t);
+  match let $j, $d, $r in wm_decision($c2, $w, $p, $k, $t); $j == "holds";
+  return {{ $c2, $d }};
 
 fun wm_scope_{n}_state($c: {t}, {CTX}, $t: datetime-tz) -> {{ string }}:
   match let $n = wm_scope_{n}_count($c, $w, $p, $k, $t);
@@ -196,7 +196,7 @@ fun wm_scope_{n}_state($c: {t}, {CTX}, $t: datetime-tz) -> {{ string }}:
   return {{ $s }};
 
 fun wm_scope_{n}_count($c: {t}, {CTX}, $t: datetime-tz) -> integer:
-  match let $r in wm_scope_{n}_rivals($c, $w, $p, $k, $t);
+  match let $r, $rd in wm_scope_{n}_rivals($c, $w, $p, $k, $t);
   return count($r);
 """
 
@@ -208,7 +208,8 @@ def dispatch(slots, scopes):
     states = "\n".join(f"    {{ $c isa {t}; let $s{i} in wm_{f}_state($c, {d}$w, $p, $k, $t); let $s = $s{i}; }} or"
                        for i, (f, t, d) in enumerate(all_))
     other = " ".join(f"not {{ $c isa {t}; }};" for _, t, _ in all_)
-    rivals = " or\n    ".join(f"{{ $c isa {t}; let $r in wm_{f}_rivals($c, $w, $p, $k, $t); }}" for f, t, _ in all_)
+    rivals = " or\n    ".join(f"{{ $c isa {t}; let $r, $rd{i} in wm_{f}_rivals($c, {d}$w, $p, $k, $t); let $rd = $rd{i}; }}"
+                               for i, (f, t, d) in enumerate(all_))
     return f"""
 # ---- for any content ---------------------------------------------------------------------------------------------------
 
@@ -219,11 +220,11 @@ fun wm_constrained($c: proposition, $d: integer, {CTX}, $t: datetime-tz) -> {{ s
     {{ {other} let $s = "holds"; }};
   return {{ $s }};
 
-# The contents it conflicts with. A content with no constraint has none.
-fun wm_rivals($c: proposition, {CTX}, $t: datetime-tz) -> {{ proposition }}:
+# The contents that a content holding at depth $d conflicts with, each with its own depth.
+fun wm_rivals($c: proposition, $d: integer, {CTX}, $t: datetime-tz) -> {{ proposition, integer }}:
   match
     {rivals};
-  return {{ $r }};
+  return {{ $r, $rd }};
 """
 
 

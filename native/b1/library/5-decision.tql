@@ -42,44 +42,51 @@ fun wm_class_of($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { pr
 # Restarts after an ended attestation: usable positive attestations of the same statement that say something at $t,
 # begun after its end and by $t (C03 D5). Above 0, its "no longer holds" is dropped. Mirrors semantics.py decide.
 fun wm_restarts($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
-  match
-    $a isa attestation (content: $c), has valid-to-latest $el; $c isa proposition;
-    let $c2 in wm_class_of($c, $w, $p, $k);
+  match $a isa attestation (content: $c), has valid-to-latest $el; $c isa proposition;
+  match let $c2 in wm_class_of($c, $w, $p, $k);
     $b isa attestation (content: $c2), has polarity true, has valid-from-earliest $se, has valid-from-latest $sl;
     $se >= $el; $sl <= $t;
-    let $d in wm_usable($b, $w, $p, $k);
-    let $v in wm_verdict($b, $t);
+  select $b, $w, $p, $k, $t; distinct;
+  match let $d in wm_usable($b, $w, $p, $k);
+  match let $v in wm_verdict($b, $t);
   return count($b);
 
 # Every attestation the decision considers: usable, with something to say at $t, restarts applied. Returns the
 # attestation, its verdict and its world depth.
+# One costly call per stage: in a single stage TypeDB 3.14.1 chose orders that cost about three times as much.
 fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
     -> { attestation, boolean, integer }:
+  match let $c2 in wm_class_of($c, $w, $p, $k); $a isa attestation (content: $c2);
+  select $a, $w, $p, $k, $t; distinct;
+  match let $d in wm_usable($a, $w, $p, $k);
+  match let $v in wm_verdict($a, $t);
   match
-    let $c2 in wm_class_of($c, $w, $p, $k);
-    $a isa attestation (content: $c2), has polarity $pol;
-    let $d in wm_usable($a, $w, $p, $k);
-    let $v in wm_verdict($a, $t);
+    $a has polarity $pol;
     { $v == true; } or { $v == false; $pol == false; } or
     { $v == false; $pol == true; let $n = wm_restarts($a, $w, $p, $k, $t); $n == 0; };
   return { $a, $v, $d };
 
-# The decision at the nearest world that says anything: "holds", "does-not-hold" or "disputed", and that depth. No row
-# when nothing decides. Each attestation is judged once. Mirrors semantics.py decide.
-fun wm_decision($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string, integer }:
+# The decision at the nearest world that says anything: "holds", "does-not-hold" or "disputed"; that world's depth; and
+# the most direct basis among the deciding attestations (2 stipulation, 1 testimony or observation, 0 anything else).
+# No row when nothing decides. Each attestation is judged once. Mirrors semantics.py decide and answer_status.
+fun wm_decision($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { string, integer, integer }:
+  match let $a, $v, $d in wm_considered($c, $w, $p, $k, $t);
   match
-    let $a, $v, $d in wm_considered($c, $w, $p, $k, $t);
     { $v == true; let $pos = 1; let $neg = 0; } or { $v == false; let $pos = 0; let $neg = 1; };
-  reduce $np = sum($pos), $nn = sum($neg) groupby $d;
+    $a has basis $b;
+    { $b == "stipulation"; let $rank = 2; } or { $b == "testimony"; let $rank = 1; } or
+    { $b == "observation"; let $rank = 1; } or
+    { $b != "stipulation"; $b != "testimony"; $b != "observation"; let $rank = 0; };
+  reduce $np = sum($pos), $nn = sum($neg), $r = max($rank) groupby $d;
   sort $d asc; limit 1;
   match
     { $np > 0; $nn == 0; let $j = "holds"; } or { $np == 0; $nn > 0; let $j = "does-not-hold"; } or
     { $np > 0; $nn > 0; let $j = "disputed"; };
-  return { $j, $d };
+  return { $j, $d, $r };
 
-# The attestations that make the decision (its support). Mirrors the second value of semantics.py decide.
-fun wm_support($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
-  match
-    let $j, $n in wm_decision($c, $w, $p, $k, $t);
-    let $a, $v, $d in wm_considered($c, $w, $p, $k, $t); $d == $n;
+# The attestations that make the decision (its support), given the depth wm_decision returned. Passing the depth in
+# keeps the statement from being judged twice. Mirrors the second value of semantics.py decide.
+fun wm_support($c: proposition, $n: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match let $a, $v, $d in wm_considered($c, $w, $p, $k, $t); $d == $n;
   return { $a };

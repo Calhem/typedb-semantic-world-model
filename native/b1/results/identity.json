@@ -1,0 +1,44 @@
+{
+ "summary": {
+  "fixtures": 4,
+  "questions": 570,
+  "different": 0,
+  "errors": 0,
+  "failed": 0,
+  "equal": 570,
+  "ms": {
+   "p50": 18.6,
+   "p95": 857.1,
+   "max": 3895.3
+  }
+ },
+ "fixtures": {
+  "nx-identity-5": {
+   "questions": 138,
+   "errors": 0,
+   "different": 0,
+   "seconds": 12.5
+  },
+  "nx-identity-10": {
+   "questions": 138,
+   "errors": 0,
+   "different": 0,
+   "seconds": 22.1
+  },
+  "nx-identity-20": {
+   "questions": 142,
+   "errors": 0,
+   "different": 0,
+   "seconds": 28.4
+  },
+  "nx-identity-40": {
+   "questions": 152,
+   "errors": 0,
+   "different": 0,
+   "seconds": 28.7
+  }
+ },
+ "different": [],
+ "errors": [],
+ "failed": []
+}

@@ -1,0 +1,666 @@
+{
+ "id": "nx-identity-5",
+ "description": "Two groups of 5 names for one thing each: one agrees, one holds an accepted denial and must not merge. Contents are stated under random names.",
+ "profiles": [],
+ "steps": [
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "tracker"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "clerk"
+  },
+  {
+   "op": "entity",
+   "kind": "social-object",
+   "id": "auditor"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "a0"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "a1"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "a2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "a3"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "a4"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "b0"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "b1"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "b2"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "b3"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "b4"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "rig-a"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "rig-b"
+  },
+  {
+   "op": "entity",
+   "kind": "physical-object",
+   "id": "spare"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "yard"
+  },
+  {
+   "op": "entity",
+   "kind": "place",
+   "id": "dock"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "cat-hot"
+  },
+  {
+   "op": "entity",
+   "kind": "category",
+   "id": "cat-cold"
+  },
+  {
+   "op": "world",
+   "id": "w",
+   "kind": "actual"
+  },
+  {
+   "op": "attest",
+   "id": "s1",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "a0",
+     "a1"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s2",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "a1",
+     "a2"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s3",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "a1",
+     "a4"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s4",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "a2",
+     "a3"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s5",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "a2",
+     "a4"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "deny",
+   "id": "s6",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "a0",
+     "a2"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s7",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "a3",
+    "place": "yard"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "s8",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "a2",
+    "place": "yard"
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "s9",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "a0",
+    "place": "dock"
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T6"
+  },
+  {
+   "op": "attest",
+   "id": "s10",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "a1",
+    "whole": "rig-a"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "s11",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "a2",
+    "whole": "rig-a"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "s12",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "a1",
+    "whole": "rig-a"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "deny",
+   "id": "s13",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "a0",
+    "whole": "rig-a"
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T4"
+  },
+  {
+   "op": "attest",
+   "id": "s14",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "a3",
+    "class": "cat-hot"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T2"
+  },
+  {
+   "op": "attest",
+   "id": "s15",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "a2",
+    "class": "cat-cold"
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [],
+   "start": "T2"
+  },
+  {
+   "op": "attest",
+   "id": "s16",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "b0",
+     "b1"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s17",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "b1",
+     "b2"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s18",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "b1",
+     "b3"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s19",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "b2",
+     "b3"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s20",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "b2",
+     "b4"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "deny",
+   "id": "s21",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "b0",
+     "b2"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s22",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "b1",
+    "place": "yard"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "s23",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "b0",
+    "place": "yard"
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "s24",
+   "world": "w",
+   "type": "located-at",
+   "roles": {
+    "located": "b2",
+    "place": "dock"
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T6"
+  },
+  {
+   "op": "attest",
+   "id": "s25",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "b1",
+    "whole": "rig-b"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "s26",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "b0",
+    "whole": "rig-b"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "attest",
+   "id": "s27",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "b0",
+    "whole": "rig-b"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  },
+  {
+   "op": "deny",
+   "id": "s28",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "b4",
+    "whole": "rig-b"
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T4"
+  },
+  {
+   "op": "attest",
+   "id": "s29",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "b3",
+    "class": "cat-hot"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T2"
+  },
+  {
+   "op": "attest",
+   "id": "s30",
+   "world": "w",
+   "type": "classified-as",
+   "roles": {
+    "classified": "b4",
+    "class": "cat-cold"
+   },
+   "until_superseded": true,
+   "attester": "clerk",
+   "accepted_by": [],
+   "start": "T2"
+  },
+  {
+   "op": "mark",
+   "name": "m-before-late"
+  },
+  {
+   "op": "attest",
+   "id": "s31",
+   "world": "w",
+   "type": "same-as",
+   "roles": {
+    "same": [
+     "a1",
+     "spare"
+    ]
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ]
+  },
+  {
+   "op": "attest",
+   "id": "s32",
+   "world": "w",
+   "type": "part-of",
+   "roles": {
+    "part": "spare",
+    "whole": "rig-b"
+   },
+   "until_superseded": true,
+   "attester": "tracker",
+   "accepted_by": [
+    "system",
+    "auditor"
+   ],
+   "start": "T1"
+  }
+ ]
+}
