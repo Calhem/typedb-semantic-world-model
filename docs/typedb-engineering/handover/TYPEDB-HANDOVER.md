@@ -1,6 +1,9 @@
 # TypeDB 3.14.1: engineering handover from the USWM native-semantics work
 
-Revision 3, 2026-12-16 (LABS-1.081), for the TypeDB core team. It replaces v1 (2026-12-15, TL-P-1 only) and v2
+Revision 4, 2026-12-16 (LABS-1.082), for the TypeDB core team. New in this revision: how the problem of §3.8 was avoided
+in a complete function library, and one planner observation (§3.10). Everything else is as in revision 3.
+
+Revision 3, 2026-12-16 (LABS-1.081). It replaces v1 (2026-12-15, TL-P-1 only) and v2
 (2026-12-16). New in this revision: the memory findings TL-P-5 and TL-P-6 are explained and re-classified (§3.4, §3.5),
 repeated function evaluation is documented as an optimisation opportunity with a generic reproduction (§3.8, TL-P-9),
 and some suspected causes from v2 are withdrawn (§3.7).
@@ -605,6 +608,47 @@ The workload itself is not in this package; the single query above is.
   negation: the count helper must accept every type the caller passes.
 - **Classification:** suspected defect or documentation gap. NEEDS CLARIFICATION: is narrowing intended for a declared
   parameter type?
+
+### 3.10 Building a whole function library on 3.14.1: what worked, and one planner observation
+A complete judgement library (74 functions in seven layers) was then built on 3.14.1. It gives the same answers as
+the Python reference in 8,477 of 8,477 judgements over 78 databases. These points from that work bear on §3.8.
+
+**1. Function bodies can be pipelines, and that removes most of the repeated work.**
+- A body of several stages (`match ... select ... reduce ... groupby ... sort ... limit ... match ... return`) lets a
+  function evaluate each record once and pass the result on. No redundant recursion is needed inside such a function.
+- We did not find this in the documentation, and tried it only because the grammar allowed it. NEEDS CLARIFICATION:
+  is it supported and stable? If so it deserves a prominent example, since it changes how functions should be written.
+- Two things to know: every argument needed later must be carried through `select` or `groupby`, otherwise REP44; and
+  a value variable assigned from functions in two branches must be copied per branch (CEX7, TL-P-3).
+
+**2. The static size of the call tree predicts the cost.** Count every call site below a query, following calls into
+bodies, and count a recursive function once. On this library, a first execution costs about 11 ms and 25 MB per 1,000
+call sites, before any data is considered.
+
+| Version of the library | Largest call tree | Result |
+|---|---|---|
+| first, written naturally | about 25,000 | a 1.5 GB server was OOM-killed on the first question |
+| membership and reachability written as natural recursions | 1,183 | correct; ordinary question 65 ms (median) |
+| one costly call per stage, decided values handed on | 950 | correct; 25 ms |
+| four functions given the redundant recursive branch of §3.8 | 136 | correct; 12 ms |
+
+The last step is the workaround of §3.8, now limited to four marked functions: an identity link's judgement, the
+members of an identity group, the attestations a decision considers, and a slot's contents. **Question for the team:**
+is it safe to rely on until the engine shares non-recursive calls?
+
+**3. Planner observation: where a function call is placed can change the time by a factor of 13.**
+- The query binds two entities by key, then calls a function with them. With the call in the same `match` stage as the
+  two lookups it took 604 ms; with the call in a stage of its own after them, 46 ms. Same answer, same database.
+- The same happened inside a function: three calls in one stage took 14 ms, one call per stage 5 ms.
+- **Reading, not verified:** the plan evaluates the call before the key lookups have narrowed its arguments.
+- **Limits:** we have no standalone reproduction. A small generic test did not show it, and there staging was slower
+  for a query that filters two function results against each other (188 ms against 86 ms). So this is an observation
+  about cost estimates for function calls, not a rule. We cannot see plans over HTTP, which makes it hard to say more.
+
+**4. Stability of the final library** (TypeDB capped at 2.5 GB). 748 first executions over 100 fresh databases, 25
+schema changes, 25 database recreations, 10 kills during queries, and 1, 4 and 8 parallel clients: no panic, no wrong
+answer. Peak memory 387, 649 and 1,028 MB for 1, 4 and 8 clients. The TL-P-1 avoidance (count, never negate a
+function's stream) held throughout.
 
 ## 4. Language and engine items TL-1 to TL-9 and TL-P-2, TL-P-3 (re-verified on 3.14.1)
 
