@@ -1,0 +1,13 @@
+{"step": "loaded, trimmed", "live_MB": 26.2, "free_kept_MB": 32.9, "anon_MB": 28.5, "time": "13:56:33"}
+{"step": "staged run 1", "answer": "[{'h': {'kind': 'value', 'value': 'true', 'valueType': 'string'}, 's': {'kind': 'value', 'value': 'ASSERTED', 'valueType", "rows": 1, "ms_first": 11.0, "ms_last": 11.0, "n": 1, "live_MB": 25.1, "free_kept_MB": 41.9, "anon_MB": 48.7, "time": "13:56:33"}
+{"step": "  trimmed", "live_MB": 25.1, "free_kept_MB": 41.9, "anon_MB": 29.6, "time": "13:56:33"}
+{"step": "staged run 2", "answer": "[{'h': {'kind': 'value', 'value': 'true', 'valueType': 'string'}, 's': {'kind': 'value', 'value': 'ASSERTED', 'valueType", "rows": 1, "ms_first": 9.5, "ms_last": 9.5, "n": 1, "live_MB": 23.8, "free_kept_MB": 43.2, "anon_MB": 48.6, "time": "13:56:34"}
+{"step": "  trimmed", "live_MB": 23.8, "free_kept_MB": 43.2, "anon_MB": 29.6, "time": "13:56:34"}
+{"step": "staged run 3", "answer": "[{'h': {'kind': 'value', 'value': 'true', 'valueType': 'string'}, 's': {'kind': 'value', 'value': 'ASSERTED', 'valueType", "rows": 1, "ms_first": 9.1, "ms_last": 9.1, "n": 1, "live_MB": 23.8, "free_kept_MB": 43.2, "anon_MB": 48.6, "time": "13:56:34"}
+{"step": "  trimmed", "live_MB": 23.8, "free_kept_MB": 43.2, "anon_MB": 29.7, "time": "13:56:34"}
+{"step": "composed run 1", "answer": "[{'h': {'kind': 'value', 'value': 'true', 'valueType': 'string'}, 's': {'kind': 'value', 'value': 'ASSERTED', 'valueType", "rows": 1, "ms_first": 163.6, "ms_last": 163.6, "n": 1, "live_MB": 24.6, "free_kept_MB": 484.7, "anon_MB": 491.1, "time": "13:56:35"}
+{"step": "  trimmed", "live_MB": 24.6, "free_kept_MB": 484.6, "anon_MB": 28.0, "time": "13:56:35"}
+{"step": "composed run 2", "answer": "[{'h': {'kind': 'value', 'value': 'true', 'valueType': 'string'}, 's': {'kind': 'value', 'value': 'ASSERTED', 'valueType", "rows": 1, "ms_first": 147.2, "ms_last": 147.2, "n": 1, "live_MB": 24.6, "free_kept_MB": 484.7, "anon_MB": 491.2, "time": "13:56:36"}
+{"step": "  trimmed", "live_MB": 24.6, "free_kept_MB": 484.6, "anon_MB": 27.7, "time": "13:56:36"}
+{"step": "composed run 3", "answer": "[{'h': {'kind': 'value', 'value': 'true', 'valueType': 'string'}, 's': {'kind': 'value', 'value': 'ASSERTED', 'valueType", "rows": 1, "ms_first": 145.1, "ms_last": 145.1, "n": 1, "live_MB": 24.6, "free_kept_MB": 484.7, "anon_MB": 491.2, "time": "13:56:36"}
+{"step": "  trimmed", "live_MB": 24.6, "free_kept_MB": 484.7, "anon_MB": 27.8, "time": "13:56:37"}

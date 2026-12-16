@@ -1,0 +1,9 @@
+define
+fun wm_s_restart($a: attestation, $v: boolean, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match
+    $v == false; $a isa attestation (content: $c), has polarity true, has valid-to-latest $el;
+    let $c2 in wm_class_of($c, $w, $p, $k);
+    $b isa attestation (content: $c2), has polarity true, has valid-from-earliest $rse, has valid-from-latest $rsl;
+    $rse >= $el; $rsl <= $t;
+    let $d in wm_usable($b, $w, $p, $k); let $bv in wm_verdict($b, $t);
+  return count($b);

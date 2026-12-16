@@ -1,0 +1,1 @@
+insert $a isa item, has n 1; $b isa item, has n 2; $c isa item, has n 3; link (a: $a, b: $b); link (a: $b, b: $c);

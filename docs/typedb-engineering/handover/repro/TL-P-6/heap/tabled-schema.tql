@@ -1,0 +1,43 @@
+define
+attribute n, value integer;
+entity item, owns n, plays link:a, plays link:b;
+relation link, relates a, relates b;
+fun f0($x: item) -> { item }:
+  match link (a: $x, b: $y);
+  return { $y };
+fun f1($x: item) -> { item }:
+  match { let $y in f0($x); } or { let $m in f0($x); not { let $z in f0($m); $z is $x; }; $y is $m; } or { let $y in f1($x); };
+  return { $y };
+fun f2($x: item) -> { item }:
+  match { let $y in f1($x); } or { let $m in f1($x); not { let $z in f1($m); $z is $x; }; $y is $m; } or { let $y in f2($x); };
+  return { $y };
+fun f3($x: item) -> { item }:
+  match { let $y in f2($x); } or { let $m in f2($x); not { let $z in f2($m); $z is $x; }; $y is $m; } or { let $y in f3($x); };
+  return { $y };
+fun f4($x: item) -> { item }:
+  match { let $y in f3($x); } or { let $m in f3($x); not { let $z in f3($m); $z is $x; }; $y is $m; } or { let $y in f4($x); };
+  return { $y };
+fun f5($x: item) -> { item }:
+  match { let $y in f4($x); } or { let $m in f4($x); not { let $z in f4($m); $z is $x; }; $y is $m; } or { let $y in f5($x); };
+  return { $y };
+fun f6($x: item) -> { item }:
+  match { let $y in f5($x); } or { let $m in f5($x); not { let $z in f5($m); $z is $x; }; $y is $m; } or { let $y in f6($x); };
+  return { $y };
+fun f7($x: item) -> { item }:
+  match { let $y in f6($x); } or { let $m in f6($x); not { let $z in f6($m); $z is $x; }; $y is $m; } or { let $y in f7($x); };
+  return { $y };
+fun f8($x: item) -> { item }:
+  match { let $y in f7($x); } or { let $m in f7($x); not { let $z in f7($m); $z is $x; }; $y is $m; } or { let $y in f8($x); };
+  return { $y };
+fun f9($x: item) -> { item }:
+  match { let $y in f8($x); } or { let $m in f8($x); not { let $z in f8($m); $z is $x; }; $y is $m; } or { let $y in f9($x); };
+  return { $y };
+fun f10($x: item) -> { item }:
+  match { let $y in f9($x); } or { let $m in f9($x); not { let $z in f9($m); $z is $x; }; $y is $m; } or { let $y in f10($x); };
+  return { $y };
+fun f11($x: item) -> { item }:
+  match { let $y in f10($x); } or { let $m in f10($x); not { let $z in f10($m); $z is $x; }; $y is $m; } or { let $y in f11($x); };
+  return { $y };
+fun f12($x: item) -> { item }:
+  match { let $y in f11($x); } or { let $m in f11($x); not { let $z in f11($m); $z is $x; }; $y is $m; } or { let $y in f12($x); };
+  return { $y };

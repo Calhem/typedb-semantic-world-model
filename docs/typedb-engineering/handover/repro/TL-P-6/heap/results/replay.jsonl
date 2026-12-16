@@ -1,0 +1,16 @@
+{"step": "start", "live_MB": 5.4, "free_kept_MB": 5.4, "anon_MB": 7.7, "time": "13:22:01"}
+{"step": "cycle 1: loaded", "live_MB": 26.0, "free_kept_MB": 28.0, "anon_MB": 47.3, "time": "13:22:01"}
+{"step": "cycle 1: first run", "rows": 1, "ms_first": 1629.4, "ms_last": 1629.4, "n": 1, "live_MB": 26.8, "free_kept_MB": 762.6, "anon_MB": 769.2, "time": "13:22:03"}
+{"step": "cycle 1: 20 more runs", "rows": 1, "ms_first": 327.5, "ms_last": 234.7, "n": 20, "live_MB": 26.9, "free_kept_MB": 762.5, "anon_MB": 783.2, "time": "13:22:12"}
+{"step": "cycle 1: database deleted", "live_MB": 6.1, "free_kept_MB": 783.5, "anon_MB": 783.6, "time": "13:22:13"}
+{"step": "cycle 1: deleted, after malloc_trim", "live_MB": 6.1, "free_kept_MB": 783.5, "anon_MB": 13.5, "time": "13:22:16"}
+{"step": "cycle 2: loaded", "live_MB": 26.2, "free_kept_MB": 768.8, "anon_MB": 52.8, "time": "13:22:17"}
+{"step": "cycle 2: first run", "rows": 1, "ms_first": 3530.0, "ms_last": 3530.0, "n": 1, "live_MB": 27.1, "free_kept_MB": 777.7, "anon_MB": 791.1, "time": "13:22:20"}
+{"step": "cycle 2: 20 more runs", "rows": 1, "ms_first": 302.4, "ms_last": 218.3, "n": 20, "live_MB": 27.1, "free_kept_MB": 777.7, "anon_MB": 794.5, "time": "13:22:26"}
+{"step": "cycle 2: database deleted", "live_MB": 6.3, "free_kept_MB": 798.6, "anon_MB": 794.7, "time": "13:22:26"}
+{"step": "cycle 2: deleted, after malloc_trim", "live_MB": 6.3, "free_kept_MB": 798.6, "anon_MB": 15.7, "time": "13:22:30"}
+{"step": "cycle 3: loaded", "live_MB": 26.5, "free_kept_MB": 788.2, "anon_MB": 53.8, "time": "13:22:30"}
+{"step": "cycle 3: first run", "rows": 1, "ms_first": 686.2, "ms_last": 686.2, "n": 1, "live_MB": 27.3, "free_kept_MB": 787.4, "anon_MB": 587.3, "time": "13:22:31"}
+{"step": "cycle 3: 20 more runs", "rows": 1, "ms_first": 194.9, "ms_last": 198.9, "n": 20, "live_MB": 27.3, "free_kept_MB": 787.4, "anon_MB": 620.0, "time": "13:22:35"}
+{"step": "cycle 3: database deleted", "live_MB": 6.4, "free_kept_MB": 799.4, "anon_MB": 611.3, "time": "13:22:35"}
+{"step": "cycle 3: deleted, after malloc_trim", "live_MB": 5.5, "free_kept_MB": 799.4, "anon_MB": 16.3, "time": "13:22:39"}

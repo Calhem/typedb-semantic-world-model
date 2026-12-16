@@ -1,0 +1,28 @@
+match
+  $w isa world, has wm-id "v1";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa existence (existent: $m1);
+select $w, $c; distinct;
+match
+  let $cw, $d, $vl, $kl in wm_chain($w, 2999-01-01T00:00:00Z);
+  $a isa attestation (content: $c, context: $cw), has recorded-at $r, has stance $st, has basis $bs; $r <= $kl;
+  { $st == "asserts"; } or { $st == "believes"; } or { $st == "stipulates"; };
+  { not { $a has valid-from-earliest $s0; }; } or { $a has valid-from-earliest $s1; $s1 < $vl; };
+  let $acc = wm_accepted($a, "system", $kl); $acc == true;
+  let $sup = wm_superseded($a, $w, "system", 2999-01-01T00:00:00Z); $sup == false;
+  let $v in wm_verdict($a, 2026-11-11T09:00:00Z);
+select $w, $a, $d, $v, $bs; distinct;
+match
+  let $nr = wm_s_restart($a, $v, $w, "system", 2999-01-01T00:00:00Z, 2026-11-11T09:00:00Z); $nr == 0;
+  { $v == true; let $pos = 1; let $neg = 0; } or { $v == false; let $pos = 0; let $neg = 1; };
+  { $bs == "stipulation"; let $isst = 1; let $isas = 0; } or
+  { $bs == "testimony"; let $isst = 0; let $isas = 1; } or { $bs == "observation"; let $isst = 0; let $isas = 1; } or
+  { $bs != "stipulation"; $bs != "testimony"; $bs != "observation"; let $isst = 0; let $isas = 0; };
+select $a, $d, $pos, $neg, $isst, $isas; distinct;
+reduce $np = sum($pos), $nn = sum($neg), $ns = sum($isst), $na = sum($isas) groupby $d;
+sort $d asc; limit 1;
+match
+  { $np > 0; $nn > 0; let $s = "DISPUTED"; let $h = "null"; } or
+  { $np > 0; $nn == 0; let $h = "true"; { $ns > 0; let $s = "STIPULATED"; } or { $ns == 0; $na > 0; let $s = "ASSERTED"; } or { $ns == 0; $na == 0; let $s = "INFERRED"; }; } or
+  { $np == 0; $nn > 0; let $h = "false"; { $ns > 0; let $s = "STIPULATED"; } or { $ns == 0; $na > 0; let $s = "ASSERTED"; } or { $ns == 0; $na == 0; let $s = "INFERRED"; }; };
+select $s, $h;

@@ -1,0 +1,21 @@
+### dbcycle x25 [default]
+running exit=0 oom=false
+{"step": "dbcycle 25", "rows": 1, "ms_first": 949.5, "ms_last": 949.5, "n": 1, "live_MB": 6.8, "free_kept_MB": 837.2, "anon_MB": 834.6, "time": "13:34:36"}
+{"step": "end, after malloc_trim", "live_MB": 6.8, "free_kept_MB": 836.9, "anon_MB": 23.3, "time": "13:34:37"}
+### shapes x120 [default]
+running exit=0 oom=false
+{"step": "shapes 120", "rows": 1, "ms_first": 621.2, "ms_last": 621.2, "n": 1, "live_MB": 180.2, "free_kept_MB": 811.7, "anon_MB": 988.1, "time": "13:36:30"}
+{"step": "end, after malloc_trim", "live_MB": 180.2, "free_kept_MB": 811.3, "anon_MB": 194.6, "time": "13:36:30"}
+### parallel x12 [default]
+exited exit=137 oom=true
+AssertionError
+{"step": "DIED", "at": 2, "state": "exited exit=137 oom=true", "error": "max() arg is an empty sequence"}
+### recompile x25 [tuned]
+running exit=0 oom=false
+{"step": "recompile 25", "rows": 1, "ms_first": 360.5, "ms_last": 360.5, "n": 1, "define": null, "live_MB": 25.0, "free_kept_MB": 829.2, "anon_MB": 849.4, "time": "13:38:05"}
+{"step": "end, after malloc_trim", "live_MB": 25.0, "free_kept_MB": 829.0, "anon_MB": 29.1, "time": "13:38:06"}
+### parallel x12 [tuned]
+exited exit=137 oom=true
+AssertionError
+{"step": "DIED", "at": 2, "state": "exited exit=137 oom=true", "error": "max() arg is an empty sequence"}
+ALLDONE

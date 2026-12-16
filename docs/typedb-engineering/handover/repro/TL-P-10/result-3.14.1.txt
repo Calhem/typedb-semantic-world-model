@@ -1,0 +1,15 @@
+$c isa cls; n_loc {"code":"INF11","message":"[INF11] Type-inference was unable to find compatible types for the pair of variables 'c' & 'cls' across a 'isa' constraint. Types were:\n- c: [loc]\n- cls: [cls]\n[QUA1] Type inference error while compiling query annotation
+$c isa cls; n_loc_player {"code":"INF11","message":"[INF11] Type-inference was unable to find compatible types for the pair of variables 'c' & 'cls' across a 'isa' constraint. Types were:\n- c: [loc]\n- cls: [cls]\n[QUA1] Type inference error while compiling query annotation
+$c isa cls; n_loc_via {"code":"INF11","message":"[INF11] Type-inference was unable to find compatible types for the pair of variables 'c' & 'cls' across a 'isa' constraint. Types were:\n- c: [loc]\n- cls: [cls]\n[QUA1] Type inference error while compiling query annotation
+$c isa cls; n_loc_other {"code":"INF11","message":"[INF11] Type-inference was unable to find compatible types for the pair of variables 'c' & 'cls' across a 'isa' constraint. Types were:\n- c: [loc]\n- cls: [cls]\n[QUA1] Type inference error while compiling query annotation
+$c isa cls; outer {"code":"INF11","message":"[INF11] Type-inference was unable to find compatible types for the pair of variables 'c' & 'cls' across a 'isa' constraint. Types were:\n- c: [loc]\n- cls: [cls]\n[QUA1] Type inference error while compiling query annotation
+$c isa fact; n_loc [(10, 1)]
+$c isa fact; n_loc_player [(10, 1)]
+$c isa fact; n_loc_via [(10, 1)]
+$c isa fact; n_loc_other [(10, 1)]
+$c isa fact; outer []
+$c isa loc; n_loc [(10, 1)]
+$c isa loc; n_loc_player [(10, 1)]
+$c isa loc; n_loc_via [(10, 1)]
+$c isa loc; n_loc_other [(10, 1)]
+$c isa loc; outer []

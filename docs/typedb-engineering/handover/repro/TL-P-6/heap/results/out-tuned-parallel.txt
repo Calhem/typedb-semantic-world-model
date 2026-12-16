@@ -1,0 +1,92 @@
+{"step": "start", "mode": "parallel", "live_MB": 5.4, "free_kept_MB": 0.4, "anon_MB": 6.8, "time": "13:38:13"}
+{"step": "loaded", "rows": 1, "ms_first": 1138.9, "ms_last": 1138.9, "n": 1, "live_MB": 26.9, "free_kept_MB": 549.1, "anon_MB": 561.1, "time": "13:38:14"}
+{"step": "parallel 1", "ok": 0, "ms_first": 2811.7, "time": "13:38:17"}
+Exception in thread Thread-10:
+Traceback (most recent call last):
+  File "<path>/threading.py", line 973, in _bootstrap_inner
+    self.run()
+  File "<path>/threading.py", line 910, in run
+    self._target(*self._args, **self._kwargs)
+  File "<scratch>/heap/soak.py", line 26, in one
+    s2 = Study(OUT); extra = "".join(f" let $k{m} = {m};" for m in range(j))
+  File "<scratch>/heap/heaplib.py", line 20, in __init__
+Exception in thread Thread-14:
+Traceback (most recent call last):
+  File "<path>/threading.py", line 973, in _bootstrap_inner
+Exception in thread Thread-13:
+Traceback (most recent call last):
+  File "<path>/threading.py", line 973, in _bootstrap_inner
+    self.run()
+Exception in thread Thread-12:
+  File "<path>/threading.py", line 910, in run
+Traceback (most recent call last):
+  File "<path>/threading.py", line 973, in _bootstrap_inner
+    self.run()
+  File "<path>/threading.py", line 910, in run
+    self.s = Server(URL, timeout=600); assert self.s.wait_ready(60); self.out = open(out, "a")
+AssertionError
+    self.run()
+  File "<path>/threading.py", line 910, in run
+    self._target(*self._args, **self._kwargs)
+  File "<scratch>/heap/soak.py", line 26, in one
+    self._target(*self._args, **self._kwargs)
+  File "<scratch>/heap/soak.py", line 26, in one
+    self._target(*self._args, **self._kwargs)
+  File "<scratch>/heap/soak.py", line 26, in one
+    s2 = Study(OUT); extra = "".join(f" let $k{m} = {m};" for m in range(j))
+  File "<scratch>/heap/heaplib.py", line 20, in __init__
+    s2 = Study(OUT); extra = "".join(f" let $k{m} = {m};" for m in range(j))
+    s2 = Study(OUT); extra = "".join(f" let $k{m} = {m};" for m in range(j))
+    self.s = Server(URL, timeout=600); assert self.s.wait_ready(60); self.out = open(out, "a")
+AssertionError
+  File "<scratch>/heap/heaplib.py", line 20, in __init__
+  File "<scratch>/heap/heaplib.py", line 20, in __init__
+    self.s = Server(URL, timeout=600); assert self.s.wait_ready(60); self.out = open(out, "a")
+AssertionError
+    self.s = Server(URL, timeout=600); assert self.s.wait_ready(60); self.out = open(out, "a")
+AssertionError
+Exception in thread Thread-9:
+Traceback (most recent call last):
+  File "<path>/threading.py", line 973, in _bootstrap_inner
+    self.run()
+  File "<path>/threading.py", line 910, in run
+    self._target(*self._args, **self._kwargs)
+  File "<scratch>/heap/soak.py", line 26, in one
+    s2 = Study(OUT); extra = "".join(f" let $k{m} = {m};" for m in range(j))
+  File "<scratch>/heap/heaplib.py", line 20, in __init__
+    self.s = Server(URL, timeout=600); assert self.s.wait_ready(60); self.out = open(out, "a")
+AssertionError
+Exception in thread Thread-15:
+Traceback (most recent call last):
+  File "<path>/threading.py", line 973, in _bootstrap_inner
+Exception in thread Thread-16:
+Traceback (most recent call last):
+  File "<path>/threading.py", line 973, in _bootstrap_inner
+    self.run()
+    self.run()
+  File "<path>/threading.py", line 910, in run
+  File "<path>/threading.py", line 910, in run
+    self._target(*self._args, **self._kwargs)
+  File "<scratch>/heap/soak.py", line 26, in one
+    self._target(*self._args, **self._kwargs)
+  File "<scratch>/heap/soak.py", line 26, in one
+    s2 = Study(OUT); extra = "".join(f" let $k{m} = {m};" for m in range(j))
+  File "<scratch>/heap/heaplib.py", line 20, in __init__
+    self.s = Server(URL, timeout=600); assert self.s.wait_ready(60); self.out = open(out, "a")
+    s2 = Study(OUT); extra = "".join(f" let $k{m} = {m};" for m in range(j))
+  File "<scratch>/heap/heaplib.py", line 20, in __init__
+AssertionError
+    self.s = Server(URL, timeout=600); assert self.s.wait_ready(60); self.out = open(out, "a")
+AssertionError
+Exception in thread Thread-11:
+Traceback (most recent call last):
+  File "<path>/threading.py", line 973, in _bootstrap_inner
+    self.run()
+  File "<path>/threading.py", line 910, in run
+    self._target(*self._args, **self._kwargs)
+  File "<scratch>/heap/soak.py", line 26, in one
+    s2 = Study(OUT); extra = "".join(f" let $k{m} = {m};" for m in range(j))
+  File "<scratch>/heap/heaplib.py", line 20, in __init__
+    self.s = Server(URL, timeout=600); assert self.s.wait_ready(60); self.out = open(out, "a")
+AssertionError
+{"step": "DIED", "at": 2, "state": "exited exit=137 oom=true", "error": "max() arg is an empty sequence"}

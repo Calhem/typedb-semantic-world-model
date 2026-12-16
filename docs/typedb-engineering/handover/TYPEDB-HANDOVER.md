@@ -1,6 +1,9 @@
 # TypeDB 3.14.1: engineering handover from the USWM native-semantics work
 
-Final version, 2026-12-16, for the TypeDB core team. It replaces v1 (2026-12-15, which covered TL-P-1 only).
+Revision 3, 2026-12-16 (LABS-1.081), for the TypeDB core team. It replaces v1 (2026-12-15, TL-P-1 only) and v2
+(2026-12-16). New in this revision: the memory findings TL-P-5 and TL-P-6 are explained and re-classified (§3.4, §3.5),
+repeated function evaluation is documented as an optimisation opportunity with a generic reproduction (§3.8, TL-P-9),
+and some suspected causes from v2 are withdrawn (§3.7).
 
 **About USWM.**
 - USWM is a bitemporal, multi-perspective world-model ontology: attestations with acceptance, supersession,
@@ -20,18 +23,25 @@ Final version, 2026-12-16, for the TypeDB core team. It replaces v1 (2026-12-15,
    - **Rate:** 40% of first executions on a fresh database; 0% once the query has answered in that server process.
    - **Supported avoidance:** count instead of negation, or write the negated pattern out (0/800 per rule).
    - **Corrections to earlier reports:** `with fun` and has-constraints are not needed to trigger it.
-2. **Memory (TL-P-5, TL-P-6) and first-execution cost (TL-P-7)** (resource problems, NEEDS CLARIFICATION).
-   - The first execution of one composed-function query allocates 0.45-1.3 GB on a 37-entity database.
-   - That memory is kept: repeated runs add nothing, a schema commit makes recompilation add more, and deleting the
-     database does not reliably release it. In the project's runs this OOM-killed capped servers.
-   - First executions take 5-120× longer than warm ones (up to 291 s against 37 s).
+2. **Repeated function evaluation (TL-P-9, new): a potential TypeDB optimisation opportunity.**
+   - Ordinary (non-recursive) function calls are evaluated again at every call site and for every row, even with equal
+     arguments. With nested functions, time and memory grow as calls-per-function to the power of the depth.
+   - **Generic reproduction, three items in the database:** functions nested 9 deep, each calling the previous one in
+     three places, need 0.9 s and 1.3 GB; 10 deep kills a 2.5 GB server.
+   - **The engine already has the remedy for recursive functions.** Adding one redundant self-recursive branch to each
+     function leaves the answers unchanged (64 of 64) and brings depth 9 down to 7 ms and 15 MB resident in total.
+   - This explains most of TL-P-4 and TL-P-5, and the memory peaks behind TL-P-6.
+2b. **Memory (TL-P-5, TL-P-6): re-classified.** The memory that "stays" after a query is **allocator retention** of
+   that peak: the program has freed it, glibc has not returned it to the system. The plan cache is bounded, we found
+   no unbounded growth in sequential use, and **we found no memory leak**. The real problem is the size of the peak.
+   Concurrent queries need it at the same time: 8 parallel clients OOM-killed a 2.5 GB server. First executions are
+   also slower than later ones (TL-P-7).
 3. **Performance of composed functions (TL-P-4 and the exp2/exp3 measurements).**
    - Native answers are correct (0 differences in about 6,900 comparisons) but often slower than the Python reader:
      - a question context: 1.84 s against 0.6 s;
      - nested negation: 1.16 s against 0.14 s;
      - identity closure: a 4.3 s median, with a 25 s p95.
-   - The composed function costs about 10× the sum of its parts. We suspect repeated evaluation per call site and per
-     binding (no sharing or tabling).
+   - The composed function costs about 10× the sum of its parts. The cause is now identified: see item 2 and §3.8.
 4. **Language items TL-1 to TL-9, TL-P-2 and TL-P-3.** All were re-verified on 3.14.1.
    - Most are limitations or questions of intent: lists, cycle-safe value recursion, composite keys, struct literals,
      error messages.
@@ -408,15 +418,47 @@ Per query, for seed 11, system, knowledge time "now", t = 7 (`perf/plans/exp3-br
     already compiled other shapes.
   - We did not observe a query that should have hit the 15 s transaction timeout, so "timeout not enforced" is
     **unverified here**.
+- **Explained in revision 3.** This is execution memory, not plan memory: a cached run needs the same amount as the
+  first (§3.5), and it follows the number of nested function calls (§3.8). The second run above adds nothing because
+  it reuses memory the allocator kept.
 - **Classification:** performance and resource problem. Severity: high. 1.3 GB for a query over about 20
   attestations is out of proportion to the data. NEEDS CLARIFICATION on two points:
-  - Is the memory per compiled plan expected?
+  - Can the memory of finished sub-evaluations be released or reused while the query is still running?
   - Does `transactionTimeoutMillis` bound query compilation and execution?
 
-### 3.5 TL-P-6: memory retained after compilation (F-2)
-- **Reproduction:** `tools/memory_retention.py` with `repro/TL-P-6/steps*.json`. It measures cgroup v2
-  `memory.stat` anon after each step on a freshly recreated crash-server process.
-- **Data and queries:** the same data and library as TL-P-5, with the BR-01 queries (`wm_holds_answer` and others).
+### 3.5 TL-P-6: memory kept after a query (F-2). Allocator retention, not a leak
+- **What v2 reported.** After one composed-function query, resident memory stayed at 0.5-1.4 GB: not released by
+  idling, by a schema commit or by deleting the database. v2 suspected an unbounded plan cache. That was wrong.
+- **New method.** Resident memory alone cannot tell these cases apart, so a small `LD_PRELOAD` probe
+  (`repro/TL-P-6/heap/heapprobe.c`) reads glibc's own figures in a throwaway container: live heap, freed-but-kept
+  heap, and the effect of `malloc_trim(0)`, which returns free memory to the system.
+
+**The four possibilities, separated:**
+
+| Question | Answer | Evidence (`repro/TL-P-6/heap/results/`) |
+|---|---|---|
+| **Allocator retention?** | **Confirmed.** This is what was observed. | After the query: 769 MB resident, only 26.8 MB live. After `malloc_trim`: 13-29 MB resident. |
+| **Compilation caching?** | **Present, small and bounded.** | About 0.9 MB live per distinct plan. 400 distinct plans: growth of 0.9 MB per plan up to 100, about 0.1 up to 200, then 6 MB in total over the last 200. This fits the cache sizes in the 3.14.1 source (executable plans 100, parse 200, translation 200; counted in entries, not bytes). Very large plans could make a 100-entry cache large. |
+| **Unbounded growth?** | **Not found in sequential use.** | 25 schema commits with recompilation: live 24-25 MB, resident level at about 874 MB. 500 cached runs: no growth. 25 create/load/query/delete cycles: live 6.2 → 6.8 MB, resident 749 → 835 MB, 23 MB after a trim. |
+| **A memory leak?** | **None confirmed.** | After 400 plans, deleting the database leaves 5.9 MB live (5.5 MB on an empty server). The 0.6 MB rise over 25 database cycles is too small to call. |
+
+- **The peak is needed on every run, not only when compiling** (`split.jsonl`, trimmed between runs): first run
+  757 MB, second (plan cached) 763 MB, third 769 MB. v2's statement that "repeats add nothing" was true only because
+  repeats reuse the memory the allocator kept.
+- **Concurrency multiplies it.** 8 clients running 8 variants at once OOM-killed a fresh 2.5 GB server, twice out of
+  two. This is the practical risk for a service.
+- **Allocator settings did not help.** `MALLOC_ARENA_MAX=2` with `MALLOC_TRIM_THRESHOLD_=128 MB` gave the same resident
+  level (849 MB) and the same parallel OOM. Only an explicit `malloc_trim(0)` returned the memory.
+- **Not explained:** v2's step from 872 to 1,404 MB after one schema commit (below) did not recur in 25 repetitions.
+- **Classification:** resource problem. The retention itself is normal allocator behaviour and low severity; the peak
+  (TL-P-5, TL-P-9) is high. Possible improvements: reduce the peak (§3.8); a per-query memory limit that fails the
+  query and not the server; returning free memory when idle.
+- **Probe limits.** glibc's `mallinfo2` covers the whole process but not RocksDB's own allocations if they bypass
+  malloc. The container ran with the probe loaded; timings with and without it were not compared.
+
+**Original v2 measurements (resident memory only), kept for reference**
+- **Reproduction:** `tools/memory_retention.py` with `repro/TL-P-6/steps*.json`, the same data and library as TL-P-5,
+  with the BR-01 queries (`wm_holds_answer` and others).
 - **Clean run** (09:48-09:49 UTC, `repro/TL-P-6/result-recreate-3.14.1.jsonl`):
 
   | Step | anon MB |
@@ -447,16 +489,6 @@ Per query, for seed 11, system, knowledge time "now", t = 7 (`perf/plans/exp3-br
   | database deleted | 1,415 |
   | 30 s later | 1,407 |
 
-- **Observed.**
-  - The first execution of a query shape costs hundreds of MB, and repeats and new constants add nothing.
-  - A schema commit forces recompilation, and the new allocation adds to the old one.
-  - Deleting the database releases nothing in one case and part of it (about 440 MB) in another.
-  - The memory is not returned within 20-30 s of idling.
-  - Sequences like this OOM-killed a 1.5 GB server in the pin agent's runs (I-5..I-7).
-- **Classification:** resource problem. It is possibly a cache without eviction, or allocator retention (freed but
-  not returned to the OS). Severity: high for a long-running server whose schema functions evolve.
-  NEEDS CLARIFICATION: is the plan or function cache bounded, and is it keyed per database and schema version?
-
 ### 3.6 TL-P-7: first-execution cost
 - **Observed.** The first execution of a function-heavy query on a fresh database is often far slower than later
   runs:
@@ -467,10 +499,12 @@ Per query, for seed 11, system, knowledge time "now", t = 7 (`perf/plans/exp3-br
   | PI-10 q1 | 21.8 s | 1.16 s |
   | BR-01 part 0 | 1.2-1.4 s | 0.16-0.24 s |
 
-- **Connection to TL-P-6.** The same first executions allocate the retained memory, so the first-run cost and the
-  memory growth are probably the same mechanism.
-- **Suspected cause, not shown.** Planning or compilation of nested function calls (each function body planned per
-  call site and per binding mode), which would also explain why repeats with other constants are cheap.
+- **Not the same thing as the memory** (correction to v2). First and cached runs need the same memory (§3.5).
+- **Cause not established.** v2 suspected that each function body is planned per call site and binding mode. The
+  3.14.1 source does not support that: functions are compiled once per compilation pass and shared by their call
+  sites. They are compiled again for each new query shape (`compiler/executable/function/mod.rs` carries the comment
+  "TODO: Cache compiled schema functions?"). Part of the gap may also be memory being obtained from the system for the
+  first time.
 - **Classification:** performance problem. Severity: medium-high. A native service would need warm-up after every
   start and schema change. NEEDS CLARIFICATION.
 
@@ -479,19 +513,98 @@ Per query, for seed 11, system, knowledge time "now", t = 7 (`perf/plans/exp3-br
 - Cost grows with the composition of functions under negation, not with data: the datasets have 13-60 entities.
 - Removing one negation level (PI-10 q2) or the pairwise join cuts the cost about 10×.
 - In exp2 the composed `same_class` costs about 10× the sum of its parts.
-- First executions are 5-120× slower than warm ones, and they allocate 0.4-1.3 GB that stays allocated.
+- First executions are 5-120× slower than warm ones. The 0.4-1.3 GB peak is needed by every execution (§3.5).
 - Every warm answer is identical across passes.
 
-**Suspected.**
-1. **Repeated evaluation.** A function called in several branches or under `not`, with the same arguments, is
-   evaluated per call site and per outer row. We saw no sign of sharing or tabling across call sites, which fits
-   `same_class` and `excluded_by`.
-2. **Recursion.** `reach` re-derives link states for every step of the recursion (`judged` per link per level).
-3. **Negation.** A negation over a function stream is evaluated per outer binding.
-4. **Planning.** Compilation per call site and binding mode drives the first-execution cost and the memory (TL-P-6,
-   TL-P-7).
+**The v2 suspicions, revisited.**
 
-All four need engine-side confirmation: the HTTP API does not expose plans or profiles.
+| v2 suspicion | Now |
+|---|---|
+| A function called in several places with the same arguments is evaluated each time | **Supported** by experiment and by the source (§3.8) |
+| `reach` re-derives link states at every recursion step | consistent with the above; not isolated |
+| A negation over a function stream is evaluated per outer row | supported by the source (`nested_pattern_executor.rs`) |
+| Compilation per call site drives first-execution cost and memory | **withdrawn** (§3.5, §3.6) |
+
+### 3.8 TL-P-9: repeated evaluation of non-recursive functions. Potential optimisation opportunity
+**Observation.** Each call of an ordinary function is executed where it stands, for every input row. Two calls with
+equal arguments do the work twice. In nested functions this multiplies at every level.
+
+**Generic reproduction** (`repro/TL-P-6/heap/`, no application content). Three `item`s, two `link`s. Function `f<k>`
+calls `f<k-1>` in three places, one of them inside `not`. Memory is the resident peak of one cached run:
+
+| Depth | Ordinary functions | One call per function (control) | Same functions plus a redundant recursive branch |
+|---|---|---|---|
+| 5 | 18 ms, 29 MB | 4 ms, 11 MB | 6 ms, 13 MB |
+| 7 | 113 ms, 159 MB | 4 ms, 11 MB | 8 ms, 14 MB |
+| 8 | 270 ms, 449 MB | - | 4 ms, 14 MB |
+| 9 | 926 ms, 1,288 MB | 4 ms, 11 MB | 7 ms, 15 MB |
+| 10 | **OOM kill at 2.5 GB** | - | 5 ms, 15 MB |
+| 12 / 20 | - | 4 ms, 11-12 MB | 7 ms, 16 MB (depth 12) |
+
+- Time and memory grow about 3× per level: the number of calls per function. The data does not grow.
+- The control shows that depth itself is cheap. The cost is the number of calls.
+- The redundant branch is `or { let $y in f<k>($x); }`. It adds no answers: both forms gave the same answers as a
+  direct evaluation in Python (64 of 64, on a graph with a cycle).
+
+**What the 3.14.1 source says** (read on GitHub at the release tag, not stepped through in a debugger).
+- `executor/read/tabled_functions.rs` memoises calls by function and arguments, for functions marked `Tabled`.
+- `executor/read/nested_pattern_executor.rs` runs other calls per input row, with no memoisation.
+- That only recursive functions are marked `Tabled` is our inference. The experiment above agrees with it.
+
+**Effect on a real query** (the same question, data and answer; TL-P-5 data, 57-function library):
+
+| Form | Warm time | Resident memory after one run (about 25-50 MB before it) |
+|---|---|---|
+| nested functions as written | 349-521 ms (145 ms in another session) | 491-794 MB |
+| the same functions, 7 of them made recursive mechanically (`wrap.py`) | 58-67 ms | 91 MB |
+| rewritten as query stages that evaluate each record once (`staged.tql`) | 9 ms | 49 MB |
+
+**So the cost is shared between engine and formulation.** A different formulation avoids it, which shows that the
+formulation matters. But the same formulation is cheap when the engine shares calls, which shows that the missing
+sharing is an engine characteristic. Neither explanation is sufficient alone.
+
+**Why it matters.** Functions are the natural way to build reusable semantics in TypeQL. Today a user pays
+exponentially for composing them, and the remedies are to flatten the query or to add a branch that looks like a
+mistake.
+
+**Possible directions, for the engine team to judge.**
+1. Table a non-recursive function when it has several call sites or is called from a nested pattern.
+2. An annotation that asks for tabling on a function.
+3. Share equal calls within one query (common subexpression elimination).
+4. Release the memory of finished sub-evaluations while the query runs.
+
+**Classification:** performance, potential optimisation opportunity. Not claimed as a defect: the answers are correct.
+Severity for a native-semantics architecture: high. **Caution:** the recursive branch is a workaround that depends on
+current engine behaviour. Please tell us whether it is safe to rely on; TL-P-8 is a panic involving recursive functions.
+
+**Effect across a whole workload.** 60 world-model questions, each checked against the reference implementation, on a
+1.5 GB server:
+
+| | Functions as written | 17 stream functions made recursive mechanically |
+|---|---|---|
+| correct | 56 of 60 | 60 of 60 (2 of the 4 were gaps in our own library, fixed at the same time; the other 2 were a timeout and an OOM kill) |
+| slowest question | 238 s | 3.2 s (it varied from 1.1 to 7.6 s between builds of the library) |
+| median speed-up per question | - | 6×; best 739×; one question became slower |
+| all 60 in one server process | not possible (OOM; a restart per group was needed) | 8 loops, 480 of 480 correct, resident memory level at 313-324 MB, no panic |
+
+The workload itself is not in this package; the single query above is.
+
+### 3.9 TL-P-10: a function's body narrows its declared argument type, and the caller silently loses rows
+- **Minimal TypeQL** (`repro/TL-P-10/`): `fact` is abstract with subtypes `loc` and `cls`, one instance of each.
+  ```
+  fun n_loc($c: fact) -> integer: match $c isa loc; return count($c);
+  match $c isa fact; $c has n $n; let $q = n_loc($c); select $n, $q;
+  ```
+- **Expected:** two rows, with `$q` = 1 for the `loc` and 0 for the `cls`. The parameter is declared as `fact`, and
+  `count` over nothing is 0.
+- **Actual:** one row. The `cls` disappears, without an error. With `$c isa cls` in the caller, the query is rejected
+  (`[INF11]`).
+- **Reading:** the argument type inferred from the body (`loc`) is applied to the caller's variable.
+- **Workaround:** give the body a branch for the other types: `{ $c isa loc; ... } or { not { $c isa loc; }; ... }`.
+- **Impact:** medium. Answers can be silently incomplete. It also bears on the TL-P-1 avoidance of counting in place of
+  negation: the count helper must accept every type the caller passes.
+- **Classification:** suspected defect or documentation gap. NEEDS CLARIFICATION: is narrowing intended for a declared
+  parameter type?
 
 ## 4. Language and engine items TL-1 to TL-9 and TL-P-2, TL-P-3 (re-verified on 3.14.1)
 
@@ -734,10 +847,12 @@ Section 3 covers where native execution is slower.
 |---|---|---|---|---|---|
 | 1 | TL-P-1 | read query panics the server (`checker.rs:485:83`, `:493:83`), nondeterministic on first execution | engine defect | **CONFIRMED defect** (standalone reproduction, 40/100) | critical |
 | 1b | TL-P-8 | read query panics the server (`immediate_executor.rs:318:51`, index out of bounds) when a recursive function is evaluated twice and joined with `is` | engine defect | **CONFIRMED defect** (standalone reproduction, 5/5 on recheck) | high |
-| 2 | TL-P-6 | memory from compiling composed-function queries retained; schema commit recompiles without freeing; database delete does not reliably free | resource problem | reproduced; NEEDS CLARIFICATION (unbounded cache? allocator?) | high |
-| 3 | TL-P-5 | one query over composed negations allocates about 1.3 GB on about 20 attestations; OOM kills in combination with TL-P-6; transaction timeout reported not to stop it (unverified here) | resource / performance problem | reproduced (memory); NEEDS CLARIFICATION | high |
+| 2 | TL-P-9 | non-recursive function calls with equal arguments are evaluated every time; cost and memory grow exponentially with nesting | performance, **optimisation opportunity** | reproduced on a generic schema; mechanism supported by the source | high |
+| 2b | TL-P-6 | memory kept after a query: allocator retention of the execution peak. Plan cache bounded; no leak found | resource problem | **explained** (revision 3) | low by itself; high for concurrent peaks |
+| 2c | TL-P-10 | a function body narrows its declared argument type; the caller silently loses rows | suspected defect / documentation | reproduced; NEEDS CLARIFICATION | medium (silently incomplete answers) |
+| 3 | TL-P-5 | one query over composed negations allocates about 1.3 GB on about 20 attestations; a consequence of TL-P-9; OOM kills, above all with concurrent queries; transaction timeout reported not to stop it (unverified here) | resource / performance problem | reproduced (memory); NEEDS CLARIFICATION | high |
 | 4 | TL-P-7 | first execution 5-120× slower than warm (up to 291 s) | performance problem | reproduced; NEEDS CLARIFICATION | medium-high |
-| 5 | TL-P-4 + exp2/exp3 | composed functions: nested negation 10×, identity closure about 10× the sum of its parts, a question context 3× the Python reader | performance problem | measured; NEEDS CLARIFICATION (sharing or tabling of function calls?) | medium-high |
+| 5 | TL-P-4 + exp2/exp3 | composed functions: nested negation 10×, identity closure about 10× the sum of its parts, a question context 3× the Python reader | performance problem | measured; explained by TL-P-9 | medium-high |
 | 6 | TL-4 | value-carrying recursion over cycles never terminates (no error, no guard) | language limitation | NEEDS CLARIFICATION (by design?) | medium |
 | 7 | TL-5, TL-P-2 | no list values and no list parameters (no paths, no visited sets) | language limitation | NEEDS CLARIFICATION (planned?) | medium |
 | 8 | TL-6 | no composite keys and no uniqueness of role players | language limitation | NEEDS CLARIFICATION (roadmap) | medium |
@@ -751,9 +866,11 @@ Section 3 covers where native execution is slower.
 
 **Questions for the engineers, in priority order.**
 1. Are TL-P-1 and TL-P-8 known? A backtrace with `RUST_BACKTRACE=1` on `repro-minimal/` would locate the plan variant.
-2. Is plan or compiled-function memory bounded, and what releases it (TL-P-5..7)?
-3. Are function calls with equal arguments shared or tabled within a query (TL-P-4)?
-4. What is the intended idiom for "holds unless a deciding fact disagrees"? We currently use count helpers.
+2. Could non-recursive function calls be shared or tabled, automatically or by annotation (TL-P-9)? Is making a function
+   recursive a safe way to get that today?
+3. Can one query's memory be limited, so that it fails and not the server (TL-P-5)?
+4. Is it intended that a function body narrows the caller's variable (TL-P-10)?
+5. What is the intended idiom for "holds unless a deciding fact disagrees"? We currently use count helpers.
 
 ## 7. Files and reproduction index
 - `README.md`: the package contents.
@@ -764,7 +881,9 @@ Section 3 covers where native execution is slower.
   - every run log (`results-*.jsonl`, `results-batch-output.txt`).
 - `repro/TL-P-1/`: the full fixture reproduction, with the original pilot queries and the server logs.
 - `repro/TL-P-1-493/`: the second panic site.
-- `repro/TL-P-5/`, `repro/TL-P-6/`: the memory reproductions and measurements.
+- `repro/TL-P-5/`, `repro/TL-P-6/`: the memory reproductions and measurements. `repro/TL-P-6/heap/` holds the generic
+  reproduction of TL-P-9 and the heap study of TL-P-6, with its own README.
+- `repro/TL-P-10/`: silent narrowing of a function argument.
 - `repro/TL-1` … `repro/TL-9`, `repro/TL-P-2`, `repro/TL-P-3`: probes (`probe.tqlx`) with verbatim results
   (`result-3.14.1.txt`).
 - `perf/`: datasets (`data/<set>/schema.tql`, `data.tql`, `counts.json`), timing plans (`plans/`), the plan

@@ -1,0 +1,7 @@
+{"step": "loaded, trimmed", "live_MB": 26.0, "free_kept_MB": 27.7, "anon_MB": 27.3, "time": "13:47:45"}
+{"step": "first run (compiles and runs)", "rows": 1, "ms_first": 802.2, "ms_last": 802.2, "n": 1, "live_MB": 26.9, "free_kept_MB": 762.3, "anon_MB": 757.2, "time": "13:47:46"}
+{"step": "  trimmed", "live_MB": 26.9, "free_kept_MB": 762.3, "anon_MB": 29.0, "time": "13:47:46"}
+{"step": "second run (plan cached)", "rows": 1, "ms_first": 570.3, "ms_last": 570.3, "n": 1, "live_MB": 26.9, "free_kept_MB": 755.2, "anon_MB": 762.6, "time": "13:47:47"}
+{"step": "  trimmed", "live_MB": 26.9, "free_kept_MB": 755.2, "anon_MB": 29.1, "time": "13:47:47"}
+{"step": "third run (plan cached)", "rows": 1, "ms_first": 328.9, "ms_last": 328.9, "n": 1, "live_MB": 26.9, "free_kept_MB": 762.2, "anon_MB": 769.0, "time": "13:47:47"}
+{"step": "  trimmed", "live_MB": 26.9, "free_kept_MB": 762.2, "anon_MB": 29.1, "time": "13:47:48"}
