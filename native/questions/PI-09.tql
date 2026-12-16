@@ -1,0 +1,11 @@
+# PI-09 (spatial frame chain): transform_between({"world": "w", "source": "fr-carriage", "target": "fr-hall", "t": "T5"})
+# scenario: e2-s-gantry
+# define: uswm-core.tql uswm-spatial.tql
+# contract: reader-contracts.md transform_between (Part B); frame-transform/v1
+# part 0: the composed transforms of the shortest judged chains (at most 3 edges): wm_tf_hops, wm_tf_path
+match
+  $w isa world, has wm-id "w";
+  $s isa spatial-frame, has wm-id "fr-carriage"; $g isa spatial-frame, has wm-id "fr-hall";
+  let $h = wm_tf_hops($s, $g, $w, "system", 2999-01-01T00:00:00Z, 2026-11-05T09:00:00Z);
+  let $qw, $qx, $qy, $qz, $tx, $ty, $tz, $n in wm_tf_path($s, $g, $w, "system", 2999-01-01T00:00:00Z, 2026-11-05T09:00:00Z); $n == $h;
+select $qw, $qx, $qy, $qz, $tx, $ty, $tz;

@@ -1,0 +1,46 @@
+# EV-02 (evidence through identity): evidence({"world": "w", "type": "member-of", "roles": {"member": "e2", "group": "coll-k"}, "t": "T10", "as_of": "@before-dispute"})
+# scenario: e2-xi-cycle-1
+# define: uswm-core.tql
+# contract: reader-contracts.md holds 6 (P-HO-1); ID-2..ID-8
+# part 0: answer (status, holds) for an existing content: wm_holds_answer
+# part 1: NOT_YET_KNOWN when no content of that exact form exists at all (reduce count == 0)
+# part 2: support: the deciding attestations (polarity layer at the nearest depth), with polarity
+# part 3: alternatives: unreviewed, not superseded, with a verdict at t
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "e2"; let $m1 in wm_members($x1, $w, "system", {{mark:before-dispute}});
+  $x2 isa particular, has wm-id "coll-k"; let $m2 in wm_members($x2, $w, "system", {{mark:before-dispute}});
+  $c isa member-of (member: $m1, group: $m2);
+  let $s, $h in wm_holds_answer($c, $w, "system", {{mark:before-dispute}}, 2026-11-10T09:00:00Z);
+select $s, $h;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "e2"; let $m1 in wm_members($x1, $w, "system", {{mark:before-dispute}});
+  $x2 isa particular, has wm-id "coll-k"; let $m2 in wm_members($x2, $w, "system", {{mark:before-dispute}});
+  $c isa member-of (member: $m1, group: $m2);
+reduce $n = count($c);
+match $n == 0; let $s = "NOT_YET_KNOWN"; let $h = "null";
+select $s, $h;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "e2"; let $m1 in wm_members($x1, $w, "system", {{mark:before-dispute}});
+  $x2 isa particular, has wm-id "coll-k"; let $m2 in wm_members($x2, $w, "system", {{mark:before-dispute}});
+  $c isa member-of (member: $m1, group: $m2);
+  let $aid, $v, $pol in wm_support($c, $w, "system", {{mark:before-dispute}}, 2026-11-10T09:00:00Z);
+select $aid, $v, $pol;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "e2"; let $m1 in wm_members($x1, $w, "system", {{mark:before-dispute}});
+  $x2 isa particular, has wm-id "coll-k"; let $m2 in wm_members($x2, $w, "system", {{mark:before-dispute}});
+  $c isa member-of (member: $m1, group: $m2);
+  let $c2 in wm_class_of($c, $w, "system", {{mark:before-dispute}});
+  $a isa attestation (content: $c2);
+  let $alt = wm_alternative($a, $w, "system", {{mark:before-dispute}}, 2026-11-10T09:00:00Z); $alt == true;
+  $a has wm-id $aid;
+select $aid;
+distinct;

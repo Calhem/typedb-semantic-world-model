@@ -1,0 +1,90 @@
+# LABS-1.080 D variant "tally" (experimental; disposable b0-perf-* databases only). Requires audit.tql (deciding).
+# Idea: the audit's `judged` evaluates `deciding` up to six times per content (three branches, each a positive call
+# and a negated call), and every caller (`slot_conflicts`, `excluded_by`, `same_class`, `in_conflict`) multiplies that
+# again. Here `deciding` is evaluated ONCE per content and reduced to two counts (positive and negative deciding
+# verdicts); the three-valued judgement is a comparison of those counts. Same semantics as `judged`:
+# holds = some true and no false, does-not-hold = some false and no true, disputed = both.
+define
+
+fun tally($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> integer, integer:
+  match let $a, $v in deciding($c, $w, $p, $k, $t);
+    { $v == true; let $pos = 1; let $neg = 0; } or { $v == false; let $pos = 0; let $neg = 1; };
+  return sum($pos), sum($neg);
+
+fun judged1($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match let $np, $nn = tally($c, $w, $p, $k, $t);
+    { $np > 0; $nn == 0; let $j = "holds"; } or { $np == 0; $nn > 0; let $j = "does-not-hold"; } or
+    { $np > 0; $nn > 0; let $j = "disputed"; };
+  return { $j };
+
+fun holds1($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> boolean:
+  match let $np, $nn = tally($c, $w, $p, $k, $t); $np > 0; $nn == 0;
+  return check;
+
+fun parts_at1($whole: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    { $c isa part-of (whole: $whole, part: $x); let $h = holds1($c, $w, $p, $k, $t); $h == true; } or
+    { $c2 isa part-of (whole: $whole, part: $m); let $h2 = holds1($c2, $w, $p, $k, $t); $h2 == true;
+      let $x in parts_at1($m, $w, $p, $k, $t); };
+  return { $x };
+
+fun slot_values1($x: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { place, string }:
+  match $c isa located-at (located: $x, place: $pl); let $j in judged1($c, $w, $p, $k, $t);
+    { $j == "holds"; } or { $j == "disputed"; };
+  return { $pl, $j };
+
+# identity: a same-as link's judgement is timeless (verdict = polarity), so any valid time gives the same tally
+fun link_holds1($c: same-as, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $np, $nn = tally($c, $w, $p, $k, 2000-01-01T00:00:00Z); $np > 0; $nn == 0;
+  return check;
+
+fun link_bad1($c: same-as, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $np, $nn = tally($c, $w, $p, $k, 2000-01-01T00:00:00Z); $nn > 0;
+  return check;
+
+fun linked1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match $c isa same-as (same: $x, same: $y); not { $x is $y; };
+    let $h = link_holds1($c, $w, $p, $k); $h == true;
+  return { $y };
+
+fun reach1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { let $y in linked1($x, $w, $p, $k); } or
+    { let $m in linked1($x, $w, $p, $k); let $y in reach1($m, $w, $p, $k); };
+  return { $y };
+
+fun component1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular; $y is $x; } or
+    { let $y in reach1($x, $w, $p, $k); };
+  return { $y };
+
+# ID-5: one evaluation of the component, then links leaving its members whose other end is also in the component
+fun in_conflict1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $u in component1($x, $w, $p, $k);
+    $c isa same-as (same: $u, same: $v); not { $u is $v; };
+    let $b = link_bad1($c, $w, $p, $k); $b == true;
+    let $v2 in component1($x, $w, $p, $k); $v2 is $v;
+  return check;
+
+fun same_class1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular; $y is $x; } or
+    { let $b = in_conflict1($x, $w, $p, $k); $b == false; let $y in reach1($x, $w, $p, $k); };
+  return { $y };
+
+# parts with the edge judged ONCE per edge: the audit's parts_at (and parts_at1) judge the same edge in both
+# disjunction branches (base and recursive); here the edge is judged first and the branches only choose the output.
+fun parts_at2($whole: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    $c isa part-of (whole: $whole, part: $m); let $h = holds1($c, $w, $p, $k, $t); $h == true;
+    { $x isa particular; $x is $m; } or { let $x in parts_at2($m, $w, $p, $k, $t); };
+  return { $x };
+
+# bounded-depth variant of parts_at2 (depth argument decremented per hop)
+fun parts_atd($whole: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz, $d: integer)
+    -> { particular }:
+  match
+    $c isa part-of (whole: $whole, part: $m); let $h = holds1($c, $w, $p, $k, $t); $h == true;
+    { $x isa particular; $x is $m; } or { $d > 1; let $d2 = $d - 1; let $x in parts_atd($m, $w, $p, $k, $t, $d2); };
+  return { $x };

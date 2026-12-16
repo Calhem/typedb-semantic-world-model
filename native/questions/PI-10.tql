@@ -1,0 +1,56 @@
+# PI-10 (measurement comparison): compare_measurements({"world": "w", "bearer": "mast-m5", "quality": "length", "t": "T12"})
+# scenario: e2-m-length-1
+# define: uswm-core.tql
+# contract: reader-contracts.md compare_measurements (Part C); D-CM-3/4
+# part 0: every compared pair (a < b by id) with its relation (closed-bound overlap, units, coverage, conditions)
+# part 1: the compared measurements with their SI ranges
+with fun used($t: datetime-tz) -> { attestation }:
+  match
+    $w isa world, has wm-id "w"; $b isa particular, has wm-id "mast-m5"; $qk isa quality-kind, has wm-id "length";
+    let $m in wm_members($b, $w, "system", 2999-01-01T00:00:00Z);
+    $c isa has-quality (bearer: $m, quality: $qk);
+    $a isa attestation (content: $c), has polarity true;
+    rests-on (attestation: $a, record: $r);
+    let $d in wm_usable($a, $w, "system", 2999-01-01T00:00:00Z);
+    let $v in wm_verdict($a, $t); $v == true;
+  return { $a };
+match
+  let $x in used(2026-11-12T09:00:00Z); let $y in used(2026-11-12T09:00:00Z);
+  $x has wm-id $xid; $y has wm-id $yid; $xid < $yid;
+  $x isa attestation (content: $cx); $y isa attestation (content: $cy);
+  $cx has lower $lx, has upper $ux, has coverage-level $kx;
+  $cy has lower $ly, has upper $uy, has coverage-level $ky;
+  $cx links (unit: $unx); $cy links (unit: $uny); $unx has wm-id $unxid; $uny has wm-id $unyid;
+  { $unxid == $unyid; let $dk = $kx - $ky; $dk <= 0.000001; $dk >= -0.000001;
+    not { rests-on (attestation: $x, record: $rx); $rx has condition $cn1;
+          not { rests-on (attestation: $y, record: $ry); $ry has condition $cn2; $cn2 == $cn1; }; };
+    not { rests-on (attestation: $y, record: $ry2); $ry2 has condition $cn3;
+          not { rests-on (attestation: $x, record: $rx2); $rx2 has condition $cn4; $cn4 == $cn3; }; };
+    { $lx <= $uy; $ly <= $ux; let $rel = "possibly compatible"; } or
+    { $ux < $ly; let $rel = "incompatible"; } or { $uy < $lx; let $rel = "incompatible"; }; } or
+  { $unxid == $unyid; let $dk3 = $kx - $ky; $dk3 <= 0.000001; $dk3 >= -0.000001;
+    { rests-on (attestation: $x, record: $rx3); $rx3 has condition $cn5;
+      not { rests-on (attestation: $y, record: $ry3); $ry3 has condition $cn6; $cn6 == $cn5; }; } or
+    { rests-on (attestation: $y, record: $ry4); $ry4 has condition $cn7;
+      not { rests-on (attestation: $x, record: $rx4); $rx4 has condition $cn8; $cn8 == $cn7; }; };
+    let $rel = "incomparable: conditions"; } or
+  { $unxid != $unyid; let $rel = "incomparable: units"; } or
+  { $unxid == $unyid; let $dk2 = $kx - $ky; { $dk2 > 0.000001; } or { $dk2 < -0.000001; };
+    let $rel = "incomparable: coverage levels"; };
+select $xid, $yid, $rel, $lx, $ux, $ly, $uy;
+distinct;
+# ---
+with fun used($t: datetime-tz) -> { attestation }:
+  match
+    $w isa world, has wm-id "w"; $b isa particular, has wm-id "mast-m5"; $qk isa quality-kind, has wm-id "length";
+    let $m in wm_members($b, $w, "system", 2999-01-01T00:00:00Z);
+    $c isa has-quality (bearer: $m, quality: $qk);
+    $a isa attestation (content: $c), has polarity true;
+    rests-on (attestation: $a, record: $r);
+    let $d in wm_usable($a, $w, "system", 2999-01-01T00:00:00Z);
+    let $v in wm_verdict($a, $t); $v == true;
+  return { $a };
+match
+  let $x in used(2026-11-12T09:00:00Z);
+  $x has wm-id $xid; $x isa attestation (content: $c); $c has lower $lo, has upper $up;
+select $xid, $lo, $up;

@@ -1,0 +1,42 @@
+# TL-P-8 candidate repro (TypeDB 3.14.1): self-contained, no USWM code. Mirrors the shape of the experimental
+# identity functions (native/perf/variants/tally.tql: linked1 / reach1 / component1 / in_conflict1), with each link's
+# judgement stored as two booleans instead of computed from attestations.
+define
+  attribute name, value string;
+  attribute good, value boolean;
+  attribute bad, value boolean;
+  entity node, owns name @key, plays link:same;
+  relation link, relates same @card(0..2), owns name @key, owns good, owns bad;
+
+  fun link_holds($c: link) -> boolean:
+    match $c has good true;
+    return check;
+
+  fun link_bad($c: link) -> boolean:
+    match $c has bad true;
+    return check;
+
+  fun linked($x: node) -> { node }:
+    match $c isa link (same: $x, same: $y); not { $x is $y; };
+      let $h = link_holds($c); $h == true;
+    return { $y };
+
+  fun reach($x: node) -> { node }:
+    match
+      { let $y in linked($x); } or
+      { let $m in linked($x); let $y in reach($m); };
+    return { $y };
+
+  fun component($x: node) -> { node }:
+    match
+      { $y isa node; $y is $x; } or
+      { let $y in reach($x); };
+    return { $y };
+
+  # reduction: same body, stream return instead of check
+  fun in_conflict($x: node) -> { node }:
+    match let $u in component($x);
+      $c isa link (same: $u, same: $v); not { $u is $v; };
+      let $b = link_bad($c); $b == true;
+      let $v2 in component($x); $v2 is $v;
+    return { $v2 };

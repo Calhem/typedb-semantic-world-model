@@ -1,0 +1,238 @@
+[
+ {
+  "history": 3,
+  "attestations": 52,
+  "forms": {
+   "pos-only": {
+    "ms": {
+     "n": 10,
+     "p50": 10.25,
+     "p95": 45.89,
+     "max": 45.89,
+     "min": 6.16
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 126.1
+   },
+   "neg-function": {
+    "ms": {
+     "n": 9,
+     "p50": 25.22,
+     "p95": 48.88,
+     "max": 48.88,
+     "min": 12.82
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 100.6
+   },
+   "judged": {
+    "ms": {
+     "n": 10,
+     "p50": 33.02,
+     "p95": 54.1,
+     "max": 54.1,
+     "min": 22.61
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 112.5
+   },
+   "tally": {
+    "ms": {
+     "n": 10,
+     "p50": 12.73,
+     "p95": 22.58,
+     "max": 22.58,
+     "min": 8.68
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 116.7
+   },
+   "set-diff": {
+    "ms": {
+     "n": 10,
+     "p50": 22.77,
+     "p95": 30.35,
+     "max": 30.35,
+     "min": 18.88
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 119.2
+   },
+   "no-restart": {
+    "ms": {
+     "n": 10,
+     "p50": 8.99,
+     "p95": 31.94,
+     "max": 31.94,
+     "min": 6.58
+    },
+    "agrees_with_judged": false,
+    "server_mem_peak_mib": 118.7
+   }
+  },
+  "failures": [
+   {
+    "history": 3,
+    "subject": "x1",
+    "form": "neg-function",
+    "rep": 0,
+    "query": "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id \"x1\"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $v == true; not { let $a2, $v2 in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $v2 == false; }; select $pid; distinct;",
+    "state": "exited exit=1 oom=false at=2026-12-16T11:05:11.524774001Z | The connection has been closed unexpectedly and no further operation is allowed."
+   },
+   {
+    "history": 3,
+    "subject": "x1",
+    "form": "neg-function",
+    "rep": 1,
+    "query": "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id \"x1\"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $v == true; not { let $a2, $v2 in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $v2 == false; }; select $pid; distinct;",
+    "state": "exited exit=1 oom=false at=2026-12-16T11:06:16.484422545Z | The connection has been closed unexpectedly and no further operation is allowed."
+   }
+  ]
+ },
+ {
+  "history": 12,
+  "attestations": 212,
+  "forms": {
+   "pos-only": {
+    "ms": {
+     "n": 10,
+     "p50": 23.61,
+     "p95": 29.75,
+     "max": 29.75,
+     "min": 14.65
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 140.8
+   },
+   "neg-function": {
+    "ms": {
+     "n": 10,
+     "p50": 26.72,
+     "p95": 32.62,
+     "max": 32.62,
+     "min": 15.92
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 141.0
+   },
+   "judged": {
+    "ms": {
+     "n": 10,
+     "p50": 105.84,
+     "p95": 132.38,
+     "max": 132.38,
+     "min": 72.74
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 140.8
+   },
+   "tally": {
+    "ms": {
+     "n": 10,
+     "p50": 25.59,
+     "p95": 29.42,
+     "max": 29.42,
+     "min": 17.99
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 140.5
+   },
+   "set-diff": {
+    "ms": {
+     "n": 10,
+     "p50": 46.7,
+     "p95": 78.1,
+     "max": 78.1,
+     "min": 37.35
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 140.8
+   },
+   "no-restart": {
+    "ms": {
+     "n": 10,
+     "p50": 17.59,
+     "p95": 21.79,
+     "max": 21.79,
+     "min": 14.23
+    },
+    "agrees_with_judged": false,
+    "server_mem_peak_mib": 140.8
+   }
+  },
+  "failures": []
+ },
+ {
+  "history": 48,
+  "attestations": 835,
+  "forms": {
+   "pos-only": {
+    "ms": {
+     "n": 10,
+     "p50": 71.21,
+     "p95": 100.39,
+     "max": 100.39,
+     "min": 57.38
+    },
+    "agrees_with_judged": false,
+    "server_mem_peak_mib": 162.6
+   },
+   "neg-function": {
+    "ms": {
+     "n": 10,
+     "p50": 97.13,
+     "p95": 113.62,
+     "max": 113.62,
+     "min": 78.78
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 162.3
+   },
+   "judged": {
+    "ms": {
+     "n": 10,
+     "p50": 542.62,
+     "p95": 668.13,
+     "max": 668.13,
+     "min": 382.89
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 163.6
+   },
+   "tally": {
+    "ms": {
+     "n": 10,
+     "p50": 86.5,
+     "p95": 100.02,
+     "max": 100.02,
+     "min": 64.58
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 162.6
+   },
+   "set-diff": {
+    "ms": {
+     "n": 10,
+     "p50": 151.55,
+     "p95": 179.35,
+     "max": 179.35,
+     "min": 127.08
+    },
+    "agrees_with_judged": true,
+    "server_mem_peak_mib": 163.1
+   },
+   "no-restart": {
+    "ms": {
+     "n": 10,
+     "p50": 47.24,
+     "p95": 69.57,
+     "max": 69.57,
+     "min": 38.55
+    },
+    "agrees_with_judged": false,
+    "server_mem_peak_mib": 162.6
+   }
+  },
+  "failures": []
+ }
+]

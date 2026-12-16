@@ -1,0 +1,1 @@
+match $x isa node; let $u in component($x); let $v in component($x); reduce $n = count;

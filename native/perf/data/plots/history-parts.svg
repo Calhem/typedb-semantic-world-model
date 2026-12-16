@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" font-family="sans-serif" font-size="10">
+<text x="55" y="12" font-size="11">parts: p50 ms vs attestations (history), log-log</text>
+<line x1="55" x2="410" y1="220.0" y2="220.0" stroke="#ddd"/><text x="51" y="223.0" text-anchor="end">1</text>
+<line x1="55" x2="410" y1="153.3" y2="153.3" stroke="#ddd"/><text x="51" y="156.3" text-anchor="end">10</text>
+<line x1="55" x2="410" y1="86.7" y2="86.7" stroke="#ddd"/><text x="51" y="89.7" text-anchor="end">100</text>
+<line x1="55" x2="410" y1="20.0" y2="20.0" stroke="#ddd"/><text x="51" y="23.0" text-anchor="end">1000</text>
+<text x="55.0" y="234" text-anchor="middle">52</text>
+<text x="145.4" y="234" text-anchor="middle">126</text>
+<text x="272.1" y="234" text-anchor="middle">436</text>
+<text x="410.0" y="234" text-anchor="middle">1682</text>
+<polyline fill="none" stroke="#444444" stroke-width="2" points="55.0,144.2 145.4,145.8 272.1,145.9 410.0,140.9"/>
+<text x="408" y="30" text-anchor="end" fill="#444444">production</text>
+<polyline fill="none" stroke="#c0392b" stroke-width="2" points="55.0,76.6 145.4,68.1 272.1,85.9"/>
+<text x="408" y="42" text-anchor="end" fill="#c0392b">F0-audit</text>
+<polyline fill="none" stroke="#2471a3" stroke-width="2" points="55.0,134.5 145.4,129.3 272.1,138.3 410.0,139.3"/>
+<text x="408" y="54" text-anchor="end" fill="#2471a3">F1-tally</text>
+<polyline fill="none" stroke="#8e44ad" stroke-width="2" points="55.0,163.7 145.4,154.5 272.1,163.5 410.0,170.8"/>
+<text x="408" y="66" text-anchor="end" fill="#8e44ad">F3-once</text>
+<polyline fill="none" stroke="#229954" stroke-width="2" points="55.0,151.0 145.4,155.3 272.1,156.2 410.0,160.4"/>
+<text x="408" y="78" text-anchor="end" fill="#229954">F2-rows</text>
+</svg>

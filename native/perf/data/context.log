@@ -1,0 +1,62 @@
+warning: `VIRTUAL_ENV=<main>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+  [11] located-at contents: 12 rows, p50 2.39 ms
+  [11] part-of contents: 34 rows, p50 2.64 ms
+  [11] attestations: 93 rows, p50 2.8 ms
+  [11] deciding over all located-at: 13 rows, p50 18.96 ms
+  [11] tally over all located-at: 12 rows, p50 18.26 ms
+  [11] judged1 over all located-at: 8 rows, p50 19.27 ms
+  [11] judged over all located-at: 8 rows, p50 334.22 ms
+  [11] is_usable over all attestations: 93 rows, p50 15.51 ms
+  [11] verdict_at over all attestations: 42 rows, p50 17.64 ms
+  [11] located_judged over all things: 8 rows, p50 195.41 ms
+  [11] excluded_by candidate pairs: 64 rows, p50 4.02 ms
+  [11] parts_at over all things: 3 rows, p50 306.36 ms
+  [11] parts_at1 over all things: 3 rows, p50 45.97 ms
+  [11] parts_at over the 6 asked wholes only: 2 rows, p50 319.2 ms
+[11] production: ms {'n': 60, 'p50': 528.14, 'p95': 585.1, 'max': 691.58, 'min': 477.01}
+[11] A-audit: ms {'n': 12, 'p50': 2340.67, 'p95': 2514.92, 'max': 2705.1, 'min': 1911.98} first 2500.5
+[11] A-audit[0]: ms {'n': 12, 'p50': 706.26, 'p95': 832.11, 'max': 1251.23, 'min': 571.38}
+[11] A-audit[1]: ms {'n': 12, 'p50': 128.88, 'p95': 248.66, 'max': 249.25, 'min': 68.33}
+[11] A-audit[2]: ms {'n': 12, 'p50': 261.28, 'p95': 560.3, 'max': 572.32, 'min': 111.39}
+[11] A-audit[3]: ms {'n': 12, 'p50': 110.83, 'p95': 156.95, 'max': 321.76, 'min': 65.25}
+[11] A-audit[4]: ms {'n': 12, 'p50': 27.8, 'p95': 36.43, 'max': 48.27, 'min': 19.88}
+[11] A-audit[5]: ms {'n': 12, 'p50': 959.83, 'p95': 1152.93, 'max': 1303.82, 'min': 622.09}
+[11] B-tally: ms {'n': 60, 'p50': 102.22, 'p95': 198.87, 'max': 271.94, 'min': 68.92} first 152.12
+[11] B-tally[0]: ms {'n': 60, 'p50': 56.1, 'p95': 146.34, 'max': 193.24, 'min': 35.06}
+[11] B-tally[1]: ms {'n': 60, 'p50': 22.62, 'p95': 38.53, 'max': 68.74, 'min': 12.97}
+[11] B-tally[2]: ms {'n': 60, 'p50': 21.44, 'p95': 31.12, 'max': 42.47, 'min': 12.14}
+[11] C-rows: ms {'n': 60, 'p50': 42.69, 'p95': 66.64, 'max': 119.66, 'min': 25.93} first 43.64
+[11] C-rows[0]: ms {'n': 60, 'p50': 19.89, 'p95': 30.95, 'max': 43.46, 'min': 12.68}
+[11] C-rows[1]: ms {'n': 60, 'p50': 20.98, 'p95': 42.59, 'max': 98.99, 'min': 10.71}
+[11] checked {'B-tally': 520, 'C-rows': 520} mismatches {} []
+  [12] located-at contents: 15 rows, p50 2.77 ms
+  [12] part-of contents: 37 rows, p50 3.74 ms
+  [12] attestations: 91 rows, p50 3.12 ms
+  [12] deciding over all located-at: 13 rows, p50 17.22 ms
+  [12] tally over all located-at: 15 rows, p50 18.73 ms
+  [12] judged1 over all located-at: 8 rows, p50 19.57 ms
+  [12] judged over all located-at: 8 rows, p50 114.96 ms
+  [12] is_usable over all attestations: 91 rows, p50 15.87 ms
+  [12] verdict_at over all attestations: 42 rows, p50 17.89 ms
+  [12] located_judged over all things: 8 rows, p50 118.87 ms
+  [12] excluded_by candidate pairs: 64 rows, p50 3.16 ms
+  [12] parts_at over all things: 10 rows, p50 416.35 ms
+  [12] parts_at1 over all things: 10 rows, p50 69.0 ms
+  [12] parts_at over the 6 asked wholes only: 2 rows, p50 322.67 ms
+[12] production: ms {'n': 60, 'p50': 515.99, 'p95': 590.93, 'max': 647.23, 'min': 430.47}
+[12] A-audit: ms {'n': 12, 'p50': 2584.83, 'p95': 2855.6, 'max': 2981.14, 'min': 1554.59} first 2816.29
+[12] A-audit[0]: ms {'n': 12, 'p50': 524.9, 'p95': 575.85, 'max': 584.9, 'min': 371.76}
+[12] A-audit[1]: ms {'n': 12, 'p50': 106.51, 'p95': 165.74, 'max': 177.24, 'min': 52.12}
+[12] A-audit[2]: ms {'n': 12, 'p50': 237.57, 'p95': 332.65, 'max': 343.15, 'min': 90.08}
+[12] A-audit[3]: ms {'n': 12, 'p50': 78.78, 'p95': 98.9, 'max': 101.35, 'min': 58.82}
+[12] A-audit[4]: ms {'n': 12, 'p50': 27.22, 'p95': 33.74, 'max': 35.68, 'min': 22.15}
+[12] A-audit[5]: ms {'n': 12, 'p50': 1578.19, 'p95': 1697.86, 'max': 1827.63, 'min': 838.11}
+[12] B-tally: ms {'n': 60, 'p50': 127.51, 'p95': 220.18, 'max': 261.42, 'min': 77.41} first 155.4
+[12] B-tally[0]: ms {'n': 60, 'p50': 66.28, 'p95': 134.66, 'max': 190.57, 'min': 38.22}
+[12] B-tally[1]: ms {'n': 60, 'p50': 24.33, 'p95': 45.85, 'max': 95.69, 'min': 16.38}
+[12] B-tally[2]: ms {'n': 60, 'p50': 23.24, 'p95': 38.66, 'max': 122.38, 'min': 17.14}
+[12] C-rows: ms {'n': 60, 'p50': 44.31, 'p95': 78.09, 'max': 132.4, 'min': 31.75} first 51.77
+[12] C-rows[0]: ms {'n': 60, 'p50': 21.86, 'p95': 43.75, 'max': 53.68, 'min': 15.29}
+[12] C-rows[1]: ms {'n': 60, 'p50': 21.64, 'p95': 35.1, 'max': 82.83, 'min': 11.37}
+[12] checked {'B-tally': 520, 'C-rows': 520} mismatches {} []
+RUN-ENV load_start (3.60986328125, 4.5205078125, 5.572265625) load_end (4.6162109375, 3.84619140625, 4.11474609375) server_mem_start_mib 67.0 server_mem_peak_mib 1009.0

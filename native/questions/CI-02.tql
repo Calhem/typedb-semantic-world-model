@@ -1,0 +1,12 @@
+# CI-02 (contextual identity: per perspective): identity_members({"world": "w", "x": "e1", "as_of": "@disputed", "perspective": "survey-lead"})
+# scenario: e2-xi-cycle-1
+# define: uswm-core.tql
+# contract: ID-6, ID-7; 0.2 perspective
+# part 0: the identity class of x (ID-2 to ID-9): wm_members
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "e1";
+  let $m in wm_members($x, $w, "survey-lead", {{mark:disputed}});
+  $m has wm-id $mid;
+select $mid;
+distinct;

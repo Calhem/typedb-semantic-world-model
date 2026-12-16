@@ -1,0 +1,34 @@
+# BR-11 (branching: slot value in the base): value_at({"world": "w", "type": "located-at", "subject": "seal-n2", "t": "T18", "key_role": "located", "value_role": "place"})
+# scenario: e2-x-plant-1
+# define: uswm-core.tql
+# contract: reader-contracts.md value_at
+# part 0: each value of the slot held or disputed at t after nearer-world override (wm_located_values), with its class judgement, basis label and deciding attestations
+# part 1: a slot conflict (wm_located_conflicts > 0): DISPUTED
+# part 2: alternatives
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "seal-n2";
+  let $c, $v, $j in wm_located_values($x, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  $v has wm-id $vid;
+  let $lab = wm_basis_label($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  let $aid, $pv, $pp in wm_support($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+select $vid, $j, $lab, $aid;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "seal-n2";
+  let $n = wm_located_conflicts($x, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $n > 0;
+  let $flag = "DISPUTED";
+select $flag;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "seal-n2";
+  let $m in wm_members($x, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa located-at (located: $m);
+  $a isa attestation (content: $c);
+  let $alt = wm_alternative($a, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $alt == true;
+  $a has wm-id $aid;
+select $aid;
+distinct;

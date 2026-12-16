@@ -1,0 +1,50 @@
+# Repro of incident I-4 (TL-P-1 panic, checker.rs:493:83) on e2-x-plant-1 with native/functions/uswm-core.tql: the first value_at template (slot override as a negation over wm_judged/wm_depth). Superseded in native/questions by wm_located_values.
+# BR-11 (branching: slot value in the base): value_at({"world": "w", "type": "located-at", "subject": "seal-n2", "t": "T18", "key_role": "located", "value_role": "place"})
+# scenario: e2-x-plant-1
+# define: uswm-core.tql
+# contract: reader-contracts.md value_at
+# part 0: each value of the slot held or disputed at t after nearer-world override, with its class judgement, basis label and deciding attestations
+# part 1: a slot conflict: a disputed value, or two different values kept (v0.2 5.3 rule 2): DISPUTED
+# part 2: alternatives
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "seal-n2"; let $m in wm_members($x, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa located-at (located: $m, place: $v);
+  let $j in wm_judged($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  { $j == "holds"; let $d = wm_depth($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+    not { $q isa located-at (located: $m, place: $u); let $jq in wm_judged($q, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $jq == "holds";
+          let $dq = wm_depth($q, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $dq < $d; }; } or { $j == "disputed"; };
+  $v has wm-id $vid;
+  let $lab = wm_basis_label($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  let $a, $pv, $pd in wm_deciding($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $a has wm-id $aid;
+select $vid, $j, $lab, $aid;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "seal-n2"; let $m1 in wm_members($x, $w, "system", 2999-01-01T00:00:00Z);
+  $x2 isa particular, has wm-id "seal-n2"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c1 isa located-at (located: $m1, place: $v1);
+  let $j1 in wm_judged($c1, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  { $j1 == "holds"; let $d1 = wm_depth($c1, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+    not { $q1 isa located-at (located: $m1, place: $u1); let $jq1 in wm_judged($q1, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $jq1 == "holds";
+          let $dq1 = wm_depth($q1, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $dq1 < $d1; }; } or { $j1 == "disputed"; };
+  $c2 isa located-at (located: $m2, place: $v2);
+  let $j2 in wm_judged($c2, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  { $j2 == "holds"; let $d2 = wm_depth($c2, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+    not { $q2 isa located-at (located: $m2, place: $u2); let $jq2 in wm_judged($q2, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $jq2 == "holds";
+          let $dq2 = wm_depth($q2, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $dq2 < $d2; }; } or { $j2 == "disputed"; };
+  { $j1 == "disputed"; } or { not { $v1 is $v2; }; };
+  let $flag = "DISPUTED";
+select $flag;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "seal-n2"; let $m in wm_members($x, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa located-at (located: $m);
+  $a isa attestation (content: $c);
+  let $alt = wm_alternative($a, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $alt == true;
+  $a has wm-id $aid;
+select $aid;
+distinct;

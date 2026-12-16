@@ -1,0 +1,42 @@
+# BR-01 (branching: inheritance): holds({"world": "v1", "type": "existence", "roles": {"existent": "pump-9"}, "t": "T11"})
+# scenario: nx-lineage
+# define: uswm-core.tql
+# contract: reader-contracts.md 0.2 (a variant sees its base up to its branch point); model.py:1067 _world_chain
+# part 0: answer (status, holds) for an existing content: wm_holds_answer
+# part 1: NOT_YET_KNOWN when no content of that exact form exists at all (reduce count == 0)
+# part 2: support: the deciding attestations (polarity layer at the nearest depth), with polarity
+# part 3: alternatives: unreviewed, not superseded, with a verdict at t
+match
+  $w isa world, has wm-id "v1";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa existence (existent: $m1);
+  let $s, $h in wm_holds_answer($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-11T09:00:00Z);
+select $s, $h;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "v1";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa existence (existent: $m1);
+reduce $n = count($c);
+match $n == 0; let $s = "NOT_YET_KNOWN"; let $h = "null";
+select $s, $h;
+# ---
+match
+  $w isa world, has wm-id "v1";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa existence (existent: $m1);
+  let $aid, $v, $pol in wm_support($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-11T09:00:00Z);
+select $aid, $v, $pol;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "v1";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa existence (existent: $m1);
+  let $c2 in wm_class_of($c, $w, "system", 2999-01-01T00:00:00Z);
+  $a isa attestation (content: $c2);
+  let $alt = wm_alternative($a, $w, "system", 2999-01-01T00:00:00Z, 2026-11-11T09:00:00Z); $alt == true;
+  $a has wm-id $aid;
+select $aid;
+distinct;

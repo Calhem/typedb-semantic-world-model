@@ -1,0 +1,19 @@
+slots before: [[["located"], "place"]]
+A define functional-proposition: "ok"
+B1 define located-at sub functional-proposition: "[DEX13] Defining 'sub functional-proposition' for type 'located-at' failed since a different 'located-at sub proposition' is already defined. Try redefine instead? Caused: [QEX2] Failed to execute define query. Near 1:28 ----- --> define relation located-at su"
+B2 redefine located-at sub functional-proposition: "ok"
+C1 define located-at relates located as slot-key, place as slot-value: "ok"
+C2 redefine located-at relates located as slot-key: "[REX20] Redefining 'relates located as' to 'slot-key' for type 'located-at' failed since 'located-at relates located as slot-key' is already defined. Caused: [QEX3] Failed to execute redefine query. Near 1:30 ----- --> redefine relation located-at relates loca"
+C3 redefine located-at relates place as slot-value: "[REX20] Redefining 'relates place as' to 'slot-value' for type 'located-at' failed since 'located-at relates place as slot-value' is already defined. Caused: [QEX3] Failed to execute redefine query. Near 1:30 ----- --> redefine relation located-at relates plac"
+located-at supertype now: ["functional-proposition"]
+located-at:located parent now: ["functional-proposition:slot-key", "functional-proposition:slot-value"]
+stored located-at instances: 4
+D define generic slot_rivals: "ok"
+D rival pairs (record level, untimed): [["p:50639a6f86e1db8b22382b87", "p:951c0be9b108e01f3d28df3d"], ["p:951c0be9b108e01f3d28df3d", "p:50639a6f86e1db8b22382b87"], ["p:a1f89f87e778d06ba2473a6e", "p:a8eedd3ba8e4976d95d4d645"], ["p:a8eedd3ba8e4976d95d4d645", "p:a1f89f87e778d06ba2473a6e"]]
+library answers unchanged after re-parenting: false
+changed answers: {"ancestors(located-at)": [["located-at", "proposition"], ["located-at", "functional-proposition", "proposition"]]}
+slots after (string data, still used by the library): [[["located"], "place"]]
+E1 frame-transform: child and parent both as slot-key: "ok / ok"
+E2 abstract slot-key with @card(1..) then both specialise: "ok"
+F1 a second specialisation of official-act:official: "ok / [DEX19] Defining 'as single-participant' for 'official-act relates official' failed since a different 'official-act relates official as actor' is already defined. Try redefine instead? Caused: [QEX2] Failed to execute define query. Near 1:30 ----- --> define r"
+F2 a role declared as a subtype marker instead (abstract event subtype): "[SVL14] Abstract type 'single-actor-event' must have an abstract supertype, but it has 'event'. Caused: [COW4] Concept write failed due to a schema validation error. Caused: [DEX10] Setting supertype failed. Caused: [QEX2] Failed to execute define query. Near "

@@ -1,0 +1,136 @@
+warning: `VIRTUAL_ENV=<main>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+n=5 seed=1 system None: A-audit 17653.9/14900.66 ok; B-tally 181.4/98.06 ok; C-rows 46.2/17.9 ok; D-bounded 305.8/253.91 ok; M-material 298.6/255.03 ok
+n=5 seed=1 system 2026-01-01 12:00:00+00:00: A-audit 446.5/407.03 ok; B-tally 35.9/35.73 ok; C-rows 9.7/9.51 ok; D-bounded 98.8/92.69 ok; M-material 30.6/31.14 ok
+n=5 seed=1 bob None: A-audit 5608.2/4852.58 ok; B-tally 102.7/91.45 ok; C-rows 17.7/17.87 ok; D-bounded 254.0/245.96 ok; M-material 241.7/262.71 ok
+n=5 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit 382.9/294.91 ok; B-tally 35.7/31.92 ok; C-rows 9.6/8.16 ok; D-bounded 105.5/112.41 ok; M-material 40.7/40.38 ok
+   same-as contents: rows 4 first 5 p50 5.79
+   link_state over all links: rows 4 first 473 p50 313.77
+   tally over all links: rows 4 first 41 p50 11.07
+   linked (all names): rows 6 first 275 p50 251.23
+   linked1 (all names): rows 6 first 42 p50 17.41
+   reach0 recursion only (all names): rows 25 first 5 p50 3.42
+   reach (all names): rows 16 first 498 p50 261.68
+   reach1 (all names): rows 16 first 64 p50 40.38
+   component (all names): rows 17 first 689 p50 524.42
+   component pairs u,v (in_conflict's join): rows 65 first 889 p50 747.06
+   in_conflict (all names): rows 5 first 3715 p50 4444.4
+   in_conflict1 (all names): rows 5 first 132 p50 89.78
+n=5 seed=2 system None: A-audit 1441.8/1485.45 ok; B-tally 105.0/76.63 ok; C-rows 36.7/16.0 ok; D-bounded 264.7/279.53 ok; M-material 176.8/98.57 ok
+n=5 seed=2 system 2026-01-01 12:00:00+00:00: A-audit 1630.4/1276.92 ok; B-tally 48.3/50.04 ok; C-rows 11.2/10.57 ok; D-bounded 130.4/123.97 ok; M-material 71.3/69.49 ok
+n=5 seed=2 bob None: A-audit 484.4/501.95 ok; B-tally 50.6/48.07 ok; C-rows 13.4/12.68 ok; D-bounded 160.5/126.26 ok; M-material 37.0/40.47 ok
+n=5 seed=2 bob 2026-01-01 12:00:00+00:00: A-audit 192.2/200.88 ok; B-tally 37.9/27.74 ok; C-rows 8.0/7.14 ok; D-bounded 77.8/81.89 ok; M-material 22.4/22.14 ok
+   same-as contents: rows 5 first 5 p50 2.45
+   tally over all links: rows 5 first 37 p50 13.36
+   linked1 (all names): rows 4 first 42 p50 25.15
+   reach0 recursion only (all names): rows 25 first 10 p50 4.91
+   reach1 (all names): rows 8 first 108 p50 55.56
+   in_conflict1 (all names): rows 5 first 133 p50 66.31
+n=5 seed=3 system None: A-audit 7077.8/5092.52 ok; B-tally 86.7/61.81 ok; C-rows 40.6/16.19 ok; D-bounded 221.6/219.38 ok; M-material 105.5/82.18 ok
+n=5 seed=3 system 2026-01-01 12:00:00+00:00: A-audit 1450.3/1421.08 ok; B-tally 35.2/34.87 ok; C-rows 9.1/9.53 ok; D-bounded 131.7/137.11 ok; M-material 43.2/41.44 ok
+n=5 seed=3 bob None: A-audit 8103.7/7709.73 ok; B-tally 84.4/79.41 ok; C-rows 25.6/20.38 ok; D-bounded 210.2/199.92 ok; M-material 121.3/119.97 ok
+n=5 seed=3 bob 2026-01-01 12:00:00+00:00: A-audit 3355.8/3349.07 ok; B-tally 52.3/47.96 ok; C-rows 12.0/10.33 ok; D-bounded 157.4/156.94 ok; M-material 82.6/93.97 ok
+   same-as contents: rows 4 first 4 p50 2.51
+   tally over all links: rows 4 first 33 p50 11.66
+   linked1 (all names): rows 4 first 41 p50 18.18
+   reach0 recursion only (all names): rows 25 first 8 p50 4.13
+   reach1 (all names): rows 8 first 147 p50 37.94
+   in_conflict1 (all names): rows 5 first 94 p50 146.68
+n=10 seed=1 system None: A-audit 4631.0/4281.93 ok; B-tally 195.3/172.84 ok; C-rows 84.8/42.18 ok; D-bounded 2449.7/1519.06 ok; M-material 445.6/433.7 ok
+n=10 seed=1 system 2026-01-01 12:00:00+00:00: A-audit 838.8/848.8 ok; B-tally 68.4/195.01 ok; C-rows 25.1/24.35 ok; D-bounded 1795.6/783.88 ok; M-material 116.3/121.44 ok
+n=10 seed=1 bob None: A-audit 7291.9/7573.21 ok; B-tally 179.6/150.59 ok; C-rows 28.6/25.43 ok; D-bounded 1985.3/1725.55 ok; M-material 487.5/487.49 ok
+n=10 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit 559.4/590.78 ok; B-tally 58.3/57.91 ok; C-rows 12.0/10.4 ok; D-bounded 594.2/539.0 ok; M-material 87.5/86.79 ok
+   same-as contents: rows 12 first 3 p50 4.4
+   link_state over all links: rows 8 first 125 p50 101.79
+   tally over all links: rows 12 first 35 p50 13.51
+   linked (all names): rows 10 first 221 p50 203.01
+   linked1 (all names): rows 10 first 54 p50 25.32
+   reach0 recursion only (all names): rows 100 first 8 p50 6.83
+   reach (all names): rows 29 first 739 p50 389.69
+   reach1 (all names): rows 29 first 93 p50 62.28
+   component (all names): rows 32 first 446 p50 456.83
+   component pairs u,v (in_conflict's join): rows 136 first 735 p50 609.21
+   in_conflict (all names): rows 10 first 2026 p50 2533.67
+   in_conflict1 (all names): rows 10 first 266 p50 164.62
+n=10 seed=2 system None: A-audit None/None SKIP; B-tally 238.7/194.6 ok; C-rows 43.8/23.86 ok; D-bounded 4184.9/3255.75 ok; M-material 1189.9/828.24 ok
+n=10 seed=2 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 93.3/103.53 ok; C-rows 24.4/15.51 ok; D-bounded 2155.6/1719.57 ok; M-material 152.9/125.24 ok
+n=10 seed=2 bob None: A-audit None/None SKIP; B-tally 190.2/190.5 ok; C-rows 25.2/23.9 ok; D-bounded 1473.5/1686.13 ok; M-material 899.2/909.01 ok
+n=10 seed=2 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 97.1/82.05 ok; C-rows 17.3/14.24 ok; D-bounded 1418.3/974.06 ok; M-material 249.5/195.78 ok
+   same-as contents: rows 13 first 4 p50 2.45
+   tally over all links: rows 13 first 44 p50 17.64
+   linked1 (all names): rows 16 first 50 p50 27.25
+   reach0 recursion only (all names): rows 100 first 8 p50 6.66
+   reach1 (all names): rows 45 first 219 p50 96.46
+   in_conflict1 (all names): rows 10 first 267 p50 192.89
+n=10 seed=3 system None: A-audit None/None SKIP; B-tally 329.0/333.3 ok; C-rows 85.1/32.75 ok; D-bounded 4734.8/4361.87 ok; M-material 1740.8/1796.89 ok
+n=10 seed=3 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 291.8/225.83 ok; C-rows 21.4/28.48 ok; D-bounded 4006.1/3534.02 ok; M-material 1512.9/1728.51 ok
+n=10 seed=3 bob None: A-audit None/None SKIP; B-tally 195.9/185.62 ok; C-rows 22.7/21.9 ok; D-bounded 3643.2/2894.98 ok; M-material 870.0/880.5 ok
+n=10 seed=3 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 105.4/93.94 ok; C-rows 15.2/15.42 ok; D-bounded 1741.5/1355.8 ok; M-material 281.7/348.37 ok
+   same-as contents: rows 13 first 6 p50 2.19
+   tally over all links: rows 13 first 50 p50 22.68
+   linked1 (all names): rows 14 first 71 p50 34.42
+   reach0 recursion only (all names): rows 100 first 9 p50 9.23
+   reach1 (all names): rows 64 first 209 p50 71.58
+   in_conflict1 (all names): rows 10 first 307 p50 335.7
+n=20 seed=1 system None: A-audit None/None SKIP; B-tally 631.5/373.75 ok; C-rows 73.5/55.24 ok; D-bounded 10223.3/9823.57 ok; M-material 1833.4/1777.26 ok
+n=20 seed=1 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 255.0/219.98 ok; C-rows 26.4/24.56 ok; D-bounded 4351.9/4370.51 ok; M-material 1561.8/1492.52 ok
+n=20 seed=1 bob None: A-audit None/None SKIP; B-tally 280.6/250.3 ok; C-rows 47.0/44.76 ok; D-bounded 8033.4/7333.58 ok; M-material 785.7/868.58 ok
+n=20 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 233.3/167.75 ok; C-rows 25.6/23.54 ok; D-bounded 5044.0/6180.23 ok; M-material 539.7/465.56 ok
+   same-as contents: rows 24 first 5 p50 2.1
+   tally over all links: rows 24 first 52 p50 40.21
+   linked1 (all names): rows 30 first 94 p50 56.71
+   reach0 recursion only (all names): rows 361 first 14 p50 10.4
+   reach1 (all names): rows 89 first 291 p50 165.98
+   in_conflict1 (all names): rows 20 first 443 p50 454.93
+n=20 seed=2 system None: A-audit None/None SKIP; B-tally 616.8/424.84 ok; C-rows 83.8/52.51 ok; D-bounded 13580.3/13626.63 ok; M-material 3868.7/3091.68 ok
+n=20 seed=2 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 219.0/206.97 ok; C-rows 63.7/57.82 ok; D-bounded 5942.6/5918.59 ok; M-material 839.7/768.43 ok
+  SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T10:18:03.368215803Z | The connection has been closed unexpectedly and no further operation is allowed.
+  SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T10:18:10.704891334Z | The connection has been closed unexpectedly and no further operation is allowed.
+n=20 seed=2 bob None: A-audit None/None SKIP; B-tally None/None WRONG; C-rows 100.8/48.74 ok; D-bounded None/None WRONG; M-material 1722.9/1571.09 ok
+n=20 seed=2 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 42.5/22.86 ok; D-bounded None/None SKIP; M-material 216.1/256.23 ok
+   same-as contents: rows 24 first 4 p50 3.16
+   tally over all links: rows 24 first 64 p50 29.81
+   linked1 (all names): rows 24 first 76 p50 49.43
+   reach0 recursion only (all names): rows 324 first 14 p50 12.61
+   reach1 (all names): rows 98 first 383 p50 133.89
+   in_conflict1 (all names): rows 20 first 493 p50 494.55
+n=20 seed=3 system None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 71.4/48.82 ok; D-bounded None/None SKIP; M-material 2734.8/2764.14 ok
+n=20 seed=3 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 36.5/28.45 ok; D-bounded None/None SKIP; M-material 8529.3/6110.92 ok
+n=20 seed=3 bob None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 41.0/36.09 ok; D-bounded None/None SKIP; M-material 806.2/796.4 ok
+n=20 seed=3 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 17.7/18.27 ok; D-bounded None/None SKIP; M-material 144.3/146.14 ok
+   same-as contents: rows 27 first 4 p50 2.62
+   tally over all links: rows 27 first 48 p50 28.75
+   linked1 (all names): rows 32 first 75 p50 67.36
+   reach0 recursion only (all names): rows 361 first 39 p50 11.0
+   reach1 (all names): rows 149 first 315 p50 140.63
+  SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T10:19:31.768369302Z | The connection has been closed unexpectedly and no further operation is allowed.
+n=40 seed=1 system None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 168.7/97.3 ok; D-bounded None/None SKIP; M-material 7588.4/7106.05 ok
+n=40 seed=1 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 37.4/36.84 ok; D-bounded None/None SKIP; M-material 4350.9/4504.71 ok
+n=40 seed=1 bob None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 62.4/60.36 ok; D-bounded None/None SKIP; M-material 10261.7/10633.28 ok
+n=40 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 51.9/36.2 ok; D-bounded None/None SKIP; M-material 2389.5/2258.55 ok
+   same-as contents: rows 55 first 4 p50 2.66
+   tally over all links: rows 55 first 68 p50 45.11
+   linked1 (all names): rows 54 first 110 p50 95.83
+   reach0 recursion only (all names): rows 1373 first 36 p50 27.92
+   reach1 (all names): rows 589 first 470 p50 266.98
+  SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T10:21:28.178276884Z | The connection has been closed unexpectedly and no further operation is allowed.
+n=40 seed=2 system None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 129.6/95.66 ok; D-bounded None/None SKIP; M-material 19745.5/19652.97 ok
+n=40 seed=2 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 43.7/40.28 ok; D-bounded None/None SKIP; M-material 13696.5/13296.34 ok
+n=40 seed=2 bob None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 79.6/75.59 ok; D-bounded None/None SKIP; M-material 9794.2/9606.73 ok
+n=40 seed=2 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 45.8/35.63 ok; D-bounded None/None SKIP; M-material 612.5/593.51 ok
+   same-as contents: rows 55 first 7 p50 3.52
+   tally over all links: rows 55 first 81 p50 54.51
+   linked1 (all names): rows 68 first 116 p50 96.98
+   reach0 recursion only (all names): rows 1097 first 29 p50 29.02
+   reach1 (all names): rows 841 first 524 p50 315.11
+  SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T10:24:39.303263667Z | The connection has been closed unexpectedly and no further operation is allowed.
+n=40 seed=3 system None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 112.8/83.33 ok; D-bounded None/None SKIP; M-material 9941.4/9953.48 ok
+n=40 seed=3 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 46.3/45.11 ok; D-bounded None/None SKIP; M-material 5386.0/5030.36 ok
+n=40 seed=3 bob None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 64.2/74.0 ok; D-bounded None/None SKIP; M-material 7006.6/6935.88 ok
+n=40 seed=3 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 28.9/26.49 ok; D-bounded None/None SKIP; M-material 454.8/441.2 ok
+   same-as contents: rows 53 first 5 p50 7.04
+   tally over all links: rows 53 first 96 p50 57.27
+   linked1 (all names): rows 58 first 134 p50 114.36
+   reach0 recursion only (all names): rows 1369 first 33 p50 28.33
+   reach1 (all names): rows 291 first 466 p50 279.87
+  SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T10:26:25.386672591Z | The connection has been closed unexpectedly and no further operation is allowed.
+RUN-ENV load_start (6.0224609375, 5.4130859375, 5.18408203125) load_end (3.83740234375, 4.580078125, 5.599609375) server_mem_start_mib 214.4 server_mem_peak_mib 2047.0

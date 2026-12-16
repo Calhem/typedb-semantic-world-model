@@ -1,0 +1,423 @@
+[
+ {
+  "parts": 3,
+  "depth": 2,
+  "reached": 2,
+  "forms": {
+   "production": {
+    "ms": {
+     "n": 5,
+     "p50": 7.76,
+     "p95": 8.23,
+     "max": 8.23,
+     "min": 7.18
+    }
+   },
+   "parts_at (audit)": {
+    "first_ms": 279.9,
+    "ms": {
+     "n": 5,
+     "p50": 44.24,
+     "p95": 70.72,
+     "max": 70.72,
+     "min": 40.69
+    },
+    "correct": true,
+    "mem_start_mib": 175.4,
+    "mem_peak_mib": 175.4,
+    "mem_growth_mib": 0.0
+   },
+   "parts_at1 (tally, both branches)": {
+    "first_ms": 28.4,
+    "ms": {
+     "n": 5,
+     "p50": 8.21,
+     "p95": 17.52,
+     "max": 17.52,
+     "min": 7.28
+    },
+    "correct": true,
+    "mem_start_mib": 175.6,
+    "mem_peak_mib": 175.6,
+    "mem_growth_mib": 0.0
+   },
+   "parts_at2 (judged once)": {
+    "first_ms": 27.2,
+    "ms": {
+     "n": 5,
+     "p50": 5.76,
+     "p95": 11.3,
+     "max": 11.3,
+     "min": 4.69
+    },
+    "correct": true,
+    "mem_start_mib": 175.7,
+    "mem_peak_mib": 175.7,
+    "mem_growth_mib": 0.0
+   },
+   "parts_atd (bounded depth)": {
+    "first_ms": 31.0,
+    "ms": {
+     "n": 5,
+     "p50": 6.74,
+     "p95": 12.92,
+     "max": 12.92,
+     "min": 5.7
+    },
+    "correct": true,
+    "mem_start_mib": 176.2,
+    "mem_peak_mib": 176.2,
+    "mem_growth_mib": 0.0
+   },
+   "rows + client closure": {
+    "first_ms": 29.2,
+    "ms": {
+     "n": 5,
+     "p50": 10.53,
+     "p95": 12.78,
+     "max": 12.78,
+     "min": 6.67
+    },
+    "correct": true,
+    "mem_start_mib": 175.9,
+    "mem_peak_mib": 175.9,
+    "mem_growth_mib": 0.0
+   }
+  }
+ },
+ {
+  "parts": 7,
+  "depth": 3,
+  "reached": 6,
+  "forms": {
+   "production": {
+    "ms": {
+     "n": 5,
+     "p50": 12.06,
+     "p95": 15.5,
+     "max": 15.5,
+     "min": 9.86
+    }
+   },
+   "parts_at (audit)": {
+    "first_ms": 674.7,
+    "ms": {
+     "n": 5,
+     "p50": 119.8,
+     "p95": 154.99,
+     "max": 154.99,
+     "min": 116.79
+    },
+    "correct": true,
+    "mem_start_mib": 368.9,
+    "mem_peak_mib": 368.9,
+    "mem_growth_mib": 0.0
+   },
+   "parts_at1 (tally, both branches)": {
+    "first_ms": 43.9,
+    "ms": {
+     "n": 5,
+     "p50": 17.86,
+     "p95": 21.3,
+     "max": 21.3,
+     "min": 17.19
+    },
+    "correct": true,
+    "mem_start_mib": 369.5,
+    "mem_peak_mib": 369.5,
+    "mem_growth_mib": 0.0
+   },
+   "parts_at2 (judged once)": {
+    "first_ms": 31.9,
+    "ms": {
+     "n": 5,
+     "p50": 10.85,
+     "p95": 15.04,
+     "max": 15.04,
+     "min": 10.47
+    },
+    "correct": true,
+    "mem_start_mib": 369.1,
+    "mem_peak_mib": 369.1,
+    "mem_growth_mib": 0.0
+   },
+   "parts_atd (bounded depth)": {
+    "first_ms": 33.2,
+    "ms": {
+     "n": 5,
+     "p50": 10.68,
+     "p95": 21.34,
+     "max": 21.34,
+     "min": 9.99
+    },
+    "correct": true,
+    "mem_start_mib": 369.3,
+    "mem_peak_mib": 369.3,
+    "mem_growth_mib": 0.0
+   },
+   "rows + client closure": {
+    "first_ms": 27.9,
+    "ms": {
+     "n": 5,
+     "p50": 5.81,
+     "p95": 9.68,
+     "max": 9.68,
+     "min": 5.54
+    },
+    "correct": true,
+    "mem_start_mib": 368.6,
+    "mem_peak_mib": 368.6,
+    "mem_growth_mib": 0.0
+   }
+  }
+ },
+ {
+  "parts": 15,
+  "depth": 4,
+  "reached": 14,
+  "forms": {
+   "production": {
+    "ms": {
+     "n": 5,
+     "p50": 10.3,
+     "p95": 11.16,
+     "max": 11.16,
+     "min": 9.53
+    }
+   },
+   "parts_at (audit)": {
+    "first_ms": 1526.8,
+    "ms": {
+     "n": 5,
+     "p50": 294.21,
+     "p95": 304.98,
+     "max": 304.98,
+     "min": 264.15
+    },
+    "correct": true,
+    "mem_start_mib": 659.4,
+    "mem_peak_mib": 659.4,
+    "mem_growth_mib": 0.0
+   },
+   "parts_at1 (tally, both branches)": {
+    "first_ms": 75.4,
+    "ms": {
+     "n": 5,
+     "p50": 47.22,
+     "p95": 60.78,
+     "max": 60.78,
+     "min": 43.84
+    },
+    "correct": true,
+    "mem_start_mib": 658.4,
+    "mem_peak_mib": 658.4,
+    "mem_growth_mib": 0.0
+   },
+   "parts_at2 (judged once)": {
+    "first_ms": 47.2,
+    "ms": {
+     "n": 5,
+     "p50": 23.08,
+     "p95": 32.39,
+     "max": 32.39,
+     "min": 22.73
+    },
+    "correct": true,
+    "mem_start_mib": 658.5,
+    "mem_peak_mib": 658.5,
+    "mem_growth_mib": 0.0
+   },
+   "parts_atd (bounded depth)": {
+    "first_ms": 55.9,
+    "ms": {
+     "n": 5,
+     "p50": 23.63,
+     "p95": 42.29,
+     "max": 42.29,
+     "min": 23.08
+    },
+    "correct": true,
+    "mem_start_mib": 658.8,
+    "mem_peak_mib": 658.8,
+    "mem_growth_mib": 0.0
+   },
+   "rows + client closure": {
+    "first_ms": 39.6,
+    "ms": {
+     "n": 5,
+     "p50": 10.37,
+     "p95": 19.19,
+     "max": 19.19,
+     "min": 10.28
+    },
+    "correct": true,
+    "mem_start_mib": 658.1,
+    "mem_peak_mib": 658.1,
+    "mem_growth_mib": 0.0
+   }
+  }
+ },
+ {
+  "parts": 31,
+  "depth": 5,
+  "reached": 30,
+  "forms": {
+   "production": {
+    "ms": {
+     "n": 5,
+     "p50": 24.6,
+     "p95": 46.79,
+     "max": 46.79,
+     "min": 22.61
+    }
+   },
+   "parts_at (audit)": {
+    "first_ms": 2670.4,
+    "ms": {
+     "n": 5,
+     "p50": 2038.36,
+     "p95": 2211.67,
+     "max": 2211.67,
+     "min": 1521.11
+    },
+    "correct": true,
+    "mem_start_mib": 1501.2,
+    "mem_peak_mib": 1604.6,
+    "mem_growth_mib": 103.4
+   },
+   "parts_at1 (tally, both branches)": {
+    "first_ms": 197.3,
+    "ms": {
+     "n": 5,
+     "p50": 102.83,
+     "p95": 125.94,
+     "max": 125.94,
+     "min": 99.74
+    },
+    "correct": true,
+    "mem_start_mib": 1607.7,
+    "mem_peak_mib": 1607.7,
+    "mem_growth_mib": 0.0
+   },
+   "parts_at2 (judged once)": {
+    "first_ms": 71.5,
+    "ms": {
+     "n": 5,
+     "p50": 46.87,
+     "p95": 55.55,
+     "max": 55.55,
+     "min": 46.33
+    },
+    "correct": true,
+    "mem_start_mib": 1608.7,
+    "mem_peak_mib": 1608.7,
+    "mem_growth_mib": 0.0
+   },
+   "parts_atd (bounded depth)": {
+    "first_ms": 83.7,
+    "ms": {
+     "n": 5,
+     "p50": 51.75,
+     "p95": 65.28,
+     "max": 65.28,
+     "min": 50.44
+    },
+    "correct": true,
+    "mem_start_mib": 1607.7,
+    "mem_peak_mib": 1607.7,
+    "mem_growth_mib": 0.0
+   },
+   "rows + client closure": {
+    "first_ms": 41.3,
+    "ms": {
+     "n": 5,
+     "p50": 20.03,
+     "p95": 26.59,
+     "max": 26.59,
+     "min": 19.0
+    },
+    "correct": true,
+    "mem_start_mib": 1608.7,
+    "mem_peak_mib": 1608.7,
+    "mem_growth_mib": 0.0
+   }
+  }
+ },
+ {
+  "parts": 63,
+  "depth": 6,
+  "reached": 62,
+  "forms": {
+   "production": {
+    "ms": {
+     "n": 5,
+     "p50": 37.34,
+     "p95": 56.65,
+     "max": 56.65,
+     "min": 35.65
+    }
+   },
+   "parts_at (audit)": {
+    "failed": "The connection has been closed unexpectedly and no further operation is allowed.",
+    "server_state": "137 true",
+    "restart_settle_s": 60
+   },
+   "parts_at1 (tally, both branches)": {
+    "first_ms": 821.1,
+    "ms": {
+     "n": 5,
+     "p50": 261.3,
+     "p95": 318.38,
+     "max": 318.38,
+     "min": 260.33
+    },
+    "correct": true,
+    "mem_start_mib": 366.7,
+    "mem_peak_mib": 366.7,
+    "mem_growth_mib": 0.0
+   },
+   "parts_at2 (judged once)": {
+    "first_ms": 124.3,
+    "ms": {
+     "n": 5,
+     "p50": 104.55,
+     "p95": 133.61,
+     "max": 133.61,
+     "min": 100.76
+    },
+    "correct": true,
+    "mem_start_mib": 367.9,
+    "mem_peak_mib": 367.9,
+    "mem_growth_mib": 0.0
+   },
+   "parts_atd (bounded depth)": {
+    "first_ms": 134.9,
+    "ms": {
+     "n": 5,
+     "p50": 106.61,
+     "p95": 131.02,
+     "max": 131.02,
+     "min": 105.72
+    },
+    "correct": true,
+    "mem_start_mib": 368.5,
+    "mem_peak_mib": 368.5,
+    "mem_growth_mib": 0.0
+   },
+   "rows + client closure": {
+    "first_ms": 59.0,
+    "ms": {
+     "n": 5,
+     "p50": 52.61,
+     "p95": 65.83,
+     "max": 65.83,
+     "min": 50.84
+    },
+    "correct": true,
+    "mem_start_mib": 367.9,
+    "mem_peak_mib": 367.9,
+    "mem_growth_mib": 0.0
+   }
+  }
+ }
+]

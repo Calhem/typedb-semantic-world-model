@@ -1,0 +1,87 @@
+warning: `VIRTUAL_ENV=<main>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+n=5 seed=1 system None: A-audit 71981.7/None ok; B-tally 129.3/89.39 ok; C-rows 36.8/15.47 ok; D-bounded 289.2/233.91 ok; M-material 264.8/234.38 ok
+n=5 seed=1 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 32.7/32.57 ok; C-rows 8.9/9.58 ok; D-bounded 93.5/87.82 ok; M-material 33.8/30.63 ok
+n=5 seed=1 bob None: A-audit None/None SKIP; B-tally 85.9/86.93 ok; C-rows 15.7/15.38 ok; D-bounded 228.6/226.31 ok; M-material 240.9/231.66 ok
+n=5 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 30.0/29.49 ok; C-rows 7.2/6.48 ok; D-bounded 101.6/98.01 ok; M-material 37.5/37.76 ok
+   same-as contents: rows 4 first 3 p50 2.86
+   tally over all links: rows 4 first 33 p50 9.46
+   linked1 (all names): rows 6 first 35 p50 16.67
+   reach0 recursion only (all names): rows 25 first 6 p50 2.93
+   reach1 (all names): rows 16 first 79 p50 38.01
+   in_conflict1 (all names): rows 5 first 119 p50 86.85
+n=5 seed=2 system None: A-audit None/None SKIP; B-tally 87.9/64.27 ok; C-rows 34.0/16.07 ok; D-bounded 374.3/200.72 ok; M-material 98.7/79.34 ok
+n=5 seed=2 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 43.8/43.86 ok; C-rows 10.1/9.76 ok; D-bounded 119.4/120.41 ok; M-material 67.7/66.78 ok
+n=5 seed=2 bob None: A-audit None/None SKIP; B-tally 43.9/43.75 ok; C-rows 12.5/11.47 ok; D-bounded 114.8/112.06 ok; M-material 35.8/35.89 ok
+n=5 seed=2 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 26.5/24.48 ok; C-rows 6.9/6.19 ok; D-bounded 72.7/71.74 ok; M-material 19.4/18.14 ok
+   same-as contents: rows 5 first 5 p50 2.42
+   tally over all links: rows 5 first 31 p50 11.15
+   linked1 (all names): rows 4 first 39 p50 20.88
+   reach0 recursion only (all names): rows 25 first 7 p50 4.14
+   reach1 (all names): rows 8 first 68 p50 36.27
+   in_conflict1 (all names): rows 5 first 87 p50 65.13
+n=5 seed=3 system None: A-audit None/None SKIP; B-tally 234.7/204.63 ok; C-rows 34.4/14.58 ok; D-bounded 365.6/192.62 ok; M-material 97.4/77.04 ok
+n=5 seed=3 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 98.7/100.71 ok; C-rows 8.9/8.16 ok; D-bounded 106.2/104.81 ok; M-material 45.2/47.88 ok
+n=5 seed=3 bob None: A-audit None/None SKIP; B-tally 284.5/277.37 ok; C-rows 17.4/16.39 ok; D-bounded 190.2/222.87 ok; M-material 107.1/107.79 ok
+n=5 seed=3 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 155.3/157.26 ok; C-rows 9.9/9.34 ok; D-bounded 228.3/153.7 ok; M-material 79.4/78.96 ok
+   same-as contents: rows 4 first 3 p50 2.14
+   tally over all links: rows 4 first 32 p50 10.53
+   linked1 (all names): rows 4 first 35 p50 15.13
+   reach0 recursion only (all names): rows 25 first 5 p50 3.27
+   reach1 (all names): rows 8 first 62 p50 33.44
+   in_conflict1 (all names): rows 5 first 82 p50 61.18
+n=10 seed=1 system None: A-audit None/None SKIP; B-tally 211.0/128.23 ok; C-rows 40.5/20.47 ok; D-bounded 1967.2/1518.19 ok; M-material 442.6/417.67 ok
+n=10 seed=1 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 60.8/60.3 ok; C-rows 11.3/10.83 ok; D-bounded 703.5/584.45 ok; M-material 108.3/106.82 ok
+n=10 seed=1 bob None: A-audit None/None SKIP; B-tally 142.9/143.36 ok; C-rows 22.7/22.42 ok; D-bounded 2126.2/1873.7 ok; M-material 481.4/454.29 ok
+n=10 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 55.0/50.64 ok; C-rows 9.9/9.59 ok; D-bounded 777.8/517.0 ok; M-material 82.5/81.19 ok
+   same-as contents: rows 12 first 3 p50 3.44
+   tally over all links: rows 12 first 34 p50 12.53
+   linked1 (all names): rows 10 first 41 p50 22.46
+   reach0 recursion only (all names): rows 100 first 7 p50 6.72
+   reach1 (all names): rows 29 first 133 p50 56.74
+   in_conflict1 (all names): rows 10 first 155 p50 134.03
+n=10 seed=2 system None: A-audit None/None SKIP; B-tally 213.4/166.34 ok; C-rows 40.1/21.22 ok; D-bounded 2419.4/2085.1 ok; M-material 678.9/662.87 ok
+n=10 seed=2 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 70.7/67.13 ok; C-rows 14.3/12.67 ok; D-bounded 871.5/690.19 ok; M-material 110.9/110.93 ok
+n=10 seed=2 bob None: A-audit None/None SKIP; B-tally 161.6/174.32 ok; C-rows 29.3/26.62 ok; D-bounded 1536.0/1353.67 ok; M-material 802.3/794.34 ok
+n=10 seed=2 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 77.8/68.77 ok; C-rows 13.5/12.24 ok; D-bounded 1045.9/664.3 ok; M-material 139.7/143.39 ok
+   same-as contents: rows 13 first 3 p50 2.17
+   tally over all links: rows 13 first 43 p50 13.0
+   linked1 (all names): rows 16 first 42 p50 24.64
+   reach0 recursion only (all names): rows 100 first 7 p50 5.69
+   reach1 (all names): rows 45 first 115 p50 56.66
+   in_conflict1 (all names): rows 10 first 188 p50 168.6
+n=10 seed=3 system None: A-audit None/None SKIP; B-tally 273.3/226.55 ok; C-rows 45.4/27.35 ok; D-bounded 3460.3/2933.42 ok; M-material 1462.1/1461.61 ok
+n=10 seed=3 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 185.3/176.08 ok; C-rows 17.1/16.5 ok; D-bounded 2948.9/2245.89 ok; M-material 1331.4/1319.49 ok
+n=10 seed=3 bob None: A-audit None/None SKIP; B-tally 149.0/143.07 ok; C-rows 19.5/18.52 ok; D-bounded 2301.7/1951.67 ok; M-material 632.6/615.44 ok
+n=10 seed=3 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 78.1/80.72 ok; C-rows 12.6/10.96 ok; D-bounded 1007.6/862.36 ok; M-material 265.5/247.37 ok
+   same-as contents: rows 13 first 3 p50 4.23
+   tally over all links: rows 13 first 36 p50 16.85
+   linked1 (all names): rows 14 first 49 p50 28.28
+   reach0 recursion only (all names): rows 100 first 10 p50 6.82
+   reach1 (all names): rows 64 first 152 p50 67.51
+   in_conflict1 (all names): rows 10 first 258 p50 241.5
+n=20 seed=1 system None: A-audit None/None SKIP; B-tally 472.4/358.69 ok; C-rows 71.6/52.31 ok; D-bounded 8487.1/8502.7 ok; M-material 1832.5/1756.65 ok
+n=20 seed=1 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 243.9/236.59 ok; C-rows 25.3/23.9 ok; D-bounded 4504.0/4112.12 ok; M-material 1477.3/1504.36 ok
+n=20 seed=1 bob None: A-audit None/None SKIP; B-tally 264.3/254.53 ok; C-rows 45.4/42.61 ok; D-bounded 7096.8/7138.88 ok; M-material 801.3/740.36 ok
+n=20 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 175.8/150.76 ok; C-rows 23.4/23.61 ok; D-bounded 4333.9/4677.51 ok; M-material 460.4/456.26 ok
+   same-as contents: rows 24 first 7 p50 3.14
+   tally over all links: rows 24 first 52 p50 27.44
+   linked1 (all names): rows 30 first 79 p50 59.36
+   reach0 recursion only (all names): rows 361 first 12 p50 9.67
+   reach1 (all names): rows 89 first 237 p50 133.39
+   in_conflict1 (all names): rows 20 first 399 p50 379.4
+Traceback (most recent call last):
+  File "<repo>/native/perf/rc_identity.py", line 201, in <module>
+    _main_watched()
+    ~~~~~~~~~~~~~^^
+  File "<repo>/native/perf/rc_identity.py", line 195, in _main_watched
+    main()
+    ~~~~^^
+  File "<repo>/native/perf/rc_identity.py", line 127, in main
+    xs = [] if first > CAP_MS else [lib.native_rows(drv, DB, text)[1] for _ in range(a.reps)]
+                                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>/native/perf/lib.py", line 91, in native_rows
+    for r in ans.as_concept_rows():
+             ~~~~~~~~~~~~~~~~~~~^^
+  File "<repo>/.venv/lib/python3.15/site-packages/typedb/common/iterator_wrapper.py", line 39, in __next__
+    raise TypeDBDriverException.of(e) from None
+typedb.common.exception.TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.

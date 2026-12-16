@@ -1,0 +1,10 @@
+# PI-07c (temporal ordering at as_of): before({"world": "w", "a": "ev-k", "b": "ev-b2", "as_of": "@m-k"})
+# scenario: e2-p-timing
+# define: uswm-core.tql
+# contract: reader-contracts.md before
+# part 0: before(a, b): wm_before_answer
+match
+  $w isa world, has wm-id "w";
+  $da isa event, has wm-id "ev-k"; $db isa event, has wm-id "ev-b2";
+  let $s = wm_before_answer($da, $db, $w, "system", {{mark:m-k}});
+select $s;

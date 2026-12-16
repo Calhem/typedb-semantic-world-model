@@ -1,0 +1,80 @@
+dropped b0-pin-e2-x-core-1-93507186
+dropped b0-pin-e2-c-plant-1e07189e
+dropped b0-pin-e2-xi-chain-1-6538628d
+dropped b0-pin-e2-s-gantry-b487c7c0
+dropped b0-pin-e2-x-plant-1-f6c21ef7
+dropped b0-pin-nx-lineage-f9fbff31
+dropped b0-pin-e2-p-timing-259c6b4d
+dropped b0-pin-e2-x-slot-1-e98e5ff4
+dropped b0-pin-e2-xi-cycle-1-5b7a71ef
+dropped b0-pin-e2-m-length-1-46c4ab7f
+loaded e2-c-plant b0-pin-e2-c-plant-b0c72325
+loaded e2-m-length-1 b0-pin-e2-m-length-1-1994a68f
+loaded e2-p-timing b0-pin-e2-p-timing-f5085dc5
+loaded e2-s-gantry b0-pin-e2-s-gantry-97101bcc
+loaded e2-x-core-1 b0-pin-e2-x-core-1-a7186a2d
+loaded e2-x-plant-1 b0-pin-e2-x-plant-1-08ac7461
+loaded e2-x-slot-1 b0-pin-e2-x-slot-1-01d7d118
+loaded e2-xi-chain-1 b0-pin-e2-xi-chain-1-a2f18fc1
+loaded e2-xi-cycle-1 b0-pin-e2-xi-cycle-1-67a00191
+loaded nx-lineage b0-pin-nx-lineage-c350de68
+PI-01 {"answer": ["la", "lb", "lc"], "median_ms": 7.68, "p95_ms": 8.05, "queries": 8, "transactions": 1, "reps": 15}
+PI-02a {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["gr-bex"], "alternatives": [], "evidence": [{"attestation": "gr-bex", "attester": "system", "stance": "asserts", "basis": "te
+PI-02b {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["gr-arno"], "alternatives": [], "evidence": [{"attestation": "gr-arno", "attester": "system", "stance": "asserts", "basis": "
+PI-02c {"answer": {"status": "NOT_YET_KNOWN", "holds": null, "values": [], "support": [], "alternatives": [], "evidence": [], "conflicts": [], "constraint_support": [], "value_sides": []}, "median_ms": 9.89,
+PI-02d {"answer": {"status": "ASSERTED", "holds": false, "values": [], "support": ["ex-trip"], "alternatives": [], "evidence": [{"attestation": "ex-trip", "attester": "system", "stance": "asserts", "basis": 
+PI-03a {"answer": {"status": "DISPUTED", "holds": null, "values": [], "support": ["m1d", "m2", "m4"], "alternatives": [], "evidence": [{"attestation": "m1d", "attester": "harbour-office", "stance": "asserts"
+PI-03b {"answer": {"status": "ASSERTED", "holds": false, "values": [], "support": ["m1d"], "alternatives": [], "evidence": [{"attestation": "m1d", "attester": "harbour-office", "stance": "asserts", "basis": 
+PI-04a {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["m2", "m4"], "alternatives": ["m1d"], "evidence": [{"attestation": "m2", "attester": "system", "stance": "asserts", "basis": 
+PI-04b {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["dl-spike"], "alternatives": ["dl-spike-deny"], "evidence": [{"attestation": "dl-spike", "attester": "matcher", "stance": "as
+PI-05a {"answer": {"status": "ASSERTED", "holds": false, "values": [], "support": ["x14"], "alternatives": [], "evidence": [{"attestation": "x14", "attester": "auditor-r", "stance": "asserts", "basis": "test
+PI-05b {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["m2"], "alternatives": [], "evidence": [{"attestation": "m2", "attester": "system", "stance": "asserts", "basis": "testimony"
+PI-06a {"answer": {"status": "DISPUTED", "holds": null, "values": ["bay-3", "dock-a"], "support": ["la", "lb"], "alternatives": ["lc"], "evidence": [{"attestation": "la", "attester": "system", "stance": "ass
+PI-06b {"answer": {"status": "ASSERTED", "holds": null, "values": ["dock-a"], "support": ["la"], "alternatives": [], "evidence": [{"attestation": "la", "attester": "system", "stance": "asserts", "basis": "te
+PI-07a {"answer": {"before": true}, "median_ms": 14.1, "p95_ms": 17.39, "queries": 10, "transactions": 2, "reps": 15}
+PI-07b {"answer": {"before": null}, "median_ms": 13.73, "p95_ms": 15.19, "queries": 10, "transactions": 2, "reps": 15}
+PI-07c {"answer": {"before": null}, "median_ms": 12.26, "p95_ms": 12.74, "queries": 10, "transactions": 2, "reps": 15}
+PI-07d {"answer": {"before": false}, "median_ms": 13.63, "p95_ms": 14.1, "queries": 10, "transactions": 2, "reps": 15}
+PI-08 {"answer": [{"cause": "a-surge", "effect": "a-trip", "level": "description", "lifted": true, "occurrences": {"o-surge": "accepted", "o-trip": "accepted"}, "applies": true, "lifted_via": [{"side": "eff
+PI-09 {"answer": {"source": "fr-carriage", "target": "fr-hall", "rule": "frame-transform/v1", "transform": {"q": [0.5000000000000001, 0.5000000000000001, 0.5000000000000001, 0.5000000000000001], "t": [4.0, 
+PI-10 {"answer": {"bearer": "mast-m5", "quality": "length", "status": "DISPUTED", "measurements": [{"attestation": "att:78717417456445eb", "content": "has-quality|bearer=mast-m5|quality=length|unit=metre|co
+BR-01 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["e-p9"], "alternatives": [], "evidence": [{"attestation": "e-p9", "attester": "system", "stance": "asserts", "basis": "testim
+BR-02 {"answer": {"status": "STIPULATED", "holds": false, "values": [], "support": ["d-p9"], "alternatives": [], "evidence": [{"attestation": "d-p9", "attester": "system", "stance": "stipulates", "basis": "
+BR-03 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["e-p9"], "alternatives": [], "evidence": [{"attestation": "e-p9", "attester": "system", "stance": "asserts", "basis": "testim
+BR-04 {"answer": {"status": "NOT_YET_KNOWN", "holds": null, "values": [], "support": [], "alternatives": [], "evidence": [], "conflicts": [], "constraint_support": [], "value_sides": []}, "median_ms": 12.62
+BR-05 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["m-v2"], "alternatives": [], "evidence": [{"attestation": "m-v2", "attester": "system", "stance": "asserts", "basis": "testim
+BR-06 {"answer": {"status": "NOT_YET_KNOWN", "holds": null, "values": [], "support": [], "alternatives": [], "evidence": [], "conflicts": [], "constraint_support": [], "value_sides": []}, "median_ms": 23.03
+BR-07 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["r-hot"], "alternatives": [], "evidence": [{"attestation": "r-hot", "attester": "auditor", "stance": "asserts", "basis": "tes
+BR-08 {"answer": {"status": "STIPULATED", "holds": false, "values": [], "support": ["dv2"], "alternatives": [], "evidence": [{"attestation": "dv2", "attester": "system", "stance": "stipulates", "basis": "st
+BR-09 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["m-v1-re"], "alternatives": [], "evidence": [{"attestation": "m-v1-re", "attester": "system", "stance": "asserts", "basis": "
+BR-10 {"answer": {"status": "STIPULATED", "holds": null, "values": ["bay-south"], "support": ["st-loc-n2"], "alternatives": [], "evidence": [{"attestation": "st-loc-n2", "attester": "system", "stance": "sti
+BR-11 {"answer": {"status": "ASSERTED", "holds": null, "values": ["bay-north"], "support": ["loc-n2"], "alternatives": [], "evidence": [{"attestation": "loc-n2", "attester": "system", "stance": "asserts", "
+BR-12 {"answer": {"status": "STIPULATED", "holds": false, "values": [], "support": ["st-deny-fit"], "alternatives": [], "evidence": [{"attestation": "st-deny-fit", "attester": "system", "stance": "stipulate
+BR-13 {"answer": ["c-hot", "d-p9", "dv2", "e-p9", "fix-hot", "m-v1", "m-v1-re", "p-1", "p-2", "p-3", "p-4", "p-5", "p-5d", "p-6", "q-v2", "r-hot", "u-p9"], "median_ms": 23.99, "p95_ms": 25.81, "queries": 26
+ST-01 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["m-v1-re"], "alternatives": [], "evidence": [{"attestation": "m-v1-re", "attester": "system", "stance": "asserts", "basis": "
+ST-02 {"answer": {"status": "ASSERTED", "holds": false, "values": [], "support": ["m-v1"], "alternatives": [], "evidence": [{"attestation": "m-v1", "attester": "system", "stance": "asserts", "basis": "testi
+ST-03 {"answer": {"status": "NOT_YET_KNOWN", "holds": null, "values": [], "support": [], "alternatives": [], "evidence": [], "conflicts": [], "constraint_support": [], "value_sides": []}, "median_ms": 15.47
+ST-04 {"answer": {"status": "UNKNOWN", "holds": null, "values": [], "support": [], "alternatives": ["q-v2"], "evidence": [], "conflicts": [], "constraint_support": [], "value_sides": []}, "median_ms": 10.86
+ST-05 {"answer": {"status": "UNKNOWN", "holds": null, "values": [], "support": [], "alternatives": [], "evidence": [], "conflicts": [], "constraint_support": [], "value_sides": []}, "median_ms": 11.94, "p95
+ST-06 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["r-hot"], "alternatives": [], "evidence": [{"attestation": "r-hot", "attester": "auditor", "stance": "asserts", "basis": "tes
+ST-07 {"answer": {"status": "UNKNOWN", "holds": null, "values": [], "support": [], "alternatives": [], "evidence": [], "conflicts": [], "constraint_support": [], "value_sides": []}, "median_ms": 11.51, "p95
+ST-08 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["c-hot"], "alternatives": [], "evidence": [{"attestation": "c-hot", "attester": "system", "stance": "asserts", "basis": "test
+ST-09 {"answer": {"status": "UNKNOWN", "holds": null, "values": [], "support": [], "alternatives": [], "evidence": [], "conflicts": [], "constraint_support": [], "value_sides": []}, "median_ms": 10.66, "p95
+ST-10 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["u-p9"], "alternatives": [], "evidence": [{"attestation": "u-p9", "attester": "system", "stance": "asserts", "basis": "testim
+ST-11 {"answer": {"status": "DISPUTED", "holds": null, "values": [], "support": ["d31", "l31"], "alternatives": [], "evidence": [{"attestation": "d31", "attester": "archive-clerk", "stance": "asserts", "bas
+ST-12 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["l31"], "alternatives": [], "evidence": [{"attestation": "l31", "attester": "survey-lead", "stance": "asserts", "basis": "tes
+ST-13 {"answer": {"status": "DISPUTED", "holds": null, "values": [], "support": ["la"], "alternatives": [], "evidence": [{"attestation": "la", "attester": "system", "stance": "asserts", "basis": "testimony"
+ST-14 {"answer": {"status": "ASSERTED", "holds": true, "values": [], "support": ["cf4"], "alternatives": [], "evidence": [{"attestation": "cf4", "attester": "system", "stance": "asserts", "basis": "testimon
+EV-01 {"answer": {"for": ["p-5"], "against": ["p-5d"], "status": "DISPUTED"}, "median_ms": 8.42, "p95_ms": 9.36, "queries": 9, "transactions": 2, "reps": 15}
+EV-02 {"answer": {"for": ["c1"], "against": ["c3d"], "status": "DISPUTED"}, "median_ms": 21.84, "p95_ms": 22.41, "queries": 24, "transactions": 3, "reps": 15}
+TV-01 {"answer": {"u-p9": "possible"}, "median_ms": 14.92, "p95_ms": 31.2, "queries": 10, "transactions": 1, "reps": 15}
+TV-02 {"answer": {"m-v1": "excluded", "m-v1-re": null}, "median_ms": 12.96, "p95_ms": 14.56, "queries": 10, "transactions": 1, "reps": 15}
+TV-03 {"answer": {"m-v1": "excluded", "m-v1-re": "established"}, "median_ms": 13.09, "p95_ms": 14.91, "queries": 10, "transactions": 1, "reps": 15}
+CI-01 {"answer": ["e1"], "median_ms": 6.42, "p95_ms": 7.15, "queries": 5, "transactions": 1, "reps": 15}
+CI-02 {"answer": ["e1", "e2", "e3"], "median_ms": 6.49, "p95_ms": 6.94, "queries": 5, "transactions": 1, "reps": 15}
+CI-03 {"answer": ["e1", "e2", "e3"], "median_ms": 6.3, "p95_ms": 7.16, "queries": 5, "transactions": 1, "reps": 15}
+CI-04 {"answer": ["f1", "f2", "f3", "f4", "f5"], "median_ms": 6.33, "p95_ms": 6.92, "queries": 5, "transactions": 1, "reps": 15}
+SR-01 {"answer": ["bolt-1", "sub-1", "sub-2"], "median_ms": 8.6, "p95_ms": 13.08, "queries": 7, "transactions": 2, "reps": 15}
+SR-02 {"answer": ["bolt-1", "bolt-2", "sub-1", "sub-2"], "median_ms": 14.98, "p95_ms": 16.03, "queries": 14, "transactions": 2, "reps": 15}
+CA-01 {"answer": [{"cause": "a-spike", "effect": "a-trip", "level": "description", "lifted": true, "occurrences": {"o-spike": "accepted", "o-trip": "accepted"}, "applies": true, "lifted_via": [{"side": "eff
+CA-02 {"answer": [{"cause": "o-gen", "effect": "o-outage", "level": "occurrence", "lifted": false, "occurrences": {"o-gen": "accepted", "o-outage": "accepted"}, "applies": true, "lifted_via": null, "links_c

@@ -1,0 +1,44 @@
+# PI-08 (causal lifting): causes_of({"world": "w", "effect": "o-trip", "t": "T15"})
+# scenario: e2-c-plant
+# define: uswm-core.tql
+# contract: reader-contracts.md causes_of; DI-28; docs/readers/causal.md
+# part 0: each causal claim about the occurrence (direct or lifted through established describes links): cause, claim effect, lifted, level
+# part 1: each claim's judgement (timeless): wm_claim_label
+# part 2: each claim's applies: wm_claim_applies
+# part 3: the cause occurrences of each claim
+match
+  $w isa world, has wm-id "w";
+  $o isa occurrence, has wm-id "o-trip";
+  let $c, $l in wm_cause_claims($o, $w, "system", 2999-01-01T00:00:00Z, 2026-11-15T09:00:00Z);
+  $c links (cause: $x, effect: $e); $x has wm-id $xid; $e has wm-id $eid;
+  { $x isa occurrence; $e isa occurrence; let $level = "occurrence"; } or
+  { $x isa event; $e isa event; let $level = "description"; } or
+  { $x isa occurrence; $e isa event; let $level = "mixed"; } or
+  { $x isa event; $e isa occurrence; let $level = "mixed"; };
+select $xid, $eid, $l, $level;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $o isa occurrence, has wm-id "o-trip";
+  let $c, $l in wm_cause_claims($o, $w, "system", 2999-01-01T00:00:00Z, 2026-11-15T09:00:00Z);
+  $c links (cause: $x, effect: $e); $x has wm-id $xid; $e has wm-id $eid;
+  let $lab in wm_claim_label($c, $w, "system", 2999-01-01T00:00:00Z);
+select $xid, $eid, $lab;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $o isa occurrence, has wm-id "o-trip";
+  let $c, $l in wm_cause_claims($o, $w, "system", 2999-01-01T00:00:00Z, 2026-11-15T09:00:00Z);
+  $c links (cause: $x, effect: $e); $x has wm-id $xid; $e has wm-id $eid;
+  let $app = wm_claim_applies($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-15T09:00:00Z);
+select $xid, $eid, $app;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $o isa occurrence, has wm-id "o-trip";
+  let $xid, $coid in wm_cause_occurrences($o, $w, "system", 2999-01-01T00:00:00Z, 2026-11-15T09:00:00Z);
+select $xid, $coid;
+distinct;

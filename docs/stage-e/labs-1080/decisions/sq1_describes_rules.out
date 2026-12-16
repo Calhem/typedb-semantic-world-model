@@ -1,0 +1,34 @@
+database b0-sem-sq1-82a02ff1; question time t = T15
+
+case | world | per-attestation: descriptions(o) | canonical: describes_link(d, o, t).state | canonical at TIMELESS (DI-39 listing, _description_links(at=None) visible set)
+d-ok->o-ok | w | descriptions=['d-ok'] occurrences_of(d-ok)=['o-ok'] | established | timeless={'o-ok': 'established'}
+d-dis->o-dis | w | descriptions=['d-dis', 'd-dis2'] occurrences_of(d-dis)=['o-dis'] | disputed | timeless={'o-dis': 'disputed'}
+d-dis2->o-dis | w | descriptions=['d-dis', 'd-dis2'] occurrences_of(d-dis2)=['o-dis'] | established | timeless={'o-dis': 'established'}
+d-end->o-end | w | descriptions=['d-end'] occurrences_of(d-end)=['o-end'] | not in effect | timeless={'o-end': 'established'}
+d-late->o-late | w | descriptions=['d-late'] occurrences_of(d-late)=['o-late'] | not in effect | timeless={'o-late': 'established'}
+d-var->o-var | w | descriptions=['d-var'] occurrences_of(d-var)=['o-var'] | established | timeless={'o-var': 'established'}
+d-var->o-var | h | descriptions=['d-var'] occurrences_of(d-var)=['o-var'] | denied | timeless={'o-var': 'denied'}
+
+occurrence('w','o-dis'): descriptions = ['d-dis', 'd-dis2'] | accounts = [('d-dis', 'disputed', 'accepted'), ('d-dis2', 'accepted', 'accepted')]
+occurrence('h','o-var'): descriptions = ['d-var'] | accounts = [('d-var', None, 'none')]
+
+process_steps('w', 'P', T15): order, descriptions, start, and the DI-39 description_links states
+  o-dis: descriptions=['d-dis', 'd-dis2'] start=2026-11-05 09:00:00+00:00 links=[('d-dis', 'disputed'), ('d-dis2', 'established')]
+  o-end: descriptions=['d-end'] start=2026-11-07 09:00:00+00:00 links=[('d-end', 'not in effect')]
+  o-late: descriptions=['d-late'] start=2026-11-08 09:00:00+00:00 links=[('d-late', 'not in effect')]
+  o-var: descriptions=['d-var'] start=2026-11-09 09:00:00+00:00 links=[('d-var', 'established')]
+  o-ok: descriptions=['d-ok'] start=2026-11-10 09:00:00+00:00 links=[('d-ok', 'established')]
+
+emulated process_steps order if `descriptions` used only ESTABLISHED links (no library change):
+  at t (option A1) [('o-var', ['d-var'], '2026-11-09'), ('o-ok', ['d-ok'], '2026-11-10'), ('o-dis', ['d-dis2'], '2026-11-12'), ('o-end', [], None), ('o-late', [], None)]
+  timeless (option A2) [('o-end', ['d-end'], '2026-11-07'), ('o-late', ['d-late'], '2026-11-08'), ('o-var', ['d-var'], '2026-11-09'), ('o-ok', ['d-ok'], '2026-11-10'), ('o-dis', ['d-dis2'], '2026-11-12')]
+
+actions_of('w', 'alice'): occurrences (per-attestation) vs occurrence_links (canonical at account start)
+  d-dis: occurrences=['o-dis'] links={'o-dis': 'disputed'}
+  d-dis2: occurrences=['o-dis'] links={'o-dis': 'established'}
+  d-end: occurrences=['o-end'] links={'o-end': 'not in effect'}
+  d-late: occurrences=['o-late'] links={'o-late': 'not in effect'}
+  d-ok: occurrences=['o-ok'] links={'o-ok': 'established'}
+  d-var: occurrences=['o-var'] links={'o-var': 'established'}
+
+dropped b0-sem-sq1-82a02ff1

@@ -1,0 +1,14 @@
+database b0-sem-sq2-ded5f3c1
+
+measurement | t | reader's report label (t or FAR) | same record under TIMELESS
+m-b | None | {'m-b-result': 'not established'} | {'m-b-result': 'accepted'}
+m-a | None | {'m-a-result': 'denied'} | {'m-a-result': 'accepted'}
+m-b | 2026-11-15 | {'m-b-result': 'not established'} | {'m-b-result': 'accepted'}
+m-a | 2026-11-15 | {'m-a-result': 'accepted'} | {'m-a-result': 'accepted'}
+m-b | 2026-11-25 | {'m-b-result': 'not established'} | {'m-b-result': 'accepted'}
+m-a | 2026-11-25 | {'m-a-result': 'denied'} | {'m-a-result': 'accepted'}
+
+semantics.verdict on m-a's ended reports restatement: verdict(rec, FAR)=False, verdict(rec, T15)=True, verdict(rec, TIMELESS)=True
+dropped b0-sem-sq2-ded5f3c1
+
+E2 sweep: 50 question steps, 185 measurement entries checked; 0 entries whose report label differs under TIMELESS

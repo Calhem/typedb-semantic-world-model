@@ -1,0 +1,5924 @@
+{
+ "seeds": {
+  "11": {
+   "summary": {
+    "production": {
+     "ms": {
+      "n": 60,
+      "p50": 528.14,
+      "p95": 585.1,
+      "max": 691.58,
+      "min": 477.01
+     },
+     "queries": {
+      "n": 60,
+      "p50": 388.5,
+      "p95": 407,
+      "max": 407,
+      "min": 367
+     },
+     "tx": {
+      "n": 60,
+      "p50": 105.5,
+      "p95": 110,
+      "max": 110,
+      "min": 95
+     },
+     "rows": {
+      "n": 60,
+      "p50": 1580.5,
+      "p95": 2094,
+      "max": 2094,
+      "min": 1061
+     }
+    },
+    "A-audit": {
+     "first_ms": {
+      "n": 4,
+      "p50": 2500.5,
+      "p95": 2975.48,
+      "max": 2975.48,
+      "min": 2356.31
+     },
+     "ms": {
+      "n": 12,
+      "p50": 2340.67,
+      "p95": 2514.92,
+      "max": 2705.1,
+      "min": 1911.98
+     },
+     "rows": {
+      "n": 12,
+      "p50": 22.0,
+      "p95": 39,
+      "max": 39,
+      "min": 15
+     },
+     "queries": {
+      "n": 12,
+      "p50": 6.0,
+      "p95": 6,
+      "max": 6,
+      "min": 6
+     }
+    },
+    "A-audit[0]": {
+     "ms": {
+      "n": 12,
+      "p50": 706.26,
+      "p95": 832.11,
+      "max": 1251.23,
+      "min": 571.38
+     },
+     "rows": {
+      "n": 12,
+      "p50": 3.0,
+      "p95": 5,
+      "max": 5,
+      "min": 1
+     }
+    },
+    "A-audit[1]": {
+     "ms": {
+      "n": 12,
+      "p50": 128.88,
+      "p95": 248.66,
+      "max": 249.25,
+      "min": 68.33
+     },
+     "rows": {
+      "n": 12,
+      "p50": 4.0,
+      "p95": 7,
+      "max": 7,
+      "min": 2
+     }
+    },
+    "A-audit[2]": {
+     "ms": {
+      "n": 12,
+      "p50": 261.28,
+      "p95": 560.3,
+      "max": 572.32,
+      "min": 111.39
+     },
+     "rows": {
+      "n": 12,
+      "p50": 2.0,
+      "p95": 8,
+      "max": 8,
+      "min": 0
+     }
+    },
+    "A-audit[3]": {
+     "ms": {
+      "n": 12,
+      "p50": 110.83,
+      "p95": 156.95,
+      "max": 321.76,
+      "min": 65.25
+     },
+     "rows": {
+      "n": 12,
+      "p50": 5.0,
+      "p95": 8,
+      "max": 8,
+      "min": 3
+     }
+    },
+    "A-audit[4]": {
+     "ms": {
+      "n": 12,
+      "p50": 27.8,
+      "p95": 36.43,
+      "max": 48.27,
+      "min": 19.88
+     },
+     "rows": {
+      "n": 12,
+      "p50": 7.0,
+      "p95": 13,
+      "max": 13,
+      "min": 3
+     }
+    },
+    "A-audit[5]": {
+     "ms": {
+      "n": 12,
+      "p50": 959.83,
+      "p95": 1152.93,
+      "max": 1303.82,
+      "min": 622.09
+     },
+     "rows": {
+      "n": 12,
+      "p50": 0.0,
+      "p95": 6,
+      "max": 6,
+      "min": 0
+     }
+    },
+    "B-tally": {
+     "first_ms": {
+      "n": 20,
+      "p50": 152.12,
+      "p95": 250.16,
+      "max": 308.91,
+      "min": 99.53
+     },
+     "ms": {
+      "n": 60,
+      "p50": 102.22,
+      "p95": 198.87,
+      "max": 271.94,
+      "min": 68.92
+     },
+     "rows": {
+      "n": 60,
+      "p50": 12.0,
+      "p95": 24,
+      "max": 24,
+      "min": 7
+     },
+     "queries": {
+      "n": 60,
+      "p50": 3.0,
+      "p95": 3,
+      "max": 3,
+      "min": 3
+     }
+    },
+    "B-tally[0]": {
+     "ms": {
+      "n": 60,
+      "p50": 56.1,
+      "p95": 146.34,
+      "max": 193.24,
+      "min": 35.06
+     },
+     "rows": {
+      "n": 60,
+      "p50": 2.0,
+      "p95": 5,
+      "max": 6,
+      "min": 0
+     }
+    },
+    "B-tally[1]": {
+     "ms": {
+      "n": 60,
+      "p50": 22.62,
+      "p95": 38.53,
+      "max": 68.74,
+      "min": 12.97
+     },
+     "rows": {
+      "n": 60,
+      "p50": 4.5,
+      "p95": 8,
+      "max": 8,
+      "min": 3
+     }
+    },
+    "B-tally[2]": {
+     "ms": {
+      "n": 60,
+      "p50": 21.44,
+      "p95": 31.12,
+      "max": 42.47,
+      "min": 12.14
+     },
+     "rows": {
+      "n": 60,
+      "p50": 4.5,
+      "p95": 13,
+      "max": 13,
+      "min": 3
+     }
+    },
+    "C-rows": {
+     "first_ms": {
+      "n": 20,
+      "p50": 43.64,
+      "p95": 70.4,
+      "max": 79.91,
+      "min": 29.88
+     },
+     "ms": {
+      "n": 60,
+      "p50": 42.69,
+      "p95": 66.64,
+      "max": 119.66,
+      "min": 25.93
+     },
+     "rows": {
+      "n": 60,
+      "p50": 10.5,
+      "p95": 22,
+      "max": 22,
+      "min": 4
+     },
+     "queries": {
+      "n": 60,
+      "p50": 2.0,
+      "p95": 2,
+      "max": 2,
+      "min": 2
+     }
+    },
+    "C-rows[0]": {
+     "ms": {
+      "n": 60,
+      "p50": 19.89,
+      "p95": 30.95,
+      "max": 43.46,
+      "min": 12.68
+     },
+     "rows": {
+      "n": 60,
+      "p50": 4.5,
+      "p95": 13,
+      "max": 13,
+      "min": 3
+     }
+    },
+    "C-rows[1]": {
+     "ms": {
+      "n": 60,
+      "p50": 20.98,
+      "p95": 42.59,
+      "max": 98.99,
+      "min": 10.71
+     },
+     "rows": {
+      "n": 60,
+      "p50": 5.0,
+      "p95": 9,
+      "max": 9,
+      "min": 1
+     }
+    }
+   },
+   "checked": {
+    "B-tally": 520,
+    "C-rows": 520
+   },
+   "mismatches": {},
+   "examples": [],
+   "decomposition": {
+    "located-at contents": {
+     "rows": 12,
+     "ms": {
+      "n": 3,
+      "p50": 2.39,
+      "p95": 6.52,
+      "max": 6.52,
+      "min": 1.82
+     },
+     "mem_start_mib": 800.9,
+     "mem_peak_mib": 800.9
+    },
+    "part-of contents": {
+     "rows": 34,
+     "ms": {
+      "n": 3,
+      "p50": 2.64,
+      "p95": 7.72,
+      "max": 7.72,
+      "min": 2.1
+     },
+     "mem_start_mib": 800.9,
+     "mem_peak_mib": 800.9
+    },
+    "attestations": {
+     "rows": 93,
+     "ms": {
+      "n": 3,
+      "p50": 2.8,
+      "p95": 6.67,
+      "max": 6.67,
+      "min": 2.57
+     },
+     "mem_start_mib": 800.9,
+     "mem_peak_mib": 800.9
+    },
+    "deciding over all located-at": {
+     "rows": 13,
+     "ms": {
+      "n": 3,
+      "p50": 18.96,
+      "p95": 54.51,
+      "max": 54.51,
+      "min": 18.67
+     },
+     "mem_start_mib": 800.0,
+     "mem_peak_mib": 800.0
+    },
+    "tally over all located-at": {
+     "rows": 12,
+     "ms": {
+      "n": 3,
+      "p50": 18.26,
+      "p95": 39.15,
+      "max": 39.15,
+      "min": 17.77
+     },
+     "mem_start_mib": 800.7,
+     "mem_peak_mib": 800.7
+    },
+    "judged1 over all located-at": {
+     "rows": 8,
+     "ms": {
+      "n": 3,
+      "p50": 19.27,
+      "p95": 45.93,
+      "max": 45.93,
+      "min": 18.78
+     },
+     "mem_start_mib": 800.9,
+     "mem_peak_mib": 800.9
+    },
+    "judged over all located-at": {
+     "rows": 8,
+     "ms": {
+      "n": 3,
+      "p50": 334.22,
+      "p95": 372.44,
+      "max": 372.44,
+      "min": 333.53
+     },
+     "mem_start_mib": 801.4,
+     "mem_peak_mib": 801.4
+    },
+    "is_usable over all attestations": {
+     "rows": 93,
+     "ms": {
+      "n": 3,
+      "p50": 15.51,
+      "p95": 24.68,
+      "max": 24.68,
+      "min": 14.99
+     },
+     "mem_start_mib": 800.9,
+     "mem_peak_mib": 800.9
+    },
+    "verdict_at over all attestations": {
+     "rows": 42,
+     "ms": {
+      "n": 3,
+      "p50": 17.64,
+      "p95": 24.94,
+      "max": 24.94,
+      "min": 17.42
+     },
+     "mem_start_mib": 800.9,
+     "mem_peak_mib": 800.9
+    },
+    "located_judged over all things": {
+     "rows": 8,
+     "ms": {
+      "n": 3,
+      "p50": 195.41,
+      "p95": 218.7,
+      "max": 218.7,
+      "min": 192.04
+     },
+     "mem_start_mib": 800.9,
+     "mem_peak_mib": 800.9
+    },
+    "excluded_by candidate pairs": {
+     "rows": 64,
+     "ms": {
+      "n": 3,
+      "p50": 4.02,
+      "p95": 8.23,
+      "max": 8.23,
+      "min": 3.53
+     },
+     "mem_start_mib": 801.4,
+     "mem_peak_mib": 801.4
+    },
+    "parts_at over all things": {
+     "rows": 3,
+     "ms": {
+      "n": 3,
+      "p50": 306.36,
+      "p95": 1055.5,
+      "max": 1055.5,
+      "min": 304.5
+     },
+     "mem_start_mib": 889.4,
+     "mem_peak_mib": 889.4
+    },
+    "parts_at1 over all things": {
+     "rows": 3,
+     "ms": {
+      "n": 3,
+      "p50": 45.97,
+      "p95": 74.11,
+      "max": 74.11,
+      "min": 45.48
+     },
+     "mem_start_mib": 889.4,
+     "mem_peak_mib": 889.4
+    },
+    "parts_at over the 6 asked wholes only": {
+     "rows": 2,
+     "ms": {
+      "n": 3,
+      "p50": 319.2,
+      "p95": 325.31,
+      "max": 325.31,
+      "min": 291.71
+     },
+     "mem_start_mib": 888.0,
+     "mem_peak_mib": 888.0
+    }
+   },
+   "contexts": 20,
+   "failed": {},
+   "mem_per_query": [
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     775.1,
+     775.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     774.9,
+     774.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     775.5,
+     775.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     774.9,
+     774.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     775.4,
+     775.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     776.1,
+     776.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     778.5,
+     778.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     778.0,
+     778.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     778.8,
+     778.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     778.4,
+     778.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     778.5,
+     778.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.3,
+     783.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.6,
+     783.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.4,
+     783.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.7,
+     783.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     782.9,
+     782.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.1,
+     783.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.3,
+     783.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     782.6,
+     782.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.3,
+     783.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.1,
+     783.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.6,
+     783.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.6,
+     783.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.1,
+     783.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.6,
+     783.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.3,
+     783.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.6,
+     783.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.8,
+     783.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.3,
+     783.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.8,
+     783.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.6,
+     783.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     782.6,
+     782.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     782.9,
+     782.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.1,
+     783.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.4,
+     783.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.3,
+     783.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.3,
+     783.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     783.6,
+     783.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     782.6,
+     782.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     782.6,
+     782.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     782.9,
+     782.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     785.0,
+     785.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     784.7,
+     784.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     784.8,
+     784.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     788.1,
+     788.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     788.0,
+     788.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     791.4,
+     791.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     792.4,
+     792.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     791.8,
+     791.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     792.1,
+     792.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     791.9,
+     791.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.3,
+     795.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.6,
+     795.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.1,
+     795.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.6,
+     795.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.1,
+     795.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.3,
+     800.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     798.4,
+     798.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     798.1,
+     798.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     798.4,
+     798.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     798.2,
+     798.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     798.0,
+     798.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     798.5,
+     798.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.9,
+     795.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.4,
+     796.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.9,
+     795.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.9,
+     795.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.6,
+     795.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.4,
+     795.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.6,
+     795.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.9,
+     795.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.0,
+     796.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.0,
+     796.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.0,
+     796.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.0,
+     796.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.5,
+     797.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.4,
+     799.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.1,
+     799.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     798.9,
+     798.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.7,
+     797.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     798.0,
+     798.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.2,
+     799.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.5,
+     797.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.0,
+     796.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.0,
+     796.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.0,
+     796.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.5,
+     797.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.6,
+     797.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.8,
+     795.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.8,
+     795.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.8,
+     795.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.5,
+     797.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.8,
+     795.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.8,
+     795.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.6,
+     797.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.3,
+     796.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.9,
+     797.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.9,
+     797.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.6,
+     797.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.9,
+     797.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.7,
+     797.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.7,
+     797.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.9,
+     797.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.4,
+     796.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     795.9,
+     795.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.4,
+     797.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.9,
+     796.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.2,
+     796.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.9,
+     797.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.0,
+     796.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.2,
+     797.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.7,
+     797.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.7,
+     797.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.7,
+     797.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.5,
+     797.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.7,
+     796.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.5,
+     796.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.8,
+     796.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.6,
+     796.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.0,
+     797.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.5,
+     797.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.3,
+     797.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.5,
+     797.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     796.1,
+     796.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     797.1,
+     797.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.6,
+     800.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.9,
+     800.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.5,
+     800.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.5,
+     799.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.9,
+     799.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.4,
+     800.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.1,
+     800.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.8,
+     800.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.6,
+     799.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.4,
+     800.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.9,
+     800.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.9,
+     799.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.6,
+     800.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.2,
+     799.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.9,
+     799.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.4,
+     800.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.7,
+     800.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.9,
+     800.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.7,
+     799.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.9,
+     799.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.4,
+     800.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.7,
+     799.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.7,
+     799.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.7,
+     799.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.5,
+     800.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.5,
+     799.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.0,
+     801.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.0,
+     801.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.3,
+     799.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.3,
+     800.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.3,
+     800.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.8,
+     799.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.3,
+     800.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.5,
+     800.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.5,
+     800.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.7,
+     800.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.5,
+     799.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.8,
+     799.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.5,
+     800.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.8,
+     799.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.3,
+     800.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.6,
+     799.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.1,
+     800.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.8,
+     800.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.8,
+     799.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.6,
+     800.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.6,
+     799.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.3,
+     800.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.8,
+     800.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.8,
+     800.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.3,
+     801.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.6,
+     799.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.1,
+     800.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.4,
+     800.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.1,
+     801.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.1,
+     801.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.6,
+     799.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.6,
+     799.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.9,
+     799.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.4,
+     800.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.6,
+     800.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.6,
+     800.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.3,
+     801.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.3,
+     801.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.6,
+     800.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.6,
+     800.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.7,
+     799.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.2,
+     800.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.7,
+     799.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.9,
+     800.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.2,
+     801.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.7,
+     800.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.9,
+     800.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.7,
+     800.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     800.7,
+     800.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.1,
+     801.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.1,
+     801.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     801.4,
+     801.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.7,
+     799.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     799.9,
+     799.9
+    ]
+   ]
+  },
+  "12": {
+   "summary": {
+    "production": {
+     "ms": {
+      "n": 60,
+      "p50": 515.99,
+      "p95": 590.93,
+      "max": 647.23,
+      "min": 430.47
+     },
+     "queries": {
+      "n": 60,
+      "p50": 370.5,
+      "p95": 427,
+      "max": 427,
+      "min": 329
+     },
+     "tx": {
+      "n": 60,
+      "p50": 105.0,
+      "p95": 124,
+      "max": 124,
+      "min": 93
+     },
+     "rows": {
+      "n": 60,
+      "p50": 1574.5,
+      "p95": 2070,
+      "max": 2070,
+      "min": 1110
+     }
+    },
+    "A-audit": {
+     "first_ms": {
+      "n": 4,
+      "p50": 2816.29,
+      "p95": 3036.01,
+      "max": 3036.01,
+      "min": 1668.6
+     },
+     "ms": {
+      "n": 12,
+      "p50": 2584.83,
+      "p95": 2855.6,
+      "max": 2981.14,
+      "min": 1554.59
+     },
+     "rows": {
+      "n": 12,
+      "p50": 33.5,
+      "p95": 42,
+      "max": 42,
+      "min": 13
+     },
+     "queries": {
+      "n": 12,
+      "p50": 6.0,
+      "p95": 6,
+      "max": 6,
+      "min": 6
+     }
+    },
+    "A-audit[0]": {
+     "ms": {
+      "n": 12,
+      "p50": 524.9,
+      "p95": 575.85,
+      "max": 584.9,
+      "min": 371.76
+     },
+     "rows": {
+      "n": 12,
+      "p50": 5.0,
+      "p95": 10,
+      "max": 10,
+      "min": 1
+     }
+    },
+    "A-audit[1]": {
+     "ms": {
+      "n": 12,
+      "p50": 106.51,
+      "p95": 165.74,
+      "max": 177.24,
+      "min": 52.12
+     },
+     "rows": {
+      "n": 12,
+      "p50": 5.0,
+      "p95": 7,
+      "max": 7,
+      "min": 2
+     }
+    },
+    "A-audit[2]": {
+     "ms": {
+      "n": 12,
+      "p50": 237.57,
+      "p95": 332.65,
+      "max": 343.15,
+      "min": 90.08
+     },
+     "rows": {
+      "n": 12,
+      "p50": 2.0,
+      "p95": 4,
+      "max": 4,
+      "min": 0
+     }
+    },
+    "A-audit[3]": {
+     "ms": {
+      "n": 12,
+      "p50": 78.78,
+      "p95": 98.9,
+      "max": 101.35,
+      "min": 58.82
+     },
+     "rows": {
+      "n": 12,
+      "p50": 5.0,
+      "p95": 8,
+      "max": 8,
+      "min": 2
+     }
+    },
+    "A-audit[4]": {
+     "ms": {
+      "n": 12,
+      "p50": 27.22,
+      "p95": 33.74,
+      "max": 35.68,
+      "min": 22.15
+     },
+     "rows": {
+      "n": 12,
+      "p50": 7.5,
+      "p95": 13,
+      "max": 13,
+      "min": 2
+     }
+    },
+    "A-audit[5]": {
+     "ms": {
+      "n": 12,
+      "p50": 1578.19,
+      "p95": 1697.86,
+      "max": 1827.63,
+      "min": 838.11
+     },
+     "rows": {
+      "n": 12,
+      "p50": 7.5,
+      "p95": 9,
+      "max": 9,
+      "min": 0
+     }
+    },
+    "B-tally": {
+     "first_ms": {
+      "n": 20,
+      "p50": 155.4,
+      "p95": 267.71,
+      "max": 356.64,
+      "min": 103.69
+     },
+     "ms": {
+      "n": 60,
+      "p50": 127.51,
+      "p95": 220.18,
+      "max": 261.42,
+      "min": 77.41
+     },
+     "rows": {
+      "n": 60,
+      "p50": 13.5,
+      "p95": 30,
+      "max": 31,
+      "min": 4
+     },
+     "queries": {
+      "n": 60,
+      "p50": 3.0,
+      "p95": 3,
+      "max": 3,
+      "min": 3
+     }
+    },
+    "B-tally[0]": {
+     "ms": {
+      "n": 60,
+      "p50": 66.28,
+      "p95": 134.66,
+      "max": 190.57,
+      "min": 38.22
+     },
+     "rows": {
+      "n": 60,
+      "p50": 2.5,
+      "p95": 10,
+      "max": 10,
+      "min": 0
+     }
+    },
+    "B-tally[1]": {
+     "ms": {
+      "n": 60,
+      "p50": 24.33,
+      "p95": 45.85,
+      "max": 95.69,
+      "min": 16.38
+     },
+     "rows": {
+      "n": 60,
+      "p50": 5.0,
+      "p95": 9,
+      "max": 9,
+      "min": 2
+     }
+    },
+    "B-tally[2]": {
+     "ms": {
+      "n": 60,
+      "p50": 23.24,
+      "p95": 38.66,
+      "max": 122.38,
+      "min": 17.14
+     },
+     "rows": {
+      "n": 60,
+      "p50": 6.0,
+      "p95": 14,
+      "max": 15,
+      "min": 2
+     }
+    },
+    "C-rows": {
+     "first_ms": {
+      "n": 20,
+      "p50": 51.77,
+      "p95": 73.41,
+      "max": 83.03,
+      "min": 30.95
+     },
+     "ms": {
+      "n": 60,
+      "p50": 44.31,
+      "p95": 78.09,
+      "max": 132.4,
+      "min": 31.75
+     },
+     "rows": {
+      "n": 60,
+      "p50": 10.0,
+      "p95": 21,
+      "max": 22,
+      "min": 3
+     },
+     "queries": {
+      "n": 60,
+      "p50": 2.0,
+      "p95": 2,
+      "max": 2,
+      "min": 2
+     }
+    },
+    "C-rows[0]": {
+     "ms": {
+      "n": 60,
+      "p50": 21.86,
+      "p95": 43.75,
+      "max": 53.68,
+      "min": 15.29
+     },
+     "rows": {
+      "n": 60,
+      "p50": 6.0,
+      "p95": 14,
+      "max": 15,
+      "min": 2
+     }
+    },
+    "C-rows[1]": {
+     "ms": {
+      "n": 60,
+      "p50": 21.64,
+      "p95": 35.1,
+      "max": 82.83,
+      "min": 11.37
+     },
+     "rows": {
+      "n": 60,
+      "p50": 5.0,
+      "p95": 9,
+      "max": 9,
+      "min": 1
+     }
+    }
+   },
+   "checked": {
+    "B-tally": 520,
+    "C-rows": 520
+   },
+   "mismatches": {},
+   "examples": [],
+   "decomposition": {
+    "located-at contents": {
+     "rows": 15,
+     "ms": {
+      "n": 3,
+      "p50": 2.77,
+      "p95": 10.55,
+      "max": 10.55,
+      "min": 2.12
+     },
+     "mem_start_mib": 885.3,
+     "mem_peak_mib": 885.3
+    },
+    "part-of contents": {
+     "rows": 37,
+     "ms": {
+      "n": 3,
+      "p50": 3.74,
+      "p95": 6.56,
+      "max": 6.56,
+      "min": 3.21
+     },
+     "mem_start_mib": 885.1,
+     "mem_peak_mib": 885.1
+    },
+    "attestations": {
+     "rows": 91,
+     "ms": {
+      "n": 3,
+      "p50": 3.12,
+      "p95": 4.26,
+      "max": 4.26,
+      "min": 2.69
+     },
+     "mem_start_mib": 884.6,
+     "mem_peak_mib": 884.6
+    },
+    "deciding over all located-at": {
+     "rows": 13,
+     "ms": {
+      "n": 3,
+      "p50": 17.22,
+      "p95": 40.78,
+      "max": 40.78,
+      "min": 16.72
+     },
+     "mem_start_mib": 884.8,
+     "mem_peak_mib": 884.8
+    },
+    "tally over all located-at": {
+     "rows": 15,
+     "ms": {
+      "n": 3,
+      "p50": 18.73,
+      "p95": 47.2,
+      "max": 47.2,
+      "min": 18.49
+     },
+     "mem_start_mib": 885.8,
+     "mem_peak_mib": 885.8
+    },
+    "judged1 over all located-at": {
+     "rows": 8,
+     "ms": {
+      "n": 3,
+      "p50": 19.57,
+      "p95": 40.65,
+      "max": 40.65,
+      "min": 19.27
+     },
+     "mem_start_mib": 886.1,
+     "mem_peak_mib": 886.1
+    },
+    "judged over all located-at": {
+     "rows": 8,
+     "ms": {
+      "n": 3,
+      "p50": 114.96,
+      "p95": 168.73,
+      "max": 168.73,
+      "min": 113.71
+     },
+     "mem_start_mib": 886.1,
+     "mem_peak_mib": 886.1
+    },
+    "is_usable over all attestations": {
+     "rows": 91,
+     "ms": {
+      "n": 3,
+      "p50": 15.87,
+      "p95": 23.11,
+      "max": 23.11,
+      "min": 14.32
+     },
+     "mem_start_mib": 884.8,
+     "mem_peak_mib": 884.8
+    },
+    "verdict_at over all attestations": {
+     "rows": 42,
+     "ms": {
+      "n": 3,
+      "p50": 17.89,
+      "p95": 26.9,
+      "max": 26.9,
+      "min": 17.19
+     },
+     "mem_start_mib": 885.1,
+     "mem_peak_mib": 885.1
+    },
+    "located_judged over all things": {
+     "rows": 8,
+     "ms": {
+      "n": 3,
+      "p50": 118.87,
+      "p95": 142.97,
+      "max": 142.97,
+      "min": 116.35
+     },
+     "mem_start_mib": 885.1,
+     "mem_peak_mib": 885.1
+    },
+    "excluded_by candidate pairs": {
+     "rows": 64,
+     "ms": {
+      "n": 3,
+      "p50": 3.16,
+      "p95": 5.57,
+      "max": 5.57,
+      "min": 2.39
+     },
+     "mem_start_mib": 884.9,
+     "mem_peak_mib": 884.9
+    },
+    "parts_at over all things": {
+     "rows": 10,
+     "ms": {
+      "n": 3,
+      "p50": 416.35,
+      "p95": 1379.48,
+      "max": 1379.48,
+      "min": 409.99
+     },
+     "mem_start_mib": 1052.7,
+     "mem_peak_mib": 1052.7
+    },
+    "parts_at1 over all things": {
+     "rows": 10,
+     "ms": {
+      "n": 3,
+      "p50": 69.0,
+      "p95": 88.51,
+      "max": 88.51,
+      "min": 57.05
+     },
+     "mem_start_mib": 1009.0,
+     "mem_peak_mib": 1009.0
+    },
+    "parts_at over the 6 asked wholes only": {
+     "rows": 2,
+     "ms": {
+      "n": 3,
+      "p50": 322.67,
+      "p95": 352.18,
+      "max": 352.18,
+      "min": 318.1
+     },
+     "mem_start_mib": 1010.0,
+     "mem_peak_mib": 1010.0
+    }
+   },
+   "contexts": 20,
+   "failed": {},
+   "mem_per_query": [
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.8,
+     886.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.1,
+     887.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.3,
+     887.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.4,
+     886.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.9,
+     886.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.1,
+     887.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.3,
+     887.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.9,
+     886.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.1,
+     887.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.1,
+     887.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.6,
+     886.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.1,
+     887.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.9,
+     886.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.6,
+     886.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.1,
+     887.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.1,
+     887.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.9,
+     886.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.6,
+     888.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.9,
+     888.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.9,
+     886.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.9,
+     886.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.7,
+     888.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.7,
+     888.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.7,
+     888.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.1,
+     888.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.6,
+     887.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.9,
+     886.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.7,
+     886.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.7,
+     886.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.7,
+     886.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.7,
+     886.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.7,
+     886.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.7,
+     886.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.9,
+     887.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.4,
+     887.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.7,
+     886.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     886.7,
+     886.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.2,
+     887.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.0,
+     888.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.5,
+     888.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.4,
+     888.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.7,
+     887.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.0,
+     887.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     887.5,
+     887.5
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     888.2,
+     888.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.0,
+     885.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.8,
+     884.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.7,
+     884.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.6,
+     884.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.7,
+     884.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.2,
+     885.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.2,
+     885.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.2,
+     885.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.2,
+     885.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.7,
+     884.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.2,
+     885.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.0,
+     885.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.2,
+     884.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.7,
+     884.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.7,
+     885.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.2,
+     885.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.7,
+     884.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.2,
+     885.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.7,
+     884.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.0,
+     885.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.2,
+     885.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.0,
+     885.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.7,
+     884.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.9,
+     885.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.0,
+     885.0
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.2,
+     884.2
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.7,
+     884.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.7,
+     885.7
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.8,
+     885.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.8,
+     884.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.8,
+     884.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.8,
+     884.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.6,
+     884.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.9,
+     884.9
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.8,
+     885.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.3,
+     885.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.4,
+     884.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.4,
+     885.4
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.6,
+     884.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.8,
+     884.8
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.3,
+     885.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     884.6,
+     884.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.1,
+     885.1
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.3,
+     885.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.3,
+     885.3
+    ],
+    [
+     "match $w isa world, has wm-id \"w\"; $p isa social-object, has",
+     885.6,
+     885.6
+    ]
+   ]
+  }
+ }
+}

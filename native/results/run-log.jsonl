@@ -1,0 +1,49 @@
+{"time": "2026-12-16T11:49:11Z", "event": "generate"}
+{"time": "2026-12-16T11:49:12Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (before build)"}
+{"time": "2026-12-16T11:49:16Z", "event": "build (reps 15)"}
+{"time": "2026-12-16T11:49:49Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-slot-1/identity)"}
+{"time": "2026-12-16T11:49:51Z", "event": "group e2-x-slot-1/identity"}
+{"time": "2026-12-16T11:49:51Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-core-1/holds)"}
+{"time": "2026-12-16T11:49:54Z", "event": "group e2-x-core-1/holds"}
+{"time": "2026-12-16T11:50:04Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-c-plant/holds)"}
+{"time": "2026-12-16T11:50:06Z", "event": "group e2-c-plant/holds"}
+{"time": "2026-12-16T11:51:21Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-xi-chain-1/holds)"}
+{"time": "2026-12-16T11:51:24Z", "event": "group e2-xi-chain-1/holds"}
+{"time": "2026-12-16T12:03:04Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-slot-1/value_at)"}
+{"time": "2026-12-16T12:03:07Z", "event": "group e2-x-slot-1/value_at"}
+{"time": "2026-12-16T12:03:24Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-p-timing/before)"}
+{"time": "2026-12-16T12:03:26Z", "event": "group e2-p-timing/before"}
+{"time": "2026-12-16T12:03:27Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-c-plant/PI-08)"}
+{"time": "2026-12-16T12:03:29Z", "event": "group e2-c-plant/PI-08"}
+{"time": "2026-12-16T12:19:28Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-s-gantry/transform)"}
+{"time": "2026-12-16T12:19:30Z", "event": "group e2-s-gantry/transform"}
+{"time": "2026-12-16T12:20:21Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-m-length-1/compare)"}
+{"time": "2026-12-16T12:20:23Z", "event": "group e2-m-length-1/compare"}
+{"time": "2026-12-16T12:20:34Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/holds)"}
+{"time": "2026-12-16T12:20:37Z", "event": "group nx-lineage/holds"}
+{"time": "2026-12-16T12:23:08Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-plant-1/value_at)"}
+{"time": "2026-12-16T12:23:11Z", "event": "group e2-x-plant-1/value_at"}
+{"time": "2026-12-16T12:23:38Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-plant-1/holds)"}
+{"time": "2026-12-16T12:23:42Z", "event": "group e2-x-plant-1/holds"}
+{"time": "2026-12-16T12:24:04Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/identity)"}
+{"time": "2026-12-16T12:24:08Z", "event": "group nx-lineage/identity"}
+{"time": "2026-12-16T12:24:08Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-m-length-1/holds)"}
+{"time": "2026-12-16T12:24:10Z", "event": "group e2-m-length-1/holds"}
+{"time": "2026-12-16T12:24:13Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-xi-cycle-1/holds)"}
+{"time": "2026-12-16T12:24:16Z", "event": "group e2-xi-cycle-1/holds"}
+{"time": "2026-12-16T12:27:29Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-slot-1/holds)"}
+{"time": "2026-12-16T12:27:33Z", "event": "group e2-x-slot-1/holds"}
+{"time": "2026-12-16T12:27:38Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/applicability)"}
+{"time": "2026-12-16T12:27:42Z", "event": "group nx-lineage/applicability"}
+{"time": "2026-12-16T12:27:43Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-xi-cycle-1/identity)"}
+{"time": "2026-12-16T12:27:47Z", "event": "group e2-xi-cycle-1/identity"}
+{"time": "2026-12-16T12:27:50Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/SR-01)"}
+{"time": "2026-12-16T12:27:54Z", "event": "group nx-lineage/SR-01"}
+{"time": "2026-12-16T12:29:58Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/SR-02)"}
+{"time": "2026-12-16T12:30:02Z", "event": "group nx-lineage/SR-02"}
+{"time": "2026-12-16T12:31:56Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-c-plant/CA-01)"}
+{"time": "2026-12-16T12:32:00Z", "event": "group e2-c-plant/CA-01"}
+{"time": "2026-12-16T12:40:20Z", "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-c-plant/CA-02)"}
+{"time": "2026-12-16T12:40:25Z", "event": "group e2-c-plant/CA-02"}
+{"time": "2026-12-16T12:49:25Z", "event": "group e2-c-plant/CA-02 stopped: server down"}
+{"time": "2026-12-16T12:49:25Z", "event": "compare"}

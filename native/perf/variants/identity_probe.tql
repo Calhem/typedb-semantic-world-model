@@ -1,0 +1,28 @@
+# LABS-1.080 D: decomposition probes for the identity closure (experimental; disposable b0-perf-* databases only).
+# Requires audit.tql and tally.tql.
+define
+
+# recursion alone: closure over STORED same-as contents, no judgement (cost of the recursion machinery)
+fun reach0($x: particular) -> { particular }:
+  match
+    { $c isa same-as (same: $x, same: $y); not { $x is $y; }; } or
+    { $c2 isa same-as (same: $x, same: $m); not { $x is $m; }; let $y in reach0($m); };
+  return { $y };
+
+# bounded recursion: depth argument decremented per hop (no set-semantics fixpoint needed)
+fun reachd($x: particular, $w: world, $p: particular, $k: datetime-tz, $d: integer) -> { particular }:
+  match
+    { let $y in linked1($x, $w, $p, $k); } or
+    { $d > 1; let $d2 = $d - 1; let $m in linked1($x, $w, $p, $k); let $y in reachd($m, $w, $p, $k, $d2); };
+  return { $y };
+
+# MATERIALISED-LINK EXPERIMENT (needs architectural review; not proposed for adoption): established links for ONE
+# (world, perspective, knowledge time) written as plain relations, then closed by recursion without judgement.
+relation perf-established-link, relates linked-end @card(0..2);
+particular plays perf-established-link:linked-end;
+
+fun reach_m($x: particular) -> { particular }:
+  match
+    { perf-established-link (linked-end: $x, linked-end: $y); not { $x is $y; }; } or
+    { perf-established-link (linked-end: $x, linked-end: $m); not { $x is $m; }; let $y in reach_m($m); };
+  return { $y };

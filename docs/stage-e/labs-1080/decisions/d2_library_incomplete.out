@@ -1,0 +1,5 @@
+attest part-of {part: bolt} (no whole): 'att:0a962be036394bad'
+attest classified-as {classified: bolt} (no class): 'att:6325245bbeee4494'
+stored part-of contents without a whole: 1
+holds('w','part-of',{part: bolt}, T2): refused IncompleteContentError: 'part-of' content needs its mandatory role(s) 'whole' (mandatory: ['part', 'whole']): the question is malformed (SD-CORE-1; nothing answered)
+dropped

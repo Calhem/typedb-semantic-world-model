@@ -1,0 +1,39 @@
+# Candidate queries run by native/perf/rc_negation.py (history H=3, first subject x1 at T=h(6)) in this order,
+# each 2x, when wm-e3-typedb panicked (2026-12-15T17:25:55Z, checker.rs:485:83). Which one panicked is NOT yet
+# known (the run had no per-query log). All functions are schema functions (schema.tql); no `with fun`.
+
+# --- pos-only
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x1"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $v == true; select $pid; distinct;
+
+# --- neg-function (prime suspect)
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x1"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $v == true; not { let $a2, $v2 in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $v2 == false; }; select $pid; distinct;
+
+# --- judged
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x1"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $j == "holds"; select $pid;
+
+# --- tally
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x1"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $np, $nn = tally($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $np > 0; $nn == 0; select $pid;
+
+# --- set-diff part 2
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x1"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); $v == false; select $pid; distinct;
+
+# --- no-restart
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x1"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding_nr($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T06:00:00Z); select $pid, $v;
+
+# --- pos-only
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x5"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T11:00:00Z); $v == true; select $pid; distinct;
+
+# --- neg-function (prime suspect)
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x5"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T11:00:00Z); $v == true; not { let $a2, $v2 in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T11:00:00Z); $v2 == false; }; select $pid; distinct;
+
+# --- judged
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x5"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T11:00:00Z); $j == "holds"; select $pid;
+
+# --- tally
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x5"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $np, $nn = tally($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T11:00:00Z); $np > 0; $nn == 0; select $pid;
+
+# --- set-diff part 2
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x5"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T11:00:00Z); $v == false; select $pid; distinct;
+
+# --- no-restart
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "system"; $x isa physical-object, has wm-id "x5"; $c isa located-at (located: $x, place: $pl); $pl has wm-id $pid; let $a, $v in deciding_nr($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T11:00:00Z); select $pid, $v;

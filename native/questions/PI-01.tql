@@ -1,0 +1,11 @@
+# PI-01 (record lookup): visible({"world": "w"})
+# scenario: e2-x-slot-1
+# define: uswm-core.tql
+# contract: reader-contracts.md 0.2 (visibility); model.py:1308 visible
+# part 0: every attestation visible from the world through its lineage (wm_seen)
+match
+  $w isa world, has wm-id "w";
+  $a isa attestation, has wm-id $aid;
+  let $d, $kl in wm_seen($a, $w, 2999-01-01T00:00:00Z);
+select $aid;
+distinct;

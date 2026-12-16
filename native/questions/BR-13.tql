@@ -1,0 +1,11 @@
+# BR-13 (branching: record lookup across the lineage): visible({"world": "v2"})
+# scenario: nx-lineage
+# define: uswm-core.tql
+# contract: reader-contracts.md 0.2; model.py:1308 visible
+# part 0: every attestation visible from the world through its lineage (wm_seen)
+match
+  $w isa world, has wm-id "v2";
+  $a isa attestation, has wm-id $aid;
+  let $d, $kl in wm_seen($a, $w, 2999-01-01T00:00:00Z);
+select $aid;
+distinct;

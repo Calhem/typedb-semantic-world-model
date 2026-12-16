@@ -1,0 +1,21 @@
+warning: `VIRTUAL_ENV=<main>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+[things-10] built in 0.6 s: {'attestation': 62, 'acceptance': 22, 'proposition': 51, 'world': 1}
+  value_at: production p50 24.96 p95 36.26 q 9.0 mism -; F0-audit p50 30.7 p95 47.3 q 2.0 mism 0; F1-tally p50 7.59 p95 12.08 q 1.0 mism 0; F2-rows p50 4.14 p95 9.55 q 1.0 mism 0
+  holds: production p50 42.08 p95 45.22 q 19.0 mism -; F2-rows p50 4.71 p95 5.47 q 1.0 mism 0
+  parts: production p50 21.98 p95 24.67 q 10.0 mism -; F0-audit p50 105.36 p95 176.61 q 1.0 mism 0; F1-tally p50 18.28 p95 30.6 q 1.0 mism 0; F3-once p50 8.28 p95 15.93 q 1.0 mism 0; F2-rows p50 9.7 p95 12.2 q 1.0 mism 0
+  identity: production p50 21.24 p95 41.32 q 9.0 mism -; F0-audit p50 69.05 p95 177.9 q 1.0 mism 0; F1-tally p50 9.87 p95 23.09 q 1.0 mism 0; F2-rows p50 6.75 p95 7.89 q 1.0 mism 0
+[things-40] built in 1.3 s: {'attestation': 183, 'acceptance': 80, 'proposition': 144, 'world': 1}
+  value_at: production p50 10.82 p95 12.18 q 9.0 mism -; F0-audit p50 39.25 p95 82.55 q 2.0 mism 0; F1-tally p50 3.77 p95 5.27 q 1.0 mism 0; F2-rows p50 3.69 p95 5.11 q 1.0 mism 0
+  holds: production p50 22.12 p95 25.85 q 19.0 mism -; F2-rows p50 4.17 p95 5.25 q 1.0 mism 0
+  parts: production p50 13.62 p95 21.7 q 10.0 mism -; F0-audit p50 95.44 p95 171.79 q 1.0 mism 0; F1-tally p50 15.93 p95 29.63 q 1.0 mism 0; F3-once p50 4.8 p95 10.52 q 1.0 mism 0; F2-rows p50 8.66 p95 11.47 q 1.0 mism 0
+  identity: production p50 7.69 p95 21.69 q 6.0 mism -; F0-audit p50 45.09 p95 261.51 q 1.0 mism 0; F1-tally p50 6.02 p95 23.41 q 1.0 mism 0; F2-rows p50 5.89 p95 7.75 q 1.0 mism 0
+[things-160] built in 3.5 s: {'attestation': 644, 'acceptance': 292, 'proposition': 568, 'world': 1}
+  value_at: production p50 10.38 p95 11.66 q 9.0 mism -; F0-audit p50 38.51 p95 49.08 q 2.0 mism 0; F1-tally p50 4.19 p95 4.56 q 1.0 mism 0; F2-rows p50 3.72 p95 4.48 q 1.0 mism 0
+  holds: production p50 22.01 p95 29.99 q 19.0 mism -; F2-rows p50 4.31 p95 5.06 q 1.0 mism 0
+  parts: production p50 13.07 p95 14.39 q 10.0 mism -; F0-audit p50 108.17 p95 203.99 q 1.0 mism 0; F1-tally p50 17.45 p95 35.62 q 1.0 mism 0; F3-once p50 3.53 p95 11.03 q 1.0 mism 0; F2-rows p50 9.57 p95 11.28 q 1.0 mism 0
+  identity: production p50 9.58 p95 20.46 q 9.0 mism -; F0-audit p50 76.39 p95 223.39 q 1.0 mism 0; F1-tally p50 8.59 p95 18.06 q 1.0 mism 0; F2-rows p50 6.6 p95 12.48 q 1.0 mism 0
+[things-640] built in 12.8 s: {'attestation': 2537, 'acceptance': 1162, 'proposition': 2321, 'world': 1}
+  value_at: production p50 11.1 p95 12.34 q 9.0 mism -; F0-audit p50 None p95 None q None mism - SKIP; F1-tally p50 4.57 p95 6.0 q 1.0 mism 0; F2-rows p50 4.34 p95 5.88 q 1.0 mism 0
+  holds: production p50 22.24 p95 27.08 q 19.0 mism -; F2-rows p50 3.98 p95 4.95 q 1.0 mism 0
+  parts: production p50 17.13 p95 24.18 q 10.0 mism -; F0-audit p50 None p95 None q None mism - SKIP; F1-tally p50 16.18 p95 31.11 q 1.0 mism 0; F3-once p50 4.68 p95 12.38 q 1.0 mism 0; F2-rows p50 9.65 p95 13.49 q 1.0 mism 0
+  identity: production p50 6.87 p95 25.91 q 6.0 mism -; F0-audit p50 None p95 None q None mism - SKIP; F1-tally p50 5.6 p95 20.95 q 1.0 mism 0; F2-rows p50 5.99 p95 7.51 q 1.0 mism 0

@@ -1,0 +1,2765 @@
+{
+ "questions": {
+  "BR-01": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "e-p9",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:03+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "e-p9"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 12.95,
+   "p95_ms": 13.52,
+   "queries": 14,
+   "reps": 15,
+   "transactions": 2
+  },
+  "BR-02": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "d-p9",
+      "attester": "system",
+      "basis": "stipulation",
+      "end": null,
+      "polarity": false,
+      "recorded_at": "2030-01-01T00:00:21+00:00",
+      "stance": "stipulates",
+      "start": {
+       "earliest": "2026-11-12T09:00:00+00:00",
+       "latest": "2026-11-12T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "v1"
+     }
+    ],
+    "holds": false,
+    "status": "STIPULATED",
+    "support": [
+     "d-p9"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 12.86,
+   "p95_ms": 13.66,
+   "queries": 14,
+   "reps": 15,
+   "transactions": 2
+  },
+  "BR-03": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "e-p9",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:03+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "e-p9"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 8.25,
+   "p95_ms": 9.9,
+   "queries": 8,
+   "reps": 15,
+   "transactions": 2
+  },
+  "BR-04": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [],
+    "holds": null,
+    "status": "NOT_YET_KNOWN",
+    "support": [],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 12.92,
+   "p95_ms": 13.4,
+   "queries": 13,
+   "reps": 15,
+   "transactions": 3
+  },
+  "BR-05": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "m-v2",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:19+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-03T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "m-v2"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.72,
+   "p95_ms": 12.55,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "BR-06": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [],
+    "holds": null,
+    "status": "NOT_YET_KNOWN",
+    "support": [],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 24.63,
+   "p95_ms": 25.51,
+   "queries": 25,
+   "reps": 15,
+   "transactions": 6
+  },
+  "BR-07": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "r-hot",
+      "attester": "auditor",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:07+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "r-hot"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 14.83,
+   "p95_ms": 15.44,
+   "queries": 15,
+   "reps": 15,
+   "transactions": 3
+  },
+  "BR-08": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "dv2",
+      "attester": "system",
+      "basis": "stipulation",
+      "end": null,
+      "polarity": false,
+      "recorded_at": "2030-01-01T00:00:24+00:00",
+      "stance": "stipulates",
+      "start": {
+       "earliest": "2026-11-11T09:00:00+00:00",
+       "latest": "2026-11-11T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "v2"
+     }
+    ],
+    "holds": false,
+    "status": "STIPULATED",
+    "support": [
+     "dv2"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 15.88,
+   "p95_ms": 16.49,
+   "queries": 18,
+   "reps": 15,
+   "transactions": 2
+  },
+  "BR-09": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "m-v1-re",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:02+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-08T09:00:00+00:00",
+       "latest": "2026-11-08T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "m-v1-re"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 11.55,
+   "p95_ms": 12.19,
+   "queries": 12,
+   "reps": 15,
+   "transactions": 2
+  },
+  "BR-10": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "st-loc-n2",
+      "attester": "system",
+      "basis": "stipulation",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:21+00:00",
+      "stance": "stipulates",
+      "start": {
+       "earliest": "2026-11-16T09:00:00+00:00",
+       "latest": "2026-11-16T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "v-relocate"
+     }
+    ],
+    "holds": null,
+    "status": "STIPULATED",
+    "support": [
+     "st-loc-n2"
+    ],
+    "value_sides": [
+     {
+      "against": [],
+      "for": [
+       "st-loc-n2"
+      ],
+      "judgement": "holds",
+      "value": "bay-south"
+     }
+    ],
+    "values": [
+     "bay-south"
+    ]
+   },
+   "median_ms": 15.22,
+   "p95_ms": 17.81,
+   "queries": 15,
+   "reps": 15,
+   "transactions": 3
+  },
+  "BR-11": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "loc-n2",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:03+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-12T09:00:00+00:00",
+       "latest": "2026-11-12T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": null,
+    "status": "ASSERTED",
+    "support": [
+     "loc-n2"
+    ],
+    "value_sides": [
+     {
+      "against": [],
+      "for": [
+       "loc-n2"
+      ],
+      "judgement": "holds",
+      "value": "bay-north"
+     }
+    ],
+    "values": [
+     "bay-north"
+    ]
+   },
+   "median_ms": 10.03,
+   "p95_ms": 11.42,
+   "queries": 9,
+   "reps": 15,
+   "transactions": 3
+  },
+  "BR-12": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "st-deny-fit",
+      "attester": "system",
+      "basis": "stipulation",
+      "end": {
+       "earliest": "2026-11-13T09:00:00+00:00",
+       "latest": "2026-11-13T09:00:00+00:00"
+      },
+      "polarity": false,
+      "recorded_at": "2030-01-01T00:00:23+00:00",
+      "stance": "stipulates",
+      "start": {
+       "earliest": "2026-11-11T09:00:00+00:00",
+       "latest": "2026-11-11T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "v-nofit"
+     }
+    ],
+    "holds": false,
+    "status": "STIPULATED",
+    "support": [
+     "st-deny-fit"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 12.99,
+   "p95_ms": 14.18,
+   "queries": 14,
+   "reps": 15,
+   "transactions": 2
+  },
+  "BR-13": {
+   "answer": [
+    "c-hot",
+    "d-p9",
+    "dv2",
+    "e-p9",
+    "fix-hot",
+    "m-v1",
+    "m-v1-re",
+    "p-1",
+    "p-2",
+    "p-3",
+    "p-4",
+    "p-5",
+    "p-5d",
+    "p-6",
+    "q-v2",
+    "r-hot",
+    "u-p9"
+   ],
+   "median_ms": 25.52,
+   "p95_ms": 28.05,
+   "queries": 26,
+   "reps": 15,
+   "transactions": 1
+  },
+  "CA-01": {
+   "answer": [
+    {
+     "applies": true,
+     "attestations": [
+      {
+       "acceptance": "accepted",
+       "attestation": "cc-spike-trip",
+       "attester": "system",
+       "basis": "testimony",
+       "polarity": true,
+       "stance": "asserts"
+      }
+     ],
+     "cause": "a-spike",
+     "cause_occurrences": [
+      "o-spike"
+     ],
+     "claimed_by": [
+      "system"
+     ],
+     "effect": "a-trip",
+     "judgement": "accepted",
+     "level": "description",
+     "lifted": true,
+     "lifted_via": [
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-spike",
+         "attester": "matcher",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-spike",
+       "judgement": "accepted",
+       "occurrence": "o-spike",
+       "side": "cause",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-spike"
+       ]
+      }
+     ],
+     "links_considered": [
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-spike",
+         "attester": "matcher",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-spike",
+       "judgement": "accepted",
+       "occurrence": "o-spike",
+       "side": "cause",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-spike"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip-2",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip-2",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip-2"
+       ]
+      }
+     ],
+     "occurrences": {
+      "o-spike": "accepted",
+      "o-trip": "accepted"
+     },
+     "status": "ASSERTED"
+    },
+    {
+     "applies": true,
+     "attestations": [
+      {
+       "acceptance": "accepted",
+       "attestation": "cc-surge-trip",
+       "attester": "system",
+       "basis": "testimony",
+       "polarity": true,
+       "stance": "asserts"
+      }
+     ],
+     "cause": "a-surge",
+     "cause_occurrences": [
+      "o-surge"
+     ],
+     "claimed_by": [
+      "system"
+     ],
+     "effect": "a-trip",
+     "judgement": "accepted",
+     "level": "description",
+     "lifted": true,
+     "lifted_via": [
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-surge",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-surge",
+       "judgement": "accepted",
+       "occurrence": "o-surge",
+       "side": "cause",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-surge"
+       ]
+      }
+     ],
+     "links_considered": [
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-surge",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-surge",
+       "judgement": "accepted",
+       "occurrence": "o-surge",
+       "side": "cause",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-surge"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip-2",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip-2",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip-2"
+       ]
+      }
+     ],
+     "occurrences": {
+      "o-surge": "accepted",
+      "o-trip": "accepted"
+     },
+     "status": "ASSERTED"
+    }
+   ],
+   "median_ms": 154.21,
+   "p95_ms": 160.09,
+   "queries": 139,
+   "reps": 15,
+   "transactions": 43
+  },
+  "CA-02": {
+   "answer": [
+    {
+     "applies": true,
+     "attestations": [
+      {
+       "acceptance": "accepted",
+       "attestation": "cc-gen",
+       "attester": "system",
+       "basis": "testimony",
+       "polarity": true,
+       "stance": "asserts"
+      }
+     ],
+     "cause": "o-gen",
+     "cause_occurrences": [
+      "o-gen"
+     ],
+     "claimed_by": [
+      "system"
+     ],
+     "effect": "o-outage",
+     "judgement": "accepted",
+     "level": "occurrence",
+     "lifted": false,
+     "lifted_via": null,
+     "links_considered": [],
+     "occurrences": {
+      "o-gen": "accepted",
+      "o-outage": "accepted"
+     },
+     "status": "ASSERTED"
+    },
+    {
+     "applies": true,
+     "attestations": [
+      {
+       "acceptance": "accepted",
+       "attestation": "cc-pipe",
+       "attester": "system",
+       "basis": "testimony",
+       "polarity": true,
+       "stance": "asserts"
+      },
+      {
+       "acceptance": "accepted",
+       "attestation": "cc-pipe-deny",
+       "attester": "auditor",
+       "basis": "testimony",
+       "polarity": false,
+       "stance": "asserts"
+      }
+     ],
+     "cause": "o-pipe",
+     "cause_occurrences": [
+      "o-pipe"
+     ],
+     "claimed_by": [
+      "auditor",
+      "system"
+     ],
+     "effect": "o-outage",
+     "judgement": "disputed",
+     "level": "occurrence",
+     "lifted": false,
+     "lifted_via": null,
+     "links_considered": [],
+     "occurrences": {
+      "o-outage": "accepted",
+      "o-pipe": "accepted"
+     },
+     "status": "DISPUTED"
+    },
+    {
+     "applies": true,
+     "attestations": [
+      {
+       "acceptance": "unreviewed",
+       "attestation": "cc-rat",
+       "attester": "contractor",
+       "basis": "testimony",
+       "polarity": true,
+       "stance": "asserts"
+      },
+      {
+       "acceptance": "accepted",
+       "attestation": "cc-rat-deny",
+       "attester": "system",
+       "basis": "testimony",
+       "polarity": false,
+       "stance": "asserts"
+      }
+     ],
+     "cause": "o-rat",
+     "cause_occurrences": [
+      "o-rat"
+     ],
+     "claimed_by": [
+      "contractor",
+      "system"
+     ],
+     "effect": "o-outage",
+     "judgement": "denied",
+     "level": "occurrence",
+     "lifted": false,
+     "lifted_via": null,
+     "links_considered": [],
+     "occurrences": {
+      "o-outage": "accepted",
+      "o-rat": "accepted"
+     },
+     "status": "ASSERTED"
+    },
+    {
+     "applies": true,
+     "attestations": [
+      {
+       "acceptance": "unreviewed",
+       "attestation": "cc-valve",
+       "attester": "inspector",
+       "basis": "testimony",
+       "polarity": true,
+       "stance": "asserts"
+      }
+     ],
+     "cause": "o-valve",
+     "cause_occurrences": [
+      "o-valve"
+     ],
+     "claimed_by": [
+      "inspector"
+     ],
+     "effect": "o-outage",
+     "judgement": "unreviewed",
+     "level": "occurrence",
+     "lifted": false,
+     "lifted_via": null,
+     "links_considered": [],
+     "occurrences": {
+      "o-outage": "accepted",
+      "o-valve": "accepted"
+     },
+     "status": null
+    }
+   ],
+   "median_ms": 99.4,
+   "p95_ms": 107.78,
+   "queries": 83,
+   "reps": 15,
+   "transactions": 27
+  },
+  "CI-01": {
+   "answer": [
+    "e1"
+   ],
+   "median_ms": 6.81,
+   "p95_ms": 7.27,
+   "queries": 5,
+   "reps": 15,
+   "transactions": 1
+  },
+  "CI-02": {
+   "answer": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "median_ms": 6.55,
+   "p95_ms": 6.81,
+   "queries": 5,
+   "reps": 15,
+   "transactions": 1
+  },
+  "CI-03": {
+   "answer": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "median_ms": 6.74,
+   "p95_ms": 7.39,
+   "queries": 5,
+   "reps": 15,
+   "transactions": 1
+  },
+  "CI-04": {
+   "answer": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5"
+   ],
+   "median_ms": 7.07,
+   "p95_ms": 9.71,
+   "queries": 5,
+   "reps": 15,
+   "transactions": 1
+  },
+  "EV-01": {
+   "answer": {
+    "against": [
+     "p-5d"
+    ],
+    "for": [
+     "p-5"
+    ],
+    "status": "DISPUTED"
+   },
+   "median_ms": 8.79,
+   "p95_ms": 9.12,
+   "queries": 9,
+   "reps": 15,
+   "transactions": 2
+  },
+  "EV-02": {
+   "answer": {
+    "against": [
+     "c3d"
+    ],
+    "for": [
+     "c1"
+    ],
+    "status": "DISPUTED"
+   },
+   "median_ms": 22.43,
+   "p95_ms": 27.51,
+   "queries": 24,
+   "reps": 15,
+   "transactions": 3
+  },
+  "PI-01": {
+   "answer": [
+    "la",
+    "lb",
+    "lc"
+   ],
+   "median_ms": 7.4,
+   "p95_ms": 7.66,
+   "queries": 8,
+   "reps": 15,
+   "transactions": 1
+  },
+  "PI-02a": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "gr-bex",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:02+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-03T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "gr-bex"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.64,
+   "p95_ms": 11.48,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "PI-02b": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "gr-arno",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:01+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-03T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "gr-arno"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 11.3,
+   "p95_ms": 13.04,
+   "queries": 11,
+   "reps": 15,
+   "transactions": 3
+  },
+  "PI-02c": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [],
+    "holds": null,
+    "status": "NOT_YET_KNOWN",
+    "support": [],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 11.14,
+   "p95_ms": 12.55,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "PI-02d": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "ex-trip",
+      "attester": "system",
+      "basis": "testimony",
+      "end": {
+       "earliest": "2026-11-30T09:00:00+00:00",
+       "latest": "2026-11-30T09:00:00+00:00"
+      },
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:12+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": false,
+    "status": "ASSERTED",
+    "support": [
+     "ex-trip"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 7.93,
+   "p95_ms": 9.19,
+   "queries": 8,
+   "reps": 15,
+   "transactions": 2
+  },
+  "PI-03a": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "m1d",
+      "attester": "harbour-office",
+      "basis": "testimony",
+      "end": null,
+      "polarity": false,
+      "recorded_at": "2030-01-01T00:00:11+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     },
+     {
+      "attestation": "m2",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:09+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-03T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     },
+     {
+      "attestation": "m4",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:07+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": null,
+    "status": "DISPUTED",
+    "support": [
+     "m1d",
+     "m2",
+     "m4"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 29.63,
+   "p95_ms": 30.63,
+   "queries": 31,
+   "reps": 15,
+   "transactions": 5
+  },
+  "PI-03b": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "m1d",
+      "attester": "harbour-office",
+      "basis": "testimony",
+      "end": null,
+      "polarity": false,
+      "recorded_at": "2030-01-01T00:00:11+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": false,
+    "status": "ASSERTED",
+    "support": [
+     "m1d"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 29.54,
+   "p95_ms": 31.0,
+   "queries": 31,
+   "reps": 15,
+   "transactions": 5
+  },
+  "PI-04a": {
+   "answer": {
+    "alternatives": [
+     "m1d"
+    ],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "m2",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:09+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-03T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     },
+     {
+      "attestation": "m4",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:07+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "m2",
+     "m4"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 32.37,
+   "p95_ms": 44.48,
+   "queries": 31,
+   "reps": 15,
+   "transactions": 5
+  },
+  "PI-04b": {
+   "answer": {
+    "alternatives": [
+     "dl-spike-deny"
+    ],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "dl-spike",
+      "attester": "matcher",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:10+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-01T09:00:00+00:00",
+       "latest": "2026-11-01T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "dl-spike"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 9.01,
+   "p95_ms": 11.73,
+   "queries": 9,
+   "reps": 15,
+   "transactions": 2
+  },
+  "PI-05a": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "x14",
+      "attester": "auditor-r",
+      "basis": "testimony",
+      "end": null,
+      "polarity": false,
+      "recorded_at": "2030-01-01T00:00:13+00:00",
+      "stance": "asserts",
+      "start": null,
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": false,
+    "status": "ASSERTED",
+    "support": [
+     "x14"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 30.46,
+   "p95_ms": 34.5,
+   "queries": 33,
+   "reps": 15,
+   "transactions": 3
+  },
+  "PI-05b": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "m2",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:09+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-03T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "m2"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 28.43,
+   "p95_ms": 30.7,
+   "queries": 30,
+   "reps": 15,
+   "transactions": 4
+  },
+  "PI-06a": {
+   "answer": {
+    "alternatives": [
+     "lc"
+    ],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "la",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:01+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     },
+     {
+      "attestation": "lb",
+      "attester": "yard-clerk",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:02+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-04T09:00:00+00:00",
+       "latest": "2026-11-04T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": null,
+    "status": "DISPUTED",
+    "support": [
+     "la",
+     "lb"
+    ],
+    "value_sides": [
+     {
+      "against": [],
+      "for": [
+       "lb"
+      ],
+      "judgement": "holds",
+      "value": "bay-3"
+     },
+     {
+      "against": [],
+      "for": [
+       "la"
+      ],
+      "judgement": "holds",
+      "value": "dock-a"
+     }
+    ],
+    "values": [
+     "bay-3",
+     "dock-a"
+    ]
+   },
+   "median_ms": 10.74,
+   "p95_ms": 11.77,
+   "queries": 9,
+   "reps": 15,
+   "transactions": 3
+  },
+  "PI-06b": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "la",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:01+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": null,
+    "status": "ASSERTED",
+    "support": [
+     "la"
+    ],
+    "value_sides": [
+     {
+      "against": [],
+      "for": [
+       "la"
+      ],
+      "judgement": "holds",
+      "value": "dock-a"
+     }
+    ],
+    "values": [
+     "dock-a"
+    ]
+   },
+   "median_ms": 12.48,
+   "p95_ms": 17.66,
+   "queries": 9,
+   "reps": 15,
+   "transactions": 3
+  },
+  "PI-07a": {
+   "answer": {
+    "before": true
+   },
+   "median_ms": 14.69,
+   "p95_ms": 15.5,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 2
+  },
+  "PI-07b": {
+   "answer": {
+    "before": null
+   },
+   "median_ms": 14.83,
+   "p95_ms": 15.32,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 2
+  },
+  "PI-07c": {
+   "answer": {
+    "before": null
+   },
+   "median_ms": 13.63,
+   "p95_ms": 15.89,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 2
+  },
+  "PI-07d": {
+   "answer": {
+    "before": false
+   },
+   "median_ms": 15.29,
+   "p95_ms": 20.21,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 2
+  },
+  "PI-08": {
+   "answer": [
+    {
+     "applies": true,
+     "attestations": [
+      {
+       "acceptance": "accepted",
+       "attestation": "cc-surge-trip",
+       "attester": "system",
+       "basis": "testimony",
+       "polarity": true,
+       "stance": "asserts"
+      }
+     ],
+     "cause": "a-surge",
+     "cause_occurrences": [
+      "o-surge"
+     ],
+     "claimed_by": [
+      "system"
+     ],
+     "effect": "a-trip",
+     "judgement": "accepted",
+     "level": "description",
+     "lifted": true,
+     "lifted_via": [
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-surge",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-surge",
+       "judgement": "accepted",
+       "occurrence": "o-surge",
+       "side": "cause",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-surge"
+       ]
+      }
+     ],
+     "links_considered": [
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-surge",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-surge",
+       "judgement": "accepted",
+       "occurrence": "o-surge",
+       "side": "cause",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-surge"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip"
+       ]
+      },
+      {
+       "attestations": [
+        {
+         "acceptance": "accepted",
+         "attestation": "dl-trip-2",
+         "attester": "system",
+         "basis": "testimony",
+         "polarity": true,
+         "stance": "asserts"
+        }
+       ],
+       "description": "a-trip-2",
+       "judgement": "accepted",
+       "occurrence": "o-trip",
+       "side": "effect",
+       "state": "established",
+       "status": "ASSERTED",
+       "support": [
+        "dl-trip-2"
+       ]
+      }
+     ],
+     "occurrences": {
+      "o-surge": "accepted",
+      "o-trip": "accepted"
+     },
+     "status": "ASSERTED"
+    }
+   ],
+   "median_ms": 144.73,
+   "p95_ms": 170.29,
+   "queries": 128,
+   "reps": 15,
+   "transactions": 40
+  },
+  "PI-09": {
+   "answer": {
+    "alternatives": [],
+    "basis": null,
+    "chain": [
+     {
+      "child": "fr-carriage",
+      "direction": "forward",
+      "disputed": false,
+      "parent": "fr-gantry",
+      "rotation": [
+       0.7071067811865476,
+       0.7071067811865476,
+       0.0,
+       0.0
+      ],
+      "sides": {
+       "against": [],
+       "for": [
+        "gc"
+       ]
+      },
+      "support": [
+       "gc"
+      ],
+      "translation": [
+       1.0,
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "child": "fr-gantry",
+      "direction": "forward",
+      "disputed": false,
+      "parent": "fr-hall",
+      "rotation": [
+       0.7071067811865476,
+       0.0,
+       0.0,
+       0.7071067811865476
+      ],
+      "sides": {
+       "against": [],
+       "for": [
+        "hg"
+       ]
+      },
+      "support": [
+       "hg"
+      ],
+      "translation": [
+       4.0,
+       2.0,
+       0.0
+      ]
+     }
+    ],
+    "chain_tolerance": 1e-09,
+    "frames": [
+     "fr-carriage",
+     "fr-gantry",
+     "fr-hall"
+    ],
+    "reason": null,
+    "rule": "frame-transform/v1",
+    "search": {
+     "complete": true,
+     "cycle": false,
+     "disputed": [],
+     "edges_examined": 8,
+     "edges_in_graph": 6,
+     "frames_reached": 5,
+     "hops": 2,
+     "inconsistent": [],
+     "limit": 100000,
+     "relevant_edges": 2,
+     "truncated": false,
+     "verified": true
+    },
+    "source": "fr-carriage",
+    "status": "INFERRED",
+    "target": "fr-hall",
+    "transform": {
+     "q": [
+      0.5000000000000001,
+      0.5000000000000001,
+      0.5000000000000001,
+      0.5000000000000001
+     ],
+     "t": [
+      4.0,
+      3.0,
+      0.5000000000000001
+     ]
+    }
+   },
+   "median_ms": 10.17,
+   "p95_ms": 10.57,
+   "queries": 8,
+   "reps": 15,
+   "transactions": 1
+  },
+  "PI-10": {
+   "answer": {
+    "alternatives": [],
+    "bearer": "mast-m5",
+    "denials": [],
+    "measurements": [
+     {
+      "acceptance": "accepted",
+      "attestation": "att:1c9d69ead87148e5",
+      "attester": "system",
+      "basis": "observation",
+      "content": "has-quality|bearer=mast-m5|quality=length|unit=metre|coverage-level=0.954499736104|lower=11.98|upper=12.02",
+      "coverage_level": 0.9544997361036416,
+      "disputed_by": [],
+      "kind": "measurement",
+      "polarity": true,
+      "range": [
+       11.98,
+       12.02
+      ],
+      "records": [
+       {
+        "activities": [
+         {
+          "activity": "l1-activity",
+          "end": null,
+          "instrument": [
+           "laser-1"
+          ],
+          "occurrence_links": {},
+          "occurrences": [],
+          "operator": [],
+          "start": {
+           "earliest": "2026-11-12T09:00:00+00:00",
+           "latest": "2026-11-12T09:00:00+00:00"
+          }
+         }
+        ],
+        "calibration": null,
+        "conditions": [
+         "wind below 2 m/s"
+        ],
+        "coverage_factor": 2.0,
+        "raw_unit": "millimetre",
+        "raw_value": 12000.0,
+        "record": "l1-result",
+        "report": "accepted",
+        "standard_uncertainty": 10.0
+       }
+      ],
+      "unit": "metre",
+      "usable": true,
+      "valid": [
+       {
+        "earliest": "2026-11-12T09:00:00+00:00",
+        "latest": "2026-11-12T09:00:00+00:00"
+       },
+       null
+      ]
+     },
+     {
+      "acceptance": "accepted",
+      "attestation": "att:5875c184cf3d4784",
+      "attester": "system",
+      "basis": "observation",
+      "content": "has-quality|bearer=mast-m5|quality=length|unit=metre|coverage-level=0.954499736104|lower=12.06|upper=12.14",
+      "coverage_level": 0.9544997361036416,
+      "disputed_by": [],
+      "kind": "measurement",
+      "polarity": true,
+      "range": [
+       12.06,
+       12.139999999999999
+      ],
+      "records": [
+       {
+        "activities": [
+         {
+          "activity": "l2-activity",
+          "end": null,
+          "instrument": [
+           "laser-1"
+          ],
+          "occurrence_links": {},
+          "occurrences": [],
+          "operator": [],
+          "start": {
+           "earliest": "2026-11-12T09:00:00+00:00",
+           "latest": "2026-11-12T09:00:00+00:00"
+          }
+         }
+        ],
+        "calibration": null,
+        "conditions": [
+         "wind below 2 m/s"
+        ],
+        "coverage_factor": 2.0,
+        "raw_unit": "metre",
+        "raw_value": 12.1,
+        "record": "l2-result",
+        "report": "accepted",
+        "standard_uncertainty": 0.02
+       }
+      ],
+      "unit": "metre",
+      "usable": true,
+      "valid": [
+       {
+        "earliest": "2026-11-12T09:00:00+00:00",
+        "latest": "2026-11-12T09:00:00+00:00"
+       },
+       null
+      ]
+     }
+    ],
+    "pairs": [
+     {
+      "a": "att:1c9d69ead87148e5",
+      "b": "att:5875c184cf3d4784",
+      "reason": null,
+      "relation": "incompatible"
+     }
+    ],
+    "quality": "length",
+    "statements": [],
+    "status": "DISPUTED"
+   },
+   "median_ms": 148.25,
+   "p95_ms": 161.96,
+   "queries": 124,
+   "reps": 15,
+   "transactions": 39
+  },
+  "SR-01": {
+   "answer": [
+    "bolt-1",
+    "sub-1",
+    "sub-2"
+   ],
+   "median_ms": 7.93,
+   "p95_ms": 8.68,
+   "queries": 7,
+   "reps": 15,
+   "transactions": 2
+  },
+  "SR-02": {
+   "answer": [
+    "bolt-1",
+    "bolt-2",
+    "sub-1",
+    "sub-2"
+   ],
+   "median_ms": 14.32,
+   "p95_ms": 15.6,
+   "queries": 14,
+   "reps": 15,
+   "transactions": 2
+  },
+  "ST-01": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "m-v1-re",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:02+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-08T09:00:00+00:00",
+       "latest": "2026-11-08T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "m-v1-re"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.92,
+   "p95_ms": 11.33,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-02": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "m-v1",
+      "attester": "system",
+      "basis": "testimony",
+      "end": {
+       "earliest": "2026-11-06T09:00:00+00:00",
+       "latest": "2026-11-06T09:00:00+00:00"
+      },
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:01+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": false,
+    "status": "ASSERTED",
+    "support": [
+     "m-v1"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.89,
+   "p95_ms": 11.39,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-03": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [],
+    "holds": null,
+    "status": "NOT_YET_KNOWN",
+    "support": [],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 16.83,
+   "p95_ms": 17.56,
+   "queries": 12,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-04": {
+   "answer": {
+    "alternatives": [
+     "q-v2"
+    ],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [],
+    "holds": null,
+    "status": "UNKNOWN",
+    "support": [],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.46,
+   "p95_ms": 11.12,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-05": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [],
+    "holds": null,
+    "status": "UNKNOWN",
+    "support": [],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 12.39,
+   "p95_ms": 12.67,
+   "queries": 12,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-06": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "r-hot",
+      "attester": "auditor",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:07+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "r-hot"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 12.48,
+   "p95_ms": 16.3,
+   "queries": 12,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-07": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [],
+    "holds": null,
+    "status": "UNKNOWN",
+    "support": [],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 12.72,
+   "p95_ms": 13.46,
+   "queries": 12,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-08": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "c-hot",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:05+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "c-hot"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.26,
+   "p95_ms": 10.76,
+   "queries": 11,
+   "reps": 15,
+   "transactions": 2
+  },
+  "ST-09": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [],
+    "holds": null,
+    "status": "UNKNOWN",
+    "support": [],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.43,
+   "p95_ms": 11.06,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-10": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "u-p9",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:09+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-03T09:00:00+00:00",
+       "latest": "2026-11-05T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "u-p9"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.35,
+   "p95_ms": 10.94,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-11": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "d31",
+      "attester": "archive-clerk",
+      "basis": "testimony",
+      "end": null,
+      "polarity": false,
+      "recorded_at": "2030-01-01T00:00:29+00:00",
+      "stance": "asserts",
+      "start": null,
+      "superseded_by_source": [],
+      "world": "w"
+     },
+     {
+      "attestation": "l31",
+      "attester": "survey-lead",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:05+00:00",
+      "stance": "asserts",
+      "start": null,
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": null,
+    "status": "DISPUTED",
+    "support": [
+     "d31",
+     "l31"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 27.53,
+   "p95_ms": 29.19,
+   "queries": 28,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-12": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "l31",
+      "attester": "survey-lead",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:05+00:00",
+      "stance": "asserts",
+      "start": null,
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "l31"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 30.83,
+   "p95_ms": 31.78,
+   "queries": 33,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-13": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [
+     "lb"
+    ],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "la",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:01+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     },
+     {
+      "attestation": "lb",
+      "attester": "yard-clerk",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:02+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-04T09:00:00+00:00",
+       "latest": "2026-11-04T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": null,
+    "status": "DISPUTED",
+    "support": [
+     "la"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 10.79,
+   "p95_ms": 11.29,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 3
+  },
+  "ST-14": {
+   "answer": {
+    "alternatives": [],
+    "conflicts": [],
+    "constraint_support": [],
+    "evidence": [
+     {
+      "attestation": "cf4",
+      "attester": "system",
+      "basis": "testimony",
+      "end": null,
+      "polarity": true,
+      "recorded_at": "2030-01-01T00:00:16+00:00",
+      "stance": "asserts",
+      "start": {
+       "earliest": "2026-11-02T09:00:00+00:00",
+       "latest": "2026-11-02T09:00:00+00:00"
+      },
+      "superseded_by_source": [],
+      "world": "w"
+     }
+    ],
+    "holds": true,
+    "status": "ASSERTED",
+    "support": [
+     "cf4"
+    ],
+    "value_sides": [],
+    "values": []
+   },
+   "median_ms": 40.49,
+   "p95_ms": 52.48,
+   "queries": 43,
+   "reps": 15,
+   "transactions": 7
+  },
+  "TV-01": {
+   "answer": {
+    "u-p9": "possible"
+   },
+   "median_ms": 13.48,
+   "p95_ms": 14.04,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 1
+  },
+  "TV-02": {
+   "answer": {
+    "m-v1": "excluded",
+    "m-v1-re": null
+   },
+   "median_ms": 13.17,
+   "p95_ms": 13.58,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 1
+  },
+  "TV-03": {
+   "answer": {
+    "m-v1": "excluded",
+    "m-v1-re": "established"
+   },
+   "median_ms": 14.19,
+   "p95_ms": 16.92,
+   "queries": 10,
+   "reps": 15,
+   "transactions": 1
+  }
+ },
+ "scenarios": {
+  "e2-c-plant": {
+   "database": "b0-pin-e2-c-plant-1e07189e",
+   "fixture": "benchmark/e2/fixtures/e2-c-plant.json",
+   "load_s": 1.17,
+   "marks": {
+    "pre-review": "2030-01-01T00:00:44+00:00"
+   },
+   "names": {
+    "att:02a88593b3da40cd": "a-trip",
+    "att:1091c7cce8db4680": "a-spike",
+    "att:17c2172e22864b2d": "a-rumour",
+    "att:637b82be3db74465": "a-surge",
+    "att:a51944cb4c1a4331": "a-trip-2",
+    "att:df17bd95ec1d4e3f": "a-gossip",
+    "cc-drift": "cc-drift",
+    "cc-fire": "cc-fire",
+    "cc-gen": "cc-gen",
+    "cc-gossip": "cc-gossip",
+    "cc-leak": "cc-leak",
+    "cc-pipe": "cc-pipe",
+    "cc-pipe-deny": "cc-pipe-deny",
+    "cc-quake": "cc-quake",
+    "cc-rat": "cc-rat",
+    "cc-rat-deny": "cc-rat-deny",
+    "cc-rumour": "cc-rumour",
+    "cc-sleet": "cc-sleet",
+    "cc-spike-trip": "cc-spike-trip",
+    "cc-surge-trip": "cc-surge-trip",
+    "cc-valve": "cc-valve",
+    "dl-spike": "dl-spike",
+    "dl-spike-deny": "dl-spike-deny",
+    "dl-surge": "dl-surge",
+    "dl-trip": "dl-trip",
+    "dl-trip-2": "dl-trip-2",
+    "ex-fire-deny": "ex-fire-deny",
+    "ex-flood": "ex-flood",
+    "ex-frost": "ex-frost",
+    "ex-gen": "ex-gen",
+    "ex-leak": "ex-leak",
+    "ex-outage": "ex-outage",
+    "ex-pipe": "ex-pipe",
+    "ex-quake": "ex-quake",
+    "ex-quake-deny": "ex-quake-deny",
+    "ex-rat": "ex-rat",
+    "ex-sleet": "ex-sleet",
+    "ex-spike": "ex-spike",
+    "ex-surge": "ex-surge",
+    "ex-trip": "ex-trip",
+    "ex-valve": "ex-valve"
+   }
+  },
+  "e2-m-length-1": {
+   "database": "b0-pin-e2-m-length-1-46c4ab7f",
+   "fixture": "benchmark/e2/fixtures/e2-m-length-1.json",
+   "load_s": 2.19,
+   "marks": {},
+   "names": {
+    "att:03593f6d754f4d09": "l13",
+    "att:06556637f8334768": "l3/activity",
+    "att:0b091866587a46f2": "l4/kind:measurement",
+    "att:0ed3f710465e443a": "l2/produced",
+    "att:135b802dbeba4b25": "l15",
+    "att:14c558d8a5b5423e": "l2/activity",
+    "att:16e30b4796194359": "l17/kind:measurement",
+    "att:170ab852658b4fc3": "l1/reports",
+    "att:1ab68d8bcb66478f": "l9/activity",
+    "att:1c9d69ead87148e5": "l1",
+    "att:1f5eedad4907417d": "l9/kind:measurement",
+    "att:20af946348ad4faf": "l4",
+    "att:22a6c7018d654eda": "l14",
+    "att:2b178c1d090b4541": "l9",
+    "att:2d7e5539dd2e451c": "l10",
+    "att:2fb0621696524c70": "l10/activity",
+    "att:3949b42ef1094348": "l4/activity",
+    "att:394ae22d2f024874": "l6/reports",
+    "att:3a7f32895c5042c9": "l15/produced",
+    "att:3c9c5e45508a4c5a": "l3",
+    "att:417aa38339934bf4": "l15/activity",
+    "att:41f2c975236b4838": "l4/reports",
+    "att:549aba403a484a71": "l16/reports",
+    "att:5875c184cf3d4784": "l2",
+    "att:5d2235e8bbef4638": "l10/reports",
+    "att:5d80fbea5ed240c8": "l13/reports",
+    "att:5e299d675f1545a5": "l5/reports",
+    "att:5f5617ee7e6f4a7f": "l10/produced",
+    "att:62fc13a36bc14c4c": "l14/kind:measurement",
+    "att:6455e21ed4c14f38": "l7/reports",
+    "att:6e684cb58e7f4c1b": "l16",
+    "att:7866017b848c499b": "l7",
+    "att:88c5fea8a97c4ebe": "l13/kind:measurement",
+    "att:8e9d59b29eb54b62": "l17",
+    "att:9289a41dea9c4b73": "l2/kind:measurement",
+    "att:9bc94627d6934d15": "l13/activity",
+    "att:9c1e04e43d81454e": "l16/activity",
+    "att:a156a1f29f7946b9": "l7/activity",
+    "att:a4bb2d0647c14e4d": "l14/activity",
+    "att:a507146d45de49b9": "l5/kind:measurement",
+    "att:a95aa17262224fae": "l3/produced",
+    "att:abab0380a7cc40e4": "l8/kind:measurement",
+    "att:ace3fb00343f4f98": "l14/produced",
+    "att:addafbe2ef344d6e": "l6/produced",
+    "att:af07f4edd141445e": "l15/reports",
+    "att:b2b72a5da3c345cc": "l6/kind:measurement",
+    "att:b35299997f824ae5": "l1/kind:measurement",
+    "att:b52a60e32d864c8e": "l17/activity",
+    "att:b6b08e42627f44bd": "l3/reports",
+    "att:b76a3134e7b84022": "l13/produced",
+    "att:b797616e88304cd1": "l10/kind:measurement",
+    "att:b7f59c74e3c34d2d": "l15/kind:measurement",
+    "att:b862dfc063bc4206": "l3/kind:measurement",
+    "att:c20a22f9e185456b": "l16/kind:measurement",
+    "att:c49d5a5024ca4c33": "l5/activity",
+    "att:c4a4732705b54fae": "l9/produced",
+    "att:c9a0db05f91d4dc4": "l7/kind:measurement",
+    "att:cc509ff636d0424f": "l8/reports",
+    "att:ce1b4b37f7614d64": "l1/activity",
+    "att:d2471b3e66d64cca": "l1/produced",
+    "att:d6d5b04255d2455d": "l17/reports",
+    "att:d741ef5984ef4d60": "l8/activity",
+    "att:d7daef3097884bc1": "l5",
+    "att:da3cd31450d948f4": "l9/reports",
+    "att:da710b8cf33047e0": "l7/produced",
+    "att:dfa9fc4e45764033": "l2/reports",
+    "att:e327fda1a9c04ef2": "l17/produced",
+    "att:e3b43f22053a4ef4": "l16/produced",
+    "att:e4aac7c089144462": "l6/activity",
+    "att:f039bd4837414db5": "l5/produced",
+    "att:f0d0394012bb4856": "l8/produced",
+    "att:f4a88f6dd8fd4f91": "l4/produced",
+    "att:f5628dc4e68541d8": "l8",
+    "att:fb2f1631764d42f3": "l14/reports",
+    "att:fc30ceb285524867": "l6",
+    "cat1": "cat1",
+    "cat2": "cat2",
+    "d1": "d1"
+   }
+  },
+  "e2-p-timing": {
+   "database": "b0-pin-e2-p-timing-259c6b4d",
+   "fixture": "benchmark/e2/fixtures/e2-p-timing.json",
+   "load_s": 1.26,
+   "marks": {
+    "m-k": "2030-01-01T00:00:09+00:00"
+   },
+   "names": {
+    "att:27577fc06fa343b7": "ev-b1",
+    "att:372f6e1e4f32442d": "acc-u4",
+    "att:5726304ac0cb4770": "acc-u4/describes",
+    "att:6e2f786ce445469f": "ev-a2",
+    "att:7933211a0bf1414b": "ev-i3",
+    "att:8822c17b6b0e46fd": "ev-j4",
+    "att:898de99fa2a048b5": "acc-u3",
+    "att:973740399b104d1e": "acc-u2",
+    "att:9af9f2195b1b4410": "ev-i4",
+    "att:9e790ec8b77d4454": "ev-k",
+    "att:b30a05b59067450c": "acc-u3/describes",
+    "att:b41188a1e8f94dcd": "ev-b2",
+    "att:c00523f689094cde": "acc-u2/describes",
+    "att:d5164452947b46fe": "acc-u1/describes",
+    "att:dcf75dea72b8477a": "ev-j3",
+    "att:e01319918d6a41ff": "ev-a1",
+    "att:e0f16381782c46da": "acc-u1",
+    "att:efbb03d001c54eca": "acc-u5/describes",
+    "att:f3e718708b194521": "acc-u5",
+    "den-u5": "den-u5",
+    "po-u1": "po-u1",
+    "po-u2": "po-u2",
+    "po-u3": "po-u3",
+    "po-u4": "po-u4",
+    "po-u5": "po-u5"
+   }
+  },
+  "e2-s-gantry": {
+   "database": "b0-pin-e2-s-gantry-b487c7c0",
+   "fixture": "benchmark/e2/fixtures/e2-s-gantry.json",
+   "load_s": 0.82,
+   "marks": {
+    "m1": "2030-01-01T00:00:05+00:00",
+    "m2": "2030-01-01T00:00:10+00:00",
+    "m3": "2030-01-01T00:00:11+00:00"
+   },
+   "names": {
+    "cp": "cp",
+    "dc": "dc",
+    "gc": "gc",
+    "gd-v": "gd-v",
+    "hb": "hb",
+    "hb-deny": "hb-deny",
+    "hb-fix": "hb-fix",
+    "hg": "hg",
+    "hg2": "hg2",
+    "mq": "mq"
+   }
+  },
+  "e2-x-core-1": {
+   "database": "b0-pin-e2-x-core-1-93507186",
+   "fixture": "benchmark/e2/fixtures/e2-x-core-1.json",
+   "load_s": 0.66,
+   "marks": {
+    "core-end": "2030-01-01T00:00:02+00:00"
+   },
+   "names": {
+    "gr-arno": "gr-arno",
+    "gr-bex": "gr-bex"
+   }
+  },
+  "e2-x-plant-1": {
+   "database": "b0-pin-e2-x-plant-1-f6c21ef7",
+   "fixture": "benchmark/e2/fixtures/e2-x-plant-1.json",
+   "load_s": 1.3,
+   "marks": {
+    "b-end": "2030-01-01T00:00:23+00:00",
+    "b-events": "2030-01-01T00:00:19+00:00",
+    "b-fitted": "2030-01-01T00:00:07+00:00"
+   },
+   "names": {
+    "att:05d01b0161ba4a0c": "acc-drain-1",
+    "att:15c5590597c64a80": "acc-fit-2/kind:part-fitting",
+    "att:3a97d7c639c3466c": "acc-fit-2",
+    "att:5237beedbb464938": "acc-fit-2/describes",
+    "att:728a2a38223e4d44": "acc-drain-1/kind:draining",
+    "att:9aa1ba0179f1460d": "acc-fit-1",
+    "att:9cc7530ff2fc4c8b": "acc-flush-1",
+    "att:9d7aef9bcf2a4228": "acc-flush-1/describes",
+    "att:b67abd4ac66f4325": "acc-fit-1/kind:part-fitting",
+    "att:b85fa6e7920b4ccb": "acc-fit-1/describes",
+    "att:bf206fb605a44540": "acc-prime-2/describes",
+    "att:c60679ce7630424e": "acc-prime-2/kind:priming",
+    "att:d11d3ab232d24256": "acc-flush-1/kind:flushing",
+    "att:d27636f2bb484bf5": "acc-prime-2",
+    "att:e124bd0b406e408c": "acc-drain-1/describes",
+    "cls-drained": "cls-drained",
+    "cls-primed": "cls-primed",
+    "deny-ex-drain": "deny-ex-drain",
+    "eff-drain": "eff-drain",
+    "eff-fit-1": "eff-fit-1",
+    "eff-flush": "eff-flush",
+    "eff-prime": "eff-prime",
+    "ex-drain-1": "ex-drain-1",
+    "ex-fit-1": "ex-fit-1",
+    "ex-flush-1": "ex-flush-1",
+    "loc-n2": "loc-n2",
+    "pos-n2": "pos-n2",
+    "pos-n3": "pos-n3",
+    "st-deny-fit": "st-deny-fit",
+    "st-loc-n2": "st-loc-n2"
+   }
+  },
+  "e2-x-slot-1": {
+   "database": "b0-pin-e2-x-slot-1-e98e5ff4",
+   "fixture": "benchmark/e2/fixtures/e2-x-slot-1.json",
+   "load_s": 0.46,
+   "marks": {
+    "recorded": "2030-01-01T00:00:04+00:00"
+   },
+   "names": {
+    "la": "la",
+    "lb": "lb",
+    "lc": "lc"
+   }
+  },
+  "e2-xi-chain-1": {
+   "database": "b0-pin-e2-xi-chain-1-6538628d",
+   "fixture": "benchmark/e2/fixtures/e2-xi-chain-1.json",
+   "load_s": 0.49,
+   "marks": {
+    "after-denial": "2030-01-01T00:00:14+00:00",
+    "before-denial": "2030-01-01T00:00:12+00:00"
+   },
+   "names": {
+    "m1d": "m1d",
+    "m2": "m2",
+    "m4": "m4",
+    "s12": "s12",
+    "s23": "s23",
+    "s34": "s34",
+    "x14": "x14"
+   }
+  },
+  "e2-xi-cycle-1": {
+   "database": "b0-pin-e2-xi-cycle-1-5b7a71ef",
+   "fixture": "benchmark/e2/fixtures/e2-xi-cycle-1.json",
+   "load_s": 0.66,
+   "marks": {
+    "before-dispute": "2030-01-01T00:00:28+00:00",
+    "disputed": "2030-01-01T00:00:30+00:00",
+    "rejected": "2030-01-01T00:00:31+00:00"
+   },
+   "names": {
+    "c1": "c1",
+    "c3d": "c3d",
+    "cf4": "cf4",
+    "cf6d": "cf6d",
+    "cg2d": "cg2d",
+    "cg4": "cg4",
+    "ch3d": "ch3d",
+    "ch4": "ch4",
+    "d31": "d31",
+    "l12": "l12",
+    "l23": "l23",
+    "l31": "l31",
+    "lf12": "lf12",
+    "lf13": "lf13",
+    "lf34": "lf34",
+    "lf35": "lf35",
+    "lf56": "lf56",
+    "lg12": "lg12",
+    "lg13": "lg13",
+    "lg14": "lg14",
+    "lh12": "lh12",
+    "lh23": "lh23"
+   }
+  },
+  "nx-lineage": {
+   "database": "b0-pin-nx-lineage-f9fbff31",
+   "fixture": "native/fixtures/nx-lineage.json",
+   "load_s": 0.73,
+   "marks": {
+    "m-end": "2030-01-01T00:00:24+00:00",
+    "m-pre": "2030-01-01T00:00:17+00:00",
+    "m-pre-fix": "2030-01-01T00:00:05+00:00",
+    "m-v1": "2030-01-01T00:00:22+00:00"
+   },
+   "names": {
+    "c-hot": "c-hot",
+    "d-p9": "d-p9",
+    "dv2": "dv2",
+    "e-p9": "e-p9",
+    "fix-hot": "fix-hot",
+    "loc-late": "loc-late",
+    "m-v1": "m-v1",
+    "m-v1-re": "m-v1-re",
+    "m-v2": "m-v2",
+    "p-1": "p-1",
+    "p-2": "p-2",
+    "p-3": "p-3",
+    "p-4": "p-4",
+    "p-5": "p-5",
+    "p-5d": "p-5d",
+    "p-6": "p-6",
+    "q-v2": "q-v2",
+    "r-hot": "r-hot",
+    "u-p9": "u-p9"
+   }
+  }
+ },
+ "server": "127.0.0.1:1738"
+}

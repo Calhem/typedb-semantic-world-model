@@ -1,0 +1,46 @@
+# ST-09 (state: uncertain validity (inside the start window)): holds({"world": "w", "type": "member-of", "roles": {"member": "pump-9", "group": "grp-b"}, "t": "T4"})
+# scenario: nx-lineage
+# define: uswm-core.tql
+# contract: semantics.py:121-146 in_interval (silent before start.latest)
+# part 0: answer (status, holds) for an existing content: wm_holds_answer
+# part 1: NOT_YET_KNOWN when no content of that exact form exists at all (reduce count == 0)
+# part 2: support: the deciding attestations (polarity layer at the nearest depth), with polarity
+# part 3: alternatives: unreviewed, not superseded, with a verdict at t
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $x2 isa particular, has wm-id "grp-b"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa member-of (member: $m1, group: $m2);
+  let $s, $h in wm_holds_answer($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-04T09:00:00Z);
+select $s, $h;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $x2 isa particular, has wm-id "grp-b"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa member-of (member: $m1, group: $m2);
+reduce $n = count($c);
+match $n == 0; let $s = "NOT_YET_KNOWN"; let $h = "null";
+select $s, $h;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $x2 isa particular, has wm-id "grp-b"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa member-of (member: $m1, group: $m2);
+  let $aid, $v, $pol in wm_support($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-04T09:00:00Z);
+select $aid, $v, $pol;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $x2 isa particular, has wm-id "grp-b"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa member-of (member: $m1, group: $m2);
+  let $c2 in wm_class_of($c, $w, "system", 2999-01-01T00:00:00Z);
+  $a isa attestation (content: $c2);
+  let $alt = wm_alternative($a, $w, "system", 2999-01-01T00:00:00Z, 2026-11-04T09:00:00Z); $alt == true;
+  $a has wm-id $aid;
+select $aid;
+distinct;

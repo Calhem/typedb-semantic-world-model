@@ -1,0 +1,46 @@
+# E3 experiment server (LABS-1.080 item 14): an isolated, disposable TypeDB for native-execution experiments.
+# Separate compose project, container, volume and ports from the retained server (wm-typedb, 1735/8006), so a query
+# that crashes the engine (TL-P-1) cannot affect retained databases. Nothing on this server is retained: it may be
+# recreated at any time.
+#   docker compose -f environments/e3-lab.compose.yaml up -d        # start
+#   docker compose -f environments/e3-lab.compose.yaml down -v      # stop and discard all its data
+# Two servers, same image digest as the retained server, 127.0.0.1 only:
+#   typedb       (wm-e3-typedb)  1736 driver, 8007 HTTP: experiments and performance measurement;
+#   typedb-crash (wm-e3-crash)   1737 driver, 8008 HTTP: engine-defect reproduction (TL-P-1), which may panic and be
+#                                restarted or recreated at any time without disturbing measurements on the other.
+#   typedb-dev   (wm-e3-dev)     1738 driver, 8009 HTTP: function development, where a query may exhaust memory or
+#                                panic; its user may restart it.
+name: wm-e3lab
+
+services:
+  typedb:
+    image: typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680
+    container_name: wm-e3-typedb
+    ports: ["127.0.0.1:1736:1729", "127.0.0.1:8007:8000"]
+    volumes: ["wm-e3-typedb-data:/var/lib/typedb/data"]
+    restart: "no"
+    mem_limit: 2560m    # a runaway experimental query is OOM-killed here, not elsewhere in the shared Docker VM
+    memswap_limit: 2560m
+
+  typedb-crash:
+    image: typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680
+    container_name: wm-e3-crash
+    ports: ["127.0.0.1:1737:1729", "127.0.0.1:8008:8000"]
+    volumes: ["wm-e3-crash-data:/var/lib/typedb/data"]
+    restart: "no"
+    mem_limit: 2048m
+    memswap_limit: 2048m
+
+  typedb-dev:
+    image: typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680
+    container_name: wm-e3-dev
+    ports: ["127.0.0.1:1738:1729", "127.0.0.1:8009:8000"]
+    volumes: ["wm-e3-dev-data:/var/lib/typedb/data"]
+    restart: "no"
+    mem_limit: 1536m
+    memswap_limit: 1536m
+
+volumes:
+  wm-e3-typedb-data:
+  wm-e3-dev-data:
+  wm-e3-crash-data:

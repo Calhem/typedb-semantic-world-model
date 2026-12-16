@@ -1,0 +1,46 @@
+# ST-12 (state: the denial rejected): holds({"world": "w", "type": "same-as", "roles": {"same": ["e3", "e1"]}, "t": "T10", "as_of": "@rejected"})
+# scenario: e2-xi-cycle-1
+# define: uswm-core.tql
+# contract: semantics.py:86-103 (latest decision wins)
+# part 0: answer (status, holds) for an existing content: wm_holds_answer
+# part 1: NOT_YET_KNOWN when no content of that exact form exists at all (reduce count == 0)
+# part 2: support: the deciding attestations (polarity layer at the nearest depth), with polarity
+# part 3: alternatives: unreviewed, not superseded, with a verdict at t
+match
+  $w isa world, has wm-id "w";
+  $m1 isa particular, has wm-id "e3";
+  $m2 isa particular, has wm-id "e1";
+  $c isa same-as (same: $m1, same: $m2);
+  let $s, $h in wm_holds_answer($c, $w, "system", {{mark:rejected}}, 2026-11-10T09:00:00Z);
+select $s, $h;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $m1 isa particular, has wm-id "e3";
+  $m2 isa particular, has wm-id "e1";
+  $c isa same-as (same: $m1, same: $m2);
+reduce $n = count($c);
+match $n == 0; let $s = "NOT_YET_KNOWN"; let $h = "null";
+select $s, $h;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $m1 isa particular, has wm-id "e3";
+  $m2 isa particular, has wm-id "e1";
+  $c isa same-as (same: $m1, same: $m2);
+  let $aid, $v, $pol in wm_support($c, $w, "system", {{mark:rejected}}, 2026-11-10T09:00:00Z);
+select $aid, $v, $pol;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $m1 isa particular, has wm-id "e3";
+  $m2 isa particular, has wm-id "e1";
+  $c isa same-as (same: $m1, same: $m2);
+  let $c2 in wm_class_of($c, $w, "system", {{mark:rejected}});
+  $a isa attestation (content: $c2);
+  let $alt = wm_alternative($a, $w, "system", {{mark:rejected}}, 2026-11-10T09:00:00Z); $alt == true;
+  $a has wm-id $aid;
+select $aid;
+distinct;

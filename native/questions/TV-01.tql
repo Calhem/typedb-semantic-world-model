@@ -1,0 +1,26 @@
+# TV-01 (temporal validity: uncertain start): applicability({"world": "w", "type": "member-of", "roles": {"member": "pump-9", "group": "grp-b"}, "t": "T4"})
+# scenario: nx-lineage
+# define: uswm-core.tql
+# contract: semantics.py:174-194 applicability (established / possible / excluded)
+# part 0: each visible attestation of the exact content with its applicability at t
+# part 1: every visible attestation of the content (those without a row in part 0 say nothing: None)
+match
+  $w isa world, has wm-id "w";
+  $m1 isa particular, has wm-id "pump-9";
+  $m2 isa particular, has wm-id "grp-b";
+  $c isa member-of (member: $m1, group: $m2);
+  $a isa attestation (content: $c), has wm-id $aid;
+  let $d, $kl in wm_seen($a, $w, 2999-01-01T00:00:00Z);
+  let $s in wm_applicability($a, 2026-11-04T09:00:00Z);
+select $aid, $s;
+distinct;
+# ---
+match
+  $w isa world, has wm-id "w";
+  $m1 isa particular, has wm-id "pump-9";
+  $m2 isa particular, has wm-id "grp-b";
+  $c isa member-of (member: $m1, group: $m2);
+  $a isa attestation (content: $c), has wm-id $aid;
+  let $d, $kl in wm_seen($a, $w, 2999-01-01T00:00:00Z);
+select $aid;
+distinct;

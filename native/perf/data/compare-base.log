@@ -1,0 +1,6 @@
+warning: `VIRTUAL_ENV=<main>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+[base-0] built in 0.8 s: {'attestation': 96, 'acceptance': 35, 'proposition': 74, 'world': 1}
+  value_at: production p50 23.77 p95 31.22 q 9.0 mism -; F0-audit p50 48.16 p95 77.91 q 2.0 mism 0; F1-tally p50 10.35 p95 17.27 q 1.0 mism 0; F2-rows p50 4.54 p95 6.7 q 1.0 mism 0
+  holds: production p50 41.7 p95 44.88 q 18.5 mism -; F2-rows p50 4.24 p95 5.5 q 1.0 mism 0
+  parts: production p50 12.2 p95 14.06 q 10.0 mism -; F0-audit p50 117.11 p95 233.24 q 1.0 mism 0; F1-tally p50 16.18 p95 32.26 q 1.0 mism 0; F3-once p50 5.52 p95 14.34 q 1.0 mism 0; F2-rows p50 8.13 p95 13.22 q 1.0 mism 0
+  identity: production p50 5.84 p95 24.0 q 6.0 mism -; F0-audit p50 23.26 p95 232.92 q 1.0 mism 0; F1-tally p50 5.07 p95 29.84 q 1.0 mism 0; F2-rows p50 7.1 p95 8.75 q 1.0 mism 0

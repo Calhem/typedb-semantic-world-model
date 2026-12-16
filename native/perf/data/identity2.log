@@ -1,0 +1,70 @@
+warning: `VIRTUAL_ENV=<main>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+11:24:35Z n=20 seed=1 system None: A-audit None/None SKIP; B-tally 472.5/326.25 ok; C-rows 71.2/50.87 ok; D-bounded 8158.0/6405.56 ok; M-material 1632.5/1628.76 ok
+11:24:57Z n=20 seed=1 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 226.3/214.66 ok; C-rows 24.1/22.69 ok; D-bounded 3969.5/3742.64 ok; M-material 1394.5/1338.76 ok
+11:25:29Z n=20 seed=1 bob None: A-audit None/None SKIP; B-tally 244.6/228.91 ok; C-rows 39.4/38.05 ok; D-bounded 6975.8/6803.23 ok; M-material 845.2/754.66 ok
+11:25:53Z n=20 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 180.7/160.54 ok; C-rows 24.0/21.61 ok; D-bounded 5353.1/5156.63 ok; M-material 449.0/459.23 ok
+11:25:55Z    same-as contents: rows 24 first 7 p50 4.07
+11:25:57Z    tally over all links: rows 24 first 77 p50 30.17
+11:25:59Z    linked1 (all names): rows 30 first 90 p50 60.63
+11:26:01Z    reach0 recursion only (all names): rows 361 first 14 p50 11.27
+11:26:03Z    reach1 (all names): rows 89 first 297 p50 145.92
+11:26:06Z    in_conflict1 (all names): rows 20 first 379 p50 356.95
+11:26:21Z   SERVER FAILURE: exited exit=137 oom=true at=2026-12-16T11:26:19.59133763Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:26:22Z   restarted; settling 60 s before further timing
+11:27:33Z n=20 seed=2 system None: A-audit None/None SKIP; B-tally 418.0/365.96 ok; C-rows 71.4/44.59 ok; D-bounded None/None WRONG; M-material 2758.0/2434.24 ok
+11:27:36Z n=20 seed=2 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally 198.5/155.82 ok; C-rows 39.9/21.7 ok; D-bounded None/None SKIP; M-material 567.3/571.82 ok
+11:27:38Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:27:36.626978013Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:27:39Z   restarted; settling 60 s before further timing
+11:28:45Z n=20 seed=2 bob None: A-audit None/None SKIP; B-tally None/None WRONG; C-rows 68.2/37.42 ok; D-bounded None/None SKIP; M-material 1436.5/1226.39 ok
+11:28:46Z n=20 seed=2 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 18.5/17.95 ok; D-bounded None/None SKIP; M-material 171.7/178.05 ok
+11:28:47Z    same-as contents: rows 24 first 3 p50 3.75
+11:28:49Z    tally over all links: rows 24 first 47 p50 23.53
+11:28:51Z    linked1 (all names): rows 24 first 68 p50 50.89
+11:28:53Z    reach0 recursion only (all names): rows 324 first 12 p50 10.29
+11:28:55Z    reach1 (all names): rows 98 first 330 p50 138.71
+11:28:58Z    in_conflict1 (all names): rows 20 first 427 p50 392.1
+11:29:08Z n=20 seed=3 system None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 71.0/49.71 ok; D-bounded None/None SKIP; M-material 2316.1/2298.61 ok
+11:29:31Z n=20 seed=3 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 28.9/27.22 ok; D-bounded None/None SKIP; M-material 5626.7/5869.07 ok
+11:29:35Z n=20 seed=3 bob None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 41.1/37.07 ok; D-bounded None/None SKIP; M-material 753.4/747.17 ok
+11:29:35Z n=20 seed=3 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 20.7/17.57 ok; D-bounded None/None SKIP; M-material 138.3/134.65 ok
+11:29:37Z    same-as contents: rows 27 first 3 p50 3.06
+11:29:39Z    tally over all links: rows 27 first 58 p50 29.92
+11:29:41Z    linked1 (all names): rows 32 first 81 p50 56.67
+11:29:43Z    reach0 recursion only (all names): rows 361 first 15 p50 10.34
+11:29:45Z    reach1 (all names): rows 149 first 236 p50 144.22
+11:29:48Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:29:45.985316669Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:29:49Z   restarted; settling 60 s before further timing
+11:31:25Z n=40 seed=1 system None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 98.8/78.26 ok; D-bounded None/None SKIP; M-material 8047.2/8105.67 ok
+11:31:48Z n=40 seed=1 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 65.1/45.43 ok; D-bounded None/None SKIP; M-material 6533.1/5192.24 ok
+11:32:32Z n=40 seed=1 bob None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 63.1/63.37 ok; D-bounded None/None SKIP; M-material 10842.7/11144.74 ok
+11:32:42Z n=40 seed=1 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 49.4/38.7 ok; D-bounded None/None SKIP; M-material 2234.1/2173.02 ok
+11:32:43Z    same-as contents: rows 55 first 5 p50 4.16
+11:32:45Z    tally over all links: rows 55 first 78 p50 57.79
+11:32:47Z    linked1 (all names): rows 54 first 117 p50 94.25
+11:32:49Z    reach0 recursion only (all names): rows 1373 first 34 p50 28.25
+11:32:51Z    reach1 (all names): rows 589 first 607 p50 254.35
+11:32:54Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:32:52.525604673Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:32:55Z   restarted; settling 60 s before further timing
+11:35:15Z n=40 seed=2 system None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 99.6/81.11 ok; D-bounded None/None SKIP; M-material 19227.1/19358.31 ok
+11:36:09Z n=40 seed=2 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 53.2/41.63 ok; D-bounded None/None SKIP; M-material 13731.7/13145.29 ok
+11:36:48Z n=40 seed=2 bob None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 70.0/65.11 ok; D-bounded None/None SKIP; M-material 9789.7/9751.7 ok
+11:36:51Z n=40 seed=2 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 34.7/31.28 ok; D-bounded None/None SKIP; M-material 631.1/594.81 ok
+11:36:53Z    same-as contents: rows 55 first 3 p50 2.6
+11:36:55Z    tally over all links: rows 55 first 75 p50 48.13
+11:36:57Z    linked1 (all names): rows 68 first 114 p50 99.62
+11:36:59Z    reach0 recursion only (all names): rows 1097 first 35 p50 28.41
+11:37:02Z    reach1 (all names): rows 841 first 575 p50 325.83
+11:37:04Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:37:02.780617511Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:37:06Z   restarted; settling 60 s before further timing
+11:38:51Z n=40 seed=3 system None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 142.8/95.7 ok; D-bounded None/None SKIP; M-material 10986.3/10772.68 ok
+11:39:13Z n=40 seed=3 system 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 51.8/49.02 ok; D-bounded None/None SKIP; M-material 5464.5/5418.95 ok
+11:39:44Z n=40 seed=3 bob None: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 71.6/66.85 ok; D-bounded None/None SKIP; M-material 7451.6/7685.95 ok
+11:39:46Z n=40 seed=3 bob 2026-01-01 12:00:00+00:00: A-audit None/None SKIP; B-tally None/None SKIP; C-rows 31.1/29.03 ok; D-bounded None/None SKIP; M-material 476.0/466.29 ok
+11:39:47Z    same-as contents: rows 53 first 6 p50 2.92
+11:39:49Z    tally over all links: rows 53 first 79 p50 60.1
+11:39:51Z    linked1 (all names): rows 58 first 135 p50 131.5
+11:39:53Z    reach0 recursion only (all names): rows 1369 first 39 p50 28.17
+11:39:56Z    reach1 (all names): rows 291 first 457 p50 273.36
+11:39:59Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:39:57.071759841Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:40:00Z   restarted; settling 60 s before further timing
+11:41:00Z RUN-ENV load_start (3.33837890625, 2.9755859375, 3.42333984375) load_end (6.52490234375, 5.890625, 5.02197265625) server_mem_start_mib 386.0 server_mem_peak_mib 1976.3

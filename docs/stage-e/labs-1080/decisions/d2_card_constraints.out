@@ -1,0 +1,71 @@
+{"fixture": "e2-x-proc-1", "attestations": 27, "role_constraints": 41, "schema_commit": "ok", "library_write_after": "ok", "library_read_after": "Status.ASSERTED", "bare attestation": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL10] Instance [1F00 0E00 0000 0000 0000 1E] of type 'attestation' has an attrib", "part-of without whole": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL11] Instance [1F00 0400 0000 0000 0000 08] of relation type 'part-of' has a re"}
+{"fixture": "e2-m-calib-1", "attestations": 37, "role_constraints": 43, "schema_commit": "ok", "library_write_after": "ok", "library_read_after": "Status.ASSERTED", "bare attestation": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL10] Instance [1F00 0E00 0000 0000 0000 26] of type 'attestation' has an attrib", "part-of without whole": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL11] Instance [1F00 0400 0000 0000 0000 00] of relation type 'part-of' has a re"}
+{"fixture": "e2-f-workshop", "attestations": 28, "role_constraints": 41, "schema_commit": "ok", "library_write_after": "ok", "library_read_after": "Status.ASSERTED", "bare attestation": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL10] Instance [1F00 0E00 0000 0000 0000 1D] of type 'attestation' has an attrib", "part-of without whole": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL11] Instance [1F00 0400 0000 0000 0000 00] of relation type 'part-of' has a re"}
+{"fixture": "e2-c-plant", "attestations": 41, "role_constraints": 41, "schema_commit": "ok", "library_write_after": "ok", "library_read_after": "Status.ASSERTED", "bare attestation": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL10] Instance [1F00 0E00 0000 0000 0000 2A] of type 'attestation' has an attrib", "part-of without whole": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL11] Instance [1F00 0400 0000 0000 0000 00] of relation type 'part-of' has a re"}
+{"fixture": "e2-x-plant-1", "attestations": 28, "role_constraints": 41, "schema_commit": "ok", "library_write_after": "ok", "library_read_after": "Status.ASSERTED", "bare attestation": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL10] Instance [1F00 0E00 0000 0000 0000 1F] of type 'attestation' has an attrib", "part-of without whole": "refused: [CNT5] Constraint '@card(1..1)' has been violated: found 0 instances. Caused: [DVL11] Instance [1F00 0400 0000 0000 0000 00] of relation type 'part-of' has a re"}
+
+constraint text (union over the fixtures; each fixture got the subset its installed types have):
+define
+relation attestation owns stance @card(1..1), owns polarity @card(1..1), owns basis @card(1..1), owns end-basis @card(1..1), owns recorded-at @card(1..1);
+relation acceptance owns verdict @card(1..1), owns recorded-at @card(1..1);
+relation supersession owns recorded-at @card(1..1);
+entity world owns world-kind @card(1..1);
+relation anchored-to relates anchor @card(1..1);
+relation anchored-to relates frame @card(1..1);
+relation authorisation relates grantor @card(1..1);
+relation authorisation relates holder @card(1..1);
+relation authorisation relates power @card(1..1);
+relation authorisation relates scope @card(1..1);
+relation calibration-of relates calibrated @card(1..1);
+relation calibration-of relates certificate @card(1..1);
+relation causes relates cause @card(1..1);
+relation causes relates effect @card(1..1);
+relation classified-as relates class @card(1..1);
+relation classified-as relates classified @card(1..1);
+relation constitution relates constituent @card(1..1);
+relation constitution relates constituted @card(1..1);
+relation depends-on relates dependee @card(1..1);
+relation depends-on relates dependent @card(1..1);
+relation describes relates description @card(1..1);
+relation describes relates occurrence @card(1..1);
+relation employment relates employee @card(1..1);
+relation employment relates employer @card(1..1);
+relation exclusive-office relates context @card(1..1);
+relation exclusive-office relates office @card(1..1);
+relation existence relates existent @card(1..1);
+relation frame-transform relates child @card(1..1);
+relation frame-transform relates parent @card(1..1);
+relation has-quality relates bearer @card(1..1);
+relation has-quality relates quality @card(1..1);
+relation initiates relates event @card(1..1);
+relation initiates relates outcome @card(1..1);
+relation located-at relates located @card(1..1);
+relation located-at relates place @card(1..1);
+relation member-of relates group @card(1..1);
+relation member-of relates member @card(1..1);
+relation part-of relates part @card(1..1);
+relation part-of relates whole @card(1..1);
+relation positioned-in relates frame @card(1..1);
+relation positioned-in relates positioned @card(1..1);
+relation produced relates activity @card(1..1);
+relation produced relates result @card(1..1);
+relation reports relates content @card(1..1);
+relation reports relates result @card(1..1);
+relation terminates relates event @card(1..1);
+relation terminates relates outcome @card(1..1);
+
+retained server (read only): instances that would violate each constraint
+  wm-eval-di35a-claim-time-6ce18719: none
+  wm-eval-e2-c-plant-e49ea3eb: none
+  wm-probe-pre-e-d: none
+  wm-probe-pre-e-d-new: none
+  wm-probe-pre-e-d-u: none
+  wm-probe-pre-e-d-x: none
+  wm-probe-pre-e-mp-new: none
+  wm-probe-pre-e-mp-u: none
+  wm-probe-stage-e: none
+  wm-reference-gearbox: none
+  wm-reference-gearbox-c: none
+  wm-reference-gearbox-d1: none
+  wm-reference-lab: none
+  wm-reference-organisation: none

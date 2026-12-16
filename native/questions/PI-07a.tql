@@ -1,0 +1,10 @@
+# PI-07a (temporal ordering): before({"world": "w", "a": "ev-a1", "b": "ev-b1"})
+# scenario: e2-p-timing
+# define: uswm-core.tql
+# contract: reader-contracts.md before; SD-CAU-5, SD-CAU-10 (semantics.py:241-294)
+# part 0: before(a, b): wm_before_answer
+match
+  $w isa world, has wm-id "w";
+  $da isa event, has wm-id "ev-a1"; $db isa event, has wm-id "ev-b1";
+  let $s = wm_before_answer($da, $db, $w, "system", 2999-01-01T00:00:00Z);
+select $s;

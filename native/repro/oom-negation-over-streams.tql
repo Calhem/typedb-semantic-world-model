@@ -1,0 +1,24 @@
+# Repro of incident I-2 (native/INCIDENTS.md): memory exhaustion on TypeDB 3.14.1 from composing negation over
+# function streams. Define AFTER native/functions/uswm-core.tql (which supplies wm_kept and below); these two
+# functions are the layer definitions in force when the server was OOM-killed (the library's own wm_deciding and
+# wm_judged now use count/min aggregates instead). Data: native/fixtures/nx-lineage.json (about 20 attestations,
+# 3 worlds). Query: native/repro/oom-negation-over-streams.query.tql.
+# Observed: wm_kept and wm_deciding_neg answered (160 ms, 270 ms); wm_judged_neg ran until the container was
+# OOM-killed (cap 2.5 GB; transactionTimeoutMillis 15000 did not stop it).
+define
+fun wm_deciding_neg($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    let $a, $v, $d in wm_kept($c, $w, $p, $k, $t);
+    not { let $a2, $v2, $d2 in wm_kept($c, $w, $p, $k, $t); $d2 < $d; };
+  return { $a, $v, $d };
+
+fun wm_judged_neg($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    { let $a1, $v1, $d1 in wm_deciding_neg($c, $w, $p, $k, $t); $v1 == true;
+      not { let $a2, $v2, $d2 in wm_deciding_neg($c, $w, $p, $k, $t); $v2 == false; }; let $j = "holds"; } or
+    { let $a3, $v3, $d3 in wm_deciding_neg($c, $w, $p, $k, $t); $v3 == false;
+      not { let $a4, $v4, $d4 in wm_deciding_neg($c, $w, $p, $k, $t); $v4 == true; }; let $j = "does-not-hold"; } or
+    { let $a5, $v5, $d5 in wm_deciding_neg($c, $w, $p, $k, $t); $v5 == true;
+      let $a6, $v6, $d6 in wm_deciding_neg($c, $w, $p, $k, $t); $v6 == false; let $j = "disputed"; };
+  return { $j };

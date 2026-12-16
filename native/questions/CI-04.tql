@@ -1,0 +1,12 @@
+# CI-04 (contextual identity: tree with an unreviewed link): identity_members({"world": "w", "x": "f2"})
+# scenario: e2-xi-cycle-1
+# define: uswm-core.tql
+# contract: ID-2, ID-4 (unreviewed links join nothing)
+# part 0: the identity class of x (ID-2 to ID-9): wm_members
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "f2";
+  let $m in wm_members($x, $w, "system", 2999-01-01T00:00:00Z);
+  $m has wm-id $mid;
+select $mid;
+distinct;

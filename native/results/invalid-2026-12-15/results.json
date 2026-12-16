@@ -1,0 +1,4229 @@
+{
+ "results": [
+  {
+   "id": "PI-01",
+   "group": "e2-x-slot-1/identity",
+   "area": "record lookup",
+   "fixture": "e2-x-slot-1",
+   "contract": "reader-contracts.md 0.2 (visibility); model.py:1308 visible",
+   "file": "questions/PI-01.tql",
+   "functions": [
+    "wm_seen"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 7.4,
+    "p95_ms": 7.66,
+    "queries": 8,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "rows' ids",
+   "python_answer": {
+    "ids": [
+     "la",
+     "lb",
+     "lc"
+    ]
+   },
+   "checks": {
+    "ids": {
+     "native": [
+      "la",
+      "lb",
+      "lc"
+     ],
+     "python": [
+      "la",
+      "lb",
+      "lc"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 1.72,
+    "p95_ms": 1.89,
+    "first_ms": 6.74,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-02a",
+   "group": "e2-x-core-1/holds",
+   "area": "judgement at t",
+   "fixture": "e2-x-core-1",
+   "contract": "reader-contracts.md holds; SD-CORE-1",
+   "file": "questions/PI-02a.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.64,
+    "p95_ms": 11.48,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "gr-bex"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-023 s1",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "gr-bex"
+     ],
+     "python": [
+      "gr-bex"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 183.85,
+    "p95_ms": 191.49,
+    "first_ms": 666.55,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-02b",
+   "group": "e2-x-core-1/holds",
+   "area": "judgement, exact content (context role)",
+   "fixture": "e2-x-core-1",
+   "contract": "reader-contracts.md holds; SD-CORE-1",
+   "file": "questions/PI-02b.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 11.3,
+    "p95_ms": 13.04,
+    "queries": 11,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "gr-arno"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-023 s2",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "gr-arno"
+     ],
+     "python": [
+      "gr-arno"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 172.92,
+    "p95_ms": 190.8,
+    "first_ms": 292.99,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-02c",
+   "group": "e2-x-core-1/holds",
+   "area": "judgement, no content (NOT_YET_KNOWN)",
+   "fixture": "e2-x-core-1",
+   "contract": "reader-contracts.md holds; 0.3 status vocabulary",
+   "file": "questions/PI-02c.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 11.14,
+    "p95_ms": 12.55,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "NOT_YET_KNOWN",
+    "holds": null,
+    "support": [],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-023 s3",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "NOT_YET_KNOWN",
+     "python": "NOT_YET_KNOWN",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [],
+     "python": [],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 185.09,
+    "p95_ms": 211.12,
+    "first_ms": 200.25,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-02d",
+   "group": "e2-c-plant/holds",
+   "area": "half-open validity, polarity",
+   "fixture": "e2-c-plant",
+   "contract": "reader-contracts.md holds; semantics.py:121-146 in_interval",
+   "file": "questions/PI-02d.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 7.93,
+    "p95_ms": 9.19,
+    "queries": 8,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": false,
+    "support": [
+     "ex-trip"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": false,
+     "python": false,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "ex-trip"
+     ],
+     "python": [
+      "ex-trip"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 3212.83,
+    "p95_ms": 3410.04,
+    "first_ms": 3718.52,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-03a",
+   "group": "e2-xi-chain-1/holds",
+   "area": "knowledge time (as_of)",
+   "fixture": "e2-xi-chain-1",
+   "contract": "reader-contracts.md holds; 0.2 as_of; semantics.py:86-103",
+   "file": "questions/PI-03a.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 29.63,
+    "p95_ms": 30.63,
+    "queries": 31,
+    "transactions": 5
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "DISPUTED",
+    "holds": null,
+    "support": [
+     "m1d",
+     "m2",
+     "m4"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-101 s4",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "DISPUTED",
+     "python": "DISPUTED",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "m1d",
+      "m2",
+      "m4"
+     ],
+     "python": [
+      "m1d",
+      "m2",
+      "m4"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 3501.32,
+    "p95_ms": 3806.05,
+    "first_ms": 3994.31,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-03b",
+   "group": "e2-xi-chain-1/holds",
+   "area": "knowledge time (now)",
+   "fixture": "e2-xi-chain-1",
+   "contract": "reader-contracts.md holds; ID-5",
+   "file": "questions/PI-03b.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 29.54,
+    "p95_ms": 31.0,
+    "queries": 31,
+    "transactions": 5
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": false,
+    "support": [
+     "m1d"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-102 s5",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": false,
+     "python": false,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "m1d"
+     ],
+     "python": [
+      "m1d"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 8058.49,
+    "p95_ms": 8574.65,
+    "first_ms": 8310.37,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-04a",
+   "group": "e2-xi-chain-1/holds",
+   "area": "perspectives",
+   "fixture": "e2-xi-chain-1",
+   "contract": "reader-contracts.md holds; 0.2 perspective",
+   "file": "questions/PI-04a.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 32.37,
+    "p95_ms": 44.48,
+    "queries": 31,
+    "transactions": 5
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "m2",
+     "m4"
+    ],
+    "alternatives": [
+     "m1d"
+    ]
+   },
+   "gold": {
+    "ref": "X-104 s4",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "m2",
+      "m4"
+     ],
+     "python": [
+      "m2",
+      "m4"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [
+      "m1d"
+     ],
+     "python": [
+      "m1d"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 11116.53,
+    "p95_ms": 11462.53,
+    "first_ms": 11902.63,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-04b",
+   "group": "e2-c-plant/holds",
+   "area": "perspectives",
+   "fixture": "e2-c-plant",
+   "contract": "reader-contracts.md holds; DI-28",
+   "file": "questions/PI-04b.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 9.01,
+    "p95_ms": 11.73,
+    "queries": 9,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "dl-spike"
+    ],
+    "alternatives": [
+     "dl-spike-deny"
+    ]
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "dl-spike"
+     ],
+     "python": [
+      "dl-spike"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [
+      "dl-spike-deny"
+     ],
+     "python": [
+      "dl-spike-deny"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 315.87,
+    "p95_ms": 341.74,
+    "first_ms": 461.28,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-05a",
+   "group": "e2-xi-chain-1/holds",
+   "area": "identity link (same-as)",
+   "fixture": "e2-xi-chain-1",
+   "contract": "reader-contracts.md holds; ID-1, ID-3 (semantics.py:216-230)",
+   "file": "questions/PI-05a.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 30.46,
+    "p95_ms": 34.5,
+    "queries": 33,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": false,
+    "support": [
+     "x14"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-102 s4",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": false,
+     "python": false,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "x14"
+     ],
+     "python": [
+      "x14"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 157.79,
+    "p95_ms": 170.38,
+    "first_ms": 534.21,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-05b",
+   "group": "e2-xi-chain-1/holds",
+   "area": "identity closure (ID-5 conflict)",
+   "fixture": "e2-xi-chain-1",
+   "contract": "reader-contracts.md holds; ID-5..ID-9 (semantics.py:349-454)",
+   "file": "questions/PI-05b.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 28.43,
+    "p95_ms": 30.7,
+    "queries": 30,
+    "transactions": 4
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "m2"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-103 s2",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "m2"
+     ],
+     "python": [
+      "m2"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 7922.06,
+    "p95_ms": 8702.28,
+    "first_ms": 8288.17,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-06a",
+   "group": "e2-x-slot-1/value_at",
+   "area": "functional-slot conflict",
+   "fixture": "e2-x-slot-1",
+   "contract": "reader-contracts.md value_at; A0 F-4",
+   "file": "questions/PI-06a.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_basis_label",
+    "wm_located_conflicts",
+    "wm_located_values",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "value_sides and evidence detail not computed; one declared slot (located-at) written",
+   "round_trips": 3,
+   "python": {
+    "median_ms": 10.74,
+    "p95_ms": 11.77,
+    "queries": 9,
+    "transactions": 3
+   },
+   "not_computed": "value_sides, evidence detail",
+   "reduction": "values and support are the rows' ids; status is DISPUTED when part 1 has a row, else part 0's label",
+   "python_answer": {
+    "status": "DISPUTED",
+    "values": [
+     "bay-3",
+     "dock-a"
+    ],
+    "support": [
+     "la",
+     "lb"
+    ],
+    "alternatives": [
+     "lc"
+    ]
+   },
+   "gold": {
+    "ref": "X-031 s1",
+    "checks": {
+     "status": true,
+     "values": true,
+     "alternatives": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "DISPUTED",
+     "python": "DISPUTED",
+     "match": true
+    },
+    "values": {
+     "native": [
+      "bay-3",
+      "dock-a"
+     ],
+     "python": [
+      "bay-3",
+      "dock-a"
+     ],
+     "match": true
+    },
+    "support": {
+     "native": [
+      "la",
+      "lb"
+     ],
+     "python": [
+      "la",
+      "lb"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [
+      "lc"
+     ],
+     "python": [
+      "lc"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 559.36,
+    "p95_ms": 643.76,
+    "first_ms": 1174.3,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-06b",
+   "group": "e2-x-slot-1/value_at",
+   "area": "functional slot",
+   "fixture": "e2-x-slot-1",
+   "contract": "reader-contracts.md value_at",
+   "file": "questions/PI-06b.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_basis_label",
+    "wm_located_conflicts",
+    "wm_located_values",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "value_sides and evidence detail not computed; one declared slot (located-at) written",
+   "round_trips": 3,
+   "python": {
+    "median_ms": 12.48,
+    "p95_ms": 17.66,
+    "queries": 9,
+    "transactions": 3
+   },
+   "not_computed": "value_sides, evidence detail",
+   "reduction": "values and support are the rows' ids; status is DISPUTED when part 1 has a row, else part 0's label",
+   "python_answer": {
+    "status": "ASSERTED",
+    "values": [
+     "dock-a"
+    ],
+    "support": [
+     "la"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-031 s3",
+    "checks": {
+     "values": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "values": {
+     "native": [
+      "dock-a"
+     ],
+     "python": [
+      "dock-a"
+     ],
+     "match": true
+    },
+    "support": {
+     "native": [
+      "la"
+     ],
+     "python": [
+      "la"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 395.1,
+    "p95_ms": 441.41,
+    "first_ms": 395.85,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-07a",
+   "group": "e2-p-timing/before",
+   "area": "temporal ordering",
+   "fixture": "e2-p-timing",
+   "contract": "reader-contracts.md before; SD-CAU-5, SD-CAU-10 (semantics.py:241-294)",
+   "file": "questions/PI-07a.tql",
+   "functions": [
+    "wm_before_answer"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 14.69,
+    "p95_ms": 15.5,
+    "queries": 10,
+    "transactions": 2
+   },
+   "not_computed": null,
+   "reduction": "the one row",
+   "python_answer": {
+    "before": true
+   },
+   "checks": {
+    "before": {
+     "native": true,
+     "python": true,
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 6.18,
+    "p95_ms": 6.92,
+    "first_ms": 29.94,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-07b",
+   "group": "e2-p-timing/before",
+   "area": "temporal ordering",
+   "fixture": "e2-p-timing",
+   "contract": "reader-contracts.md before; DI-36",
+   "file": "questions/PI-07b.tql",
+   "functions": [
+    "wm_before_answer"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 14.83,
+    "p95_ms": 15.32,
+    "queries": 10,
+    "transactions": 2
+   },
+   "not_computed": null,
+   "reduction": "the one row",
+   "python_answer": {
+    "before": null
+   },
+   "checks": {
+    "before": {
+     "native": null,
+     "python": null,
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 5.35,
+    "p95_ms": 9.61,
+    "first_ms": 5.45,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-07c",
+   "group": "e2-p-timing/before",
+   "area": "temporal ordering at as_of",
+   "fixture": "e2-p-timing",
+   "contract": "reader-contracts.md before",
+   "file": "questions/PI-07c.tql",
+   "functions": [
+    "wm_before_answer"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 13.63,
+    "p95_ms": 15.89,
+    "queries": 10,
+    "transactions": 2
+   },
+   "not_computed": null,
+   "reduction": "the one row",
+   "python_answer": {
+    "before": null
+   },
+   "checks": {
+    "before": {
+     "native": null,
+     "python": null,
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 5.09,
+    "p95_ms": 5.59,
+    "first_ms": 6.4,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-07d",
+   "group": "e2-p-timing/before",
+   "area": "temporal ordering now",
+   "fixture": "e2-p-timing",
+   "contract": "reader-contracts.md before",
+   "file": "questions/PI-07d.tql",
+   "functions": [
+    "wm_before_answer"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 15.29,
+    "p95_ms": 20.21,
+    "queries": 10,
+    "transactions": 2
+   },
+   "not_computed": null,
+   "reduction": "the one row",
+   "python_answer": {
+    "before": false
+   },
+   "checks": {
+    "before": {
+     "native": false,
+     "python": false,
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 6.5,
+    "p95_ms": 7.19,
+    "first_ms": 7.79,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-08",
+   "group": "e2-c-plant/PI-08",
+   "area": "causal lifting",
+   "fixture": "e2-c-plant",
+   "contract": "reader-contracts.md causes_of; DI-28; docs/readers/causal.md",
+   "file": "questions/PI-08.tql",
+   "functions": [
+    "wm_cause_claims",
+    "wm_cause_occurrences",
+    "wm_claim_applies",
+    "wm_claim_label"
+   ],
+   "classification": "native-complete*",
+   "missing": "provenance (lifted_via, links_considered, claimed_by, attestations) not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 144.73,
+    "p95_ms": 170.29,
+    "queries": 128,
+    "transactions": 40
+   },
+   "not_computed": "lifted_via / links_considered provenance (DI-29), claimed_by, attestations, claim status",
+   "reduction": "part 0 rows as entries, joined with parts 1-2 on (cause, effect); part 3 rows per cause",
+   "python_answer": {
+    "entries": [
+     [
+      "a-surge",
+      "a-trip",
+      true,
+      "description",
+      "accepted",
+      true
+     ]
+    ],
+    "cause_occurrences": [
+     [
+      "a-surge",
+      "o-surge"
+     ]
+    ]
+   },
+   "gold": {
+    "ref": "C-001 s1",
+    "checks": {
+     "[*].cause": true
+    }
+   },
+   "checks": {
+    "entries": {
+     "native": [
+      [
+       "a-surge",
+       "a-trip",
+       true,
+       "description",
+       "accepted",
+       true
+      ]
+     ],
+     "python": [
+      [
+       "a-surge",
+       "a-trip",
+       true,
+       "description",
+       "accepted",
+       true
+      ]
+     ],
+     "match": true
+    },
+    "cause_occurrences": {
+     "native": [
+      [
+       "a-surge",
+       "o-surge"
+      ]
+     ],
+     "python": [
+      [
+       "a-surge",
+       "o-surge"
+      ]
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 52854.64,
+    "p95_ms": 54185.02,
+    "first_ms": 53327.48,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-09",
+   "group": "e2-s-gantry/transform",
+   "area": "spatial frame chain",
+   "fixture": "e2-s-gantry",
+   "contract": "reader-contracts.md transform_between (Part B); frame-transform/v1",
+   "file": "questions/PI-09.tql",
+   "functions": [
+    "wm_tf_hops",
+    "wm_tf_path"
+   ],
+   "classification": "native-partial",
+   "missing": "path selection: the class of a corrected frame edge is judged by roles, and the native edge reads the parameters of every content in the class, so a corrected edge's old parameters give a second shortest chain (the reader takes parameters from the deciding support; doing so natively timed out or exhausted memory, INCIDENTS I-14/I-15); search metadata (complete, cycles, inconsistent paths) not computed (TL-P-2)",
+   "round_trips": 1,
+   "python": {
+    "median_ms": 10.17,
+    "p95_ms": 10.57,
+    "queries": 8,
+    "transactions": 1
+   },
+   "not_computed": "chain, frames, search metadata (complete, truncated, edges examined), disputed edges",
+   "reduction": "rows (expected: one distinct)",
+   "python_answer": {
+    "transform": [
+     [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      4.0,
+      3.0,
+      0.5
+     ]
+    ]
+   },
+   "checks": {
+    "transform": {
+     "native": [
+      [
+       0.0,
+       0.0,
+       0.707106781,
+       0.707106781,
+       5.0,
+       2.0,
+       0.5
+      ],
+      [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       4.0,
+       3.0,
+       0.5
+      ]
+     ],
+     "python": [
+      [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       4.0,
+       3.0,
+       0.5
+      ]
+     ],
+     "match": false
+    }
+   },
+   "result": "MISMATCH",
+   "native": {
+    "median_ms": 6499.06,
+    "p95_ms": 6795.37,
+    "first_ms": 6953.95,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "PI-10",
+   "group": "e2-m-length-1/compare",
+   "area": "measurement comparison",
+   "fixture": "e2-m-length-1",
+   "contract": "reader-contracts.md compare_measurements (Part C); D-CM-3/4",
+   "file": "questions/PI-10.tql",
+   "functions": [
+    "wm_members",
+    "wm_usable",
+    "wm_verdict"
+   ],
+   "classification": "native-partial",
+   "missing": "valid-time overlap reason (D-CM-3) and denials in force (DI-26) not computed; status derived from pair relations as in the pilot",
+   "round_trips": 2,
+   "python": {
+    "median_ms": 148.25,
+    "p95_ms": 161.96,
+    "queries": 124,
+    "transactions": 39
+   },
+   "not_computed": "valid-time overlap reason (D-CM-3), denials in force (DI-26), records detail",
+   "reduction": "rows as pairs; status DISPUTED when a pair is incompatible (as the pilot)",
+   "python_answer": {
+    "pairs": [
+     [
+      "l1",
+      "l2",
+      "incompatible"
+     ]
+    ],
+    "measurements": [
+     [
+      "l1",
+      11.98,
+      12.02
+     ],
+     [
+      "l2",
+      12.06,
+      12.14
+     ]
+    ],
+    "status": "DISPUTED"
+   },
+   "checks": {
+    "pairs": {
+     "native": [
+      [
+       "l1",
+       "l2",
+       "incompatible"
+      ]
+     ],
+     "python": [
+      [
+       "l1",
+       "l2",
+       "incompatible"
+      ]
+     ],
+     "match": true
+    },
+    "measurements": {
+     "native": [
+      [
+       "l1",
+       11.98,
+       12.02
+      ],
+      [
+       "l2",
+       12.06,
+       12.14
+      ]
+     ],
+     "python": [
+      [
+       "l1",
+       11.98,
+       12.02
+      ],
+      [
+       "l2",
+       12.06,
+       12.14
+      ]
+     ],
+     "match": true
+    },
+    "status": {
+     "native": "DISPUTED",
+     "python": "DISPUTED",
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 699.26,
+    "p95_ms": 741.16,
+    "first_ms": 871.58,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-01",
+   "group": "nx-lineage/holds",
+   "area": "branching: inheritance",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.2 (a variant sees its base up to its branch point); model.py:1067 _world_chain",
+   "file": "questions/BR-01.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 12.95,
+    "p95_ms": 13.52,
+    "queries": 14,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "e-p9"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "e-p9"
+     ],
+     "python": [
+      "e-p9"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 395.57,
+    "p95_ms": 435.27,
+    "first_ms": 929.24,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-02",
+   "group": "nx-lineage/holds",
+   "area": "branching: nearest-world precedence",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md holds 4 (nearest-world precedence); semantics.py:328-346 decide",
+   "file": "questions/BR-02.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 12.86,
+    "p95_ms": 13.66,
+    "queries": 14,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "STIPULATED",
+    "holds": false,
+    "support": [
+     "d-p9"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "STIPULATED",
+     "python": "STIPULATED",
+     "match": true
+    },
+    "holds": {
+     "native": false,
+     "python": false,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "d-p9"
+     ],
+     "python": [
+      "d-p9"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 482.14,
+    "p95_ms": 568.84,
+    "first_ms": 491.55,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-03",
+   "group": "nx-lineage/holds",
+   "area": "branching: variant does not leak into base",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.2",
+   "file": "questions/BR-03.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 8.25,
+    "p95_ms": 9.9,
+    "queries": 8,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "e-p9"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "e-p9"
+     ],
+     "python": [
+      "e-p9"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 480.54,
+    "p95_ms": 506.58,
+    "first_ms": 482.79,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-04",
+   "group": "nx-lineage/holds",
+   "area": "branching: knowledge-at limit (NOT_YET_KNOWN)",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.2, 0.3; model.py:1067-1081 (knowledge limit)",
+   "file": "questions/BR-04.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 12.92,
+    "p95_ms": 13.4,
+    "queries": 13,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "NOT_YET_KNOWN",
+    "holds": null,
+    "support": [],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "NOT_YET_KNOWN",
+     "python": "NOT_YET_KNOWN",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [],
+     "python": [],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 759.75,
+    "p95_ms": 826.12,
+    "first_ms": 1136.92,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-05",
+   "group": "nx-lineage/holds",
+   "area": "branching: same content in the base",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md holds",
+   "file": "questions/BR-05.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.72,
+    "p95_ms": 12.55,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "m-v2"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "m-v2"
+     ],
+     "python": [
+      "m-v2"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 771.99,
+    "p95_ms": 833.01,
+    "first_ms": 779.72,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-06",
+   "group": "nx-lineage/holds",
+   "area": "branching: branch-at limit (NOT_YET_KNOWN)",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.2; model.py:1083-1109 _filters (vlim)",
+   "file": "questions/BR-06.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 24.63,
+    "p95_ms": 25.51,
+    "queries": 25,
+    "transactions": 6
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "NOT_YET_KNOWN",
+    "holds": null,
+    "support": [],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "NOT_YET_KNOWN",
+     "python": "NOT_YET_KNOWN",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [],
+     "python": [],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 344.47,
+    "p95_ms": 480.5,
+    "first_ms": 871.16,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-07",
+   "group": "nx-lineage/holds",
+   "area": "branching: acceptances limited by knowledge-at",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.2 (acceptances after as_of invisible); model.py:1176-1179",
+   "file": "questions/BR-07.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 14.83,
+    "p95_ms": 15.44,
+    "queries": 15,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "r-hot"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "r-hot"
+     ],
+     "python": [
+      "r-hot"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 509.93,
+    "p95_ms": 542.79,
+    "first_ms": 644.42,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-08",
+   "group": "nx-lineage/holds",
+   "area": "branching: two-level chain, nearest depth",
+   "fixture": "nx-lineage",
+   "contract": "semantics.py:328-346 decide (nearest depth); model.py:1067 _world_chain",
+   "file": "questions/BR-08.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 15.88,
+    "p95_ms": 16.49,
+    "queries": 18,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "STIPULATED",
+    "holds": false,
+    "support": [
+     "dv2"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "STIPULATED",
+     "python": "STIPULATED",
+     "match": true
+    },
+    "holds": {
+     "native": false,
+     "python": false,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "dv2"
+     ],
+     "python": [
+      "dv2"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 1300.55,
+    "p95_ms": 1334.04,
+    "first_ms": 1586.13,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-09",
+   "group": "nx-lineage/holds",
+   "area": "branching: restart rule on inherited content",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md holds 3 (C03 D5 restart); semantics.py:337-340",
+   "file": "questions/BR-09.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 11.55,
+    "p95_ms": 12.19,
+    "queries": 12,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "m-v1-re"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "m-v1-re"
+     ],
+     "python": [
+      "m-v1-re"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 1277.71,
+    "p95_ms": 1365.05,
+    "first_ms": 1299.66,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-10",
+   "group": "e2-x-plant-1/value_at",
+   "area": "branching: slot value overridden by the nearer world",
+   "fixture": "e2-x-plant-1",
+   "contract": "reader-contracts.md value_at; model.py:1424-1433 (_judge slot depth)",
+   "file": "questions/BR-10.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_basis_label",
+    "wm_located_conflicts",
+    "wm_located_values",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "value_sides and evidence detail not computed; one declared slot (located-at) written",
+   "round_trips": 3,
+   "python": {
+    "median_ms": 15.22,
+    "p95_ms": 17.81,
+    "queries": 15,
+    "transactions": 3
+   },
+   "not_computed": "value_sides, evidence detail",
+   "reduction": "values and support are the rows' ids; status is DISPUTED when part 1 has a row, else part 0's label",
+   "python_answer": {
+    "status": "STIPULATED",
+    "values": [
+     "bay-south"
+    ],
+    "support": [
+     "st-loc-n2"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-010 s1",
+    "checks": {}
+   },
+   "checks": {
+    "status": {
+     "native": "STIPULATED",
+     "python": "STIPULATED",
+     "match": true
+    },
+    "values": {
+     "native": [
+      "bay-south"
+     ],
+     "python": [
+      "bay-south"
+     ],
+     "match": true
+    },
+    "support": {
+     "native": [
+      "st-loc-n2"
+     ],
+     "python": [
+      "st-loc-n2"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 984.16,
+    "p95_ms": 1043.17,
+    "first_ms": 1737.58,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-11",
+   "group": "e2-x-plant-1/value_at",
+   "area": "branching: slot value in the base",
+   "fixture": "e2-x-plant-1",
+   "contract": "reader-contracts.md value_at",
+   "file": "questions/BR-11.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_basis_label",
+    "wm_located_conflicts",
+    "wm_located_values",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "value_sides and evidence detail not computed; one declared slot (located-at) written",
+   "round_trips": 3,
+   "python": {
+    "median_ms": 10.03,
+    "p95_ms": 11.42,
+    "queries": 9,
+    "transactions": 3
+   },
+   "not_computed": "value_sides, evidence detail",
+   "reduction": "values and support are the rows' ids; status is DISPUTED when part 1 has a row, else part 0's label",
+   "python_answer": {
+    "status": "ASSERTED",
+    "values": [
+     "bay-north"
+    ],
+    "support": [
+     "loc-n2"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-010 s2",
+    "checks": {
+     "status": false,
+     "values": false,
+     "support": false
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "values": {
+     "native": [
+      "bay-north"
+     ],
+     "python": [
+      "bay-north"
+     ],
+     "match": true
+    },
+    "support": {
+     "native": [
+      "loc-n2"
+     ],
+     "python": [
+      "loc-n2"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 941.22,
+    "p95_ms": 1049.72,
+    "first_ms": 1026.28,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-12",
+   "group": "e2-x-plant-1/holds",
+   "area": "branching: stipulated denial in a variant",
+   "fixture": "e2-x-plant-1",
+   "contract": "reader-contracts.md holds; v0.2 E7 stipulation",
+   "file": "questions/BR-12.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 12.99,
+    "p95_ms": 14.18,
+    "queries": 14,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "STIPULATED",
+    "holds": false,
+    "support": [
+     "st-deny-fit"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "STIPULATED",
+     "python": "STIPULATED",
+     "match": true
+    },
+    "holds": {
+     "native": false,
+     "python": false,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "st-deny-fit"
+     ],
+     "python": [
+      "st-deny-fit"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 1178.99,
+    "p95_ms": 1222.76,
+    "first_ms": 1636.01,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "BR-13",
+   "group": "nx-lineage/identity",
+   "area": "branching: record lookup across the lineage",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.2; model.py:1308 visible",
+   "file": "questions/BR-13.tql",
+   "functions": [
+    "wm_seen"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 25.52,
+    "p95_ms": 28.05,
+    "queries": 26,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "rows' ids",
+   "python_answer": {
+    "ids": [
+     "c-hot",
+     "d-p9",
+     "dv2",
+     "e-p9",
+     "fix-hot",
+     "m-v1",
+     "m-v1-re",
+     "p-1",
+     "p-2",
+     "p-3",
+     "p-4",
+     "p-5",
+     "p-5d",
+     "p-6",
+     "q-v2",
+     "r-hot",
+     "u-p9"
+    ]
+   },
+   "checks": {
+    "ids": {
+     "native": [
+      "c-hot",
+      "d-p9",
+      "dv2",
+      "e-p9",
+      "fix-hot",
+      "m-v1",
+      "m-v1-re",
+      "p-1",
+      "p-2",
+      "p-3",
+      "p-4",
+      "p-5",
+      "p-5d",
+      "p-6",
+      "q-v2",
+      "r-hot",
+      "u-p9"
+     ],
+     "python": [
+      "c-hot",
+      "d-p9",
+      "dv2",
+      "e-p9",
+      "fix-hot",
+      "m-v1",
+      "m-v1-re",
+      "p-1",
+      "p-2",
+      "p-3",
+      "p-4",
+      "p-5",
+      "p-5d",
+      "p-6",
+      "q-v2",
+      "r-hot",
+      "u-p9"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 4.25,
+    "p95_ms": 4.42,
+    "first_ms": 10.05,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-01",
+   "group": "nx-lineage/holds",
+   "area": "state: ended then restarted",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md holds 3 (C03 D5); semantics.py:337-340",
+   "file": "questions/ST-01.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.92,
+    "p95_ms": 11.33,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "m-v1-re"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "m-v1-re"
+     ],
+     "python": [
+      "m-v1-re"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 1173.9,
+    "p95_ms": 1312.85,
+    "first_ms": 1169.76,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-02",
+   "group": "nx-lineage/holds",
+   "area": "state: ended, not yet restarted",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md holds 3; semantics.py:121-146",
+   "file": "questions/ST-02.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.89,
+    "p95_ms": 11.39,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": false,
+    "support": [
+     "m-v1"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": false,
+     "python": false,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "m-v1"
+     ],
+     "python": [
+      "m-v1"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 794.66,
+    "p95_ms": 919.24,
+    "first_ms": 1133.29,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-03",
+   "group": "e2-m-length-1/holds",
+   "area": "state: NOT_YET_KNOWN (corpus)",
+   "fixture": "e2-m-length-1",
+   "contract": "reader-contracts.md 0.3 NOT_YET_KNOWN",
+   "file": "questions/ST-03.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 16.83,
+    "p95_ms": 17.56,
+    "queries": 12,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "NOT_YET_KNOWN",
+    "holds": null,
+    "support": [],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "M-029 s2",
+    "checks": {
+     "status": true,
+     "holds": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "NOT_YET_KNOWN",
+     "python": "NOT_YET_KNOWN",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [],
+     "python": [],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 120.94,
+    "p95_ms": 132.82,
+    "first_ms": 583.78,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-04",
+   "group": "nx-lineage/holds",
+   "area": "state: UNKNOWN (only an unreviewed claim)",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.3 UNKNOWN; holds alternatives (v0.2 6.2)",
+   "file": "questions/ST-04.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.46,
+    "p95_ms": 11.12,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "UNKNOWN",
+    "holds": null,
+    "support": [],
+    "alternatives": [
+     "q-v2"
+    ]
+   },
+   "checks": {
+    "status": {
+     "native": "UNKNOWN",
+     "python": "UNKNOWN",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [],
+     "python": [],
+     "match": true
+    },
+    "alternatives": {
+     "native": [
+      "q-v2"
+     ],
+     "python": [
+      "q-v2"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 776.44,
+    "p95_ms": 847.18,
+    "first_ms": 816.44,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-05",
+   "group": "nx-lineage/holds",
+   "area": "state: acceptance rejected",
+   "fixture": "nx-lineage",
+   "contract": "semantics.py:86-103 acceptance_state (rejection)",
+   "file": "questions/ST-05.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 12.39,
+    "p95_ms": 12.67,
+    "queries": 12,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "UNKNOWN",
+    "holds": null,
+    "support": [],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "UNKNOWN",
+     "python": "UNKNOWN",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [],
+     "python": [],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 499.81,
+    "p95_ms": 512.21,
+    "first_ms": 511.37,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-06",
+   "group": "nx-lineage/holds",
+   "area": "state: before the rejection (as_of)",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.2 as_of",
+   "file": "questions/ST-06.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 12.48,
+    "p95_ms": 16.3,
+    "queries": 12,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "r-hot"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "r-hot"
+     ],
+     "python": [
+      "r-hot"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 378.06,
+    "p95_ms": 416.82,
+    "first_ms": 573.14,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-07",
+   "group": "nx-lineage/holds",
+   "area": "state: superseded",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md holds 4 (supersession per perspective); semantics.py:106-112",
+   "file": "questions/ST-07.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 12.72,
+    "p95_ms": 13.46,
+    "queries": 12,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "UNKNOWN",
+    "holds": null,
+    "support": [],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "UNKNOWN",
+     "python": "UNKNOWN",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [],
+     "python": [],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 499.5,
+    "p95_ms": 544.04,
+    "first_ms": 502.82,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-08",
+   "group": "nx-lineage/holds",
+   "area": "state: before the correction (as_of)",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md 0.2 as_of",
+   "file": "questions/ST-08.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.26,
+    "p95_ms": 10.76,
+    "queries": 11,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "c-hot"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "c-hot"
+     ],
+     "python": [
+      "c-hot"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 312.94,
+    "p95_ms": 348.48,
+    "first_ms": 502.1,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-09",
+   "group": "nx-lineage/holds",
+   "area": "state: uncertain validity (inside the start window)",
+   "fixture": "nx-lineage",
+   "contract": "semantics.py:121-146 in_interval (silent before start.latest)",
+   "file": "questions/ST-09.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.43,
+    "p95_ms": 11.06,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "UNKNOWN",
+    "holds": null,
+    "support": [],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "UNKNOWN",
+     "python": "UNKNOWN",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [],
+     "python": [],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 625.65,
+    "p95_ms": 671.31,
+    "first_ms": 780.89,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-10",
+   "group": "nx-lineage/holds",
+   "area": "state: uncertain start, after the window",
+   "fixture": "nx-lineage",
+   "contract": "semantics.py:121-146",
+   "file": "questions/ST-10.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.35,
+    "p95_ms": 10.94,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "u-p9"
+    ],
+    "alternatives": []
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "u-p9"
+     ],
+     "python": [
+      "u-p9"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 779.7,
+    "p95_ms": 836.95,
+    "first_ms": 801.21,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-11",
+   "group": "e2-xi-cycle-1/holds",
+   "area": "state: disputed identity link",
+   "fixture": "e2-xi-cycle-1",
+   "contract": "reader-contracts.md holds 3 (polarity dispute); ID-1",
+   "file": "questions/ST-11.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 27.53,
+    "p95_ms": 29.19,
+    "queries": 28,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "DISPUTED",
+    "holds": null,
+    "support": [
+     "d31",
+     "l31"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-105 s3",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "DISPUTED",
+     "python": "DISPUTED",
+     "match": true
+    },
+    "holds": {
+     "native": null,
+     "python": null,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "d31",
+      "l31"
+     ],
+     "python": [
+      "d31",
+      "l31"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 710.91,
+    "p95_ms": 742.03,
+    "first_ms": 956.47,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-12",
+   "group": "e2-xi-cycle-1/holds",
+   "area": "state: the denial rejected",
+   "fixture": "e2-xi-cycle-1",
+   "contract": "semantics.py:86-103 (latest decision wins)",
+   "file": "questions/ST-12.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 30.83,
+    "p95_ms": 31.78,
+    "queries": 33,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "l31"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-107 s1",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "l31"
+     ],
+     "python": [
+      "l31"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 782.18,
+    "p95_ms": 834.82,
+    "first_ms": 814.91,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-13",
+   "group": "e2-x-slot-1/holds",
+   "area": "state: declared-slot dispute in holds",
+   "fixture": "e2-x-slot-1",
+   "contract": "reader-contracts.md holds 3 (declared-slot conflict); A0 F-4",
+   "file": "questions/ST-13.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-partial",
+   "missing": "a declared-slot conflict does not make holds() DISPUTED natively: holds judges the content's class only; the slot conflict exists natively (wm_located_conflicts) but is not wired into wm_holds_answer",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 10.79,
+    "p95_ms": 11.29,
+    "queries": 10,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "DISPUTED",
+    "holds": null,
+    "support": [
+     "la"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-031 s2",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "DISPUTED",
+     "match": false
+    },
+    "holds": {
+     "native": true,
+     "python": null,
+     "match": false
+    },
+    "support": {
+     "native": [
+      "la"
+     ],
+     "python": [
+      "la"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "MISMATCH",
+   "native": {
+    "median_ms": 343.84,
+    "p95_ms": 658.77,
+    "first_ms": 1100.18,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "ST-14",
+   "group": "e2-xi-cycle-1/holds",
+   "area": "state: identity closure membership",
+   "fixture": "e2-xi-cycle-1",
+   "contract": "reader-contracts.md holds 4 (identity ID-2..ID-8)",
+   "file": "questions/ST-14.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 40.49,
+    "p95_ms": 52.48,
+    "queries": 43,
+    "transactions": 7
+   },
+   "not_computed": "evidence detail (recorded_at, interval), conflicts, constraint_support",
+   "reduction": "the answer row is the one row of part 0 or part 1; support/alternatives are the rows' ids",
+   "python_answer": {
+    "status": "ASSERTED",
+    "holds": true,
+    "support": [
+     "cf4"
+    ],
+    "alternatives": []
+   },
+   "gold": {
+    "ref": "X-109 s5",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "ASSERTED",
+     "python": "ASSERTED",
+     "match": true
+    },
+    "holds": {
+     "native": true,
+     "python": true,
+     "match": true
+    },
+    "support": {
+     "native": [
+      "cf4"
+     ],
+     "python": [
+      "cf4"
+     ],
+     "match": true
+    },
+    "alternatives": {
+     "native": [],
+     "python": [],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 9509.1,
+    "p95_ms": 10061.85,
+    "first_ms": 10197.76,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "EV-01",
+   "group": "nx-lineage/holds",
+   "area": "evidence: supporting and conflicting",
+   "fixture": "nx-lineage",
+   "contract": "reader-contracts.md holds 6 (P-HO-1: support split by polarity)",
+   "file": "questions/EV-01.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 8.79,
+    "p95_ms": 9.12,
+    "queries": 9,
+    "transactions": 2
+   },
+   "not_computed": "evidence detail",
+   "reduction": "as holds; for/against are part 2's rows split by the attestation's stored polarity",
+   "python_answer": {
+    "status": "DISPUTED",
+    "for": [
+     "p-5"
+    ],
+    "against": [
+     "p-5d"
+    ]
+   },
+   "checks": {
+    "status": {
+     "native": "DISPUTED",
+     "python": "DISPUTED",
+     "match": true
+    },
+    "for": {
+     "native": [
+      "p-5"
+     ],
+     "python": [
+      "p-5"
+     ],
+     "match": true
+    },
+    "against": {
+     "native": [
+      "p-5d"
+     ],
+     "python": [
+      "p-5d"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 455.31,
+    "p95_ms": 530.42,
+    "first_ms": 1001.87,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "EV-02",
+   "group": "e2-xi-cycle-1/holds",
+   "area": "evidence through identity",
+   "fixture": "e2-xi-cycle-1",
+   "contract": "reader-contracts.md holds 6 (P-HO-1); ID-2..ID-8",
+   "file": "questions/EV-02.tql",
+   "functions": [
+    "wm_alternative",
+    "wm_class_of",
+    "wm_holds_answer",
+    "wm_members",
+    "wm_support"
+   ],
+   "classification": "native-complete*",
+   "missing": "evidence detail (recorded_at, interval) and conflicts not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 22.43,
+    "p95_ms": 27.51,
+    "queries": 24,
+    "transactions": 3
+   },
+   "not_computed": "evidence detail",
+   "reduction": "as holds; for/against are part 2's rows split by the attestation's stored polarity",
+   "python_answer": {
+    "status": "DISPUTED",
+    "for": [
+     "c1"
+    ],
+    "against": [
+     "c3d"
+    ]
+   },
+   "gold": {
+    "ref": "X-108 s4",
+    "checks": {
+     "status": true
+    }
+   },
+   "checks": {
+    "status": {
+     "native": "DISPUTED",
+     "python": "DISPUTED",
+     "match": true
+    },
+    "for": {
+     "native": [
+      "c1"
+     ],
+     "python": [
+      "c1"
+     ],
+     "match": true
+    },
+    "against": {
+     "native": [
+      "c3d"
+     ],
+     "python": [
+      "c3d"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 9963.8,
+    "p95_ms": 15233.04,
+    "first_ms": 10135.26,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "TV-01",
+   "group": "nx-lineage/applicability",
+   "area": "temporal validity: uncertain start",
+   "fixture": "nx-lineage",
+   "contract": "semantics.py:174-194 applicability (established / possible / excluded)",
+   "file": "questions/TV-01.tql",
+   "functions": [
+    "wm_applicability",
+    "wm_seen"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 2,
+   "python": {
+    "median_ms": 13.48,
+    "p95_ms": 14.04,
+    "queries": 10,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "part 0 rows; part 1's ids without a part 0 row are None",
+   "python_answer": {
+    "applicability": {
+     "u-p9": "possible"
+    }
+   },
+   "checks": {
+    "applicability": {
+     "native": {
+      "u-p9": "possible"
+     },
+     "python": {
+      "u-p9": "possible"
+     },
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 3.89,
+    "p95_ms": 7.16,
+    "first_ms": 30.36,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "TV-02",
+   "group": "nx-lineage/applicability",
+   "area": "temporal validity: half-open end",
+   "fixture": "nx-lineage",
+   "contract": "semantics.py:121-146, 174-194",
+   "file": "questions/TV-02.tql",
+   "functions": [
+    "wm_applicability",
+    "wm_seen"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 2,
+   "python": {
+    "median_ms": 13.17,
+    "p95_ms": 13.58,
+    "queries": 10,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "part 0 rows; part 1's ids without a part 0 row are None",
+   "python_answer": {
+    "applicability": {
+     "m-v1": "excluded",
+     "m-v1-re": null
+    }
+   },
+   "checks": {
+    "applicability": {
+     "native": {
+      "m-v1": "excluded",
+      "m-v1-re": null
+     },
+     "python": {
+      "m-v1": "excluded",
+      "m-v1-re": null
+     },
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 4.98,
+    "p95_ms": 5.41,
+    "first_ms": 4.86,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "TV-03",
+   "group": "nx-lineage/applicability",
+   "area": "temporal validity: restarted interval",
+   "fixture": "nx-lineage",
+   "contract": "semantics.py:174-194",
+   "file": "questions/TV-03.tql",
+   "functions": [
+    "wm_applicability",
+    "wm_seen"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 2,
+   "python": {
+    "median_ms": 14.19,
+    "p95_ms": 16.92,
+    "queries": 10,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "part 0 rows; part 1's ids without a part 0 row are None",
+   "python_answer": {
+    "applicability": {
+     "m-v1": "excluded",
+     "m-v1-re": "established"
+    }
+   },
+   "checks": {
+    "applicability": {
+     "native": {
+      "m-v1": "excluded",
+      "m-v1-re": "established"
+     },
+     "python": {
+      "m-v1": "excluded",
+      "m-v1-re": "established"
+     },
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 4.79,
+    "p95_ms": 6.31,
+    "first_ms": 8.3,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "CI-01",
+   "group": "e2-xi-cycle-1/identity",
+   "area": "contextual identity: conflict blocks the class",
+   "fixture": "e2-xi-cycle-1",
+   "contract": "ID-5 (semantics.py:349-454 Identity)",
+   "file": "questions/CI-01.tql",
+   "functions": [
+    "wm_members"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 6.81,
+    "p95_ms": 7.27,
+    "queries": 5,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "rows' ids",
+   "python_answer": {
+    "ids": [
+     "e1"
+    ]
+   },
+   "checks": {
+    "ids": {
+     "native": [
+      "e1"
+     ],
+     "python": [
+      "e1"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 42.63,
+    "p95_ms": 53.86,
+    "first_ms": 124.21,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "CI-02",
+   "group": "e2-xi-cycle-1/identity",
+   "area": "contextual identity: per perspective",
+   "fixture": "e2-xi-cycle-1",
+   "contract": "ID-6, ID-7; 0.2 perspective",
+   "file": "questions/CI-02.tql",
+   "functions": [
+    "wm_members"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 6.55,
+    "p95_ms": 6.81,
+    "queries": 5,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "rows' ids",
+   "python_answer": {
+    "ids": [
+     "e1",
+     "e2",
+     "e3"
+    ]
+   },
+   "checks": {
+    "ids": {
+     "native": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "python": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 37.68,
+    "p95_ms": 46.99,
+    "first_ms": 42.7,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "CI-03",
+   "group": "e2-xi-cycle-1/identity",
+   "area": "contextual identity: after the denial is rejected",
+   "fixture": "e2-xi-cycle-1",
+   "contract": "ID-2, ID-4",
+   "file": "questions/CI-03.tql",
+   "functions": [
+    "wm_members"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 6.74,
+    "p95_ms": 7.39,
+    "queries": 5,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "rows' ids",
+   "python_answer": {
+    "ids": [
+     "e1",
+     "e2",
+     "e3"
+    ]
+   },
+   "checks": {
+    "ids": {
+     "native": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "python": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 38.31,
+    "p95_ms": 40.49,
+    "first_ms": 38.07,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "CI-04",
+   "group": "e2-xi-cycle-1/identity",
+   "area": "contextual identity: tree with an unreviewed link",
+   "fixture": "e2-xi-cycle-1",
+   "contract": "ID-2, ID-4 (unreviewed links join nothing)",
+   "file": "questions/CI-04.tql",
+   "functions": [
+    "wm_members"
+   ],
+   "classification": "native-complete",
+   "missing": null,
+   "round_trips": 1,
+   "python": {
+    "median_ms": 7.07,
+    "p95_ms": 9.71,
+    "queries": 5,
+    "transactions": 1
+   },
+   "not_computed": null,
+   "reduction": "rows' ids",
+   "python_answer": {
+    "ids": [
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5"
+    ]
+   },
+   "checks": {
+    "ids": {
+     "native": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5"
+     ],
+     "python": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 36.44,
+    "p95_ms": 161.56,
+    "first_ms": 43.68,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "SR-01",
+   "group": "nx-lineage/SR-01",
+   "area": "structural: epistemic parts",
+   "fixture": "nx-lineage",
+   "contract": "model.py:1999 parts, 2039 _closure (established links only)",
+   "file": "questions/SR-01.tql",
+   "functions": [
+    "wm_parts"
+   ],
+   "classification": "native-complete*",
+   "missing": "closure depth bounded to four part-of links (recursion over judged links exhausted memory: INCIDENTS I-12, I-13)",
+   "round_trips": 1,
+   "python": {
+    "median_ms": 7.93,
+    "p95_ms": 8.68,
+    "queries": 7,
+    "transactions": 2
+   },
+   "not_computed": null,
+   "reduction": "rows' ids",
+   "python_answer": {
+    "ids": [
+     "bolt-1",
+     "sub-1",
+     "sub-2"
+    ]
+   },
+   "checks": {
+    "ids": {
+     "native": [
+      "bolt-1",
+      "sub-1",
+      "sub-2"
+     ],
+     "python": [
+      "bolt-1",
+      "sub-1",
+      "sub-2"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 942.54,
+    "p95_ms": 1417.95,
+    "first_ms": 2709.7,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "SR-02",
+   "group": "nx-lineage/SR-02",
+   "area": "structural: parts in a variant",
+   "fixture": "nx-lineage",
+   "contract": "model.py:2039 _closure; 0.2 variants",
+   "file": "questions/SR-02.tql",
+   "functions": [
+    "wm_parts"
+   ],
+   "classification": "native-complete*",
+   "missing": "closure depth bounded to four part-of links (INCIDENTS I-12, I-13)",
+   "round_trips": 1,
+   "python": {
+    "median_ms": 14.32,
+    "p95_ms": 15.6,
+    "queries": 14,
+    "transactions": 2
+   },
+   "not_computed": null,
+   "reduction": "rows' ids",
+   "python_answer": {
+    "ids": [
+     "bolt-1",
+     "bolt-2",
+     "sub-1",
+     "sub-2"
+    ]
+   },
+   "checks": {
+    "ids": {
+     "native": [
+      "bolt-1",
+      "bolt-2",
+      "sub-1",
+      "sub-2"
+     ],
+     "python": [
+      "bolt-1",
+      "bolt-2",
+      "sub-1",
+      "sub-2"
+     ],
+     "match": true
+    }
+   },
+   "result": "match",
+   "native": {
+    "median_ms": 4811.61,
+    "p95_ms": 9448.6,
+    "first_ms": 18254.91,
+    "server": "http://127.0.0.1:8009"
+   }
+  },
+  {
+   "id": "CA-01",
+   "group": "e2-c-plant/CA-01",
+   "area": "causal: lifting at an earlier knowledge time",
+   "fixture": "e2-c-plant",
+   "contract": "reader-contracts.md causes_of; DI-28",
+   "file": "questions/CA-01.tql",
+   "functions": [
+    "wm_cause_claims",
+    "wm_cause_occurrences",
+    "wm_claim_applies",
+    "wm_claim_label"
+   ],
+   "classification": "native-complete*",
+   "missing": "provenance (lifted_via, links_considered, claimed_by, attestations) not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 154.21,
+    "p95_ms": 160.09,
+    "queries": 139,
+    "transactions": 43
+   },
+   "not_computed": "lifted_via / links_considered provenance (DI-29), claimed_by, attestations, claim status",
+   "reduction": "part 0 rows as entries, joined with parts 1-2 on (cause, effect); part 3 rows per cause",
+   "python_answer": {
+    "entries": [
+     [
+      "a-spike",
+      "a-trip",
+      true,
+      "description",
+      "accepted",
+      true
+     ],
+     [
+      "a-surge",
+      "a-trip",
+      true,
+      "description",
+      "accepted",
+      true
+     ]
+    ],
+    "cause_occurrences": [
+     [
+      "a-spike",
+      "o-spike"
+     ],
+     [
+      "a-surge",
+      "o-surge"
+     ]
+    ]
+   },
+   "gold": {
+    "ref": "C-003 s1",
+    "checks": {
+     "[*].cause": true
+    }
+   },
+   "result": "error",
+   "native": {
+    "errors": [
+     {
+      "code": "AUT3",
+      "message": "[AUT3] Invalid token supplied.\n[HSR9] Authentication error."
+     },
+     {
+      "code": "AUT3",
+      "message": "[AUT3] Invalid token supplied.\n[HSR9] Authentication error."
+     },
+     {
+      "code": "AUT3",
+      "message": "[AUT3] Invalid token supplied.\n[HSR9] Authentication error."
+     }
+    ]
+   }
+  },
+  {
+   "id": "CA-02",
+   "group": "e2-c-plant/CA-02",
+   "area": "causal: occurrence-level causes",
+   "fixture": "e2-c-plant",
+   "contract": "reader-contracts.md causes_of",
+   "file": "questions/CA-02.tql",
+   "functions": [
+    "wm_cause_claims",
+    "wm_cause_occurrences",
+    "wm_claim_applies",
+    "wm_claim_label"
+   ],
+   "classification": "native-complete*",
+   "missing": "provenance (lifted_via, links_considered, claimed_by, attestations) not computed",
+   "round_trips": 4,
+   "python": {
+    "median_ms": 99.4,
+    "p95_ms": 107.78,
+    "queries": 83,
+    "transactions": 27
+   },
+   "not_computed": "lifted_via / links_considered provenance (DI-29), claimed_by, attestations, claim status",
+   "reduction": "part 0 rows as entries, joined with parts 1-2 on (cause, effect); part 3 rows per cause",
+   "python_answer": {
+    "entries": [
+     [
+      "o-gen",
+      "o-outage",
+      false,
+      "occurrence",
+      "accepted",
+      true
+     ],
+     [
+      "o-pipe",
+      "o-outage",
+      false,
+      "occurrence",
+      "disputed",
+      true
+     ],
+     [
+      "o-rat",
+      "o-outage",
+      false,
+      "occurrence",
+      "denied",
+      true
+     ],
+     [
+      "o-valve",
+      "o-outage",
+      false,
+      "occurrence",
+      "unreviewed",
+      true
+     ]
+    ],
+    "cause_occurrences": [
+     [
+      "o-gen",
+      "o-gen"
+     ],
+     [
+      "o-pipe",
+      "o-pipe"
+     ],
+     [
+      "o-rat",
+      "o-rat"
+     ],
+     [
+      "o-valve",
+      "o-valve"
+     ]
+    ]
+   },
+   "gold": {
+    "ref": "C-005 s1",
+    "checks": {
+     "[*].cause": true
+    }
+   },
+   "result": "error",
+   "native": {
+    "errors": [
+     {
+      "code": "TSV17",
+      "message": "[TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+     }
+    ]
+   }
+  }
+ ],
+ "run_log": [
+  {
+   "time": "2026-12-15T18:28:11Z",
+   "event": "generate"
+  },
+  {
+   "time": "2026-12-15T18:28:12Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (before build)"
+  },
+  {
+   "time": "2026-12-15T18:28:16Z",
+   "event": "build (reps 15)"
+  },
+  {
+   "time": "2026-12-15T18:28:50Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-slot-1/identity)"
+  },
+  {
+   "time": "2026-12-15T18:28:52Z",
+   "event": "group e2-x-slot-1/identity"
+  },
+  {
+   "time": "2026-12-15T18:28:53Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-core-1/holds)"
+  },
+  {
+   "time": "2026-12-15T18:28:55Z",
+   "event": "group e2-x-core-1/holds"
+  },
+  {
+   "time": "2026-12-15T18:29:05Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-c-plant/holds)"
+  },
+  {
+   "time": "2026-12-15T18:29:07Z",
+   "event": "group e2-c-plant/holds"
+  },
+  {
+   "time": "2026-12-15T18:30:06Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-xi-chain-1/holds)"
+  },
+  {
+   "time": "2026-12-15T18:30:08Z",
+   "event": "group e2-xi-chain-1/holds"
+  },
+  {
+   "time": "2026-12-15T18:36:35Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-slot-1/value_at)"
+  },
+  {
+   "time": "2026-12-15T18:36:37Z",
+   "event": "group e2-x-slot-1/value_at"
+  },
+  {
+   "time": "2026-12-15T18:36:54Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-p-timing/before)"
+  },
+  {
+   "time": "2026-12-15T18:36:56Z",
+   "event": "group e2-p-timing/before"
+  },
+  {
+   "time": "2026-12-15T18:36:57Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-c-plant/PI-08)"
+  },
+  {
+   "time": "2026-12-15T18:36:59Z",
+   "event": "group e2-c-plant/PI-08"
+  },
+  {
+   "time": "2026-12-15T18:43:20Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-s-gantry/transform)"
+  },
+  {
+   "time": "2026-12-15T18:43:22Z",
+   "event": "group e2-s-gantry/transform"
+  },
+  {
+   "time": "2026-12-15T18:45:09Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-m-length-1/compare)"
+  },
+  {
+   "time": "2026-12-15T18:45:11Z",
+   "event": "group e2-m-length-1/compare"
+  },
+  {
+   "time": "2026-12-15T18:45:24Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/holds)"
+  },
+  {
+   "time": "2026-12-15T18:45:26Z",
+   "event": "group nx-lineage/holds"
+  },
+  {
+   "time": "2026-12-15T18:48:57Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-plant-1/value_at)"
+  },
+  {
+   "time": "2026-12-15T18:48:59Z",
+   "event": "group e2-x-plant-1/value_at"
+  },
+  {
+   "time": "2026-12-15T18:49:32Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-plant-1/holds)"
+  },
+  {
+   "time": "2026-12-15T18:49:34Z",
+   "event": "group e2-x-plant-1/holds"
+  },
+  {
+   "time": "2026-12-15T18:49:54Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/identity)"
+  },
+  {
+   "time": "2026-12-15T18:49:56Z",
+   "event": "group nx-lineage/identity"
+  },
+  {
+   "time": "2026-12-15T18:49:57Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-m-length-1/holds)"
+  },
+  {
+   "time": "2026-12-15T18:49:59Z",
+   "event": "group e2-m-length-1/holds"
+  },
+  {
+   "time": "2026-12-15T18:50:02Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-xi-cycle-1/holds)"
+  },
+  {
+   "time": "2026-12-15T18:50:04Z",
+   "event": "group e2-xi-cycle-1/holds"
+  },
+  {
+   "time": "2026-12-15T21:21:46Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-x-slot-1/holds)"
+  },
+  {
+   "time": "2026-12-15T21:21:51Z",
+   "event": "group e2-x-slot-1/holds"
+  },
+  {
+   "time": "2026-12-15T21:22:01Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/applicability)"
+  },
+  {
+   "time": "2026-12-15T21:38:19Z",
+   "event": "group nx-lineage/applicability"
+  },
+  {
+   "time": "2026-12-15T21:38:20Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-xi-cycle-1/identity)"
+  },
+  {
+   "time": "2026-12-15T21:55:45Z",
+   "event": "group e2-xi-cycle-1/identity"
+  },
+  {
+   "time": "2026-12-15T22:13:18Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/SR-01)"
+  },
+  {
+   "time": "2026-12-15T22:22:45Z",
+   "event": "group nx-lineage/SR-01"
+  },
+  {
+   "time": "2026-12-15T22:57:35Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group nx-lineage/SR-02)"
+  },
+  {
+   "time": "2026-12-15T22:59:51Z",
+   "event": "group nx-lineage/SR-02"
+  },
+  {
+   "time": "2026-12-15T23:16:38Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-c-plant/CA-01)"
+  },
+  {
+   "time": "2026-12-15T23:16:43Z",
+   "event": "group e2-c-plant/CA-01"
+  },
+  {
+   "time": "2026-12-16T01:05:28Z",
+   "event": "server restarted: ~/.docker/bin/docker restart wm-e3-dev (group e2-c-plant/CA-02)"
+  },
+  {
+   "time": "2026-12-16T01:05:32Z",
+   "event": "group e2-c-plant/CA-02"
+  },
+  {
+   "time": "2026-12-16T01:15:31Z",
+   "event": "compare"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+warning: `VIRTUAL_ENV=<main>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+[perspectives-1] built in 0.9 s: {'attestation': 96, 'acceptance': 35, 'proposition': 74, 'world': 1}
+  value_at: production p50 24.09 p95 27.76 q 9.0 mism -; F0-audit p50 44.61 p95 74.26 q 2.0 mism 0; F1-tally p50 10.05 p95 16.12 q 1.0 mism 0; F2-rows p50 4.18 p95 5.35 q 1.0 mism 0
+  holds: production p50 29.67 p95 44.33 q 14.5 mism -; F2-rows p50 3.89 p95 5.47 q 1.0 mism 0
+  parts: production p50 12.56 p95 13.42 q 10.0 mism -; F0-audit p50 108.8 p95 196.33 q 1.0 mism 0; F1-tally p50 16.7 p95 29.46 q 1.0 mism 0; F3-once p50 7.1 p95 12.62 q 1.0 mism 0; F2-rows p50 9.04 p95 11.26 q 1.0 mism 0
+  identity: production p50 5.96 p95 22.29 q 6.0 mism -; F0-audit p50 59.9 p95 343.8 q 1.0 mism 0; F1-tally p50 6.09 p95 23.87 q 1.0 mism 0; F2-rows p50 6.44 p95 7.33 q 1.0 mism 0
+[perspectives-4] built in 0.9 s: {'attestation': 96, 'acceptance': 119, 'proposition': 74, 'world': 1}
+  value_at: production p50 10.59 p95 12.99 q 9.0 mism -; F0-audit p50 34.12 p95 61.68 q 2.0 mism 0; F1-tally p50 8.33 p95 14.73 q 1.0 mism 0; F2-rows p50 3.75 p95 5.77 q 1.0 mism 0
+  holds: production p50 16.58 p95 23.97 q 14.5 mism -; F2-rows p50 3.65 p95 4.38 q 1.0 mism 0
+  parts: production p50 12.84 p95 13.39 q 10.0 mism -; F0-audit p50 102.6 p95 170.46 q 1.0 mism 0; F1-tally p50 15.2 p95 25.25 q 1.0 mism 0; F3-once p50 4.79 p95 10.7 q 1.0 mism 0; F2-rows p50 6.34 p95 9.84 q 1.0 mism 0
+  identity: production p50 6.15 p95 23.32 q 6.0 mism -; F0-audit p50 41.92 p95 219.88 q 1.0 mism 0; F1-tally p50 5.6 p95 19.86 q 1.0 mism 0; F2-rows p50 5.36 p95 6.86 q 1.0 mism 0
+[perspectives-16] built in 1.3 s: {'attestation': 96, 'acceptance': 455, 'proposition': 74, 'world': 1}
+  value_at: production p50 10.67 p95 11.76 q 9.0 mism -; F0-audit p50 44.89 p95 79.88 q 2.0 mism 0; F1-tally p50 9.1 p95 15.84 q 1.0 mism 0; F2-rows p50 3.81 p95 5.49 q 1.0 mism 0
+  holds: production p50 16.33 p95 22.93 q 14.5 mism -; F2-rows p50 3.73 p95 4.86 q 1.0 mism 0
+  parts: production p50 12.67 p95 13.31 q 10.0 mism -; F0-audit p50 112.48 p95 184.4 q 1.0 mism 0; F1-tally p50 14.62 p95 31.08 q 1.0 mism 0; F3-once p50 4.69 p95 10.41 q 1.0 mism 0; F2-rows p50 6.71 p95 11.41 q 1.0 mism 0
+  identity: production p50 7.09 p95 23.19 q 6.0 mism -; F0-audit p50 37.95 p95 197.04 q 1.0 mism 0; F1-tally p50 5.95 p95 19.69 q 1.0 mism 0; F2-rows p50 6.23 p95 7.23 q 1.0 mism 0

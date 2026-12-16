@@ -1,0 +1,22 @@
+database b0-sem-sq3-7d633385
+
+writer | (a) no end | (b) end=None | (c) until_superseded=False
+grant (agency) | until-superseded | unknown | unknown
+depend (core) | until-superseded | unknown | unknown
+connect (mechanical) | until-superseded | unknown | unknown
+employ (organisation) | until-superseded | unknown | unknown
+appoint (organisation) | until-superseded | unknown | unknown
+authorise (organisation) | until-superseded | unknown | unknown
+declare_exclusive (organisation) | until-superseded | unknown | unknown
+interpret (laboratory) | until-superseded | unknown | unknown
+calibrate (laboratory) | until-superseded | until-superseded | unknown
+declare_existence (core) | until-superseded | until-superseded | refused: TypeError: worldmodel.model.WorldModel.attest() got multiple values for keyword a
+describe_occurrence (dynamics) | until-superseded | until-superseded | unknown
+claim_cause (dynamics) | until-superseded | until-superseded | unknown
+claim_effect (dynamics) | until-superseded | until-superseded | unknown
+attest (core, generic) | unknown | unknown | unknown
+
+reader consequence at T20 (grant written as (a) vs (b), each alone in its own world):
+  (a) capable(ann, weld, T20): judgement=established status=Status.ASSERTED
+  (b) capable(ann, weld, T20): judgement=not established status=Status.UNKNOWN
+dropped b0-sem-sq3-7d633385

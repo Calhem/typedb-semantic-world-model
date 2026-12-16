@@ -1,0 +1,1736 @@
+{
+ "runs": [
+  {
+   "names": 20,
+   "seed": 1,
+   "links": 24,
+   "attestations": 80,
+   "cases": [
+    {
+     "persp": "system",
+     "as_of": "None",
+     "merged": 9,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "first_ms": 472.5,
+      "ms": {
+       "n": 3,
+       "p50": 326.25,
+       "p95": 339.11,
+       "max": 339.11,
+       "min": 324.17
+      },
+      "correct": true
+     },
+     "C-rows": {
+      "first_ms": 71.2,
+      "ms": {
+       "n": 3,
+       "p50": 50.87,
+       "p95": 64.77,
+       "max": 64.77,
+       "min": 49.99
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "first_ms": 8158.0,
+      "ms": {
+       "n": 3,
+       "p50": 6405.56,
+       "p95": 7195.64,
+       "max": 7195.64,
+       "min": 6239.54
+      },
+      "correct": true
+     },
+     "M-material": {
+      "write_ms": 70.1,
+      "first_ms": 1632.5,
+      "ms": {
+       "n": 3,
+       "p50": 1628.76,
+       "p95": 1664.82,
+       "max": 1664.82,
+       "min": 1595.57
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 8.67,
+       "p95": 10.08,
+       "max": 10.08,
+       "min": 7.71
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "system",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 4,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "first_ms": 226.3,
+      "ms": {
+       "n": 3,
+       "p50": 214.66,
+       "p95": 219.31,
+       "max": 219.31,
+       "min": 213.94
+      },
+      "correct": true
+     },
+     "C-rows": {
+      "first_ms": 24.1,
+      "ms": {
+       "n": 3,
+       "p50": 22.69,
+       "p95": 23.36,
+       "max": 23.36,
+       "min": 22.58
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "first_ms": 3969.5,
+      "ms": {
+       "n": 3,
+       "p50": 3742.64,
+       "p95": 3762.99,
+       "max": 3762.99,
+       "min": 3709.5
+      },
+      "correct": true
+     },
+     "M-material": {
+      "write_ms": 26.5,
+      "first_ms": 1394.5,
+      "ms": {
+       "n": 3,
+       "p50": 1338.76,
+       "p95": 1353.85,
+       "max": 1353.85,
+       "min": 1327.9
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 7.92,
+       "p95": 11.57,
+       "max": 11.57,
+       "min": 6.76
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "None",
+     "merged": 13,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "first_ms": 244.6,
+      "ms": {
+       "n": 3,
+       "p50": 228.91,
+       "p95": 229.58,
+       "max": 229.58,
+       "min": 227.67
+      },
+      "correct": true
+     },
+     "C-rows": {
+      "first_ms": 39.4,
+      "ms": {
+       "n": 3,
+       "p50": 38.05,
+       "p95": 38.9,
+       "max": 38.9,
+       "min": 37.29
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "first_ms": 6975.8,
+      "ms": {
+       "n": 3,
+       "p50": 6803.23,
+       "p95": 8127.55,
+       "max": 8127.55,
+       "min": 5935.4
+      },
+      "correct": true
+     },
+     "M-material": {
+      "write_ms": 71.4,
+      "first_ms": 845.2,
+      "ms": {
+       "n": 3,
+       "p50": 754.66,
+       "p95": 776.01,
+       "max": 776.01,
+       "min": 731.9
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 6.62,
+       "p95": 7.13,
+       "max": 7.13,
+       "min": 5.64
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 12,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "first_ms": 180.7,
+      "ms": {
+       "n": 3,
+       "p50": 160.54,
+       "p95": 181.58,
+       "max": 181.58,
+       "min": 150.72
+      },
+      "correct": true
+     },
+     "C-rows": {
+      "first_ms": 24.0,
+      "ms": {
+       "n": 3,
+       "p50": 21.61,
+       "p95": 22.18,
+       "max": 22.18,
+       "min": 21.6
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "first_ms": 5353.1,
+      "ms": {
+       "n": 3,
+       "p50": 5156.63,
+       "p95": 5266.63,
+       "max": 5266.63,
+       "min": 4977.11
+      },
+      "correct": true
+     },
+     "M-material": {
+      "write_ms": 37.1,
+      "first_ms": 449.0,
+      "ms": {
+       "n": 3,
+       "p50": 459.23,
+       "p95": 534.89,
+       "max": 534.89,
+       "min": 422.51
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 14.29,
+       "p95": 35.71,
+       "max": 35.71,
+       "min": 9.15
+      },
+      "correct": true
+     }
+    }
+   ],
+   "decomposition": {
+    "same-as contents": {
+     "rows": 24,
+     "first_ms": 7.1,
+     "ms": {
+      "n": 3,
+      "p50": 4.07,
+      "p95": 11.21,
+      "max": 11.21,
+      "min": 3.08
+     },
+     "mem_start_mib": 1853.4,
+     "mem_peak_mib": 1853.4
+    },
+    "link_state over all links": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "tally over all links": {
+     "rows": 24,
+     "first_ms": 76.8,
+     "ms": {
+      "n": 3,
+      "p50": 30.17,
+      "p95": 35.49,
+      "max": 35.49,
+      "min": 28.57
+     },
+     "mem_start_mib": 1852.4,
+     "mem_peak_mib": 1852.4
+    },
+    "linked (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "linked1 (all names)": {
+     "rows": 30,
+     "first_ms": 89.9,
+     "ms": {
+      "n": 3,
+      "p50": 60.63,
+      "p95": 64.52,
+      "max": 64.52,
+      "min": 58.86
+     },
+     "mem_start_mib": 1853.4,
+     "mem_peak_mib": 1853.4
+    },
+    "reach0 recursion only (all names)": {
+     "rows": 361,
+     "first_ms": 14.1,
+     "ms": {
+      "n": 3,
+      "p50": 11.27,
+      "p95": 12.47,
+      "max": 12.47,
+      "min": 10.07
+     },
+     "mem_start_mib": 1852.4,
+     "mem_peak_mib": 1852.4
+    },
+    "reach (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "reach1 (all names)": {
+     "rows": 89,
+     "first_ms": 296.8,
+     "ms": {
+      "n": 3,
+      "p50": 145.92,
+      "p95": 161.98,
+      "max": 161.98,
+      "min": 144.37
+     },
+     "mem_start_mib": 1852.4,
+     "mem_peak_mib": 1852.4
+    },
+    "component (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "component pairs u,v (in_conflict's join)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict1 (all names)": {
+     "rows": 20,
+     "first_ms": 379.4,
+     "ms": {
+      "n": 3,
+      "p50": 356.95,
+      "p95": 375.07,
+      "max": 375.07,
+      "min": 345.84
+     },
+     "mem_start_mib": 1852.4,
+     "mem_peak_mib": 1852.4
+    }
+   }
+  },
+  {
+   "names": 20,
+   "seed": 2,
+   "links": 24,
+   "attestations": 80,
+   "cases": [
+    {
+     "persp": "system",
+     "as_of": "None",
+     "merged": 16,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "first_ms": 418.0,
+      "ms": {
+       "n": 3,
+       "p50": 365.96,
+       "p95": 437.74,
+       "max": 437.74,
+       "min": 362.28
+      },
+      "correct": true
+     },
+     "C-rows": {
+      "first_ms": 71.4,
+      "ms": {
+       "n": 3,
+       "p50": 44.59,
+       "p95": 58.88,
+       "max": 58.88,
+       "min": 43.89
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "failed": "exited exit=137 oom=true at=2026-12-16T11:26:19.59133763Z | The connection has been closed unexpectedly and no further operation is allowed."
+     },
+     "M-material": {
+      "write_ms": 60.3,
+      "first_ms": 2758.0,
+      "ms": {
+       "n": 3,
+       "p50": 2434.24,
+       "p95": 2478.97,
+       "max": 2478.97,
+       "min": 2422.14
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 7.38,
+       "p95": 10.25,
+       "max": 10.25,
+       "min": 6.46
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "system",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 11,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "first_ms": 198.5,
+      "ms": {
+       "n": 3,
+       "p50": 155.82,
+       "p95": 156.58,
+       "max": 156.58,
+       "min": 154.65
+      },
+      "correct": true
+     },
+     "C-rows": {
+      "first_ms": 39.9,
+      "ms": {
+       "n": 3,
+       "p50": 21.7,
+       "p95": 21.8,
+       "max": 21.8,
+       "min": 21.45
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 17.7,
+      "first_ms": 567.3,
+      "ms": {
+       "n": 3,
+       "p50": 571.82,
+       "p95": 591.74,
+       "max": 591.74,
+       "min": 556.25
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 5.14,
+       "p95": 5.38,
+       "max": 5.38,
+       "min": 5.11
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "None",
+     "merged": 0,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "failed": "exited exit=1 oom=false at=2026-12-16T11:27:36.626978013Z | The connection has been closed unexpectedly and no further operation is allowed."
+     },
+     "C-rows": {
+      "first_ms": 68.2,
+      "ms": {
+       "n": 3,
+       "p50": 37.42,
+       "p95": 37.67,
+       "max": 37.67,
+       "min": 36.61
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 56.5,
+      "first_ms": 1436.5,
+      "ms": {
+       "n": 3,
+       "p50": 1226.39,
+       "p95": 1261.33,
+       "max": 1261.33,
+       "min": 1221.38
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 9.42,
+       "p95": 10.77,
+       "max": 10.77,
+       "min": 8.54
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 4,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 18.5,
+      "ms": {
+       "n": 3,
+       "p50": 17.95,
+       "p95": 18.0,
+       "max": 18.0,
+       "min": 17.91
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 16.6,
+      "first_ms": 171.7,
+      "ms": {
+       "n": 3,
+       "p50": 178.05,
+       "p95": 207.26,
+       "max": 207.26,
+       "min": 173.52
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 4.38,
+       "p95": 4.7,
+       "max": 4.7,
+       "min": 4.23
+      },
+      "correct": true
+     }
+    }
+   ],
+   "decomposition": {
+    "same-as contents": {
+     "rows": 24,
+     "first_ms": 2.7,
+     "ms": {
+      "n": 3,
+      "p50": 3.75,
+      "p95": 5.73,
+      "max": 5.73,
+      "min": 2.97
+     },
+     "mem_start_mib": 97.8,
+     "mem_peak_mib": 97.8
+    },
+    "link_state over all links": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "tally over all links": {
+     "rows": 24,
+     "first_ms": 47.2,
+     "ms": {
+      "n": 3,
+      "p50": 23.53,
+      "p95": 39.93,
+      "max": 39.93,
+      "min": 23.46
+     },
+     "mem_start_mib": 97.8,
+     "mem_peak_mib": 97.8
+    },
+    "linked (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "linked1 (all names)": {
+     "rows": 24,
+     "first_ms": 68.3,
+     "ms": {
+      "n": 3,
+      "p50": 50.89,
+      "p95": 58.03,
+      "max": 58.03,
+      "min": 47.43
+     },
+     "mem_start_mib": 96.7,
+     "mem_peak_mib": 96.7
+    },
+    "reach0 recursion only (all names)": {
+     "rows": 324,
+     "first_ms": 12.3,
+     "ms": {
+      "n": 3,
+      "p50": 10.29,
+      "p95": 12.07,
+      "max": 12.07,
+      "min": 10.18
+     },
+     "mem_start_mib": 97.2,
+     "mem_peak_mib": 97.2
+    },
+    "reach (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "reach1 (all names)": {
+     "rows": 98,
+     "first_ms": 329.5,
+     "ms": {
+      "n": 3,
+      "p50": 138.71,
+      "p95": 147.49,
+      "max": 147.49,
+      "min": 134.83
+     },
+     "mem_start_mib": 138.0,
+     "mem_peak_mib": 138.0
+    },
+    "component (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "component pairs u,v (in_conflict's join)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict1 (all names)": {
+     "rows": 20,
+     "first_ms": 426.7,
+     "ms": {
+      "n": 3,
+      "p50": 392.1,
+      "p95": 395.68,
+      "max": 395.68,
+      "min": 388.52
+     },
+     "mem_start_mib": 142.1,
+     "mem_peak_mib": 142.1
+    }
+   }
+  },
+  {
+   "names": 20,
+   "seed": 3,
+   "links": 27,
+   "attestations": 80,
+   "cases": [
+    {
+     "persp": "system",
+     "as_of": "None",
+     "merged": 7,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 71.0,
+      "ms": {
+       "n": 3,
+       "p50": 49.71,
+       "p95": 49.95,
+       "max": 49.95,
+       "min": 49.42
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 48.7,
+      "first_ms": 2316.1,
+      "ms": {
+       "n": 3,
+       "p50": 2298.61,
+       "p95": 2340.45,
+       "max": 2340.45,
+       "min": 2237.62
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 11.53,
+       "p95": 13.11,
+       "max": 13.11,
+       "min": 10.69
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "system",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 14,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 28.9,
+      "ms": {
+       "n": 3,
+       "p50": 27.22,
+       "p95": 28.49,
+       "max": 28.49,
+       "min": 26.15
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 30.5,
+      "first_ms": 5626.7,
+      "ms": {
+       "n": 3,
+       "p50": 5869.07,
+       "p95": 5896.21,
+       "max": 5896.21,
+       "min": 5602.6
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 12.59,
+       "p95": 13.72,
+       "max": 13.72,
+       "min": 12.19
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "None",
+     "merged": 7,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 41.1,
+      "ms": {
+       "n": 3,
+       "p50": 37.07,
+       "p95": 37.72,
+       "max": 37.72,
+       "min": 37.04
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 29.1,
+      "first_ms": 753.4,
+      "ms": {
+       "n": 3,
+       "p50": 747.17,
+       "p95": 769.42,
+       "max": 769.42,
+       "min": 738.93
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 8.72,
+       "p95": 11.43,
+       "max": 11.43,
+       "min": 7.98
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 7,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 20.7,
+      "ms": {
+       "n": 3,
+       "p50": 17.57,
+       "p95": 17.65,
+       "max": 17.65,
+       "min": 16.94
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 14.4,
+      "first_ms": 138.3,
+      "ms": {
+       "n": 3,
+       "p50": 134.65,
+       "p95": 136.27,
+       "max": 136.27,
+       "min": 133.79
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 3.96,
+       "p95": 4.07,
+       "max": 4.07,
+       "min": 3.76
+      },
+      "correct": true
+     }
+    }
+   ],
+   "decomposition": {
+    "same-as contents": {
+     "rows": 27,
+     "first_ms": 3.2,
+     "ms": {
+      "n": 3,
+      "p50": 3.06,
+      "p95": 4.61,
+      "max": 4.61,
+      "min": 2.9
+     },
+     "mem_start_mib": 170.6,
+     "mem_peak_mib": 170.6
+    },
+    "link_state over all links": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "tally over all links": {
+     "rows": 27,
+     "first_ms": 57.7,
+     "ms": {
+      "n": 3,
+      "p50": 29.92,
+      "p95": 31.95,
+      "max": 31.95,
+      "min": 29.53
+     },
+     "mem_start_mib": 171.3,
+     "mem_peak_mib": 171.3
+    },
+    "linked (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "linked1 (all names)": {
+     "rows": 32,
+     "first_ms": 80.5,
+     "ms": {
+      "n": 3,
+      "p50": 56.67,
+      "p95": 61.62,
+      "max": 61.62,
+      "min": 54.87
+     },
+     "mem_start_mib": 171.0,
+     "mem_peak_mib": 171.0
+    },
+    "reach0 recursion only (all names)": {
+     "rows": 361,
+     "first_ms": 15.5,
+     "ms": {
+      "n": 3,
+      "p50": 10.34,
+      "p95": 16.38,
+      "max": 16.38,
+      "min": 9.74
+     },
+     "mem_start_mib": 169.8,
+     "mem_peak_mib": 169.8
+    },
+    "reach (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "reach1 (all names)": {
+     "rows": 149,
+     "first_ms": 236.4,
+     "ms": {
+      "n": 3,
+      "p50": 144.22,
+      "p95": 180.68,
+      "max": 180.68,
+      "min": 139.53
+     },
+     "mem_start_mib": 172.8,
+     "mem_peak_mib": 172.8
+    },
+    "component (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "component pairs u,v (in_conflict's join)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict1 (all names)": {
+     "failed": "exited exit=1 oom=false at=2026-12-16T11:29:45.985316669Z | The connection has been closed unexpectedly and no further operation is allowed."
+    }
+   }
+  },
+  {
+   "names": 40,
+   "seed": 1,
+   "links": 55,
+   "attestations": 160,
+   "cases": [
+    {
+     "persp": "system",
+     "as_of": "None",
+     "merged": 5,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 98.8,
+      "ms": {
+       "n": 3,
+       "p50": 78.26,
+       "p95": 84.42,
+       "max": 84.42,
+       "min": 77.36
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 71.1,
+      "first_ms": 8047.2,
+      "ms": {
+       "n": 3,
+       "p50": 8105.67,
+       "p95": 9955.64,
+       "max": 9955.64,
+       "min": 7792.99
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 102.53,
+       "p95": 112.34,
+       "max": 112.34,
+       "min": 74.49
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "system",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 10,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 65.1,
+      "ms": {
+       "n": 3,
+       "p50": 45.43,
+       "p95": 72.69,
+       "max": 72.69,
+       "min": 43.64
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 64.3,
+      "first_ms": 6533.1,
+      "ms": {
+       "n": 3,
+       "p50": 5192.24,
+       "p95": 6498.45,
+       "max": 6498.45,
+       "min": 4531.47
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 24.41,
+       "p95": 25.96,
+       "max": 25.96,
+       "min": 23.75
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "None",
+     "merged": 4,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 63.1,
+      "ms": {
+       "n": 3,
+       "p50": 63.37,
+       "p95": 64.42,
+       "max": 64.42,
+       "min": 63.22
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 44.5,
+      "first_ms": 10842.7,
+      "ms": {
+       "n": 3,
+       "p50": 11144.74,
+       "p95": 11314.06,
+       "max": 11314.06,
+       "min": 10791.19
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 63.15,
+       "p95": 98.91,
+       "max": 98.91,
+       "min": 55.78
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 17,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 49.4,
+      "ms": {
+       "n": 3,
+       "p50": 38.7,
+       "p95": 42.78,
+       "max": 42.78,
+       "min": 36.3
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 39.2,
+      "first_ms": 2234.1,
+      "ms": {
+       "n": 3,
+       "p50": 2173.02,
+       "p95": 2214.77,
+       "max": 2214.77,
+       "min": 2162.04
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 14.26,
+       "p95": 15.38,
+       "max": 15.38,
+       "min": 13.77
+      },
+      "correct": true
+     }
+    }
+   ],
+   "decomposition": {
+    "same-as contents": {
+     "rows": 55,
+     "first_ms": 5.1,
+     "ms": {
+      "n": 3,
+      "p50": 4.16,
+      "p95": 4.31,
+      "max": 4.31,
+      "min": 3.12
+     },
+     "mem_start_mib": 223.0,
+     "mem_peak_mib": 223.0
+    },
+    "link_state over all links": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "tally over all links": {
+     "rows": 55,
+     "first_ms": 78.0,
+     "ms": {
+      "n": 3,
+      "p50": 57.79,
+      "p95": 63.15,
+      "max": 63.15,
+      "min": 55.28
+     },
+     "mem_start_mib": 222.0,
+     "mem_peak_mib": 222.0
+    },
+    "linked (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "linked1 (all names)": {
+     "rows": 54,
+     "first_ms": 117.3,
+     "ms": {
+      "n": 3,
+      "p50": 94.25,
+      "p95": 98.98,
+      "max": 98.98,
+      "min": 93.84
+     },
+     "mem_start_mib": 223.3,
+     "mem_peak_mib": 223.3
+    },
+    "reach0 recursion only (all names)": {
+     "rows": 1373,
+     "first_ms": 34.2,
+     "ms": {
+      "n": 3,
+      "p50": 28.25,
+      "p95": 29.52,
+      "max": 29.52,
+      "min": 27.59
+     },
+     "mem_start_mib": 223.0,
+     "mem_peak_mib": 223.0
+    },
+    "reach (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "reach1 (all names)": {
+     "rows": 589,
+     "first_ms": 607.4,
+     "ms": {
+      "n": 3,
+      "p50": 254.35,
+      "p95": 286.14,
+      "max": 286.14,
+      "min": 253.41
+     },
+     "mem_start_mib": 271.3,
+     "mem_peak_mib": 271.3
+    },
+    "component (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "component pairs u,v (in_conflict's join)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict1 (all names)": {
+     "failed": "exited exit=1 oom=false at=2026-12-16T11:32:52.525604673Z | The connection has been closed unexpectedly and no further operation is allowed."
+    }
+   }
+  },
+  {
+   "names": 40,
+   "seed": 2,
+   "links": 55,
+   "attestations": 160,
+   "cases": [
+    {
+     "persp": "system",
+     "as_of": "None",
+     "merged": 0,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 99.6,
+      "ms": {
+       "n": 3,
+       "p50": 81.11,
+       "p95": 114.38,
+       "max": 114.38,
+       "min": 80.28
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 77.4,
+      "first_ms": 19227.1,
+      "ms": {
+       "n": 3,
+       "p50": 19358.31,
+       "p95": 19372.06,
+       "max": 19372.06,
+       "min": 19320.6
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 42.43,
+       "p95": 56.63,
+       "max": 56.63,
+       "min": 29.26
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "system",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 25,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 53.2,
+      "ms": {
+       "n": 3,
+       "p50": 41.63,
+       "p95": 55.74,
+       "max": 55.74,
+       "min": 36.24
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 34.0,
+      "first_ms": 13731.7,
+      "ms": {
+       "n": 3,
+       "p50": 13145.29,
+       "p95": 13270.44,
+       "max": 13270.44,
+       "min": 13012.23
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 22.64,
+       "p95": 27.5,
+       "max": 27.5,
+       "min": 21.28
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "None",
+     "merged": 32,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 70.0,
+      "ms": {
+       "n": 3,
+       "p50": 65.11,
+       "p95": 66.32,
+       "max": 66.32,
+       "min": 65.01
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 50.8,
+      "first_ms": 9789.7,
+      "ms": {
+       "n": 3,
+       "p50": 9751.7,
+       "p95": 10308.79,
+       "max": 10308.79,
+       "min": 9669.56
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 18.57,
+       "p95": 23.55,
+       "max": 23.55,
+       "min": 17.61
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 15,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 34.7,
+      "ms": {
+       "n": 3,
+       "p50": 31.28,
+       "p95": 32.2,
+       "max": 32.2,
+       "min": 30.99
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 31.8,
+      "first_ms": 631.1,
+      "ms": {
+       "n": 3,
+       "p50": 594.81,
+       "p95": 628.82,
+       "max": 628.82,
+       "min": 585.21
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 10.42,
+       "p95": 11.19,
+       "max": 11.19,
+       "min": 9.88
+      },
+      "correct": true
+     }
+    }
+   ],
+   "decomposition": {
+    "same-as contents": {
+     "rows": 55,
+     "first_ms": 3.4,
+     "ms": {
+      "n": 3,
+      "p50": 2.6,
+      "p95": 5.87,
+      "max": 5.87,
+      "min": 2.11
+     },
+     "mem_start_mib": 248.9,
+     "mem_peak_mib": 248.9
+    },
+    "link_state over all links": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "tally over all links": {
+     "rows": 55,
+     "first_ms": 75.3,
+     "ms": {
+      "n": 3,
+      "p50": 48.13,
+      "p95": 55.59,
+      "max": 55.59,
+      "min": 47.15
+     },
+     "mem_start_mib": 248.1,
+     "mem_peak_mib": 248.1
+    },
+    "linked (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "linked1 (all names)": {
+     "rows": 68,
+     "first_ms": 114.5,
+     "ms": {
+      "n": 3,
+      "p50": 99.62,
+      "p95": 111.69,
+      "max": 111.69,
+      "min": 99.05
+     },
+     "mem_start_mib": 249.4,
+     "mem_peak_mib": 249.4
+    },
+    "reach0 recursion only (all names)": {
+     "rows": 1097,
+     "first_ms": 34.8,
+     "ms": {
+      "n": 3,
+      "p50": 28.41,
+      "p95": 36.76,
+      "max": 36.76,
+      "min": 27.68
+     },
+     "mem_start_mib": 249.3,
+     "mem_peak_mib": 249.3
+    },
+    "reach (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "reach1 (all names)": {
+     "rows": 841,
+     "first_ms": 575.3,
+     "ms": {
+      "n": 3,
+      "p50": 325.83,
+      "p95": 398.8,
+      "max": 398.8,
+      "min": 320.95
+     },
+     "mem_start_mib": 279.3,
+     "mem_peak_mib": 279.3
+    },
+    "component (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "component pairs u,v (in_conflict's join)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict1 (all names)": {
+     "failed": "exited exit=1 oom=false at=2026-12-16T11:37:02.780617511Z | The connection has been closed unexpectedly and no further operation is allowed."
+    }
+   }
+  },
+  {
+   "names": 40,
+   "seed": 3,
+   "links": 53,
+   "attestations": 160,
+   "cases": [
+    {
+     "persp": "system",
+     "as_of": "None",
+     "merged": 18,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 142.8,
+      "ms": {
+       "n": 3,
+       "p50": 95.7,
+       "p95": 98.25,
+       "max": 98.25,
+       "min": 94.87
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 78.3,
+      "first_ms": 10986.3,
+      "ms": {
+       "n": 3,
+       "p50": 10772.68,
+       "p95": 11259.43,
+       "max": 11259.43,
+       "min": 10597.69
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 16.93,
+       "p95": 22.71,
+       "max": 22.71,
+       "min": 16.64
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "system",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 25,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 51.8,
+      "ms": {
+       "n": 3,
+       "p50": 49.02,
+       "p95": 50.58,
+       "max": 50.58,
+       "min": 48.0
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 46.8,
+      "first_ms": 5464.5,
+      "ms": {
+       "n": 3,
+       "p50": 5418.95,
+       "p95": 5794.15,
+       "max": 5794.15,
+       "min": 5357.1
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 12.59,
+       "p95": 14.28,
+       "max": 14.28,
+       "min": 11.19
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "None",
+     "merged": 10,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 71.6,
+      "ms": {
+       "n": 3,
+       "p50": 66.85,
+       "p95": 67.42,
+       "max": 67.42,
+       "min": 65.37
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 53.0,
+      "first_ms": 7451.6,
+      "ms": {
+       "n": 3,
+       "p50": 7685.95,
+       "p95": 8122.83,
+       "max": 8122.83,
+       "min": 7396.03
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 12.42,
+       "p95": 15.4,
+       "max": 15.4,
+       "min": 12.32
+      },
+      "correct": true
+     }
+    },
+    {
+     "persp": "bob",
+     "as_of": "2026-01-01 12:00:00+00:00",
+     "merged": 15,
+     "A-audit": {
+      "skipped": "audit form measured at n<=10 (first seed at n=10) only; its timings are in the TypeDB handover section 3.2"
+     },
+     "B-tally": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "C-rows": {
+      "first_ms": 31.1,
+      "ms": {
+       "n": 3,
+       "p50": 29.03,
+       "p95": 29.46,
+       "max": 29.46,
+       "min": 28.53
+      },
+      "correct": true
+     },
+     "D-bounded": {
+      "skipped": "slower than 20000 ms at a smaller size"
+     },
+     "M-material": {
+      "write_ms": 23.3,
+      "first_ms": 476.0,
+      "ms": {
+       "n": 3,
+       "p50": 466.29,
+       "p95": 475.22,
+       "max": 475.22,
+       "min": 450.0
+      },
+      "closure_only_ms": {
+       "n": 3,
+       "p50": 6.78,
+       "p95": 7.45,
+       "max": 7.45,
+       "min": 6.65
+      },
+      "correct": true
+     }
+    }
+   ],
+   "decomposition": {
+    "same-as contents": {
+     "rows": 53,
+     "first_ms": 6.4,
+     "ms": {
+      "n": 3,
+      "p50": 2.92,
+      "p95": 4.37,
+      "max": 4.37,
+      "min": 2.27
+     },
+     "mem_start_mib": 234.0,
+     "mem_peak_mib": 234.0
+    },
+    "link_state over all links": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "tally over all links": {
+     "rows": 53,
+     "first_ms": 78.7,
+     "ms": {
+      "n": 3,
+      "p50": 60.1,
+      "p95": 64.57,
+      "max": 64.57,
+      "min": 59.53
+     },
+     "mem_start_mib": 233.1,
+     "mem_peak_mib": 233.1
+    },
+    "linked (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "linked1 (all names)": {
+     "rows": 58,
+     "first_ms": 135.3,
+     "ms": {
+      "n": 3,
+      "p50": 131.5,
+      "p95": 136.8,
+      "max": 136.8,
+      "min": 117.5
+     },
+     "mem_start_mib": 233.6,
+     "mem_peak_mib": 233.6
+    },
+    "reach0 recursion only (all names)": {
+     "rows": 1369,
+     "first_ms": 39.1,
+     "ms": {
+      "n": 3,
+      "p50": 28.17,
+      "p95": 36.09,
+      "max": 36.09,
+      "min": 27.26
+     },
+     "mem_start_mib": 233.3,
+     "mem_peak_mib": 233.3
+    },
+    "reach (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "reach1 (all names)": {
+     "rows": 291,
+     "first_ms": 457.3,
+     "ms": {
+      "n": 3,
+      "p50": 273.36,
+      "p95": 356.31,
+      "max": 356.31,
+      "min": 265.16
+     },
+     "mem_start_mib": 278.8,
+     "mem_peak_mib": 278.8
+    },
+    "component (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "component pairs u,v (in_conflict's join)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict (all names)": {
+     "skipped": "audit form slower than cap at this size"
+    },
+    "in_conflict1 (all names)": {
+     "failed": "exited exit=1 oom=false at=2026-12-16T11:39:57.071759841Z | The connection has been closed unexpectedly and no further operation is allowed."
+    }
+   }
+  }
+ ]
+}

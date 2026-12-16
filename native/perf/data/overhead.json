@@ -1,0 +1,83 @@
+{
+ "baselines": {
+  "driver: open+close read tx": {
+   "n": 200,
+   "p50": 1.04,
+   "p95": 1.18,
+   "max": 1.51,
+   "min": 0.64
+  },
+  "driver: trivial query in open tx": {
+   "n": 200,
+   "p50": 0.48,
+   "p95": 0.63,
+   "max": 1.62,
+   "min": 0.3
+  },
+  "driver: trivial query with own tx": {
+   "n": 200,
+   "p50": 1.59,
+   "p95": 1.71,
+   "max": 2.82,
+   "min": 1.36
+  },
+  "http: trivial query (one-shot tx)": {
+   "n": 200,
+   "p50": 1.0,
+   "p95": 1.36,
+   "max": 5.27,
+   "min": 0.7
+  },
+  "driver: one-row wm-id lookup with own tx": {
+   "n": 200,
+   "p50": 1.61,
+   "p95": 1.82,
+   "max": 3.86,
+   "min": 1.38
+  },
+  "http: one-row wm-id lookup": {
+   "n": 200,
+   "p50": 1.14,
+   "p95": 1.33,
+   "max": 2.29,
+   "min": 0.89
+  }
+ },
+ "first_vs_warm": {
+  "slot_values1": {
+   "1 first run after define": 22.1,
+   "2 same text again": 4.5,
+   "3 same text, 10 more (p50)": 4.1,
+   "4 other literals (new text)": 5.2,
+   "5 other literals again": 5.4,
+   "6 first run after an unrelated schema change": 21.6,
+   "7 again": 4.4
+  },
+  "parts_at (audit)": {
+   "1 first run after define": 2962.2,
+   "2 same text again": 318.4,
+   "3 same text, 10 more (p50)": 265.4,
+   "4 other literals (new text)": 106.0,
+   "5 other literals again": 105.2,
+   "6 first run after an unrelated schema change": 325.8,
+   "7 again": 271.4
+  },
+  "same_class (audit)": {
+   "1 first run after define": 229.9,
+   "2 same text again": 212.8,
+   "3 same text, 10 more (p50)": 213.4,
+   "4 other literals (new text)": 215.5,
+   "5 other literals again": 209.9,
+   "6 first run after an unrelated schema change": 225.3,
+   "7 again": 210.8
+  }
+ },
+ "http_response_keys": [
+  "answerType",
+  "answers",
+  "query",
+  "queryType",
+  "warning"
+ ],
+ "http_lookup_bytes": 1045
+}

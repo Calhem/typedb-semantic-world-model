@@ -1,0 +1,2 @@
+match $w isa world, has wm-id "w"; $p isa social-object, has wm-id "bob";
+  $x isa physical-object; let $b = in_conflict1($x, $w, $p, 9999-01-01T00:00:00Z); reduce $n = count;

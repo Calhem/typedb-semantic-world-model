@@ -1,0 +1,12 @@
+# SR-02 (structural: parts in a variant): parts({"world": "v1", "whole": "assy-1", "t": "T5"})
+# scenario: nx-lineage
+# define: uswm-core.tql
+# contract: model.py:2039 _closure; 0.2 variants
+# part 0: transitive parts through established part-of links: wm_parts
+match
+  $w isa world, has wm-id "v1";
+  $x isa particular, has wm-id "assy-1";
+  let $y in wm_parts($x, $w, "system", 2999-01-01T00:00:00Z, 2026-11-05T09:00:00Z);
+  $y has wm-id $yid;
+select $yid;
+distinct;

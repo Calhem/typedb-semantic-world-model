@@ -1,0 +1,215 @@
+# Baseline native library (audit, LABS-1.079): verbatim from <repo>/docs/stage-e/labs-1079/audit/nat-experiments/
+# exp1_holds.py FUNCTIONS (epistemic judgement), exp3_production.py NATIVE (parts, slots, excluded_by) and
+# exp2_identity.py IDENTITY (same-as closure). Differentially tested there against the production library (0 mismatches).
+define
+fun is_accepted($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match
+    { $a has stance "stipulates"; } or
+    { $d isa acceptance (accepted: $a, holder: $p), has verdict "accepted", has recorded-at $r; $r <= $k;
+      not { acceptance (accepted: $a, holder: $p), has recorded-at $r2; $r2 <= $k; $r2 > $r; };
+      not { acceptance (accepted: $a, holder: $p), has verdict $v3, has recorded-at $r3; $r3 == $r; $v3 != "accepted"; }; } or
+    { $a links (attester: $p);
+      not { acceptance (accepted: $a, holder: $p), has recorded-at $r4; $r4 <= $k; }; };
+  return check;
+
+fun is_superseded($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match supersession (old: $a, new: $n), has recorded-at $r; $r <= $k;
+    let $ok = is_accepted($n, $p, $k); $ok == true;
+  return check;
+
+fun is_usable($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match $a has stance $s; { $s == "asserts"; } or { $s == "believes"; } or { $s == "stipulates"; };
+    let $acc = is_accepted($a, $p, $k); $acc == true;
+    let $sup = is_superseded($a, $p, $k); $sup == false;
+  return check;
+
+fun inside($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    { $a has valid-from-latest $sl; $t < $sl; $a has valid-from-earliest $se; $t < $se; $a has polarity true;
+      $a links (content: $c); $c isa existence; let $v = false; } or
+    { $a has end-basis "instant", has valid-from-earliest $ie, has valid-from-latest $il; $ie == $il; $il == $t;
+      let $v = true; } or
+    { { not { $a has valid-from-latest $s0; }; } or { $a has valid-from-latest $s1; $s1 <= $t; };
+      not { $a has end-basis "instant"; };
+      { $a has valid-to-earliest $te; $t < $te; let $v = true; } or
+      { $a has valid-to-earliest $te2, has valid-to-latest $tl; $t >= $te2; $t >= $tl; let $v = false; } or
+      { not { $a has valid-to-earliest $te3; }; $a has end-basis "until-superseded"; let $v = true; }; };
+  return { $v };
+
+fun verdict_at($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    { $a links (content: $c1); $c1 isa same-as; $a has polarity $pol; let $v = $pol; } or
+    { $a links (content: $c2); not { $c2 isa same-as; }; $a has polarity true; let $i2 in inside($a, $t); let $v = $i2; } or
+    { $a links (content: $c3); not { $c3 isa same-as; }; $a has polarity false; let $i3 in inside($a, $t); $i3 == true;
+      let $v = false; };
+  return { $v };
+
+fun deciding($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { attestation, boolean }:
+  match
+    $a isa attestation (content: $c, context: $w), has recorded-at $r; $r <= $k;
+    let $u = is_usable($a, $p, $k); $u == true;
+    let $v in verdict_at($a, $t);
+    not { $v == false; $a has polarity true, has valid-to-latest $el;
+          $a2 isa attestation (content: $c, context: $w), has recorded-at $r2, has polarity true,
+            has valid-from-earliest $se2, has valid-from-latest $sl2;
+          $r2 <= $k; $se2 >= $el; $sl2 <= $t;
+          let $u2 = is_usable($a2, $p, $k); $u2 == true;
+          let $v2 in verdict_at($a2, $t); };
+  return { $a, $v };
+
+fun judged($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    { let $a1, $v1 in deciding($c, $w, $p, $k, $t); $v1 == true;
+      not { let $a2, $v2 in deciding($c, $w, $p, $k, $t); $v2 == false; }; let $j = "holds"; } or
+    { let $a3, $v3 in deciding($c, $w, $p, $k, $t); $v3 == false;
+      not { let $a4, $v4 in deciding($c, $w, $p, $k, $t); $v4 == true; }; let $j = "does-not-hold"; } or
+    { let $a5, $v5 in deciding($c, $w, $p, $k, $t); $v5 == true;
+      let $a6, $v6 in deciding($c, $w, $p, $k, $t); $v6 == false; let $j = "disputed"; };
+  return { $j };
+
+fun parts_at($whole: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    { $c isa part-of (whole: $whole, part: $x); let $j in judged($c, $w, $p, $k, $t); $j == "holds"; } or
+    { $c2 isa part-of (whole: $whole, part: $m); let $j2 in judged($c2, $w, $p, $k, $t); $j2 == "holds";
+      let $x in parts_at($m, $w, $p, $k, $t); };
+  return { $x };
+
+fun located_judged($x: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { located-at, place, string }:
+  match $c isa located-at (located: $x, place: $pl); let $j in judged($c, $w, $p, $k, $t);
+  return { $c, $pl, $j };
+
+fun slot_conflicts($x: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { located-at, located-at }:
+  match let $c1, $pl1, $j1 in located_judged($x, $w, $p, $k, $t); $j1 == "holds";
+        let $c2, $pl2, $j2 in located_judged($x, $w, $p, $k, $t); $j2 == "holds";
+        not { $pl1 is $pl2; };
+  return { $c1, $c2 };
+
+fun slot_values($x: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { place, string }:
+  match let $c, $pl, $j in located_judged($x, $w, $p, $k, $t);
+    { $j == "holds"; } or { $j == "disputed"; };
+  return { $pl, $j };
+
+fun excluded_by($x: particular, $pl: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match
+    not { $c0 isa located-at (located: $x, place: $pl); let $j0 in judged($c0, $w, $p, $k, $t); };
+    let $o, $opl, $oj in located_judged($x, $w, $p, $k, $t); $oj == "holds"; not { $opl is $pl; };
+    not { let $d, $dpl, $dj in located_judged($x, $w, $p, $k, $t); $dj == "disputed"; };
+    not { let $r1, $r2 in slot_conflicts($x, $w, $p, $k, $t); };
+    let $a, $v in deciding($o, $w, $p, $k, $t);
+  return { $a };
+
+fun link_state($c: same-as, $w: world, $p: particular, $k: datetime-tz) -> { string }:
+  match let $j in judged($c, $w, $p, $k, 2000-01-01T00:00:00Z);
+  return { $j };
+
+fun linked($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match $c isa same-as (same: $x, same: $y); not { $x is $y; };
+    let $j in link_state($c, $w, $p, $k); $j == "holds";
+  return { $y };
+
+fun reach($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { let $y in linked($x, $w, $p, $k); } or
+    { let $m in linked($x, $w, $p, $k); let $y in reach($m, $w, $p, $k); };
+  return { $y };
+
+fun component($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular; $y is $x; } or
+    { let $y in reach($x, $w, $p, $k); };
+  return { $y };
+
+fun in_conflict($x: particular, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $u in component($x, $w, $p, $k); let $v in component($x, $w, $p, $k);
+    $c isa same-as (same: $u, same: $v); not { $u is $v; };
+    let $j in link_state($c, $w, $p, $k); { $j == "does-not-hold"; } or { $j == "disputed"; };
+  return check;
+
+fun same_class($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { let $b = in_conflict($x, $w, $p, $k); $b == true; $y isa particular; $y is $x; } or
+    { let $b2 = in_conflict($x, $w, $p, $k); $b2 == false; let $y in component($x, $w, $p, $k); };
+  return { $y };
+# LABS-1.080 D variant "tally" (experimental; disposable b0-perf-* databases only). Requires audit.tql (deciding).
+# Idea: the audit's `judged` evaluates `deciding` up to six times per content (three branches, each a positive call
+# and a negated call), and every caller (`slot_conflicts`, `excluded_by`, `same_class`, `in_conflict`) multiplies that
+# again. Here `deciding` is evaluated ONCE per content and reduced to two counts (positive and negative deciding
+# verdicts); the three-valued judgement is a comparison of those counts. Same semantics as `judged`:
+# holds = some true and no false, does-not-hold = some false and no true, disputed = both.
+define
+
+fun tally($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> integer, integer:
+  match let $a, $v in deciding($c, $w, $p, $k, $t);
+    { $v == true; let $pos = 1; let $neg = 0; } or { $v == false; let $pos = 0; let $neg = 1; };
+  return sum($pos), sum($neg);
+
+fun judged1($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match let $np, $nn = tally($c, $w, $p, $k, $t);
+    { $np > 0; $nn == 0; let $j = "holds"; } or { $np == 0; $nn > 0; let $j = "does-not-hold"; } or
+    { $np > 0; $nn > 0; let $j = "disputed"; };
+  return { $j };
+
+fun holds1($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> boolean:
+  match let $np, $nn = tally($c, $w, $p, $k, $t); $np > 0; $nn == 0;
+  return check;
+
+fun parts_at1($whole: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    { $c isa part-of (whole: $whole, part: $x); let $h = holds1($c, $w, $p, $k, $t); $h == true; } or
+    { $c2 isa part-of (whole: $whole, part: $m); let $h2 = holds1($c2, $w, $p, $k, $t); $h2 == true;
+      let $x in parts_at1($m, $w, $p, $k, $t); };
+  return { $x };
+
+fun slot_values1($x: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { place, string }:
+  match $c isa located-at (located: $x, place: $pl); let $j in judged1($c, $w, $p, $k, $t);
+    { $j == "holds"; } or { $j == "disputed"; };
+  return { $pl, $j };
+
+# identity: a same-as link's judgement is timeless (verdict = polarity), so any valid time gives the same tally
+fun link_holds1($c: same-as, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $np, $nn = tally($c, $w, $p, $k, 2000-01-01T00:00:00Z); $np > 0; $nn == 0;
+  return check;
+
+fun link_bad1($c: same-as, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $np, $nn = tally($c, $w, $p, $k, 2000-01-01T00:00:00Z); $nn > 0;
+  return check;
+
+fun linked1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match $c isa same-as (same: $x, same: $y); not { $x is $y; };
+    let $h = link_holds1($c, $w, $p, $k); $h == true;
+  return { $y };
+
+fun reach1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { let $y in linked1($x, $w, $p, $k); } or
+    { let $m in linked1($x, $w, $p, $k); let $y in reach1($m, $w, $p, $k); };
+  return { $y };
+
+fun component1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular; $y is $x; } or
+    { let $y in reach1($x, $w, $p, $k); };
+  return { $y };
+
+# ID-5: one evaluation of the component, then links leaving its members whose other end is also in the component
+fun in_conflict1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> boolean:
+  match let $u in component1($x, $w, $p, $k);
+    $c isa same-as (same: $u, same: $v); not { $u is $v; };
+    let $b = link_bad1($c, $w, $p, $k); $b == true;
+    let $v2 in component1($x, $w, $p, $k); $v2 is $v;
+  return check;
+
+fun same_class1($x: particular, $w: world, $p: particular, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular; $y is $x; } or
+    { let $b = in_conflict1($x, $w, $p, $k); $b == false; let $y in reach1($x, $w, $p, $k); };
+  return { $y };
+
+# deciding without the restart rule (rc_negation.py NORESTART)
+define
+fun deciding_nr($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { attestation, boolean }:
+  match
+    $a isa attestation (content: $c, context: $w), has recorded-at $r; $r <= $k;
+    let $u = is_usable($a, $p, $k); $u == true;
+    let $v in verdict_at($a, $t);
+  return { $a, $v };

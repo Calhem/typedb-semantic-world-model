@@ -1,0 +1,27 @@
+# Repro of incident I-9 (OOM, 1.5 GB cap, fresh server) on e2-s-gantry after native/functions/uswm-core.tql and
+# uswm-spatial.tql's wm_tf_edge. The recursive path below replaced the library's unrolled wm_tf_path at the time.
+# Query: match $w isa world, has wm-id "w"; $s isa spatial-frame, has wm-id "fr-carriage";
+#   $g isa spatial-frame, has wm-id "fr-hall";
+#   let $qw, $qx, $qy, $qz, $tx, $ty, $tz in wm_tf_path_rec($s, $g, 3, $w, "system", 2999-01-01T00:00:00Z,
+#   2026-11-05T09:00:00Z); select $qw, $qx, $qy, $qz, $tx, $ty, $tz;
+define
+fun wm_tf_path_rec($f: spatial-frame, $to: spatial-frame, $depth: integer, $w: world, $p: string, $k: datetime-tz,
+               $t: datetime-tz) -> { double, double, double, double, double, double, double }:
+  match
+    $to has wm-id $toid;
+    let $g, $ew, $ex, $ey, $ez, $etx, $ety, $etz in wm_tf_edge($f, $w, $p, $k, $t);
+    $g has wm-id $gid;
+    { $gid == $toid;
+      let $qw = $ew; let $qx = $ex; let $qy = $ey; let $qz = $ez; let $px = $etx; let $py = $ety; let $pz = $etz; } or
+    { $gid != $toid; $depth > 1; let $d2 = $depth - 1;
+      let $aw, $ax, $ay, $az, $atx, $aty, $atz in wm_tf_path_rec($g, $to, $d2, $w, $p, $k, $t);
+      let $qw = $aw * $ew - $ax * $ex - $ay * $ey - $az * $ez;
+      let $qx = $aw * $ex + $ax * $ew + $ay * $ez - $az * $ey;
+      let $qy = $aw * $ey - $ax * $ez + $ay * $ew + $az * $ex;
+      let $qz = $aw * $ez + $ax * $ey - $ay * $ex + $az * $ew;
+      let $d1x = $ay * $etz - $az * $ety; let $d1y = $az * $etx - $ax * $etz; let $d1z = $ax * $ety - $ay * $etx;
+      let $d2x = $ay * $d1z - $az * $d1y; let $d2y = $az * $d1x - $ax * $d1z; let $d2z = $ax * $d1y - $ay * $d1x;
+      let $px = $etx + 2.0 * $aw * $d1x + 2.0 * $d2x + $atx;
+      let $py = $ety + 2.0 * $aw * $d1y + 2.0 * $d2y + $aty;
+      let $pz = $etz + 2.0 * $aw * $d1z + 2.0 * $d2z + $atz; };
+  return { $qw, $qx, $qy, $qz, $px, $py, $pz };

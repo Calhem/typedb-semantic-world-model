@@ -1,0 +1,411 @@
+{
+ "production": {
+  "PI-10": {
+   "ms": {
+    "n": 15,
+    "p50": 138.07,
+    "p95": 144.26,
+    "max": 156.47,
+    "min": 134.89
+   },
+   "queries": 124,
+   "transactions": 39
+  },
+  "PI-02d": {
+   "ms": {
+    "n": 15,
+    "p50": 7.5,
+    "p95": 7.68,
+    "max": 7.69,
+    "min": 7.09
+   },
+   "queries": 8,
+   "transactions": 2
+  },
+  "PI-04b": {
+   "ms": {
+    "n": 15,
+    "p50": 8.4,
+    "p95": 8.66,
+    "max": 8.84,
+    "min": 7.96
+   },
+   "queries": 9,
+   "transactions": 2
+  }
+ },
+ "audit": {
+  "PI-10": [
+   {
+    "first_ms": 1138.5,
+    "ms": {
+     "n": 15,
+     "p50": 992.72,
+     "p95": 1012.8,
+     "max": 1054.42,
+     "min": 968.48
+    },
+    "rows": 1,
+    "bytes": 20176,
+    "mem_start_mib": 395.6,
+    "mem_peak_mib": 395.9
+   },
+   {
+    "first_ms": 195.5,
+    "ms": {
+     "n": 15,
+     "p50": 120.38,
+     "p95": 123.54,
+     "max": 129.9,
+     "min": 118.85
+    },
+    "rows": 2,
+    "bytes": 3106,
+    "mem_start_mib": 396.0,
+    "mem_peak_mib": 396.0
+   }
+  ],
+  "PI-02d": [
+   {
+    "failed": "exited exit=1 oom=false at=2026-12-16T11:44:00.171511635Z",
+    "error": "Remote end closed connection without response"
+   },
+   {
+    "first_ms": 103.4,
+    "ms": {
+     "n": 15,
+     "p50": 58.37,
+     "p95": 59.99,
+     "max": 61.48,
+     "min": 56.89
+    },
+    "rows": 1,
+    "bytes": 1746,
+    "mem_start_mib": 33.8,
+    "mem_peak_mib": 33.8
+   },
+   {
+    "first_ms": 37.9,
+    "ms": {
+     "n": 15,
+     "p50": 3.0,
+     "p95": 4.1,
+     "max": 4.17,
+     "min": 2.51
+    },
+    "rows": 0,
+    "bytes": 5594,
+    "mem_start_mib": 33.4,
+    "mem_peak_mib": 33.4
+   }
+  ],
+  "PI-04b": [
+   {
+    "first_ms": 46.6,
+    "ms": {
+     "n": 15,
+     "p50": 6.46,
+     "p95": 6.86,
+     "max": 6.9,
+     "min": 5.96
+    },
+    "rows": 1,
+    "bytes": 3055,
+    "mem_start_mib": 40.8,
+    "mem_peak_mib": 40.8
+   },
+   {
+    "first_ms": 86.7,
+    "ms": {
+     "n": 15,
+     "p50": 40.08,
+     "p95": 40.94,
+     "max": 41.34,
+     "min": 39.43
+    },
+    "rows": 1,
+    "bytes": 1747,
+    "mem_start_mib": 40.7,
+    "mem_peak_mib": 40.7
+   },
+   {
+    "first_ms": 41.2,
+    "ms": {
+     "n": 15,
+     "p50": 3.08,
+     "p95": 3.46,
+     "max": 3.53,
+     "min": 2.76
+    },
+    "rows": 1,
+    "bytes": 6708,
+    "mem_start_mib": 40.3,
+    "mem_peak_mib": 40.3
+   }
+  ]
+ },
+ "decomposition": {
+  "wm_members(mast-m5)": {
+   "first_ms": 30.4,
+   "ms": {
+    "n": 15,
+    "p50": 2.3,
+    "p95": 2.68,
+    "max": 3.33,
+    "min": 1.84
+   },
+   "rows": 1,
+   "bytes": 1909,
+   "mem_start_mib": 47.1,
+   "mem_peak_mib": 47.1
+  },
+  "used (schema copy)": {
+   "first_ms": 66.5,
+   "ms": {
+    "n": 15,
+    "p50": 9.91,
+    "p95": 11.33,
+    "max": 11.79,
+    "min": 9.56
+   },
+   "rows": 2,
+   "bytes": 1588,
+   "mem_start_mib": 47.9,
+   "mem_peak_mib": 47.9
+  },
+  "pairs of used": {
+   "first_ms": 728.5,
+   "ms": {
+    "n": 15,
+    "p50": 705.43,
+    "p95": 791.85,
+    "max": 1128.73,
+    "min": 683.89
+   },
+   "rows": 1,
+   "bytes": 2193,
+   "mem_start_mib": 51.6,
+   "mem_peak_mib": 51.6
+  },
+  "pairs + attributes and units": {
+   "first_ms": 1772.3,
+   "ms": {
+    "n": 15,
+    "p50": 1044.57,
+    "p95": 1481.45,
+    "max": 1613.43,
+    "min": 995.18
+   },
+   "rows": 1,
+   "bytes": 5973,
+   "mem_start_mib": 52.7,
+   "mem_peak_mib": 53.2
+  },
+  "pairs + one condition negation": {
+   "first_ms": 977.8,
+   "ms": {
+    "n": 15,
+    "p50": 915.26,
+    "p95": 999.93,
+    "max": 1008.53,
+    "min": 887.7
+   },
+   "rows": 1,
+   "bytes": 8151,
+   "mem_start_mib": 54.4,
+   "mem_peak_mib": 54.4
+  },
+  "attestations of has-quality (no functions)": {
+   "first_ms": 6.0,
+   "ms": {
+    "n": 15,
+    "p50": 1.44,
+    "p95": 1.67,
+    "max": 1.85,
+    "min": 1.02
+   },
+   "rows": 1,
+   "bytes": 976,
+   "mem_start_mib": 54.3,
+   "mem_peak_mib": 54.3
+  },
+  "conditions rows": {
+   "first_ms": 5.1,
+   "ms": {
+    "n": 15,
+    "p50": 1.4,
+    "p95": 2.11,
+    "max": 5.71,
+    "min": 1.17
+   },
+   "rows": 1,
+   "bytes": 1339,
+   "mem_start_mib": 54.0,
+   "mem_peak_mib": 54.0
+  },
+  "full PI-10 part 1 (schema used, audit logic)": {
+   "first_ms": 1241.3,
+   "ms": {
+    "n": 15,
+    "p50": 1078.7,
+    "p95": 1181.01,
+    "max": 1193.17,
+    "min": 1036.43
+   },
+   "rows": 1,
+   "bytes": 20045,
+   "mem_start_mib": 56.0,
+   "mem_peak_mib": 56.9
+  }
+ },
+ "alternatives": {
+  "N1 counts instead of nested negation": {
+   "first_ms": 1135.2,
+   "ms": {
+    "n": 15,
+    "p50": 1070.05,
+    "p95": 1122.09,
+    "max": 1167.33,
+    "min": 1053.19
+   },
+   "rows": 1,
+   "bytes": 12649,
+   "mem_start_mib": 100.4,
+   "mem_peak_mib": 100.9,
+   "correct_vs_audit": true
+  },
+  "N2 N1 + used on tally library": {
+   "first_ms": 585.7,
+   "ms": {
+    "n": 15,
+    "p50": 468.19,
+    "p95": 480.38,
+    "max": 506.3,
+    "min": 459.88
+   },
+   "rows": 1,
+   "bytes": 12652,
+   "mem_start_mib": 100.9,
+   "mem_peak_mib": 101.1,
+   "correct_vs_audit": true
+  },
+  "N3 one row query + client pairs (used)": {
+   "first_ms": 180.1,
+   "ms": {
+    "n": 15,
+    "p50": 121.67,
+    "p95": 134.5,
+    "max": 154.22,
+    "min": 119.68
+   },
+   "rows": 2,
+   "bytes": 6150,
+   "mem_start_mib": 100.9,
+   "mem_peak_mib": 100.9,
+   "correct_vs_audit": true
+  },
+  "N3b same on tally used1": {
+   "first_ms": 115.1,
+   "ms": {
+    "n": 15,
+    "p50": 62.11,
+    "p95": 66.74,
+    "max": 104.51,
+    "min": 59.84
+   },
+   "rows": 2,
+   "bytes": 6151,
+   "mem_start_mib": 100.6,
+   "mem_peak_mib": 100.6,
+   "correct_vs_audit": true
+  },
+  "PI-02d: members only: wm_members": {
+   "first_ms": 42.2,
+   "ms": {
+    "n": 15,
+    "p50": 2.8,
+    "p95": 3.18,
+    "max": 3.85,
+    "min": 2.4
+   },
+   "rows": 1,
+   "bytes": 3591,
+   "mem_start_mib": 100.5,
+   "mem_peak_mib": 100.5
+  },
+  "PI-02d: members only: same_class1": {
+   "first_ms": 42.5,
+   "ms": {
+    "n": 15,
+    "p50": 3.9,
+    "p95": 5.01,
+    "max": 7.24,
+    "min": 3.15
+   },
+   "rows": 1,
+   "bytes": 3285,
+   "mem_start_mib": 100.8,
+   "mem_peak_mib": 100.8,
+   "same_members_as_wm_members": true
+  },
+  "PI-02d: deciding rows with same_class1 (tally library)": {
+   "first_ms": 46.0,
+   "ms": {
+    "n": 15,
+    "p50": 13.77,
+    "p95": 14.18,
+    "max": 14.31,
+    "min": 12.83
+   },
+   "rows": 1,
+   "bytes": 4440,
+   "mem_start_mib": 100.2,
+   "mem_peak_mib": 100.2,
+   "correct_vs_audit": "unchecked: the audit's part 0 did not answer (TL-P-1 panic)"
+  },
+  "PI-04b: members only: wm_members": {
+   "first_ms": 35.1,
+   "ms": {
+    "n": 15,
+    "p50": 1.71,
+    "p95": 2.14,
+    "max": 2.35,
+    "min": 1.33
+   },
+   "rows": 0,
+   "bytes": 4064,
+   "mem_start_mib": 101.1,
+   "mem_peak_mib": 101.1
+  },
+  "PI-04b: members only: same_class1": {
+   "first_ms": 37.0,
+   "ms": {
+    "n": 15,
+    "p50": 1.95,
+    "p95": 2.68,
+    "max": 3.25,
+    "min": 1.66
+   },
+   "rows": 0,
+   "bytes": 3755,
+   "mem_start_mib": 101.1,
+   "mem_peak_mib": 101.1,
+   "same_members_as_wm_members": true
+  },
+  "PI-04b: deciding rows with same_class1 (tally library)": {
+   "first_ms": 37.1,
+   "ms": {
+    "n": 15,
+    "p50": 2.97,
+    "p95": 8.38,
+    "max": 10.76,
+    "min": 2.38
+   },
+   "rows": 0,
+   "bytes": 5046,
+   "mem_start_mib": 100.7,
+   "mem_peak_mib": 100.7,
+   "correct_vs_audit": false
+  }
+ }
+}

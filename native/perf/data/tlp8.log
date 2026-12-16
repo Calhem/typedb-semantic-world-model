@@ -1,0 +1,243 @@
+warning: `VIRTUAL_ENV=<main>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+11:15:46Z n=20 seed=1 system in_conflict1 probe ...
+11:15:46Z {"n": 20, "seed": 1, "persp": "system", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 472.9400409851223}
+11:15:46Z n=20 seed=1 system same_class1 (B-tally) ...
+11:15:46Z {"n": 20, "seed": 1, "persp": "system", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 351.41029208898544}
+11:15:46Z n=20 seed=1 bob in_conflict1 probe ...
+11:15:47Z {"n": 20, "seed": 1, "persp": "bob", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 224.58095895126462}
+11:15:47Z n=20 seed=1 bob same_class1 (B-tally) ...
+11:15:47Z {"n": 20, "seed": 1, "persp": "bob", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 222.77491609565914}
+11:15:47Z n=20 seed=2 system in_conflict1 probe ...
+11:15:48Z {"n": 20, "seed": 2, "persp": "system", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 387.795832939446}
+11:15:48Z n=20 seed=2 system same_class1 (B-tally) ...
+11:15:48Z {"n": 20, "seed": 2, "persp": "system", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 424.6232910081744}
+11:15:48Z n=20 seed=2 bob in_conflict1 probe ...
+11:15:51Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:15:49.065134421Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:15:52Z   restarted; settling 60 s before further timing
+11:16:52Z {"n": 20, "seed": 2, "persp": "bob", "query": "in_conflict1 probe", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:15:49.065134421Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+11:16:52Z n=20 seed=2 bob same_class1 (B-tally) ...
+11:16:55Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:16:53.109924881Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:16:56Z   restarted; settling 60 s before further timing
+11:17:56Z {"n": 20, "seed": 2, "persp": "bob", "query": "same_class1 (B-tally)", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:16:53.109924881Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+11:17:57Z n=20 seed=3 system in_conflict1 probe ...
+11:17:59Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:17:57.656754592Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:18:00Z   restarted; settling 60 s before further timing
+11:19:00Z {"n": 20, "seed": 3, "persp": "system", "query": "in_conflict1 probe", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:17:57.656754592Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+11:19:00Z n=20 seed=3 system same_class1 (B-tally) ...
+11:19:03Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:19:01.638623385Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:19:04Z   restarted; settling 60 s before further timing
+11:20:04Z {"n": 20, "seed": 3, "persp": "system", "query": "same_class1 (B-tally)", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:19:01.638623385Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+11:20:04Z n=20 seed=3 bob in_conflict1 probe ...
+11:20:05Z {"n": 20, "seed": 3, "persp": "bob", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 418.0171249900013}
+11:20:05Z n=20 seed=3 bob same_class1 (B-tally) ...
+11:20:05Z {"n": 20, "seed": 3, "persp": "bob", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 256.75433315336704}
+11:20:06Z n=40 seed=1 system in_conflict1 probe ...
+11:20:09Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:20:06.989594596Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:20:10Z   restarted; settling 60 s before further timing
+11:21:10Z {"n": 40, "seed": 1, "persp": "system", "query": "in_conflict1 probe", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:20:06.989594596Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+11:21:10Z n=40 seed=1 system same_class1 (B-tally) ...
+11:21:13Z   SERVER FAILURE: exited exit=1 oom=false at=2026-12-16T11:21:10.987678Z | The connection has been closed unexpectedly and no further operation is allowed.
+11:21:14Z   restarted; settling 60 s before further timing
+11:22:14Z {"n": 40, "seed": 1, "persp": "system", "query": "same_class1 (B-tally)", "ok": false, "failed": "exited exit=1 oom=false at=2026-12-16T11:21:10.987678Z | The connection has been closed unexpectedly and no further operation is allowed.", "ms": null}
+11:22:14Z n=40 seed=1 bob in_conflict1 probe ...
+11:22:15Z {"n": 40, "seed": 1, "persp": "bob", "query": "in_conflict1 probe", "ok": true, "failed": null, "ms": 966.9917500577867}
+11:22:15Z n=40 seed=1 bob same_class1 (B-tally) ...
+11:22:15Z {"n": 40, "seed": 1, "persp": "bob", "query": "same_class1 (B-tally)", "ok": true, "failed": null, "ms": 676.2847919017076}
+== data-20-1-bob original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-bob original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-bob inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/5fe4d610db": 5}, "died_on_runs": []}
+== data-20-1-bob pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/8c4d62eea2": 5}, "died_on_runs": []}
+== data-20-1-bob r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-bob r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-bob r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-bob r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-bob r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/5fe4d610db": 5}, "died_on_runs": []}
+== data-20-1-system original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-system original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-system inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/7131d48eb3": 5}, "died_on_runs": []}
+== data-20-1-system pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/8528c4f1d9": 5}, "died_on_runs": []}
+== data-20-1-system r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-system r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-system r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-system r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-1-system r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/7131d48eb3": 5}, "died_on_runs": []}
+== data-20-2-bob original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-bob original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-bob inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/8c9ac4fab7": 5}, "died_on_runs": []}
+== data-20-2-bob pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/e0f0567118": 5}, "died_on_runs": []}
+== data-20-2-bob r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-bob r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-bob r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-bob r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-bob r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/5d4495c88a": 5}, "died_on_runs": []}
+== data-20-2-system original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-system original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-system inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/5fe4d610db": 5}, "died_on_runs": []}
+== data-20-2-system pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/a34b5b2ad0": 5}, "died_on_runs": []}
+== data-20-2-system r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-system r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-system r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-system r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-2-system r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/5fe4d610db": 5}, "died_on_runs": []}
+== data-20-3-bob original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-bob original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-bob inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/7131d48eb3": 5}, "died_on_runs": []}
+== data-20-3-bob pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/6bf8898b55": 5}, "died_on_runs": []}
+== data-20-3-bob r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-bob r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-bob r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-bob r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-bob r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/7131d48eb3": 5}, "died_on_runs": []}
+== data-20-3-system original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-system original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-system inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/5d4495c88a": 5}, "died_on_runs": []}
+== data-20-3-system pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/0b6a4757b4": 5}, "died_on_runs": []}
+== data-20-3-system r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-system r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-system r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-system r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-20-3-system r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/5d4495c88a": 5}, "died_on_runs": []}
+== data-40-1-bob original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-bob original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-bob inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/ae6b12e30c": 5}, "died_on_runs": []}
+== data-40-1-bob pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/e79e3a31fd": 5}, "died_on_runs": []}
+== data-40-1-bob r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-bob r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-bob r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-bob r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-bob r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/7819c3c65e": 5}, "died_on_runs": []}
+== data-40-1-system original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-system original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-system inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/28184e1bf9": 5}, "died_on_runs": []}
+== data-40-1-system pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/b591253636": 5}, "died_on_runs": []}
+== data-40-1-system r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-system r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-system r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-system r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/1268af0063": 5}, "died_on_runs": []}
+== data-40-1-system r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/226b582509": 5}, "died_on_runs": []}
+== data-syn-20-1 original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-1 original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-1 inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/454496660b": 5}, "died_on_runs": []}
+== data-syn-20-1 pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/0b6a4757b4": 5}, "died_on_runs": []}
+== data-syn-20-1 r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-1 r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-1 r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-1 r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-1 r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/ba8537bcbe": 5}, "died_on_runs": []}
+== data-syn-20-2 original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-2 original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-2 inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/2ef5b1726f": 5}, "died_on_runs": []}
+== data-syn-20-2 pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/9014e37e37": 5}, "died_on_runs": []}
+== data-syn-20-2 r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-2 r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-2 r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-2 r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-2 r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/c2862b9e85": 5}, "died_on_runs": []}
+== data-syn-20-3 original
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-3 original fresh-each-run
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-3 inline query
+SUMMARY {"query": "q-inline.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/76864b3f36": 5}, "died_on_runs": []}
+== data-syn-20-3 pairs only
+SUMMARY {"query": "q-pairs.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/2daf6940d0": 5}, "died_on_runs": []}
+== data-syn-20-3 r1-one-call
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-3 r2-no-not
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-3 r3-stored-bad
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-3 r4-reach-not-component
+SUMMARY {"query": "query.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/10791b7af7": 5}, "died_on_runs": []}
+== data-syn-20-3 r5-stream
+SUMMARY {"query": "q-stream.tql", "runs": 5, "answered": 5, "death_rate": 0.0, "answer_signatures": {"1 rows/d444bbbd44": 5}, "died_on_runs": []}

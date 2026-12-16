@@ -1,0 +1,383 @@
+[
+ {
+  "history": 3,
+  "attestations": 60,
+  "probes": {
+   "lookup content": {
+    "rows": 1,
+    "first_ms": 4.2,
+    "ms": {
+     "n": 7,
+     "p50": 1.84,
+     "p95": 2.01,
+     "max": 2.01,
+     "min": 1.45
+    }
+   },
+   "attestations of content (stored)": {
+    "rows": 1,
+    "first_ms": 6.8,
+    "ms": {
+     "n": 7,
+     "p50": 1.96,
+     "p95": 2.15,
+     "max": 2.15,
+     "min": 1.76
+    }
+   },
+   "is_usable (its attestations)": {
+    "rows": 1,
+    "first_ms": 11.1,
+    "ms": {
+     "n": 7,
+     "p50": 2.34,
+     "p95": 2.43,
+     "max": 2.43,
+     "min": 2.23
+    }
+   },
+   "is_accepted (its attestations)": {
+    "rows": 1,
+    "first_ms": 10.4,
+    "ms": {
+     "n": 7,
+     "p50": 2.15,
+     "p95": 2.35,
+     "max": 2.35,
+     "min": 1.96
+    }
+   },
+   "verdict_at (its attestations)": {
+    "rows": 1,
+    "first_ms": 11.5,
+    "ms": {
+     "n": 7,
+     "p50": 2.57,
+     "p95": 3.31,
+     "max": 3.31,
+     "min": 2.39
+    }
+   },
+   "deciding": {
+    "rows": 1,
+    "first_ms": 23.2,
+    "ms": {
+     "n": 7,
+     "p50": 3.02,
+     "p95": 3.17,
+     "max": 3.17,
+     "min": 2.71
+    }
+   },
+   "tally": {
+    "rows": 1,
+    "first_ms": 22.7,
+    "ms": {
+     "n": 7,
+     "p50": 3.46,
+     "p95": 4.21,
+     "max": 4.21,
+     "min": 3.12
+    }
+   },
+   "judged1": {
+    "rows": 1,
+    "first_ms": 22.8,
+    "ms": {
+     "n": 7,
+     "p50": 3.53,
+     "p95": 3.79,
+     "max": 3.79,
+     "min": 3.15
+    }
+   },
+   "judged (audit)": {
+    "rows": 1,
+    "first_ms": 33.0,
+    "ms": {
+     "n": 7,
+     "p50": 8.73,
+     "p95": 9.55,
+     "max": 9.55,
+     "min": 8.51
+    }
+   },
+   "parts_at(m0) (audit)": {
+    "rows": 6,
+    "first_ms": 188.5,
+    "ms": {
+     "n": 7,
+     "p50": 79.61,
+     "p95": 86.35,
+     "max": 86.35,
+     "min": 77.7
+    }
+   },
+   "parts_at1(m0)": {
+    "rows": 6,
+    "first_ms": 38.2,
+    "ms": {
+     "n": 7,
+     "p50": 17.95,
+     "p95": 18.48,
+     "max": 18.48,
+     "min": 17.51
+    }
+   }
+  }
+ },
+ {
+  "history": 12,
+  "attestations": 222,
+  "probes": {
+   "lookup content": {
+    "rows": 1,
+    "first_ms": 3.0,
+    "ms": {
+     "n": 7,
+     "p50": 1.85,
+     "p95": 2.17,
+     "max": 2.17,
+     "min": 1.74
+    }
+   },
+   "attestations of content (stored)": {
+    "rows": 1,
+    "first_ms": 6.3,
+    "ms": {
+     "n": 7,
+     "p50": 2.0,
+     "p95": 2.17,
+     "max": 2.17,
+     "min": 1.78
+    }
+   },
+   "is_usable (its attestations)": {
+    "rows": 1,
+    "first_ms": 10.9,
+    "ms": {
+     "n": 7,
+     "p50": 2.22,
+     "p95": 2.37,
+     "max": 2.37,
+     "min": 2.17
+    }
+   },
+   "is_accepted (its attestations)": {
+    "rows": 1,
+    "first_ms": 9.6,
+    "ms": {
+     "n": 7,
+     "p50": 2.12,
+     "p95": 2.32,
+     "max": 2.32,
+     "min": 1.94
+    }
+   },
+   "verdict_at (its attestations)": {
+    "rows": 1,
+    "first_ms": 12.7,
+    "ms": {
+     "n": 7,
+     "p50": 2.34,
+     "p95": 3.03,
+     "max": 3.03,
+     "min": 2.28
+    }
+   },
+   "deciding": {
+    "rows": 1,
+    "first_ms": 20.9,
+    "ms": {
+     "n": 7,
+     "p50": 3.07,
+     "p95": 3.52,
+     "max": 3.52,
+     "min": 2.76
+    }
+   },
+   "tally": {
+    "rows": 1,
+    "first_ms": 22.2,
+    "ms": {
+     "n": 7,
+     "p50": 3.21,
+     "p95": 3.38,
+     "max": 3.38,
+     "min": 3.06
+    }
+   },
+   "judged1": {
+    "rows": 1,
+    "first_ms": 21.8,
+    "ms": {
+     "n": 7,
+     "p50": 3.34,
+     "p95": 3.56,
+     "max": 3.56,
+     "min": 3.12
+    }
+   },
+   "judged (audit)": {
+    "rows": 1,
+    "first_ms": 34.0,
+    "ms": {
+     "n": 7,
+     "p50": 10.84,
+     "p95": 14.26,
+     "max": 14.26,
+     "min": 10.11
+    }
+   },
+   "parts_at(m0) (audit)": {
+    "rows": 6,
+    "first_ms": 216.6,
+    "ms": {
+     "n": 7,
+     "p50": 121.69,
+     "p95": 126.86,
+     "max": 126.86,
+     "min": 118.03
+    }
+   },
+   "parts_at1(m0)": {
+    "rows": 6,
+    "first_ms": 36.2,
+    "ms": {
+     "n": 7,
+     "p50": 18.77,
+     "p95": 23.16,
+     "max": 23.16,
+     "min": 17.81
+    }
+   }
+  }
+ },
+ {
+  "history": 48,
+  "attestations": 843,
+  "probes": {
+   "lookup content": {
+    "rows": 1,
+    "first_ms": 2.9,
+    "ms": {
+     "n": 7,
+     "p50": 1.85,
+     "p95": 1.94,
+     "max": 1.94,
+     "min": 1.63
+    }
+   },
+   "attestations of content (stored)": {
+    "rows": 1,
+    "first_ms": 6.6,
+    "ms": {
+     "n": 7,
+     "p50": 1.93,
+     "p95": 2.16,
+     "max": 2.16,
+     "min": 1.79
+    }
+   },
+   "is_usable (its attestations)": {
+    "rows": 1,
+    "first_ms": 10.7,
+    "ms": {
+     "n": 7,
+     "p50": 2.23,
+     "p95": 2.35,
+     "max": 2.35,
+     "min": 1.97
+    }
+   },
+   "is_accepted (its attestations)": {
+    "rows": 1,
+    "first_ms": 10.4,
+    "ms": {
+     "n": 7,
+     "p50": 2.08,
+     "p95": 2.24,
+     "max": 2.24,
+     "min": 1.98
+    }
+   },
+   "verdict_at (its attestations)": {
+    "rows": 1,
+    "first_ms": 11.9,
+    "ms": {
+     "n": 7,
+     "p50": 2.39,
+     "p95": 2.68,
+     "max": 2.68,
+     "min": 2.13
+    }
+   },
+   "deciding": {
+    "rows": 1,
+    "first_ms": 21.4,
+    "ms": {
+     "n": 7,
+     "p50": 3.24,
+     "p95": 4.3,
+     "max": 4.3,
+     "min": 2.93
+    }
+   },
+   "tally": {
+    "rows": 1,
+    "first_ms": 21.6,
+    "ms": {
+     "n": 7,
+     "p50": 3.04,
+     "p95": 3.24,
+     "max": 3.24,
+     "min": 2.84
+    }
+   },
+   "judged1": {
+    "rows": 1,
+    "first_ms": 22.1,
+    "ms": {
+     "n": 7,
+     "p50": 3.24,
+     "p95": 3.54,
+     "max": 3.54,
+     "min": 3.08
+    }
+   },
+   "judged (audit)": {
+    "rows": 1,
+    "first_ms": 31.1,
+    "ms": {
+     "n": 7,
+     "p50": 10.73,
+     "p95": 11.32,
+     "max": 11.32,
+     "min": 10.28
+    }
+   },
+   "parts_at(m0) (audit)": {
+    "rows": 6,
+    "first_ms": 137.7,
+    "ms": {
+     "n": 7,
+     "p50": 94.22,
+     "p95": 127.76,
+     "max": 127.76,
+     "min": 91.68
+    }
+   },
+   "parts_at1(m0)": {
+    "rows": 6,
+    "first_ms": 36.8,
+    "ms": {
+     "n": 7,
+     "p50": 21.26,
+     "p95": 24.73,
+     "max": 24.73,
+     "min": 19.68
+    }
+   }
+  }
+ }
+]

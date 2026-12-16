@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<repo>/native/perf/rc_negation.py", line 93, in <module>
+    main()
+    ~~~~^^
+  File "<repo>/native/perf/rc_negation.py", line 42, in main
+    drv = lib.driver()
+  File "<repo>/native/perf/lib.py", line 34, in driver
+    return TypeDB.driver(address or ADDRESS, Credentials("admin", "password"), DriverOptions(DriverTlsConfig.disabled()))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.15/site-packages/typedb/driver.py", line 74, in driver
+    return _Driver(addresses, credentials, driver_options)
+  File "<repo>/.venv/lib/python3.15/site-packages/typedb/connection/driver.py", line 75, in __init__
+    raise TypeDBDriverException.of(e) from None
+typedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).
+Initially configured addresses: [127.0.0.1:1737].
+Tried accessing addresses: [127.0.0.1:1737]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: 
+tcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)

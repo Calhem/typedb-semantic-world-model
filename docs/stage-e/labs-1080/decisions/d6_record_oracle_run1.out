@@ -1,0 +1,19 @@
+  MISMATCH e2-x-proc-1 v-plan-b occ-cool t=2026-11-01 as_of=None: [('part-of', "{'part': ['occ-cool'], 'whole': ['occ-batch-7']}", 'unknown', ('not_yet_effective',), 'None', (), ()), ('part-of', "{'whole': ['occ-batch-7'], 'part': ['occ-cool']}", 'unknown', ('not_yet_effective',), 'None', (), ())]
+  MISMATCH e2-x-proc-1 v-plan-b occ-cool t=2026-11-04 as_of=None: [('part-of', "{'part': ['occ-cool'], 'whole': ['occ-batch-7']}", 'established', (), 'Status.ASSERTED', ('po-cool',), ()), ('part-of', "{'whole': ['occ-batch-7'], 'part': ['occ-cool']}", 'established', (), 'Status.ASSERTED', ('po-cool',), ())]
+  MISMATCH e2-x-proc-1 v-plan-b occ-cool t=2026-11-07 as_of=None: [('part-of', "{'part': ['occ-cool'], 'whole': ['occ-batch-7']}", 'not holding', ('denied',), 'Status.STIPULATED', ('st-nocool',), ()), ('part-of', "{'whole': ['occ-batch-7'], 'part': ['occ-cool']}", 'not holding', ('denied',), 'Status.STIPULATED', ('st-nocool',), ())]
+Traceback (most recent call last):
+  File "<repo>/docs/stage-e/labs-1080/decisions/d6_record_oracle.py", line 100, in <module>
+    main()
+    ~~~~^^
+  File "<repo>/docs/stage-e/labs-1080/decisions/d6_record_oracle.py", line 95, in main
+    loader.drop(L)
+    ~~~~~~~~~~~^^^
+  File "<repo>/evaluation/loader.py", line 158, in drop
+    if d.databases.contains(loaded.wm.database):
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.15/site-packages/typedb/database/database_manager.py", line 51, in contains
+    raise TypeDBDriverException.of(e) from None
+typedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).
+Initially configured addresses: [127.0.0.1:1736].
+Tried accessing addresses: [127.0.0.1:1736]. Details: '127.0.0.1:1736': '[CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: 
+transport error: transport error: connection error: stream closed because of a broken pipe'
