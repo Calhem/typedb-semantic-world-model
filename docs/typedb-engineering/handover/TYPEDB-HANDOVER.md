@@ -1,0 +1,743 @@
+# TypeDB 3.14.1: engineering handover from the USWM native-semantics work
+
+Final version, 2026-12-16, for the TypeDB core team. It replaces v1 (2026-12-15, which covered TL-P-1 only).
+
+**About USWM.**
+- USWM is a bitemporal, multi-perspective world-model ontology: attestations with acceptance, supersession,
+  uncertain validity intervals, perspectives, branching worlds and identity (same-as) closure.
+- It aims to run its semantics as TypeDB functions, not as client code.
+- This handover lists what blocked or slowed that on TypeDB CE 3.14.1. Every item has a self-contained reproduction
+  that needs only Python 3.9+ (standard library, HTTP API) and a **disposable** TypeDB server.
+- Optionally, the official `typedb-driver` can be used to import the binary exports.
+
+## 0. Summary
+1. **TL-P-1, a server panic (CONFIRMED engine defect, critical).**
+   - **Panic:** `internal error: entered unreachable code` at `executor/instruction/checker.rs:485:83`, and in a second
+     form at `:493:83`.
+   - **Effect:** a read query terminates the server process.
+   - **Minimal reproduction:** a 10-line schema (one entity, one attribute, one function with a disjunction
+     containing a negation), one instance, and a query that consumes the function and negates the same function.
+   - **Rate:** 40% of first executions on a fresh database; 0% once the query has answered in that server process.
+   - **Supported avoidance:** count instead of negation, or write the negated pattern out (0/800 per rule).
+   - **Corrections to earlier reports:** `with fun` and has-constraints are not needed to trigger it.
+2. **Memory (TL-P-5, TL-P-6) and first-execution cost (TL-P-7)** (resource problems, NEEDS CLARIFICATION).
+   - The first execution of one composed-function query allocates 0.45-1.3 GB on a 37-entity database.
+   - That memory is kept: repeated runs add nothing, a schema commit makes recompilation add more, and deleting the
+     database does not reliably release it. In the project's runs this OOM-killed capped servers.
+   - First executions take 5-120× longer than warm ones (up to 291 s against 37 s).
+3. **Performance of composed functions (TL-P-4 and the exp2/exp3 measurements).**
+   - Native answers are correct (0 differences in about 6,900 comparisons) but often slower than the Python reader:
+     - a question context: 1.84 s against 0.6 s;
+     - nested negation: 1.16 s against 0.14 s;
+     - identity closure: a 4.3 s median, with a 25 s p95.
+   - The composed function costs about 10× the sum of its parts. We suspect repeated evaluation per call site and per
+     binding (no sharing or tabling).
+4. **Language items TL-1 to TL-9, TL-P-2 and TL-P-3.** All were re-verified on 3.14.1.
+   - Most are limitations or questions of intent: lists, cycle-safe value recursion, composite keys, struct literals,
+     error messages.
+   - Two earlier claims are corrected (TL-3): string `+` and `^ 0.5` exist.
+5. **Positive.** The whole USWM judgement semantics is expressible in TypeQL 3.14.1 functions and gives the same
+   answers as the reference implementation. Several operations are 2-4× faster natively, with 1-3 round trips
+   instead of 8-128.
+
+The classification table is §6. Package contents are in `README.md`.
+
+## 1. Environment
+- **Server.**
+  - TypeDB CE 3.14.1 (`GET /v1/version` → `{"distribution":"TypeDB CE","version":"3.14.1"}`).
+  - Image `typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680`.
+  - Default configuration (entrypoint `typedb server --storage.data-directory=/var/lib/typedb/data`, no environment
+    overrides, restart policy `no`).
+  - Two containers: a "lab" server and a "crash" server, the latter with a 2 GB memory cap
+    (`mem_limit`/`memswap_limit`).
+- **Host.**
+  - macOS on arm64 (`uname -m` = arm64).
+  - Docker Desktop 4.96.3, Engine 29.9.2 (linux/arm64), 10 CPUs and 7 GB for the Docker VM.
+- **Clients.**
+  - TypeDB HTTP API (`POST /v1/query`, one transaction per request) from Python's standard library.
+  - Python driver 3.14.0 used only to build and export fixtures.
+- **Throwaway server for the reproductions:**
+  ```
+  docker run -d --name tlp1 -p 127.0.0.1:1729:1729 -p 127.0.0.1:8000:8000 \
+    typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680
+  ```
+  - Credentials are the local defaults `admin` / `password`.
+  - After a panic, `docker start tlp1` restarts the same container.
+  - For the memory items, add `--memory 2g --memory-swap 2g`.
+
+## 2. TL-P-1: server panic on read queries (`checker.rs:485:83` and `:493:83`). CONFIRMED engine defect
+
+### 2.1 Minimal standalone reproduction (`repro-minimal/`)
+```
+define
+attribute valid-from-latest, value datetime-tz;
+entity attestation, owns valid-from-latest;
+
+fun deciding($t: datetime-tz) -> { attestation, boolean }:
+  match
+    $a isa attestation;
+    { not { $a has valid-from-latest $x0; }; } or { $a has valid-from-latest $x1; $x1 <= $t; };
+    let $v = true;
+  return { $a, $v };
+```
+```
+insert $a1 isa attestation, has valid-from-latest 2026-11-03T09:00:00Z;
+```
+```
+match let $a, $v in deciding(2026-11-10T09:00:00Z);
+  not { let $a2, $v2 in deciding(2026-11-10T09:00:00Z); $v2 != $v; };
+select $a, $v;
+```
+- **Shape.** One entity type, one attribute, one schema function (a single disjunction with a negation branch) and
+  one instance. There is no `with fun`, no relation and no recursion.
+- **Logically**, the `not { }` can never match, because every `$v` is `true`.
+- **Correct answer:** 1 row (`$v = true`). Every answered run returned it.
+- **Rate.** On the first query after `create database` + schema commit + data commit it panicked in **40 of 100**
+  runs (95% CI about 30-50%).
+  - Two slightly larger intermediate forms: L8 42 / 100 and L6 45 / 100.
+- **Verbatim server log (every panic in this work has this form):**
+```
+ERROR ThreadId(102) common/logger/log_panic.rs:101: A panic occurred panic.payload="internal error: entered unreachable code" panic.location="executor/instruction/checker.rs:485:83"
+
+thread 'tokio-rt-worker' (1547) panicked at executor/instruction/checker.rs:485:83:
+internal error: entered unreachable code
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+- **Exit and backtrace.** The process exits with code 1; the container is not OOM-killed. No backtrace was captured,
+  because the image does not set `RUST_BACKTRACE` and we did not change the container configuration. A backtrace
+  from a server started with `RUST_BACKTRACE=1` is the first thing we would ask you to collect.
+- **Panic counts.**
+  - Crash server after the 03:13 recreate: **156** panics at `:485:83` and **35** at `:493:83` (the latter only from
+    the value_at form, §2.6).
+    Log: `results/crash-server-log-after-recreate-0316.log`.
+  - First session: 77 panics, all at `:485:83` (`repro/TL-P-1/results/crash-server-full.log`).
+  - The earlier audit logged 37, and the lab server crashed once (2026-12-15T17:25:55Z) from a schema-functions-only
+    form run by another agent.
+
+Run it:
+```
+python3 -I repro-minimal/run_repro.py --url http://127.0.0.1:8000 --database tlp1 \
+  --schema repro-minimal/schema.tql --data repro-minimal/data.tql --query repro-minimal/query.tql \
+  --runs 30 --fresh-each-run --restart-cmd "docker start tlp1"
+```
+
+### 2.2 The original (full) reproduction (`repro/TL-P-1/`)
+- **Data and schema.** The project's fixture `e2-x-core-1`: synthetic data with 32 entities and 4 relations, exported
+  with `Database.export_to_file` and also dumped as one TypeQL insert. The full schema has 18 functions.
+- **Trigger:** `queries/e3-basis.tql`, a `with fun` over the pilot library `wm_*`, with negation and disjunction over
+  it.
+- **Rates for e3-basis:**
+  - fresh database each run: 24 / 30;
+  - one database after the query had answered once: 0 / 100;
+  - fresh after a driver `import_from_file`: 2 / 3.
+- **Original pilot queries (`.q1` files), fresh databases:**
+  - 10 of 12 panicked 5 / 5: PI-02a, 02b, 02d, 03a, 03b, 04a, 04b, 05b, 06a, 06b;
+  - PI-02c.q1 and PI-05a.q1 answered 5 / 5;
+  - PI-02a.q1 control in the avoidance session: **30 / 30**.
+
+### 2.3 Reduction steps: one element changed at a time, panics / runs on fresh databases
+Bisect runs before 17:27 (2026-12-15) were exploratory and run without the lock. The L-series ran under the
+machine-wide lock. Files are in `repro-minimal/reduction-early/` and `repro-minimal/reduction/`; logs are in
+`repro-minimal/results-*.jsonl`.
+
+| Step | Change from the previous form | Panics / runs |
+|---|---|---|
+| a0 | e3-basis (full fixture, `with fun`, negation + disjunction, two has after) | 18/30 |
+| a1 | drop the has-constraints after the disjunction | 19/30 |
+| a2 | keep only `not { f(); $v2 != $v }` (no disjunction, no join branch) | 15/30 |
+| a3 | only the positive join `let ... in f(); $v3 != $v` (no negation) | 0/30 |
+| a4 | a single call of the function, with has | 0/30 |
+| a5 | a single call, nothing else | 0/30 |
+| b1 / b2 / b4 | from b0 (= a2 without has, 5/15): drop `wm_members` / `wm_usable` / `not { $c links ... }` | 7/15, 5/15, 3/15 |
+| c0 | the function body reduced to `$a isa attestation; let $v in wm_verdict($a,$t)` | 6/15 |
+| c1 | `wm_verdict` replaced by its callee `wm_inside` | 6/15 |
+| c2 | the function returns a stored attribute instead of a function value | 0/15 |
+| c3 | no wrapper: `let $v in wm_verdict($a, t)` in the main query, with the negation over `wm_verdict($a2, t)` | 0/15 |
+| m1 | a new 17-line standalone schema (`wm_inside` copied), 2 instances | 11/15 |
+| f1 / f2 / f3 | drop the instant branch / the existence branch / both | 7/15, 7/15, 5/15 |
+| f4 | drop the `{ not {...} } or {...}` "from" disjunction | 0/15 |
+| L0 | m1 with the wrapper as a **schema** function (no `with fun`) | 11/20 |
+| L1 | L0 with one instance | 8/20 |
+| L2 | flat types, minimal `wm_inside` (two disjunctions, each with a negation branch) | 11/20 |
+| L3 | L2 with only the "from" disjunction | 7/20 |
+| L4 | L2 with only the "to" disjunction | 0/20 |
+| L5 | L2 with an instance that has no attributes | 0/20 |
+| L6 | L2 with `attestation` as an entity (no relations) | **45/100** |
+| L7 | L6 with the wrapper returning `{ boolean }` only (no concept) | 0/20 |
+| L8 | L6 with `wm_inside` inlined into `deciding` (one function) | 11/20, then 42/100 |
+| L10 | L6 with the query `$v == true; not { ...; $v2 == false; }` | 6/20 |
+| L11 | L8 with only the "from" disjunction | 9/20 |
+| L12 | L8 with only the "to" disjunction | 0/20 |
+| L13 | L8 without the parameter (constants inlined) | 0/20 |
+| **L14** | L11 without the unused second attribute = **the minimal form** | **40/100** |
+
+**Reading.** A panic needs all of the following. In each case removing the element gave 0 panics in 15-30 runs;
+that is strong evidence, not proof.
+- A function whose body has a **disjunction with a negation branch** (removing it in f4 gave 0/15).
+  - Not every such disjunction triggers. The "to" disjunction, whose two branches each assign `$v`, did not (L4 and
+    L12, 0/20 each).
+  - Nor did the trigger function with its parameter `$t` replaced by constants (L13, 0/20).
+- A function that returns a **concept together with a value** (L7: a boolean-only stream did not panic; c2: a stored
+  attribute did not).
+- The main query consumes that function once positively and once **inside `not { }`** (a3, a4 and a5 did not
+  panic).
+- Data that makes the non-negated branch match (L5).
+- The first execution on that database or server (§2.4).
+
+The following are **not required**: `with fun` (L0, L6 and L8 are schema functions), recursion, relations, nested
+function calls (L8), has-constraints after the disjunction (a1), and the outer disjunction (a2). The audit's
+earlier reading ("has-constraints after the disjunction") came from single runs on warm databases. It is withdrawn.
+
+### 2.4 Nondeterminism: when it panics
+All on L6, crash server. Logs are in `repro-minimal/results-batch-output.txt`.
+
+| Condition | Panics / runs |
+|---|---|
+| fresh database, first execution of the query | 45/100 |
+| the same database, after the query has answered once (100 repeats) | **0/100** (also e3-basis 0/100) |
+| fresh database, with a different query over the same function run first (`let $a,$v in deciding(t)`, no negation) | 13/30 (no protection) |
+| fresh database, wait 20 s after the data commit | 4/10 (no effect) |
+| database on which the query has answered; server restarted (by crashing it with another database); first run | 1/8 |
+| the same, second run after the restart | 0/10 |
+
+**Observed.**
+- The outcome is decided per first compilation or execution of a query shape, in a server process, for a database.
+- Once a run has answered, repeats in the same process never panicked (200 runs).
+- After a restart, the risk returns at a lower rate (1/8).
+- Waiting does not help, and neither does warming the function with a different query.
+
+**Suspected, not shown.**
+- Plan selection is nondeterministic between processes and between fresh databases (for example, iteration order of
+  randomly seeded hash maps in the planner), and only some plans reach the `unreachable!()` in the checker.
+- The answered plan is then cached, so repeats in the same process are safe.
+- We cannot see plans through the HTTP API, so this is a hypothesis for the engineers.
+
+### 2.5 Avoidance: supported rules versus non-reproduction
+Each candidate is semantically equivalent (same answer signature) and was run on fresh databases. "No panic in N
+runs" bounds the per-run panic rate below about 3/N (95%, rule of three).
+
+| Form | Control (original) | Candidate | Panics / runs | 95% upper bound |
+|---|---|---|---|---|
+| **Count instead of negation**: `let $n = n_other(t, $v); $n == 0;` with `fun n_other(...) -> integer: match let $a2,$v2 in deciding($t); $v2 != $v; return count;` | L6 45/100 | L6agg | **0/200** | 1.5% |
+| the same | PI-02a.q1 30/30 | pi02a-agg (two `with fun`) | **0/200** | 1.5% |
+| the same | L8 42/100 | L8agg | **0/200** | 1.5% |
+| the same | L14 40/100 | L14agg | **0/200** | 1.5% |
+| **No function stream under `not`**: write the negated pattern out (call the inner functions with bound inputs, or inline them) | L6 45/100 | L6inline | **0/200** | 1.5% |
+| the same | PI-02a.q1 30/30 | pi02a-inline (no wrapper; `wm_members`/`wm_usable`/`wm_verdict` called inside `not`) | **0/200** | 1.5% |
+| the same | L8 42/100 | L8inline | **0/200** | 1.5% |
+| the same | L14 40/100 | L14inline | **0/200** | 1.5% |
+| a schema function instead of `with fun` | e3 form | L0 / schema-fn | 11/20, 2/4 | **not an avoidance** |
+| has-constraints moved into the function ("workaround" in the pilot) | | PI-02a.q1 | 30/30 | **not an avoidance** |
+| removing the disjunction | | a2 | 15/30 | **not an avoidance** |
+| a warm-up query first | | | 13/30 | **not an avoidance** |
+
+**Verdict.** There is one supported avoidance rule (in two variants), shown on the minimal forms and the full form:
+- **Do not consume, inside `not { }`, the concept-returning stream of a function whose body has a negation inside a
+  disjunction.** Use a count-returning helper compared with 0, or write the negated pattern out.
+- Each rule was tested 0 of 200 on each of four forms (L6, L8, L14 and the full PI-02a), so 0/800 per rule. Pooled,
+  the 95% upper bound is about 0.4% per first execution, against controls of 40-45% and 100%.
+- This is an empirical rule. The mechanism is unknown, so it is not a guarantee. The project's native library now
+  uses count/min helpers.
+- Everything else in the table only reduces or moves the rate.
+
+### 2.6 A second location, `checker.rs:493:83` (value_at template)
+- **Query:** `repro/TL-P-1-493/query-part0.tql`, on fixture `e2-x-plant-1` with the project's later library
+  (schema exported in the same directory).
+- **Shape:** a disjunction branch with a negation over `wm_judged` and a comparison with a scalar function
+  `wm_depth`:
+  `{ $j == "holds"; let $d = wm_depth(...); not { $q isa located-at (...); let $jq in wm_judged($q, ...); $jq == "holds"; let $dq = wm_depth($q, ...); $dq < $d; }; } or { $j == "disputed"; };`
+- **Fresh databases:**
+  - part 0: **20 / 20** panics, all `panic.location="executor/instruction/checker.rs:493:83"`, same payload;
+  - part 1 (the same branch twice): 15 / 20.
+- We take it to be the same defect family, reaching a neighbouring `unreachable!()`.
+
+### 2.7 Impact on USWM, classification
+- **Impact.** Any read query can terminate the server process, taking every database and client on it down. There is
+  no restart policy by default. USWM's judgement layer is "holds unless a deciding attestation disagrees", and it
+  needs exactly the "consume a function, then negate the same function" form.
+- **Severity: critical** for a native architecture: a process crash that needs only small data and is
+  nondeterministic.
+- **Classification:** engine defect, CONFIRMED (two panic sites, standalone reproduction).
+
+## 3. Resource and performance items (TL-P-4 to TL-P-7)
+
+### Measurement conditions
+- **Server.** The crash server, `wm-e3-crash`: TypeDB 3.14.1, same digest, 2 GB memory cap. It was used because these
+  function libraries contain TL-P-1 shapes and may panic on first execution. No panic occurred in any timed or
+  warm-up run.
+- **Client.** HTTP, Python standard library, one read transaction per request. The times are client wall time
+  (transaction open, execution, serialisation).
+- **Isolation.** Every timed run held the machine-wide timing lock (exclusive use of the machine's TypeDB servers),
+  with `caffeinate`. The perf batch ran from 09:19 to 09:48 UTC and the breakdowns from 09:49 to 09:53. No
+  Sleep/Wake event overlapped (`pmset` log, last Wake at 08:58).
+- **Load.** Single client, a laptop (10 cores) running Docker Desktop.
+- **Datasets.** Each is a fresh database loaded from `perf/data/<set>/schema.tql` + `data.tql`:
+  - the generators were the audit's (`provenance/build_perf.py`);
+  - the schema export includes the functions;
+  - per-set sizes are in `perf/data/<set>/counts.json`.
+- **Passes.** One warm-up pass, which is the first execution and is reported separately, then the measured passes.
+- **Answers.** Row counts were identical across passes for every group (66 groups checked).
+- **Reproduce:** `python3 -I tools/perf_run.py --url ... --schema perf/data/X/schema.tql --data perf/data/X/data.tql --plan perf/plans/P.json`.
+- **Python times** are quoted from the audit (`<repo>/docs/stage-e/labs-1079/audit/`); they need the USWM library and
+  were not re-measured.
+
+### 3.1 (a) Native question context, exp3: slower than the Python reader
+- **Question.** One "question context" (perspective, knowledge time, valid time) answered natively with 6 queries
+  over the epistemic library (`judged`, `deciding`, `is_usable`, ...) and the production functions (`parts_at`,
+  `slot_values`, `slot_conflicts`, `excluded_by`).
+- **Data:** 27 entities, about 178 relations, about 1,040 ownerships (40 located-at and 45 part-of attestations,
+  30 acceptances, 8 ends).
+- **Plans:** `perf/plans/exp3-context-s11.json`, `-s12.json` (2 seeds × 20 contexts).
+
+| | median | p95 | n |
+|---|---|---|---|
+| native, seed 11 | 1,382 ms | 2,991 ms | 60 |
+| native, seed 12 | 2,071 ms | 3,366 ms | 60 |
+| native, both | **1,840 ms** | 3,277 ms | 120 |
+| audit (driver, 2026-12-15) | 2,137 ms | | 40 |
+| Python reader, same answers (audit) | 605 ms | | 40 |
+
+Per query, for seed 11, system, knowledge time "now", t = 7 (`perf/plans/exp3-breakdown-*.json`, n = 5):
+
+| Query | Median |
+|---|---|
+| `excluded_by` | **1,986 ms** |
+| `parts_at` (recursive) | 815 ms |
+| `slot_conflicts` | 350 ms |
+| `slot_values` | 114 ms |
+| `judged` | 96 ms |
+| `deciding` | 17.5 ms |
+
+`excluded_by` has three `not { ... }` over function streams, one of them over `slot_conflicts`.
+
+### 3.2 (b) Identity closure, exp2: TL-P-7 first-execution cost
+- **Question.** `same_class` for all 10 names in one query: a recursive `reach` over `linked`, with an
+  `in_conflict` check.
+- **Data:** 13 entities, about 79 relations, about 345 ownerships (12-14 same-as links, 40 attestations).
+- **Plan:** `perf/plans/exp2-identity.json` (6 seeds × 4 perspective/knowledge-time cases).
+
+| | median | p95 | max | n |
+|---|---|---|---|---|
+| warm, all seeds | **4,305 ms** | 24,893 ms | 37,520 ms | 72 |
+| audit (driver) | 7,746 ms | | 31,932 ms | 24 |
+| **first execution** (warm-up pass) | | | **291,377 ms** | 24 |
+
+- **First executions.** The first execution of the same query text on a fresh database took 54.8, 56.8, 135.6, 252.0
+  and 291.4 s for the slow cases, against 6-37 s warm. Logs: `perf/results/timings.jsonl`, records with
+  `"warmup": true`.
+- **Breakdown** (seed 3, system, now; n = 3):
+
+  | Query | Median |
+  |---|---|
+  | `link_state` (all links) | 229 ms |
+  | `linked` (all names) | 171 ms |
+  | `reach` (all names) | 1,163 ms |
+  | `in_conflict` (all names) | 2,400 ms |
+  | `same_class` (all names) | **38,120 ms** |
+
+- **The gap.** `same_class` costs about 10× the sum of its parts. Its body calls `in_conflict` in both disjunction
+  branches and `component` (which is `reach`) once in each.
+
+### 3.3 (c, d) Measurement comparison PI-10 = TL-P-4: nested negation
+- **Question.** Pairwise comparison of the measurements that are in use. The query has two levels of nested
+  `not { ... not { ... } }` over condition records, inside a 4-branch disjunction over pairs from a query-local
+  function `used()`.
+- **Data:** e2-m-length-1, with 59 entities, 182 relations and 954 ownerships.
+- **Plans:** `perf/plans/pi10-*.json`; the query is `perf/queries/PI-10-measurement-comparison.tql`.
+
+| | median | p95 | n | first execution |
+|---|---|---|---|---|
+| q1: pairs + nested negation | **1,157 ms** | 1,192 ms | 15 | 21,781 ms |
+| q2: the same function, no pairs | 111 ms | 116 ms | 15 | 173 ms |
+| Python reader (audit), whole question | 140 ms | 174 ms | 15 | |
+
+- **Result.** q1 yields 1 row from 2 compared measurements, and costs 10× q2 warm and 126× q2 at first execution.
+
+### 3.4 TL-P-5: memory use of one query over composed negations (resource exhaustion)
+- **Query.** `repro/TL-P-5/query.tql`: `wm_judged_neg`, three branches, each consuming `wm_deciding_neg` positively
+  and inside `not`, where `wm_deciding_neg` is itself a negation over `wm_kept`.
+- **Data:** `nx-lineage`, with 37 entities, 39 relations, about 20 attestations and 3 worlds.
+- **Measured** on a fresh process with a 2 GB cap (cgroup `memory.stat` anon; `repro/TL-P-5/result-memory-3.14.1.jsonl`):
+
+  | Step | anon | Time |
+  |---|---|---|
+  | after load | 123 MB | |
+  | first run | **1,424 MB** | 2,154 ms |
+  | second run | 1,449 MB | 692 ms |
+  | after deleting the database | 1,449 MB | |
+
+  An earlier run on a server that already held memory from other work answered in 10,027 ms.
+- **Not reproduced: the OOM kill itself.** The pin agent observed it twice (I-1, I-2): `OOMKilled=true` at a 2.5 GB
+  cap, with `transactionTimeoutMillis 15000` not stopping it.
+  - At 1.3 GB per first execution plus retained memory (TL-P-6), an OOM is the expected outcome on a server that has
+    already compiled other shapes.
+  - We did not observe a query that should have hit the 15 s transaction timeout, so "timeout not enforced" is
+    **unverified here**.
+- **Classification:** performance and resource problem. Severity: high. 1.3 GB for a query over about 20
+  attestations is out of proportion to the data. NEEDS CLARIFICATION on two points:
+  - Is the memory per compiled plan expected?
+  - Does `transactionTimeoutMillis` bound query compilation and execution?
+
+### 3.5 TL-P-6: memory retained after compilation (F-2)
+- **Reproduction:** `tools/memory_retention.py` with `repro/TL-P-6/steps*.json`. It measures cgroup v2
+  `memory.stat` anon after each step on a freshly recreated crash-server process.
+- **Data and queries:** the same data and library as TL-P-5, with the BR-01 queries (`wm_holds_answer` and others).
+- **Clean run** (09:48-09:49 UTC, `repro/TL-P-6/result-recreate-3.14.1.jsonl`):
+
+  | Step | anon MB |
+  |---|---|
+  | fresh process | 80 |
+  | database, schema (57 functions) and data committed | 119 |
+  | BR-01 part 0, first run (1,224 ms) | **572** (+453) |
+  | the same, second run (161 ms) | 580 |
+  | database deleted | 583 |
+  | 20 s later | 577 (**not released**) |
+  | the same database recreated and reloaded | 590 |
+  | BR-01 part 0 on it, first run (1,031 ms) | **1,310** (+720) |
+  | second run | 1,324 |
+  | database deleted | 884 |
+  | 20 s later | 884 |
+
+- **Longer run** (`repro/TL-P-6/result-3.14.1.jsonl`): memory values only. The machine slept between steps, so its
+  latencies are not reported.
+
+  | Step | anon MB |
+  |---|---|
+  | part 3 ×3 | 146 / 148 / 146 (stable) |
+  | part 2 ×3 | 187 / 188 / 194 |
+  | part 0 ×3 | 860 / 780 / 872 |
+  | part 0 with another time constant | 877 (no growth) |
+  | schema commit of one trivial function | 896 |
+  | part 0 again | **1,404** (+508: recompiled, old memory kept) |
+  | database deleted | 1,415 |
+  | 30 s later | 1,407 |
+
+- **Observed.**
+  - The first execution of a query shape costs hundreds of MB, and repeats and new constants add nothing.
+  - A schema commit forces recompilation, and the new allocation adds to the old one.
+  - Deleting the database releases nothing in one case and part of it (about 440 MB) in another.
+  - The memory is not returned within 20-30 s of idling.
+  - Sequences like this OOM-killed a 1.5 GB server in the pin agent's runs (I-5..I-7).
+- **Classification:** resource problem. It is possibly a cache without eviction, or allocator retention (freed but
+  not returned to the OS). Severity: high for a long-running server whose schema functions evolve.
+  NEEDS CLARIFICATION: is the plan or function cache bounded, and is it keyed per database and schema version?
+
+### 3.6 TL-P-7: first-execution cost
+- **Observed.** The first execution of a function-heavy query on a fresh database is often far slower than later
+  runs:
+
+  | Query | First | Warm |
+  |---|---|---|
+  | `same_class` | up to 291 s | 6-37 s |
+  | PI-10 q1 | 21.8 s | 1.16 s |
+  | BR-01 part 0 | 1.2-1.4 s | 0.16-0.24 s |
+
+- **Connection to TL-P-6.** The same first executions allocate the retained memory, so the first-run cost and the
+  memory growth are probably the same mechanism.
+- **Suspected cause, not shown.** Planning or compilation of nested function calls (each function body planned per
+  call site and per binding mode), which would also explain why repeats with other constants are cheap.
+- **Classification:** performance problem. Severity: medium-high. A native service would need warm-up after every
+  start and schema change. NEEDS CLARIFICATION.
+
+### 3.7 What is known and what is suspected about the cost
+**Known (measured).**
+- Cost grows with the composition of functions under negation, not with data: the datasets have 13-60 entities.
+- Removing one negation level (PI-10 q2) or the pairwise join cuts the cost about 10×.
+- In exp2 the composed `same_class` costs about 10× the sum of its parts.
+- First executions are 5-120× slower than warm ones, and they allocate 0.4-1.3 GB that stays allocated.
+- Every warm answer is identical across passes.
+
+**Suspected.**
+1. **Repeated evaluation.** A function called in several branches or under `not`, with the same arguments, is
+   evaluated per call site and per outer row. We saw no sign of sharing or tabling across call sites, which fits
+   `same_class` and `excluded_by`.
+2. **Recursion.** `reach` re-derives link states for every step of the recursion (`judged` per link per level).
+3. **Negation.** A negation over a function stream is evaluated per outer binding.
+4. **Planning.** Compilation per call site and binding mode drives the first-execution cost and the memory (TL-P-6,
+   TL-P-7).
+
+All four need engine-side confirmation: the HTTP API does not expose plans or profiles.
+
+## 4. Language and engine items TL-1 to TL-9 and TL-P-2, TL-P-3 (re-verified on 3.14.1)
+
+**How these were checked.**
+- Every item was re-run on 2026-12-15 against the lab server, TypeDB CE 3.14.1 with the same image digest, over HTTP.
+- Each item has a self-contained probe: `repro/<id>/probe.tqlx`, a small schema, data and queries.
+- Each probe's verbatim output is in `repro/<id>/result-3.14.1.txt`.
+- Run any probe with `python3 -I tools/probe.py --url http://127.0.0.1:8000 repro/<id>/probe.tqlx`. It creates a
+  database, runs the steps and deletes the database.
+
+**Classification terms.**
+- Classes: *engine defect*, *language limitation*, *performance problem*, *query-formulation issue*,
+  *documentation gap*.
+- Status: CONFIRMED defect, or NEEDS ENGINEERING CLARIFICATION (by design? planned?).
+
+**USWM.** USWM is the project: a bitemporal, multi-perspective world-model ontology. It aims to run its semantics
+(acceptance, supersession, validity intervals, identity closure, functional slots, frames, measurement) as TypeDB
+functions.
+
+### TL-1 `min`/`max` built-ins reject `datetime-tz`
+- **Minimal TypeQL:** `match $w isa window, has from-t $s, has to-t $e; let $m = min($s, $e);`, where `from-t` and
+  `to-t` are `datetime-tz`.
+- **Expected:** the earlier of the two instants. Datetimes are totally ordered, `<` works on them, and
+  `reduce $m = min($x)` over a stream of datetimes works.
+- **Actual:**
+  `[CEX12] Built-in function 'std::math::min' cannot be applied to arguments of type 'datetime-tz'. [QUA3] Error inferring correct expression types.`
+  - Controls: `min(1.0, 2.0)` gives `1.0` and `min(1, 2)` gives `1`.
+- **Workarounds, both verified:**
+  - `{ $s < $e; let $m = $s; } or { $s >= $e; let $m = $e; };`
+  - `reduce $m = min($x);` over a stream.
+- **USWM impact:** low. Knowledge limits along a world lineage need the tightest bound; the disjunction costs one
+  extra branch per use.
+- **Classification:** language limitation (an inconsistency between the scalar built-in and the reducer).
+  Severity: low.
+- **Status:** NEEDS CLARIFICATION. Is the scalar `min`/`max` meant to be numeric only?
+
+### TL-2 A type variable cannot be bound from a string value
+- **Minimal TypeQL:**
+  - `match let $n = "located-at"; $t label $n;`
+  - `match $t label located-at; $s isa slot-decl, has slot-predicate $p; $p == $t;`
+- **Expected:** USWM stores declarations as data (`slot-predicate "located-at"`). It would like a generic function
+  to reach the type those strings name.
+- **Actual:**
+  - First query: `[TQL03] ... parsing error: expected identifier Near 1:38`.
+  - Second query: `[REP1] The variable 't' cannot be declared as both a 'AttributeOrValue' and as a 'Type'.`
+- **The opposite direction works.** `let $l = label($t); $p == $l;` matches, and role labels come back scoped
+  (`located-at:located`).
+- **Workaround:** compare with `label($t)`, store scoped role labels, or generate one function per declaration.
+- **USWM impact:** medium. Generic data-driven slot functions work only through `label()`.
+- **Classification:** language limitation, probably by design (types are bound statically). Severity: low.
+- **Status:** NEEDS CLARIFICATION. Confirm that string-to-type lookup is intentionally unsupported, and that
+  `label()` comparison is the supported idiom (documentation).
+
+### TL-3 Missing math built-ins (`sqrt`, `erf`, `atan2`); string concatenation EXISTS (correction)
+- **Minimal TypeQL:** `match let $x = sqrt(2.0);`, and likewise `erf(1.0)`, `atan2(1.0, 1.0)` and `concat("a", "b")`.
+- **Actual:** `[REP4] Could not resolve function with name 'sqrt'.`, and the same error for `erf`, `atan2` and
+  `concat`.
+- **Corrections to the audit.**
+  - `"a" + "b"` returns `"ab"`, so string concatenation exists as `+`.
+  - `2.0 ^ 0.5` returns `1.4142135623730951`, so the power operator gives `sqrt`.
+  - `abs`, `round`, `floor` and `ceil` work.
+  - What is really missing is `erf` and the trigonometric functions (`atan2` and others). The audit's "no concat" and
+    "no sqrt" are withdrawn: the first is a documentation gap, the second is covered by `^`.
+- **Workaround:** compute coverage levels (erf) at write time; compare angles algebraically; use `+` and `^`.
+- **USWM impact:** low (only reporting).
+- **Classification:** language limitation (erf, trigonometry) plus a documentation gap (`+` on strings, `^ 0.5`).
+  Severity: low.
+- **Status:** NEEDS CLARIFICATION (roadmap for math built-ins).
+
+### TL-4 Value-carrying recursion over a cyclic graph does not terminate
+- **Minimal TypeQL:** frames `f0..f3` joined by `link (child, parent)` relations that own `dx`. The recursive function:
+  ```
+  fun offset_to($f: frame, $to: frame) -> { double }:
+    match { $l isa link (child: $f, parent: $to), has dx $d; let $o = $d; } or
+          { $l isa link (child: $f, parent: $g), has dx $d; let $r in offset_to($g, $to); let $o = $d + $r; };
+    return { $o };
+  ```
+- **Expected and actual, by graph shape:**
+  - Acyclic chain: one answer, `7.0`. This is correct.
+  - After a closing edge `f3 -> f0`: `offset_to(f0, f3) ... limit 20` returns `7, 22, 37, 52, ...`, one new value per
+    trip round the cycle. Without `limit` it would not terminate; the unlimited query was deliberately not run.
+  - Control: entity-only recursion (`reach`) on the same cycle terminates with 4 frames (set semantics).
+- **Workaround:**
+  - Pass a hop budget (`$n > 0; let $n2 = $n - 1;`).
+  - Simple-path enumeration still needs a visited set, which needs list values (TL-5, TL-P-2).
+- **USWM impact:** high for native frame-chain resolution (`transform_between` over arbitrary frame graphs). Chain
+  agreement across cycles stays in the client.
+- **Classification:** language limitation, by design. The fixpoint is a set of distinct answers, and every value is
+  new. Severity: medium.
+- **Status:** NEEDS CLARIFICATION. Is there, or will there be, a bounded or cycle-safe recursion idiom? Is
+  non-termination without an error intended (no depth or row guard)?
+
+### TL-5 No list values in expressions or function returns
+- **Minimal TypeQL:**
+  - `match let $l = [1, 2];`
+  - `fun pair() -> integer[]: ... return first [$x, $x];`
+- **Actual:**
+  - `[REP1] The variable 'l' cannot be declared as both a 'ValueList' and as a 'Value'. [CEX20] Error building expression reprentation.`
+  - `[TQL03] ... parsing error: expected var Near 4:15`.
+- **Expected:** USWM wants to return a path or route (an ordered list of frames or hops) from a function.
+- **Workaround:** return one row per hop (hop index, edge) and assemble the path in the client.
+- **USWM impact:** medium (paths, provenance routes, `changes` segments).
+- **Classification:** language limitation. Severity: medium.
+- **Status:** NEEDS CLARIFICATION. Are list values planned? (The grammar mentions `ValueList` and `list_index`.)
+
+### TL-6 No composite keys and no uniqueness of role players
+- **Minimal TypeQL:**
+  - `define relation pair-test, relates l, relates r, owns name @key(l, r);`
+  - `define relation pair-test2, relates l @unique;`
+  - Two identical `located-at (located: $x, place: $p)` inserts.
+- **Actual:**
+  - First define: `[TQL03] ... expected annotation Near 1:63`.
+  - Second define: `[ANN5] Annotation '@unique' is not supported for relates.`
+  - Both inserts commit, and `count` = 2.
+  - `put $r isa located-at (located: $x);` matched the two existing relations, which also have a `place`, and inserted
+    nothing. So `put` is not exact-content identity either.
+- **Workaround:** a client-computed canonical key string held as `@key`.
+- **USWM impact:** medium. Exact content identity (SD-CORE-1) depends on client-side keys.
+- **Classification:** language limitation, by design. Severity: medium.
+- **Status:** NEEDS CLARIFICATION (roadmap for composite or role-player uniqueness).
+
+### TL-7 `@card` counts stored instances only
+- **Minimal TypeQL:** `entity item, plays located-at:located @card(0..1);`, and one item located at two places with
+  different `valid-from`.
+- **Actual (at commit):**
+  `[CNT5] Constraint '@card(0..1)' has been violated: found 2 instances. [DVL12] Instance [...] of type 'item' violated constraint for playing role type 'located-at:located'.`
+- **Assessment:** this is correct, by design. Cardinality is a storage constraint, while USWM's functional slots are
+  judgement-time constraints (per world, perspective and valid time).
+- **Workaround:** conflict functions (`slot_conflicts`).
+- **USWM impact:** low.
+- **Classification:** none: this is a design fact, and no defect is claimed. Severity: informational.
+- **Status:** CONFIRMED as by-design behaviour (no action needed).
+
+### TL-8 Struct values: definable, but no insert literal found
+- **Minimal TypeQL:**
+  - The define is accepted:
+    `struct window: earliest value datetime-tz, latest value datetime-tz?; attribute probe-window, value window;`
+  - Three insert forms all fail to parse:
+    - `has probe-window window { earliest: ... }` → `[TQL03] ... expected PLUS, MINUS, TIMES, DIVIDE, POWER, MODULO, or NAMESPACE_SEP`
+    - `has probe-window { earliest: ..., latest: ... }` → `[TQL03] ... expected comparator, expression_base, or var`
+    - `let $w = window { ... }` → `[TQL03]` (same message as the first form)
+- **USWM impact:** low. Scalar attributes are used instead.
+- **Classification:** documentation gap, or not implemented. Severity: low.
+- **Status:** NEEDS CLARIFICATION. Is there a struct literal syntax in 3.14, or are struct writes not yet supported?
+
+### TL-9 Variable scoping across disjunction branches (REP44) and stage assignment (CEX18)
+- **TL-9c (recursive function reusing a non-output variable across branches):**
+  ```
+  fun reach2($f: node) -> { node }:
+    match { $c isa link2 (a: $f, b: $g); } or { $c isa link2 (b: $f, a: $g); } or
+          { $c isa link2 (a: $f, b: $m); let $g in reach2($m); } or { $c isa link2 (b: $f, a: $m); let $g in reach2($m); };
+    return { $g };
+  ```
+  - Result: `[REP44] The variable 'm' must be bound to a value before it's used. [FRP4] Function pattern contains an error.`
+  - The caret points at branch 1, which does not mention `$m`.
+- **TL-9d (a name bound in one branch and inside a nested negation in another):**
+  - Pattern: `{ ... $a has valid-from-earliest $se; $se == $t; ... } or { $eb != "instant"; { not { $a has valid-from-latest $se; }; } or { $a has valid-from-latest $se; $se <= $t; }; ... }`
+  - Result: `[REP44] The variable 'se' must be bound to a value before it's used.`
+- **Not reproduced.** Plain reuse of a name across two branches without a negation or recursive call was accepted
+  (`inside_a`, `inside_c` in the probe).
+- **TL-9b, function output in one branch and an expression in another:**
+  - Value-typed function: `[CEX18] The variable 'v' cannot be assigned to, as it was already assigned in a previous stage.`
+    (in `repro/TL-P-3`).
+  - Attribute-typed function: `[REP1] ... declared as both a 'Thing' and as a 'Value'`. That is a legitimate type
+    error.
+- **Expected:** branch-local variables are independent across `or` branches, so both REP44 forms are logically
+  well-formed.
+- **Workaround:** distinct names per branch; bind function outputs to a fresh name, then copy.
+- **USWM impact:** low (a rewrite cost). The error message points at the wrong branch and misnames a concept variable
+  as a "value".
+- **Classification:** engine defect (scoping) or documentation gap. Severity: low.
+- **Status:** NEEDS CLARIFICATION. Are branch-local names meant to be shared across branches? The error message at
+  least is misleading.
+
+### TL-P-2 Function parameters cannot be lists
+- **Minimal TypeQL:** `fun visit($f: frame, $seen: string[]) -> { frame }: match ...; not { $id in $seen; }; ...`
+- **Actual:** `[TQL03] ... parsing error: expected type_constraint_base, thing_constraint, relation, comparator, list_index, IS, PLUS, MINUS, TIMES, DIVIDE, POWER, or MODULO Near 3:62`.
+  The control, with a scalar `string` parameter, is accepted.
+- **USWM impact:** medium. A recursive path search cannot carry a visited set, so it cannot report cycles or
+  completeness (see TL-4).
+- **Classification:** language limitation, the same family as TL-5. Severity: medium.
+- **Status:** NEEDS CLARIFICATION.
+
+### TL-P-3 One variable cannot be assigned from function calls in two disjunction branches
+- **Minimal TypeQL:** `{ $c has polarity true; let $r = pos_ok($c); } or { $c has polarity false; let $r = neg_ok($c); };`
+- **Actual:** `[CEX7] Variable 'r' cannot be assigned to multiple times in the same branch.`
+- **Controls:**
+  - The same disjunction assigning literals (`let $r = true;` / `let $r = false;`) is accepted and answers 2 rows.
+  - Mixing `let $v = $s` and `let $v in scores($c)` gives `[CEX18] The variable 'v' cannot be assigned to, as it was already assigned in a previous stage.`
+- **Expected:** the branches are alternatives, so `$r` is assigned once per answer, and the message ("same branch")
+  is wrong about where the conflict is.
+- **Workaround:** bind a concept per branch and call both functions once after the disjunction (verified).
+- **USWM impact:** low-medium (rewrites in judgement functions).
+- **Classification:** engine defect (an inconsistency between literal and function assignment) or language
+  limitation. Severity: low.
+- **Status:** NEEDS CLARIFICATION. The literal case is accepted, so we suspect a defect in the function-call path.
+
+## 5. What works well (positive findings)
+
+These are summarised from the earlier audit. The figures are cited from its evidence and were not re-measured here.
+- Evidence: `<repo>/docs/stage-e/labs-1079/audit/nat-experiments/*.out`, `py-independent-matrix.md` §2-3 and
+  `http-results.json`.
+- The function libraries are reproduced in the exported schemas in `perf/data/*/schema.tql`:
+  - `exp2-*`: the epistemic library (`is_accepted`, `is_superseded`, `is_usable`, `inside`, `verdict_at`,
+    `deciding`, `judged`) plus identity;
+  - `exp3-*`: the epistemic library plus production functions;
+  - `e2-*`: the pilot library `wm_*`.
+- The pilot queries are in `perf/positive/`.
+
+### Differential correctness: native TypeQL functions against the reference Python semantics
+Random graphs, several seeds, 0 differences in every experiment.
+
+| Experiment | What was compared | Comparisons | Differences |
+|---|---|---|---|
+| exp1 holds-at-time | judgement of every content (acceptance, supersession, polarity, uncertain and half-open validity, knowledge time, 2 perspectives) | 3,240 judgements (108 cases × 30 contents) | 0 |
+| exp1b lineage | visibility and judgement through branching worlds (4 worlds) | 1,088 contents | 0 |
+| exp2 identity | same-as classes, with conflicts blocking merges (recursive closure) | 24 cases × 10 names | 0 |
+| exp3 production | `parts`, `value_at` (functional slots), `holds` with support and conflicts, against the production library | 2,320 comparisons (240 + 160 + 640 + 640 + 640) | 0 |
+| pilot (py-independent) | 19 of 20 benchmark questions answered by TypeQL alone over HTTP | 19 questions | 0 |
+
+So the semantics USWM needs (bitemporal judgement, perspectives, acceptance and supersession, identity closure,
+functional-slot conflicts, ordering, causal lifting) are **expressible** in TypeDB 3.14.1 functions and give the
+same answers.
+
+### Where native execution is faster
+The pilot measured HTTP medians, a single client and small data (`py-independent-matrix.md` §2).
+- **Temporal ordering** (`wm_before`, PI-07a-d): 3.5-7.3 ms in 1 round trip, against 13.7-15.2 ms and 10 driver
+  queries in Python (**2-4×**).
+- **Identity check** (PI-05a, same-as judged timelessly): 15.4 ms and 3 round trips, against 30.5 ms and 33 queries
+  (**2×**).
+- **Causal lifting** (PI-08, DI-28): 73.0 ms in 1 round trip, against 146.7 ms, 128 queries and 40 transactions
+  (**2×**).
+- **Round trips** fall from 8-128 driver queries (1-40 transactions) per question to **1-3 HTTP queries**.
+
+Section 3 covers where native execution is slower.
+
+## 6. Classification summary, ranked by impact on a native (functions-in-the-database) architecture
+
+| Rank | Id | Item | Class | Status | Severity |
+|---|---|---|---|---|---|
+| 1 | TL-P-1 | read query panics the server (`checker.rs:485:83`, `:493:83`), nondeterministic on first execution | engine defect | **CONFIRMED defect** (standalone reproduction, 40/100) | critical |
+| 2 | TL-P-6 | memory from compiling composed-function queries retained; schema commit recompiles without freeing; database delete does not reliably free | resource problem | reproduced; NEEDS CLARIFICATION (unbounded cache? allocator?) | high |
+| 3 | TL-P-5 | one query over composed negations allocates about 1.3 GB on about 20 attestations; OOM kills in combination with TL-P-6; transaction timeout reported not to stop it (unverified here) | resource / performance problem | reproduced (memory); NEEDS CLARIFICATION | high |
+| 4 | TL-P-7 | first execution 5-120× slower than warm (up to 291 s) | performance problem | reproduced; NEEDS CLARIFICATION | medium-high |
+| 5 | TL-P-4 + exp2/exp3 | composed functions: nested negation 10×, identity closure about 10× the sum of its parts, a question context 3× the Python reader | performance problem | measured; NEEDS CLARIFICATION (sharing or tabling of function calls?) | medium-high |
+| 6 | TL-4 | value-carrying recursion over cycles never terminates (no error, no guard) | language limitation | NEEDS CLARIFICATION (by design?) | medium |
+| 7 | TL-5, TL-P-2 | no list values and no list parameters (no paths, no visited sets) | language limitation | NEEDS CLARIFICATION (planned?) | medium |
+| 8 | TL-6 | no composite keys and no uniqueness of role players | language limitation | NEEDS CLARIFICATION (roadmap) | medium |
+| 9 | TL-P-3 | CEX7 when two branches assign one variable from function calls (literals accepted) | suspected engine defect / limitation | NEEDS CLARIFICATION | low-medium |
+| 10 | TL-9 | REP44 for branch-local names reused with recursion or nested negation; misleading message | suspected defect / documentation | NEEDS CLARIFICATION | low |
+| 11 | TL-8 | struct-valued attributes definable; no insert literal found | documentation gap / not implemented | NEEDS CLARIFICATION | low |
+| 12 | TL-1 | scalar `min`/`max` reject datetime-tz (`reduce min` accepts) | language limitation | NEEDS CLARIFICATION | low |
+| 13 | TL-3 | no `erf`, `atan2` or trigonometry (string `+` and `^` exist: corrected) | language limitation / documentation gap | NEEDS CLARIFICATION | low |
+| 14 | TL-2 | a type cannot be bound from a string (use `label()`) | language limitation (probably by design) | NEEDS CLARIFICATION | low |
+| 15 | TL-7 | `@card` counts stored instances | by design | CONFIRMED as intended; no action | informational |
+
+**Questions for the engineers, in priority order.**
+1. Is TL-P-1 known? A backtrace with `RUST_BACKTRACE=1` on `repro-minimal/` would locate the plan variant.
+2. Is plan or compiled-function memory bounded, and what releases it (TL-P-5..7)?
+3. Are function calls with equal arguments shared or tabled within a query (TL-P-4)?
+4. What is the intended idiom for "holds unless a deciding fact disagrees"? We currently use count helpers.
+
+## 7. Files and reproduction index
+- `README.md`: the package contents.
+- `repro-minimal/`: TL-P-1 minimal form (`schema.tql`, `data.tql`, `query.tql`) and its runner (`run_repro.py`,
+  `tdbhttp.py`). Also in this directory:
+  - the reduction steps (`reduction-early/`, `reduction/`);
+  - the avoidance candidates (`avoidance/`);
+  - every run log (`results-*.jsonl`, `results-batch-output.txt`).
+- `repro/TL-P-1/`: the full fixture reproduction, with the original pilot queries and the server logs.
+- `repro/TL-P-1-493/`: the second panic site.
+- `repro/TL-P-5/`, `repro/TL-P-6/`: the memory reproductions and measurements.
+- `repro/TL-1` … `repro/TL-9`, `repro/TL-P-2`, `repro/TL-P-3`: probes (`probe.tqlx`) with verbatim results
+  (`result-3.14.1.txt`).
+- `perf/`: datasets (`data/<set>/schema.tql`, `data.tql`, `counts.json`), timing plans (`plans/`), the plan
+  generator (`make_plans.py`), results (`results/`) and the positive-finding queries (`positive/`).
+- `tools/`: the runners (standard library only): `run_repro.py`, `rate.sh`, `probe.py`, `perf_run.py`,
+  `memory_retention.py`, `restart_test.py`, `dump_typeql.py`; and `import_driver.py` (typedb-driver).
+- `provenance/`: how the datasets were made from the USWM repository. Not needed to run anything.
+
+**Data.**
+- All data is synthetic benchmark or generator data: invented people, places and devices, with no real records.
+- No database contents were retained from any non-disposable server.
+- The only credentials anywhere are the local defaults `admin` / `password`.

@@ -1,0 +1,60 @@
+### schema | schema commit
+define
+attribute time-point @abstract, value datetime-tz;
+attribute valid-from-earliest, sub time-point; attribute valid-from-latest, sub time-point;
+attribute end-basis, value string; attribute polarity, value boolean;
+relation attestation, relates content, owns end-basis, owns polarity, owns valid-from-earliest, owns valid-from-latest;
+entity thing0, plays attestation:content;
+fun latest_from($a: attestation) -> { valid-from-latest }:
+  match $a has valid-from-latest $l;
+  return { $l };
+### TL-9a variable $se bound in two disjunction branches with different roles, not the output (FAILS) | schema
+define
+fun inside_a($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a has end-basis $eb;
+    { $eb == "instant"; $a has valid-from-earliest $se, has valid-from-latest $sl; $se == $t; $sl == $t; let $v = true; } or
+    { $a has polarity true; $a has valid-from-earliest $se; $t < $se; let $v = false; };
+  return { $v };
+### TL-9a variant: plain re-use of the same name in two branches | schema
+define
+fun inside_c($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    { $a has valid-from-earliest $se; $se == $t; let $v = true; } or
+    { $a has valid-from-earliest $se; $t < $se; let $v = false; };
+  return { $v };
+### TL-9a control: distinct names per branch (accepted) | schema
+define
+fun inside_b($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a has end-basis $eb;
+    { $eb == "instant"; $a has valid-from-earliest $se, has valid-from-latest $sl; $se == $t; $sl == $t; let $v = true; } or
+    { $a has polarity true; $a has valid-from-earliest $se2; $t < $se2; let $v = false; };
+  return { $v };
+### TL-9b `let $kl = expr` in one branch, `let $kl in f()` in the other (FAILS) | read
+match $a isa attestation, has valid-from-earliest $e;
+  { $a has end-basis "instant"; let $kl = $e; } or { $a has end-basis "stated"; let $kl in latest_from($a); };
+### TL-9b workaround: fresh name for the function output, then copy | read
+match $a isa attestation, has valid-from-earliest $e;
+  { $a has end-basis "instant"; let $kl = $e; } or { $a has end-basis "stated"; let $kl0 in latest_from($a); let $kl = $kl0; };
+### TL-9c recursive function reusing $c and $m across branches (REP44 shape from the project's schema notes) | schema
+define
+relation link2, relates a, relates b;
+entity node, plays link2:a, plays link2:b;
+fun reach2($f: node) -> { node }:
+  match
+    { $c isa link2 (a: $f, b: $g); } or
+    { $c isa link2 (b: $f, a: $g); } or
+    { $c isa link2 (a: $f, b: $m); let $g in reach2($m); } or
+    { $c isa link2 (b: $f, a: $m); let $g in reach2($m); };
+  return { $g };
+### TL-9d value variable used in a later branch-local comparison, named like another branch's binding | schema
+define
+fun inside_d($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a has end-basis $eb;
+    { $eb == "instant"; $a has valid-from-earliest $se; $se == $t; let $v = true; } or
+    { $eb != "instant";
+      { not { $a has valid-from-latest $se; }; } or { $a has valid-from-latest $se; $se <= $t; };
+      let $v = true; };
+  return { $v };

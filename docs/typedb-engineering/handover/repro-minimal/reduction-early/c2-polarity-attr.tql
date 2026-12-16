@@ -1,0 +1,7 @@
+with fun deciding() -> { attestation, polarity }:
+  match
+    $a isa attestation, has polarity $v;
+  return { $a, $v };
+match let $a, $v in deciding();
+  not { let $a2, $v2 in deciding(); $v2 != $v; };
+select $a, $v;

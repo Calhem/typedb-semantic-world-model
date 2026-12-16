@@ -1,0 +1,52 @@
+Wed Dec 16 09:05:15 UTC 2026
+## ladder (20 fresh runs each)
+L0-schema-fn SUMMARY {"query": "query.tql", "runs": 20, "answered": 9, "died": 11, "death_rate": 0.55, "answer_signatures": {"2 rows/ad154394e0": 9}, }
+L1-one-attestation SUMMARY {"query": "query.tql", "runs": 20, "answered": 12, "died": 8, "death_rate": 0.4, "answer_signatures": {"1 rows/5029e3b3e7": 12}, }
+L2-flat-min-inside SUMMARY {"query": "query.tql", "runs": 20, "died": 11, "answered": 9, "death_rate": 0.55, "answer_signatures": {"1 rows/c501bace80": 9}, }
+L3-one-disjunction SUMMARY {"query": "query.tql", "runs": 20, "answered": 13, "died": 7, "death_rate": 0.35, "answer_signatures": {"1 rows/c501bace80": 13}, }
+L4-neg-branch-assigns SUMMARY {"query": "query.tql", "runs": 20, "answered": 20, "death_rate": 0.0, "answer_signatures": {"1 rows/c501bace80": 20}, }
+L5-no-attributes-data SUMMARY {"query": "query.tql", "runs": 20, "answered": 20, "death_rate": 0.0, "answer_signatures": {"1 rows/c501bace80": 20}, }
+L7-bool-stream SUMMARY {"query": "query.tql", "runs": 20, "answered": 20, "death_rate": 0.0, "answer_signatures": {"1 rows/5cf2041f18": 20}, }
+L8-inlined SUMMARY {"query": "query.tql", "runs": 20, "answered": 9, "died": 11, "death_rate": 0.55, "answer_signatures": {"1 rows/ee45f63edb": 9}, }
+L10-eq-false SUMMARY {"query": "query.tql", "runs": 20, "answered": 14, "died": 6, "death_rate": 0.3, "answer_signatures": {"1 rows/7f310321cf": 14}, }
+## L6 minimal (100 fresh runs)
+L6 SUMMARY {"query": "query.tql", "runs": 100, "answered": 55, "died": 45, "death_rate": 0.45, "answer_signatures": {"1 rows/ee45f63edb": 55}, }
+## avoidance, minimal (200 fresh runs each)
+L6agg SUMMARY {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, }
+L6inline SUMMARY {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, }
+## avoidance, full fixture PI-02a.q1 (control 30, candidates 200)
+pi02a-original SUMMARY {"query": "pi02a-original.tql", "runs": 30, "died": 30, "death_rate": 1.0, "answer_signatures": {}, }
+pi02a-agg SUMMARY {"query": "pi02a-agg.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/bf0cf4a771": 200}, }
+pi02a-inline SUMMARY {"query": "pi02a-inline.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/bf0cf4a771": 200}, }
+## conditions on L6
+warm-up-other-query SUMMARY {"query": "query.tql", "runs": 30, "died": 13, "answered": 17, "death_rate": 0.433, "answer_signatures": {"1 rows/ee45f63edb": 17}, "died_on_runs": [1, 4, 6, 11, 14, 15, 17, 18, 21, 24, 25, 28, 30]}
+sleep-20s-after-load SUMMARY {"query": "query.tql", "runs": 10, "answered": 6, "died": 4, "death_rate": 0.4, "answer_signatures": {"1 rows/ee45f63edb": 6}, "died_on_runs": [4, 6, 8, 9]}
+same-db-repeat-100 SUMMARY {"query": "query.tql", "runs": 100, "answered": 100, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 100}, "died_on_runs": []}
+## restart test
+{"A warm-up outcomes": ["died", "answered"]}
+{"cycle": 1, "B crashed server": true, "A first after restart": "answered", "A second": "answered"}
+{"cycle": 2, "B crashed server": false, "A first after restart": "answered", "A second": "answered"}
+{"cycle": 3, "B crashed server": true, "A first after restart": "answered", "A second": "answered"}
+{"cycle": 4, "B crashed server": true, "A first after restart": "answered", "A second": "answered"}
+{"cycle": 5, "B crashed server": true, "A first after restart": "died", "A second": "answered"}
+{"cycle": 6, "B crashed server": true, "A first after restart": "answered", "A second": "answered"}
+{"cycle": 7, "B crashed server": true, "A first after restart": "answered", "A second": "answered"}
+{"cycle": 8, "B crashed server": true, "A first after restart": "answered", "A second": "answered"}
+{"cycle": 9, "B crashed server": true, "A first after restart": "answered", "A second": "answered"}
+{"cycle": 10, "B crashed server": false, "A first after restart": "answered", "A second": "answered"}
+SUMMARY {"cycles_with_restart": 8, "A_died_first_after_restart": 1, "A_died_second": 0}
+Wed Dec 16 09:18:48 UTC 2026
+Wed Dec 16 09:54:07 UTC 2026
+L11-inl-from-only SUMMARY {"query": "query.tql", "runs": 20, "answered": 11, "died": 9, "death_rate": 0.45, "answer_signatures": {"1 rows/ee45f63edb": 11}, }
+L12-inl-to-only SUMMARY {"query": "query.tql", "runs": 20, "answered": 20, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 20}, }
+L13-inl-no-param SUMMARY {"query": "query.tql", "runs": 20, "answered": 20, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 20}, }
+L8 100: SUMMARY {"query": "query.tql", "runs": 100, "answered": 58, "died": 42, "death_rate": 0.42, "answer_signatures": {"1 rows/ee45f63edb": 58}, }
+Wed Dec 16 09:56:47 UTC 2026
+L8agg SUMMARY {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, }
+L8inline SUMMARY {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, }
+Wed Dec 16 09:57:14 UTC 2026
+Wed Dec 16 09:57:28 UTC 2026
+L14 100: SUMMARY {"query": "query.tql", "runs": 100, "died": 40, "answered": 60, "death_rate": 0.4, "answer_signatures": {"1 rows/ee45f63edb": 60}, }
+L14agg SUMMARY {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, }
+L14inline SUMMARY {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, }
+Wed Dec 16 10:00:08 UTC 2026

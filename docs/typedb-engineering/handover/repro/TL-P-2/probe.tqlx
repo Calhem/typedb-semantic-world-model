@@ -1,0 +1,15 @@
+### schema | schema commit
+define
+attribute fid, value string;
+entity frame, owns fid @key, plays link:a, plays link:b;
+relation link, relates a, relates b;
+### function with a list parameter (visited set) (FAILS: syntax) | schema
+define
+fun visit($f: frame, $seen: string[]) -> { frame }:
+  match $l isa link (a: $f, b: $g); $g has fid $id; not { $id in $seen; };
+  return { $g };
+### control: scalar parameters (accepted) | schema
+define
+fun visit1($f: frame, $seen: string) -> { frame }:
+  match $l isa link (a: $f, b: $g); $g has fid $id; $id != $seen;
+  return { $g };

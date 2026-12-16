@@ -1,0 +1,8 @@
+match
+  $w isa world, has wm-id "v1";
+  $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa existence (existent: $m1);
+  let $a, $v, $d in wm_deciding($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-11T09:00:00Z);
+  $a has wm-id $aid, has polarity $pol;
+select $aid, $v, $pol;
+distinct;

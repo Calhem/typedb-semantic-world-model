@@ -1,0 +1,19 @@
+### schema | schema commit
+define
+attribute from-t, value datetime-tz; attribute to-t, value datetime-tz; attribute score, value double;
+entity window, owns from-t, owns to-t, owns score;
+### data | write commit
+insert $w isa window, has from-t 2026-11-01T09:00:00Z, has to-t 2026-11-05T09:00:00Z, has score 0.5;
+### TL-1 min over two datetime-tz values (FAILS) | read
+match $w isa window, has from-t $s, has to-t $e; let $m = min($s, $e);
+### control: min over doubles | read
+match let $m = min(1.0, 2.0);
+### control: min over integers | read
+match let $m = min(1, 2);
+### workaround 1: two-branch disjunction | read
+match $w isa window, has from-t $s, has to-t $e;
+  { $s < $e; let $m = $s; } or { $s >= $e; let $m = $e; };
+select $m;
+### workaround 2: reduce over a stream of datetimes | read
+match $w isa window, has $x; { $x isa from-t; } or { $x isa to-t; };
+reduce $m = min($x);

@@ -1,0 +1,19 @@
+server: {"distribution":"TypeDB CE","version":"3.14.1"}
+--- schema: at most one location per object (schema, commit): HTTP 200, 3.5 ms
+    > define
+    > attribute name, value string; attribute valid-from, value datetime-tz;
+    > entity place, owns name, plays located-at:place;
+    > entity item, owns name, plays located-at:located @card(0..1);
+    > relation located-at, relates located, relates place, owns valid-from;
+    {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+--- the object located at two places at DIFFERENT times (FAILS at commit) (write, commit): HTTP 400, 1.7 ms
+    > insert $x isa item, has name "x"; $p isa place, has name "p"; $q isa place, has name "q";
+    >   located-at (located: $x, place: $p), has valid-from 2026-11-01T00:00:00Z;
+    >   located-at (located: $x, place: $q), has valid-from 2026-11-05T00:00:00Z;
+    {"code":"CNT5","message":"[CNT5] Constraint '@card(0..1)' has been violated: found 2 instances.
+    [DVL12] Instance [1E00 0100 0000 0000 0000 00] of type 'item' violated constraint for playing role type 'located-at:located'.
+    [COW5] Concept write failed due to a data validation error.
+    [DCT3] Data commit error.
+    [SRV19] Data commit failed.
+    [TSV5] Data transaction commit failed.
+    [HSR18] Error while committing single-query transaction."}

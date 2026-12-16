@@ -1,0 +1,3 @@
+match let $a, $v in deciding(2026-11-10T09:00:00Z); $v == true;
+  not { let $a2, $v2 in deciding(2026-11-10T09:00:00Z); $v2 == false; };
+select $a;

@@ -1,0 +1,11 @@
+### schema: a struct and a struct-valued attribute (accepted) | schema commit
+define
+struct window: earliest value datetime-tz, latest value datetime-tz?;
+attribute probe-window, value window;
+entity world, owns probe-window;
+### insert form 1 (FAILS) | write
+insert $x isa world, has probe-window window { earliest: 2026-01-01T00:00:00Z };
+### insert form 2 (FAILS) | write
+insert $x isa world, has probe-window { earliest: 2026-01-01T00:00:00Z, latest: 2026-01-02T00:00:00Z };
+### insert form 3: struct literal in a let (FAILS?) | write
+match let $w = window { earliest: 2026-01-01T00:00:00Z }; insert $x isa world, has probe-window == $w;

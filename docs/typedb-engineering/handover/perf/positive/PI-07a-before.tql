@@ -1,0 +1,11 @@
+# scenario: e2-p-timing
+# define: functions.tql
+# Temporal ordering (contract: before, SD-CAU-5, SD-CAU-10 / DI-36): before(ev-a1, ev-b1, as_of=2999-01-01T00:00:00Z), system.
+# One row: $ans "true" (every admissible pair a first), "false" (every pair b first) or "null".
+match
+  $da isa event, has wm-id "ev-a1"; $db isa event, has wm-id "ev-b1";
+  let $ab = wm_before($da, $db, "w", "system", 2999-01-01T00:00:00Z);
+  let $ba = wm_before($db, $da, "w", "system", 2999-01-01T00:00:00Z);
+  { $ab == true; let $ans = "true"; } or { $ab == false; $ba == true; let $ans = "false"; } or
+  { $ab == false; $ba == false; let $ans = "null"; };
+select $ans;

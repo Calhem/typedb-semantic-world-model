@@ -1,0 +1,28 @@
+{
+ "groups": [
+  {
+   "id": "same_class-system-9999-01-01",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\";\n  $x isa physical-object, has wm-id $xid; let $y in same_class($x, $w, $p, 9999-01-01T00:00:00Z);\n  $y has wm-id $yid;"
+   ]
+  },
+  {
+   "id": "same_class-system-2026-01-01",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\";\n  $x isa physical-object, has wm-id $xid; let $y in same_class($x, $w, $p, 2026-01-01T12:00:00Z);\n  $y has wm-id $yid;"
+   ]
+  },
+  {
+   "id": "same_class-bob-9999-01-01",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\";\n  $x isa physical-object, has wm-id $xid; let $y in same_class($x, $w, $p, 9999-01-01T00:00:00Z);\n  $y has wm-id $yid;"
+   ]
+  },
+  {
+   "id": "same_class-bob-2026-01-01",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\";\n  $x isa physical-object, has wm-id $xid; let $y in same_class($x, $w, $p, 2026-01-01T12:00:00Z);\n  $y has wm-id $yid;"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+server: {"distribution":"TypeDB CE","version":"3.14.1"}
+--- list literal in let (FAILS) (read): HTTP 400, 1.8 ms
+    > match let $l = [1, 2];
+    {"code":"REP1","message":"[REP1] The variable 'l' cannot be declared as both a 'ValueList' and as a 'Value'.
+    [CEX20] Error building expression reprentation.
+    [QUA3] Error inferring correct expression types.
+    [QEX8] Error analysing query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}
+--- list-valued function return (FAILS) (schema): HTTP 400, 1.1 ms
+    > define
+    > fun pair() -> integer[]:
+    >   match let $x = 1;
+    >   return first [$x, $x];
+    {"code":"TQL0","message":"[TQL0] [TQL03] TypeQL Error: There is a syntax error
+    parsing error: expected var
+    Near 4:15:
+        define
+        fun pair() -> integer[]:
+          match let $x = 1;
+    -->   return first [$x, $x];
+                       ^
+    Caused: Error in usage of TypeQL.
+    [QEX1] Failed to parse TypeQL query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}

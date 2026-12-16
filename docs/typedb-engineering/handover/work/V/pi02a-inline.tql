@@ -1,0 +1,21 @@
+match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "pers-bex"; $x2 isa concept, has wm-id "forklift-certified";
+  let $m1 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+  $c isa classified-as (classified: $m1, class: $x2); not { $c links (context: $cx); };
+  $a isa attestation (content: $c, context: $w);
+  let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+  let $v in wm_verdict($a, 2026-11-10T09:00:00Z);
+  $a has wm-id $aid, has basis $bs;
+  { not { let $m2 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+          $c2 isa classified-as (classified: $m2, class: $x2); not { $c2 links (context: $cx2); };
+          $a2 isa attestation (content: $c2, context: $w);
+          let $u2 = wm_usable($a2, "system", 2999-01-01T00:00:00Z); $u2 == true;
+          let $v2 in wm_verdict($a2, 2026-11-10T09:00:00Z); $v2 != $v; }; let $j = "holds-value"; } or
+  { let $m3 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+    $c3 isa classified-as (classified: $m3, class: $x2); not { $c3 links (context: $cx3); };
+    $a3 isa attestation (content: $c3, context: $w);
+    let $u3 = wm_usable($a3, "system", 2999-01-01T00:00:00Z); $u3 == true;
+    let $v3 in wm_verdict($a3, 2026-11-10T09:00:00Z); $v3 != $v; let $j = "disputed"; };
+select $aid, $v, $j, $bs;
+distinct;

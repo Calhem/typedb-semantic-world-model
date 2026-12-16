@@ -1,0 +1,28 @@
+### schema | schema commit
+define
+attribute polarity, value boolean; attribute score, value double;
+entity claim, owns polarity, owns score;
+fun pos_ok($c: claim) -> boolean:
+  match $c has score $s; $s > 0.5;
+  return check;
+fun scores($c: claim) -> { double }:
+  match $c has score $s; let $d = $s * 2.0;
+  return { $d };
+fun neg_ok($c: claim) -> boolean:
+  match $c has score $s; $s > 0.9;
+  return check;
+### data | write commit
+insert $a isa claim, has polarity true, has score 0.7; $b isa claim, has polarity false, has score 0.95;
+### TL-P-3 assign one variable from a function call in each branch (FAILS) | read
+match $c isa claim;
+  { $c has polarity true; let $r = pos_ok($c); } or { $c has polarity false; let $r = neg_ok($c); };
+### control: the same disjunction assigning literals (accepted) | read
+match $c isa claim;
+  { $c has polarity true; let $r = true; } or { $c has polarity false; let $r = false; };
+### related CEX18: `let $v in f()` in one branch and `let $v = expr` in another | read
+match $c isa claim, has score $s;
+  { $c has polarity true; let $v = $s; } or { $c has polarity false; let $v in scores($c); };
+### workaround: bind a concept per branch, call once after | read
+match $c isa claim;
+  { $c has polarity true; let $x = 1; } or { $c has polarity false; let $x = 2; };
+  let $p = pos_ok($c); let $n = neg_ok($c);

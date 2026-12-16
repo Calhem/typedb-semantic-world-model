@@ -1,0 +1,12 @@
+### sqrt (FAILS) | read
+match let $x = sqrt(2.0);
+### erf (FAILS) | read
+match let $x = erf(1.0);
+### atan2 (FAILS) | read
+match let $x = atan2(1.0, 1.0);
+### concat (FAILS) | read
+match let $s = concat("a", "b");
+### string + string (FAILS?) | read
+match let $s = "a" + "b";
+### control: available built-ins abs, round, floor, ceil, power | read
+match let $a = abs(-2.5); let $r = round(2.5); let $f = floor(2.5); let $c = ceil(2.5); let $p = 2.0 ^ 0.5;

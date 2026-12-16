@@ -1,0 +1,4 @@
+define
+fun tlp_trivial() -> integer:
+  match let $x = 1;
+  return first $x;

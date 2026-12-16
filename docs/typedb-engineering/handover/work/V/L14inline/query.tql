@@ -1,0 +1,8 @@
+match
+  $a isa attestation;
+  { not { $a has valid-from-latest $x0; }; } or { $a has valid-from-latest $x1; $x1 <= 2026-11-10T09:00:00Z; };
+  let $v = true;
+  not { $a2 isa attestation;
+        { not { $a2 has valid-from-latest $y0; }; } or { $a2 has valid-from-latest $y1; $y1 <= 2026-11-10T09:00:00Z; };
+        let $v2 = true; $v2 != $v; };
+select $a, $v;

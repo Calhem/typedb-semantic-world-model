@@ -1,0 +1,300 @@
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 0, "warmup": true, "ms": 56777.6, "rows": [32]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 0, "warmup": true, "ms": 972.8, "rows": [22]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 0, "warmup": true, "ms": 16675.9, "rows": [34]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 0, "warmup": true, "ms": 596.1, "rows": [20]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 1, "warmup": false, "ms": 5811.2, "rows": [32]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 1, "warmup": false, "ms": 955.7, "rows": [22]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 1, "warmup": false, "ms": 17365.4, "rows": [34]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 1, "warmup": false, "ms": 652.9, "rows": [20]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 2, "warmup": false, "ms": 6309.8, "rows": [32]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 2, "warmup": false, "ms": 959.6, "rows": [22]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 2, "warmup": false, "ms": 17327.5, "rows": [34]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 2, "warmup": false, "ms": 671.7, "rows": [20]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 3, "warmup": false, "ms": 6291.6, "rows": [32]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 3, "warmup": false, "ms": 940.2, "rows": [22]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 3, "warmup": false, "ms": 17524.9, "rows": [34]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 3, "warmup": false, "ms": 639.7, "rows": [20]}
+{"summary": {"plan": "exp2-identity.json", "database_size": ["<handover>/perf/data/exp2-s1/data.tql"], "groups": 4, "n": 12, "median_ms": 3385.4, "p95_ms": 17365.4, "min_ms": 639.7, "max_ms": 17524.9}}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 0, "warmup": true, "ms": 135594.1, "rows": [46]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 0, "warmup": true, "ms": 722.2, "rows": [20]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 0, "warmup": true, "ms": 6990.0, "rows": [10]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 0, "warmup": true, "ms": 934.6, "rows": [24]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 1, "warmup": false, "ms": 4934.6, "rows": [46]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 1, "warmup": false, "ms": 681.6, "rows": [20]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 1, "warmup": false, "ms": 7453.9, "rows": [10]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 1, "warmup": false, "ms": 1020.3, "rows": [24]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 2, "warmup": false, "ms": 5133.8, "rows": [46]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 2, "warmup": false, "ms": 659.4, "rows": [20]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 2, "warmup": false, "ms": 7447.2, "rows": [10]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 2, "warmup": false, "ms": 1017.0, "rows": [24]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 3, "warmup": false, "ms": 5082.7, "rows": [46]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 3, "warmup": false, "ms": 684.1, "rows": [20]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 3, "warmup": false, "ms": 7518.0, "rows": [10]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 3, "warmup": false, "ms": 1017.2, "rows": [24]}
+{"summary": {"plan": "exp2-identity.json", "database_size": ["<handover>/perf/data/exp2-s2/data.tql"], "groups": 4, "n": 12, "median_ms": 2977.4, "p95_ms": 7453.9, "min_ms": 659.4, "max_ms": 7518.0}}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 0, "warmup": true, "ms": 291377.3, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 0, "warmup": true, "ms": 25207.5, "rows": [82]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 0, "warmup": true, "ms": 7023.7, "rows": [52]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 0, "warmup": true, "ms": 1849.9, "rows": [36]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 1, "warmup": false, "ms": 36892.5, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 1, "warmup": false, "ms": 24510.4, "rows": [82]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 1, "warmup": false, "ms": 8001.0, "rows": [52]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 1, "warmup": false, "ms": 1813.6, "rows": [36]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 2, "warmup": false, "ms": 37519.8, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 2, "warmup": false, "ms": 25339.2, "rows": [82]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 2, "warmup": false, "ms": 8652.3, "rows": [52]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 2, "warmup": false, "ms": 1952.5, "rows": [36]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 3, "warmup": false, "ms": 37456.6, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 3, "warmup": false, "ms": 24893.3, "rows": [82]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 3, "warmup": false, "ms": 7105.2, "rows": [52]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 3, "warmup": false, "ms": 1784.1, "rows": [36]}
+{"summary": {"plan": "exp2-identity.json", "database_size": ["<handover>/perf/data/exp2-s3/data.tql"], "groups": 4, "n": 12, "median_ms": 16581.3, "p95_ms": 37456.6, "min_ms": 1784.1, "max_ms": 37519.8}}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 0, "warmup": true, "ms": 10170.4, "rows": [10]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 0, "warmup": true, "ms": 4524.8, "rows": [52]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 0, "warmup": true, "ms": 6337.9, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 0, "warmup": true, "ms": 976.8, "rows": [30]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 1, "warmup": false, "ms": 10756.7, "rows": [10]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 1, "warmup": false, "ms": 4672.6, "rows": [52]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 1, "warmup": false, "ms": 7001.0, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 1, "warmup": false, "ms": 1070.9, "rows": [30]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 2, "warmup": false, "ms": 10248.9, "rows": [10]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 2, "warmup": false, "ms": 4767.1, "rows": [52]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 2, "warmup": false, "ms": 7150.8, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 2, "warmup": false, "ms": 1169.0, "rows": [30]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 3, "warmup": false, "ms": 10862.0, "rows": [10]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 3, "warmup": false, "ms": 4821.3, "rows": [52]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 3, "warmup": false, "ms": 7552.7, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 3, "warmup": false, "ms": 1100.0, "rows": [30]}
+{"summary": {"plan": "exp2-identity.json", "database_size": ["<handover>/perf/data/exp2-s4/data.tql"], "groups": 4, "n": 12, "median_ms": 5911.1, "p95_ms": 10756.7, "min_ms": 1070.9, "max_ms": 10862.0}}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 0, "warmup": true, "ms": 251969.2, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 0, "warmup": true, "ms": 939.9, "rows": [14]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 0, "warmup": true, "ms": 3062.8, "rows": [26]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 0, "warmup": true, "ms": 531.6, "rows": [16]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 1, "warmup": false, "ms": 15308.5, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 1, "warmup": false, "ms": 934.6, "rows": [14]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 1, "warmup": false, "ms": 3863.7, "rows": [26]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 1, "warmup": false, "ms": 654.5, "rows": [16]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 2, "warmup": false, "ms": 14229.9, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 2, "warmup": false, "ms": 780.8, "rows": [14]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 2, "warmup": false, "ms": 3936.6, "rows": [26]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 2, "warmup": false, "ms": 743.3, "rows": [16]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 3, "warmup": false, "ms": 14371.8, "rows": [66]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 3, "warmup": false, "ms": 740.0, "rows": [14]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 3, "warmup": false, "ms": 3937.6, "rows": [26]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 3, "warmup": false, "ms": 670.2, "rows": [16]}
+{"summary": {"plan": "exp2-identity.json", "database_size": ["<handover>/perf/data/exp2-s5/data.tql"], "groups": 4, "n": 12, "median_ms": 2399.2, "p95_ms": 14371.8, "min_ms": 654.5, "max_ms": 15308.5}}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 0, "warmup": true, "ms": 54822.3, "rows": [16]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 0, "warmup": true, "ms": 554.7, "rows": [18]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 0, "warmup": true, "ms": 1840.5, "rows": [26]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 0, "warmup": true, "ms": 296.4, "rows": [12]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 1, "warmup": false, "ms": 8202.5, "rows": [16]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 1, "warmup": false, "ms": 560.8, "rows": [18]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 1, "warmup": false, "ms": 1872.5, "rows": [26]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 1, "warmup": false, "ms": 277.0, "rows": [12]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 2, "warmup": false, "ms": 8485.3, "rows": [16]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 2, "warmup": false, "ms": 674.5, "rows": [18]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 2, "warmup": false, "ms": 2007.4, "rows": [26]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 2, "warmup": false, "ms": 323.5, "rows": [12]}
+{"plan": "exp2-identity.json", "group": "same_class-system-9999-01-01", "pass": 3, "warmup": false, "ms": 8568.8, "rows": [16]}
+{"plan": "exp2-identity.json", "group": "same_class-system-2026-01-01", "pass": 3, "warmup": false, "ms": 493.5, "rows": [18]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-9999-01-01", "pass": 3, "warmup": false, "ms": 1828.8, "rows": [26]}
+{"plan": "exp2-identity.json", "group": "same_class-bob-2026-01-01", "pass": 3, "warmup": false, "ms": 280.0, "rows": [12]}
+{"summary": {"plan": "exp2-identity.json", "database_size": ["<handover>/perf/data/exp2-s6/data.tql"], "groups": 4, "n": 12, "median_ms": 1251.7, "p95_ms": 8485.3, "min_ms": 277.0, "max_ms": 8568.8}}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t1", "pass": 0, "warmup": true, "ms": 2162.2, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t4", "pass": 0, "warmup": true, "ms": 2715.6, "rows": [5, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t7", "pass": 0, "warmup": true, "ms": 3833.9, "rows": [3, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t12", "pass": 0, "warmup": true, "ms": 2454.5, "rows": [3, 7, 8, 8, 13, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t20", "pass": 0, "warmup": true, "ms": 2673.3, "rows": [3, 6, 4, 8, 13, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t1", "pass": 0, "warmup": true, "ms": 1608.2, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t4", "pass": 0, "warmup": true, "ms": 2138.9, "rows": [3, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t7", "pass": 0, "warmup": true, "ms": 2501.0, "rows": [0, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t12", "pass": 0, "warmup": true, "ms": 2328.1, "rows": [1, 8, 8, 8, 12, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t20", "pass": 0, "warmup": true, "ms": 1815.8, "rows": [1, 6, 4, 8, 12, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t1", "pass": 0, "warmup": true, "ms": 823.1, "rows": [2, 1, 0, 3, 3, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t4", "pass": 0, "warmup": true, "ms": 941.8, "rows": [4, 2, 0, 4, 4, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t7", "pass": 0, "warmup": true, "ms": 1013.5, "rows": [4, 2, 0, 4, 4, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t12", "pass": 0, "warmup": true, "ms": 1234.2, "rows": [6, 2, 0, 5, 5, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t20", "pass": 0, "warmup": true, "ms": 1228.8, "rows": [5, 2, 0, 5, 5, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t1", "pass": 0, "warmup": true, "ms": 698.0, "rows": [1, 1, 0, 3, 3, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t4", "pass": 0, "warmup": true, "ms": 833.1, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t7", "pass": 0, "warmup": true, "ms": 1101.2, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t12", "pass": 0, "warmup": true, "ms": 1175.3, "rows": [2, 3, 0, 4, 4, 8]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t20", "pass": 0, "warmup": true, "ms": 1110.7, "rows": [2, 3, 0, 4, 4, 8]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t1", "pass": 1, "warmup": false, "ms": 1281.5, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t4", "pass": 1, "warmup": false, "ms": 3180.8, "rows": [5, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t7", "pass": 1, "warmup": false, "ms": 3288.8, "rows": [3, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t12", "pass": 1, "warmup": false, "ms": 2884.6, "rows": [3, 7, 8, 8, 13, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t20", "pass": 1, "warmup": false, "ms": 2189.9, "rows": [3, 6, 4, 8, 13, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t1", "pass": 1, "warmup": false, "ms": 1407.7, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t4", "pass": 1, "warmup": false, "ms": 2025.6, "rows": [3, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t7", "pass": 1, "warmup": false, "ms": 2177.8, "rows": [0, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t12", "pass": 1, "warmup": false, "ms": 2181.8, "rows": [1, 8, 8, 8, 12, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t20", "pass": 1, "warmup": false, "ms": 1692.6, "rows": [1, 6, 4, 8, 12, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t1", "pass": 1, "warmup": false, "ms": 924.8, "rows": [2, 1, 0, 3, 3, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t4", "pass": 1, "warmup": false, "ms": 901.8, "rows": [4, 2, 0, 4, 4, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t7", "pass": 1, "warmup": false, "ms": 937.6, "rows": [4, 2, 0, 4, 4, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t12", "pass": 1, "warmup": false, "ms": 1320.6, "rows": [6, 2, 0, 5, 5, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t20", "pass": 1, "warmup": false, "ms": 1443.7, "rows": [5, 2, 0, 5, 5, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t1", "pass": 1, "warmup": false, "ms": 743.4, "rows": [1, 1, 0, 3, 3, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t4", "pass": 1, "warmup": false, "ms": 1097.1, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t7", "pass": 1, "warmup": false, "ms": 1155.8, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t12", "pass": 1, "warmup": false, "ms": 2511.6, "rows": [2, 3, 0, 4, 4, 8]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t20", "pass": 1, "warmup": false, "ms": 1173.7, "rows": [2, 3, 0, 4, 4, 8]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t1", "pass": 2, "warmup": false, "ms": 1135.8, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t4", "pass": 2, "warmup": false, "ms": 2776.3, "rows": [5, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t7", "pass": 2, "warmup": false, "ms": 3231.4, "rows": [3, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t12", "pass": 2, "warmup": false, "ms": 2991.2, "rows": [3, 7, 8, 8, 13, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t20", "pass": 2, "warmup": false, "ms": 2570.1, "rows": [3, 6, 4, 8, 13, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t1", "pass": 2, "warmup": false, "ms": 1286.6, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t4", "pass": 2, "warmup": false, "ms": 2474.4, "rows": [3, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t7", "pass": 2, "warmup": false, "ms": 2425.7, "rows": [0, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t12", "pass": 2, "warmup": false, "ms": 2063.8, "rows": [1, 8, 8, 8, 12, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t20", "pass": 2, "warmup": false, "ms": 1547.7, "rows": [1, 6, 4, 8, 12, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t1", "pass": 2, "warmup": false, "ms": 740.8, "rows": [2, 1, 0, 3, 3, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t4", "pass": 2, "warmup": false, "ms": 937.5, "rows": [4, 2, 0, 4, 4, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t7", "pass": 2, "warmup": false, "ms": 1039.6, "rows": [4, 2, 0, 4, 4, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t12", "pass": 2, "warmup": false, "ms": 1093.8, "rows": [6, 2, 0, 5, 5, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t20", "pass": 2, "warmup": false, "ms": 1055.6, "rows": [5, 2, 0, 5, 5, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t1", "pass": 2, "warmup": false, "ms": 686.6, "rows": [1, 1, 0, 3, 3, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t4", "pass": 2, "warmup": false, "ms": 819.1, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t7", "pass": 2, "warmup": false, "ms": 783.2, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t12", "pass": 2, "warmup": false, "ms": 1135.3, "rows": [2, 3, 0, 4, 4, 8]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t20", "pass": 2, "warmup": false, "ms": 1251.0, "rows": [2, 3, 0, 4, 4, 8]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t1", "pass": 3, "warmup": false, "ms": 1148.4, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t4", "pass": 3, "warmup": false, "ms": 2561.6, "rows": [5, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t7", "pass": 3, "warmup": false, "ms": 2672.1, "rows": [3, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t12", "pass": 3, "warmup": false, "ms": 2566.3, "rows": [3, 7, 8, 8, 13, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-9999-01-01T00:00-t20", "pass": 3, "warmup": false, "ms": 2517.5, "rows": [3, 6, 4, 8, 13, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t1", "pass": 3, "warmup": false, "ms": 1385.5, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t4", "pass": 3, "warmup": false, "ms": 2242.1, "rows": [3, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t7", "pass": 3, "warmup": false, "ms": 2254.2, "rows": [0, 4, 2, 5, 7, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t12", "pass": 3, "warmup": false, "ms": 2023.4, "rows": [1, 8, 8, 8, 12, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-system-2026-01-01T07:10-t20", "pass": 3, "warmup": false, "ms": 1707.2, "rows": [1, 6, 4, 8, 12, 0]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t1", "pass": 3, "warmup": false, "ms": 786.3, "rows": [2, 1, 0, 3, 3, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t4", "pass": 3, "warmup": false, "ms": 965.6, "rows": [4, 2, 0, 4, 4, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t7", "pass": 3, "warmup": false, "ms": 1060.4, "rows": [4, 2, 0, 4, 4, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t12", "pass": 3, "warmup": false, "ms": 1486.0, "rows": [6, 2, 0, 5, 5, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-9999-01-01T00:00-t20", "pass": 3, "warmup": false, "ms": 1404.0, "rows": [5, 2, 0, 5, 5, 5]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t1", "pass": 3, "warmup": false, "ms": 840.3, "rows": [1, 1, 0, 3, 3, 3]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t4", "pass": 3, "warmup": false, "ms": 914.9, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t7", "pass": 3, "warmup": false, "ms": 1107.6, "rows": [1, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t12", "pass": 3, "warmup": false, "ms": 1379.3, "rows": [2, 3, 0, 4, 4, 8]}
+{"plan": "exp3-context-s11.json", "group": "ctx-bob-2026-01-01T07:10-t20", "pass": 3, "warmup": false, "ms": 1241.7, "rows": [2, 3, 0, 4, 4, 8]}
+{"summary": {"plan": "exp3-context-s11.json", "database_size": ["<handover>/perf/data/exp3-s11/data.tql"], "groups": 20, "n": 60, "median_ms": 1382.4, "p95_ms": 2991.2, "min_ms": 686.6, "max_ms": 3288.8}}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t1", "pass": 0, "warmup": true, "ms": 1478.9, "rows": [1, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t4", "pass": 0, "warmup": true, "ms": 2228.5, "rows": [4, 4, 2, 4, 5, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t7", "pass": 0, "warmup": true, "ms": 2380.9, "rows": [6, 6, 2, 6, 10, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t12", "pass": 0, "warmup": true, "ms": 3988.8, "rows": [10, 7, 4, 8, 13, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t20", "pass": 0, "warmup": true, "ms": 3655.5, "rows": [10, 6, 2, 8, 12, 2]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t1", "pass": 0, "warmup": true, "ms": 1421.8, "rows": [0, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t4", "pass": 0, "warmup": true, "ms": 2028.9, "rows": [2, 4, 2, 4, 5, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t7", "pass": 0, "warmup": true, "ms": 2257.6, "rows": [2, 6, 2, 6, 10, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t12", "pass": 0, "warmup": true, "ms": 2867.8, "rows": [1, 8, 4, 9, 15, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t20", "pass": 0, "warmup": true, "ms": 2440.6, "rows": [1, 7, 2, 9, 14, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t1", "pass": 0, "warmup": true, "ms": 1128.4, "rows": [4, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t4", "pass": 0, "warmup": true, "ms": 1480.5, "rows": [3, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t7", "pass": 0, "warmup": true, "ms": 3188.3, "rows": [3, 4, 4, 5, 7, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t12", "pass": 0, "warmup": true, "ms": 1761.0, "rows": [8, 4, 0, 6, 7, 5]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t20", "pass": 0, "warmup": true, "ms": 2031.9, "rows": [5, 3, 0, 6, 7, 7]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t1", "pass": 0, "warmup": true, "ms": 989.6, "rows": [1, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t4", "pass": 0, "warmup": true, "ms": 960.4, "rows": [1, 1, 0, 2, 2, 3]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t7", "pass": 0, "warmup": true, "ms": 1979.3, "rows": [1, 3, 2, 4, 5, 3]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t12", "pass": 0, "warmup": true, "ms": 1339.3, "rows": [3, 4, 2, 5, 6, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t20", "pass": 0, "warmup": true, "ms": 2363.7, "rows": [1, 3, 2, 5, 6, 2]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t1", "pass": 1, "warmup": false, "ms": 1297.8, "rows": [1, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t4", "pass": 1, "warmup": false, "ms": 2218.5, "rows": [4, 4, 2, 4, 5, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t7", "pass": 1, "warmup": false, "ms": 2342.3, "rows": [6, 6, 2, 6, 10, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t12", "pass": 1, "warmup": false, "ms": 3649.1, "rows": [10, 7, 4, 8, 13, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t20", "pass": 1, "warmup": false, "ms": 3768.1, "rows": [10, 6, 2, 8, 12, 2]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t1", "pass": 1, "warmup": false, "ms": 1399.1, "rows": [0, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t4", "pass": 1, "warmup": false, "ms": 2170.6, "rows": [2, 4, 2, 4, 5, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t7", "pass": 1, "warmup": false, "ms": 3365.5, "rows": [2, 6, 2, 6, 10, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t12", "pass": 1, "warmup": false, "ms": 2898.3, "rows": [1, 8, 4, 9, 15, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t20", "pass": 1, "warmup": false, "ms": 2349.5, "rows": [1, 7, 2, 9, 14, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t1", "pass": 1, "warmup": false, "ms": 1308.3, "rows": [4, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t4", "pass": 1, "warmup": false, "ms": 1129.0, "rows": [3, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t7", "pass": 1, "warmup": false, "ms": 2935.5, "rows": [3, 4, 4, 5, 7, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t12", "pass": 1, "warmup": false, "ms": 1566.7, "rows": [8, 4, 0, 6, 7, 5]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t20", "pass": 1, "warmup": false, "ms": 2162.0, "rows": [5, 3, 0, 6, 7, 7]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t1", "pass": 1, "warmup": false, "ms": 899.5, "rows": [1, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t4", "pass": 1, "warmup": false, "ms": 816.2, "rows": [1, 1, 0, 2, 2, 3]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t7", "pass": 1, "warmup": false, "ms": 1875.9, "rows": [1, 3, 2, 4, 5, 3]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t12", "pass": 1, "warmup": false, "ms": 1315.3, "rows": [3, 4, 2, 5, 6, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t20", "pass": 1, "warmup": false, "ms": 2132.0, "rows": [1, 3, 2, 5, 6, 2]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t1", "pass": 2, "warmup": false, "ms": 1168.5, "rows": [1, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t4", "pass": 2, "warmup": false, "ms": 2061.7, "rows": [4, 4, 2, 4, 5, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t7", "pass": 2, "warmup": false, "ms": 2507.4, "rows": [6, 6, 2, 6, 10, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t12", "pass": 2, "warmup": false, "ms": 3276.6, "rows": [10, 7, 4, 8, 13, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t20", "pass": 2, "warmup": false, "ms": 2871.8, "rows": [10, 6, 2, 8, 12, 2]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t1", "pass": 2, "warmup": false, "ms": 1173.7, "rows": [0, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t4", "pass": 2, "warmup": false, "ms": 2080.9, "rows": [2, 4, 2, 4, 5, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t7", "pass": 2, "warmup": false, "ms": 3183.0, "rows": [2, 6, 2, 6, 10, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t12", "pass": 2, "warmup": false, "ms": 3184.8, "rows": [1, 8, 4, 9, 15, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t20", "pass": 2, "warmup": false, "ms": 2489.7, "rows": [1, 7, 2, 9, 14, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t1", "pass": 2, "warmup": false, "ms": 1083.0, "rows": [4, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t4", "pass": 2, "warmup": false, "ms": 1199.9, "rows": [3, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t7", "pass": 2, "warmup": false, "ms": 3689.1, "rows": [3, 4, 4, 5, 7, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t12", "pass": 2, "warmup": false, "ms": 1804.6, "rows": [8, 4, 0, 6, 7, 5]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t20", "pass": 2, "warmup": false, "ms": 2596.0, "rows": [5, 3, 0, 6, 7, 7]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t1", "pass": 2, "warmup": false, "ms": 1909.6, "rows": [1, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t4", "pass": 2, "warmup": false, "ms": 1689.8, "rows": [1, 1, 0, 2, 2, 3]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t7", "pass": 2, "warmup": false, "ms": 2412.0, "rows": [1, 3, 2, 4, 5, 3]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t12", "pass": 2, "warmup": false, "ms": 1369.6, "rows": [3, 4, 2, 5, 6, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t20", "pass": 2, "warmup": false, "ms": 2031.5, "rows": [1, 3, 2, 5, 6, 2]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t1", "pass": 3, "warmup": false, "ms": 1508.7, "rows": [1, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t4", "pass": 3, "warmup": false, "ms": 2256.2, "rows": [4, 4, 2, 4, 5, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t7", "pass": 3, "warmup": false, "ms": 2495.2, "rows": [6, 6, 2, 6, 10, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t12", "pass": 3, "warmup": false, "ms": 3280.9, "rows": [10, 7, 4, 8, 13, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-9999-01-01T00:00-t20", "pass": 3, "warmup": false, "ms": 2652.6, "rows": [10, 6, 2, 8, 12, 2]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t1", "pass": 3, "warmup": false, "ms": 1261.0, "rows": [0, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t4", "pass": 3, "warmup": false, "ms": 2024.7, "rows": [2, 4, 2, 4, 5, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t7", "pass": 3, "warmup": false, "ms": 2081.8, "rows": [2, 6, 2, 6, 10, 9]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t12", "pass": 3, "warmup": false, "ms": 2516.3, "rows": [1, 8, 4, 9, 15, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-system-2026-01-01T07:03-t20", "pass": 3, "warmup": false, "ms": 2978.1, "rows": [1, 7, 2, 9, 14, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t1", "pass": 3, "warmup": false, "ms": 1613.2, "rows": [4, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t4", "pass": 3, "warmup": false, "ms": 1187.1, "rows": [3, 2, 0, 3, 3, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t7", "pass": 3, "warmup": false, "ms": 2847.9, "rows": [3, 4, 4, 5, 7, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t12", "pass": 3, "warmup": false, "ms": 1551.5, "rows": [8, 4, 0, 6, 7, 5]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-9999-01-01T00:00-t20", "pass": 3, "warmup": false, "ms": 2401.9, "rows": [5, 3, 0, 6, 7, 7]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t1", "pass": 3, "warmup": false, "ms": 1291.6, "rows": [1, 2, 0, 2, 2, 6]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t4", "pass": 3, "warmup": false, "ms": 941.8, "rows": [1, 1, 0, 2, 2, 3]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t7", "pass": 3, "warmup": false, "ms": 1977.8, "rows": [1, 3, 2, 4, 5, 3]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t12", "pass": 3, "warmup": false, "ms": 1885.5, "rows": [3, 4, 2, 5, 6, 0]}
+{"plan": "exp3-context-s12.json", "group": "ctx-bob-2026-01-01T07:03-t20", "pass": 3, "warmup": false, "ms": 2037.9, "rows": [1, 3, 2, 5, 6, 2]}
+{"summary": {"plan": "exp3-context-s12.json", "database_size": ["<handover>/perf/data/exp3-s12/data.tql"], "groups": 20, "n": 60, "median_ms": 2071.3, "p95_ms": 3365.5, "min_ms": 816.2, "max_ms": 3768.1}}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 0, "warmup": true, "ms": 21781.1, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 1, "warmup": true, "ms": 1322.3, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 2, "warmup": false, "ms": 1155.7, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 3, "warmup": false, "ms": 1153.2, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 4, "warmup": false, "ms": 1190.6, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 5, "warmup": false, "ms": 1153.5, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 6, "warmup": false, "ms": 1148.8, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 7, "warmup": false, "ms": 1157.3, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 8, "warmup": false, "ms": 1159.3, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 9, "warmup": false, "ms": 1173.0, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 10, "warmup": false, "ms": 1155.1, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 11, "warmup": false, "ms": 1163.9, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 12, "warmup": false, "ms": 1192.2, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 13, "warmup": false, "ms": 1170.8, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 14, "warmup": false, "ms": 1148.8, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 15, "warmup": false, "ms": 1225.8, "rows": [1]}
+{"plan": "pi10-q1-pairs-nested-negation.json", "group": "PI-10 q1", "pass": 16, "warmup": false, "ms": 1151.3, "rows": [1]}
+{"summary": {"plan": "pi10-q1-pairs-nested-negation.json", "database_size": ["<handover>/perf/data/e2-m-length-1/data.tql"], "groups": 1, "n": 15, "median_ms": 1157.3, "p95_ms": 1192.2, "min_ms": 1148.8, "max_ms": 1225.8}}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 0, "warmup": true, "ms": 172.7, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 1, "warmup": true, "ms": 134.8, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 2, "warmup": false, "ms": 116.9, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 3, "warmup": false, "ms": 111.7, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 4, "warmup": false, "ms": 109.8, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 5, "warmup": false, "ms": 110.1, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 6, "warmup": false, "ms": 113.9, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 7, "warmup": false, "ms": 112.9, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 8, "warmup": false, "ms": 109.2, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 9, "warmup": false, "ms": 110.4, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 10, "warmup": false, "ms": 110.3, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 11, "warmup": false, "ms": 115.8, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 12, "warmup": false, "ms": 112.5, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 13, "warmup": false, "ms": 111.5, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 14, "warmup": false, "ms": 111.1, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 15, "warmup": false, "ms": 109.5, "rows": [2]}
+{"plan": "pi10-q2-single-stream.json", "group": "PI-10 q2", "pass": 16, "warmup": false, "ms": 110.5, "rows": [2]}
+{"summary": {"plan": "pi10-q2-single-stream.json", "database_size": ["<handover>/perf/data/e2-m-length-1/data.tql"], "groups": 1, "n": 15, "median_ms": 111.1, "p95_ms": 115.8, "min_ms": 109.2, "max_ms": 116.9}}

@@ -1,0 +1,6 @@
+[
+ {"label": "create database (schema with wm_judged_neg) and data", "do": "create-db"},
+ {"label": "TL-P-5 query (wm_judged_neg)", "do": "query", "file": "query.tql"},
+ {"label": "TL-P-5 query again", "do": "query", "file": "query.tql"},
+ {"label": "delete the database", "do": "delete-db"}
+]

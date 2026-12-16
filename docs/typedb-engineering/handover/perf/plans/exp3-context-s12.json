@@ -1,0 +1,224 @@
+{
+ "groups": [
+  {
+   "id": "ctx-system-9999-01-01T00:00-t1",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-9999-01-01T00:00-t4",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-9999-01-01T00:00-t7",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-9999-01-01T00:00-t12",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-9999-01-01T00:00-t20",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-2026-01-01T07:03-t1",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-2026-01-01T07:03-t4",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-2026-01-01T07:03-t7",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-2026-01-01T07:03-t12",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-system-2026-01-01T07:03-t20",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-9999-01-01T00:00-t1",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T01:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-9999-01-01T00:00-t4",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T04:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-9999-01-01T00:00-t7",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-9999-01-01T00:00-t12",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T12:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-9999-01-01T00:00-t20",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T20:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-2026-01-01T07:03-t1",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T01:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-2026-01-01T07:03-t4",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T04:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-2026-01-01T07:03-t7",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-2026-01-01T07:03-t12",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T12:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "ctx-bob-2026-01-01T07:03-t20",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z); $y has wm-id $yid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z); $pl has wm-id $plid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z);",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z);\n  $a has wm-id $aid;",
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"bob\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 2026-01-01T07:03:30Z, 2026-01-01T20:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  }
+ ]
+}

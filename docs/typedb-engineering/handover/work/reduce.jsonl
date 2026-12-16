@@ -1,0 +1,455 @@
+{"run": 1, "query": "a0-base.tql", "ms": 85.1, "time": "17:17:34", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 2, "query": "a0-base.tql", "ms": 241.9, "time": "17:17:34", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "a0-base.tql", "ms": 145.3, "time": "17:17:39", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "a0-base.tql", "ms": 195.2, "time": "17:17:42", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "a0-base.tql", "ms": 70.0, "time": "17:17:46", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 6, "query": "a0-base.tql", "ms": 122.0, "time": "17:17:46", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "a0-base.tql", "ms": 182.9, "time": "17:17:50", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "a0-base.tql", "ms": 91.5, "time": "17:17:54", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 9, "query": "a0-base.tql", "ms": 67.5, "time": "17:17:54", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 10, "query": "a0-base.tql", "ms": 56.5, "time": "17:17:55", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 11, "query": "a0-base.tql", "ms": 58.8, "time": "17:17:55", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 12, "query": "a0-base.tql", "ms": 197.7, "time": "17:17:55", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "a0-base.tql", "ms": 59.7, "time": "17:17:59", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 14, "query": "a0-base.tql", "ms": 188.8, "time": "17:18:00", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 15, "query": "a0-base.tql", "ms": 172.1, "time": "17:18:04", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "a0-base.tql", "runs": 15, "answered": 7, "died": 8, "death_rate": 0.533, "answer_signatures": {"1 rows/bf0cf4a771": 7}, "died_on_runs": [2, 3, 4, 6, 7, 12, 14, 15]}}
+{"run": 1, "query": "a1-no-has.tql", "ms": 60.5, "time": "17:18:09", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 2, "query": "a1-no-has.tql", "ms": 56.2, "time": "17:18:09", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 3, "query": "a1-no-has.tql", "ms": 221.7, "time": "17:18:09", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "a1-no-has.tql", "ms": 78.1, "time": "17:18:13", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 5, "query": "a1-no-has.tql", "ms": 62.7, "time": "17:18:14", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 6, "query": "a1-no-has.tql", "ms": 176.8, "time": "17:18:14", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "a1-no-has.tql", "ms": 61.7, "time": "17:18:18", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 8, "query": "a1-no-has.tql", "ms": 57.6, "time": "17:18:19", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 9, "query": "a1-no-has.tql", "ms": 264.1, "time": "17:18:19", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "a1-no-has.tql", "ms": 198.0, "time": "17:18:24", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "a1-no-has.tql", "ms": 235.8, "time": "17:18:28", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "a1-no-has.tql", "ms": 253.4, "time": "17:18:33", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "a1-no-has.tql", "ms": 244.0, "time": "17:18:37", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "a1-no-has.tql", "ms": 98.4, "time": "17:18:42", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 15, "query": "a1-no-has.tql", "ms": 178.4, "time": "17:18:42", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "a1-no-has.tql", "runs": 15, "answered": 7, "died": 8, "death_rate": 0.533, "answer_signatures": {"1 rows/f33db9a739": 7}, "died_on_runs": [3, 6, 9, 10, 11, 12, 13, 15]}}
+{"run": 1, "query": "a2-neg-only.tql", "ms": 193.7, "time": "17:18:48", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "a2-neg-only.tql", "ms": 84.1, "time": "17:18:52", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 3, "query": "a2-neg-only.tql", "ms": 236.6, "time": "17:18:53", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "a2-neg-only.tql", "ms": 69.2, "time": "17:18:58", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 5, "query": "a2-neg-only.tql", "ms": 63.3, "time": "17:18:58", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 6, "query": "a2-neg-only.tql", "ms": 45.7, "time": "17:18:58", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 7, "query": "a2-neg-only.tql", "ms": 41.8, "time": "17:18:59", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 8, "query": "a2-neg-only.tql", "ms": 41.6, "time": "17:18:59", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 9, "query": "a2-neg-only.tql", "ms": 47.9, "time": "17:18:59", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 10, "query": "a2-neg-only.tql", "ms": 49.9, "time": "17:18:59", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 11, "query": "a2-neg-only.tql", "ms": 55.6, "time": "17:19:00", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 12, "query": "a2-neg-only.tql", "ms": 200.2, "time": "17:19:00", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "a2-neg-only.tql", "ms": 172.4, "time": "17:19:04", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "a2-neg-only.tql", "ms": 166.3, "time": "17:19:08", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 15, "query": "a2-neg-only.tql", "ms": 184.9, "time": "17:19:12", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "a2-neg-only.tql", "runs": 15, "died": 6, "answered": 9, "death_rate": 0.4, "answer_signatures": {"1 rows/6edde9610b": 9}, "died_on_runs": [1, 3, 12, 13, 14, 15]}}
+{"run": 1, "query": "a3-join-only.tql", "ms": 62.9, "time": "17:19:17", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "a3-join-only.tql", "ms": 59.7, "time": "17:19:17", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "a3-join-only.tql", "ms": 57.3, "time": "17:19:17", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "a3-join-only.tql", "ms": 44.9, "time": "17:19:18", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "a3-join-only.tql", "ms": 59.6, "time": "17:19:18", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 6, "query": "a3-join-only.tql", "ms": 48.9, "time": "17:19:18", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 7, "query": "a3-join-only.tql", "ms": 49.1, "time": "17:19:18", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 8, "query": "a3-join-only.tql", "ms": 47.0, "time": "17:19:19", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 9, "query": "a3-join-only.tql", "ms": 153.0, "time": "17:19:19", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 10, "query": "a3-join-only.tql", "ms": 73.0, "time": "17:19:20", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 11, "query": "a3-join-only.tql", "ms": 54.9, "time": "17:19:20", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 12, "query": "a3-join-only.tql", "ms": 43.1, "time": "17:19:20", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 13, "query": "a3-join-only.tql", "ms": 39.7, "time": "17:19:20", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 14, "query": "a3-join-only.tql", "ms": 51.9, "time": "17:19:21", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 15, "query": "a3-join-only.tql", "ms": 42.5, "time": "17:19:21", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "a3-join-only.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 15}, "died_on_runs": []}}
+{"run": 1, "query": "a4-single-call.tql", "ms": 42.3, "time": "17:19:21", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 2, "query": "a4-single-call.tql", "ms": 38.9, "time": "17:19:22", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 3, "query": "a4-single-call.tql", "ms": 39.3, "time": "17:19:22", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 4, "query": "a4-single-call.tql", "ms": 37.5, "time": "17:19:22", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 5, "query": "a4-single-call.tql", "ms": 38.8, "time": "17:19:22", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 6, "query": "a4-single-call.tql", "ms": 62.8, "time": "17:19:22", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 7, "query": "a4-single-call.tql", "ms": 38.0, "time": "17:19:23", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 8, "query": "a4-single-call.tql", "ms": 40.5, "time": "17:19:23", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 9, "query": "a4-single-call.tql", "ms": 37.3, "time": "17:19:23", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 10, "query": "a4-single-call.tql", "ms": 37.5, "time": "17:19:23", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 11, "query": "a4-single-call.tql", "ms": 38.0, "time": "17:19:23", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 12, "query": "a4-single-call.tql", "ms": 37.6, "time": "17:19:24", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 13, "query": "a4-single-call.tql", "ms": 38.4, "time": "17:19:24", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 14, "query": "a4-single-call.tql", "ms": 39.1, "time": "17:19:24", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 15, "query": "a4-single-call.tql", "ms": 52.0, "time": "17:19:24", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"summary": {"query": "a4-single-call.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"1 rows/6edde9610b": 15}, "died_on_runs": []}}
+{"run": 1, "query": "a5-call-only.tql", "ms": 40.9, "time": "17:19:25", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 2, "query": "a5-call-only.tql", "ms": 40.7, "time": "17:19:25", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 3, "query": "a5-call-only.tql", "ms": 38.8, "time": "17:19:25", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 4, "query": "a5-call-only.tql", "ms": 38.6, "time": "17:19:25", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 5, "query": "a5-call-only.tql", "ms": 44.3, "time": "17:19:26", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 6, "query": "a5-call-only.tql", "ms": 37.1, "time": "17:19:26", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 7, "query": "a5-call-only.tql", "ms": 41.6, "time": "17:19:26", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 8, "query": "a5-call-only.tql", "ms": 40.0, "time": "17:19:26", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 9, "query": "a5-call-only.tql", "ms": 37.0, "time": "17:19:26", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 10, "query": "a5-call-only.tql", "ms": 39.7, "time": "17:19:27", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 11, "query": "a5-call-only.tql", "ms": 37.6, "time": "17:19:27", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 12, "query": "a5-call-only.tql", "ms": 39.3, "time": "17:19:27", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 13, "query": "a5-call-only.tql", "ms": 37.9, "time": "17:19:27", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 14, "query": "a5-call-only.tql", "ms": 51.4, "time": "17:19:27", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 15, "query": "a5-call-only.tql", "ms": 38.0, "time": "17:19:28", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"summary": {"query": "a5-call-only.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"1 rows/1659f1524c": 15}, "died_on_runs": []}}
+{"run": 1, "query": "a0-base.tql", "ms": 197.5, "time": "17:19:37", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "a0-base.tql", "ms": 123.5, "time": "17:19:41", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "a0-base.tql", "ms": 58.0, "time": "17:19:44", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 4, "query": "a0-base.tql", "ms": 43.4, "time": "17:19:45", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 5, "query": "a0-base.tql", "ms": 170.4, "time": "17:19:45", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "a0-base.tql", "ms": 63.2, "time": "17:19:48", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 7, "query": "a0-base.tql", "ms": 142.5, "time": "17:19:49", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "a0-base.tql", "ms": 160.9, "time": "17:19:52", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 9, "query": "a0-base.tql", "ms": 121.0, "time": "17:19:55", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "a0-base.tql", "ms": 216.2, "time": "17:19:59", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "a0-base.tql", "ms": 124.2, "time": "17:20:02", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "a0-base.tql", "ms": 127.8, "time": "17:20:06", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "a0-base.tql", "ms": 140.6, "time": "17:20:09", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "a0-base.tql", "ms": 53.1, "time": "17:20:13", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"run": 15, "query": "a0-base.tql", "ms": 49.8, "time": "17:20:13", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"summary": {"query": "a0-base.tql", "runs": 15, "died": 10, "answered": 5, "death_rate": 0.667, "answer_signatures": {"1 rows/bf0cf4a771": 5}, "died_on_runs": [1, 2, 5, 7, 8, 9, 10, 11, 12, 13]}}
+{"run": 1, "query": "a1-no-has.tql", "ms": 205.3, "time": "17:20:14", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "a1-no-has.tql", "ms": 181.7, "time": "17:20:17", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "a1-no-has.tql", "ms": 152.2, "time": "17:20:21", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "a1-no-has.tql", "ms": 155.2, "time": "17:20:25", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "a1-no-has.tql", "ms": 51.2, "time": "17:20:29", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 6, "query": "a1-no-has.tql", "ms": 56.0, "time": "17:20:29", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 7, "query": "a1-no-has.tql", "ms": 42.5, "time": "17:20:29", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 8, "query": "a1-no-has.tql", "ms": 177.5, "time": "17:20:29", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 9, "query": "a1-no-has.tql", "ms": 310.6, "time": "17:20:33", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "a1-no-has.tql", "ms": 184.2, "time": "17:20:37", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "a1-no-has.tql", "ms": 233.1, "time": "17:20:41", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "a1-no-has.tql", "ms": 221.4, "time": "17:20:45", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "a1-no-has.tql", "ms": 199.5, "time": "17:20:49", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "a1-no-has.tql", "ms": 84.8, "time": "17:20:56", "outcome": "answered", "rows": 1, "sig": "f33db9a739"}
+{"run": 15, "query": "a1-no-has.tql", "ms": 259.9, "time": "17:20:56", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "a1-no-has.tql", "runs": 15, "died": 11, "answered": 4, "death_rate": 0.733, "answer_signatures": {"1 rows/f33db9a739": 4}, "died_on_runs": [1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 15]}}
+{"run": 1, "query": "a2-neg-only.tql", "ms": 292.7, "time": "17:21:02", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "a2-neg-only.tql", "ms": 212.1, "time": "17:21:06", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "a2-neg-only.tql", "ms": 71.8, "time": "17:21:11", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 4, "query": "a2-neg-only.tql", "ms": 434.7, "time": "17:21:12", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "a2-neg-only.tql", "ms": 227.0, "time": "17:21:17", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "a2-neg-only.tql", "ms": 67.8, "time": "17:21:22", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 7, "query": "a2-neg-only.tql", "ms": 548.5, "time": "17:21:23", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "a2-neg-only.tql", "ms": 60.6, "time": "17:21:28", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 9, "query": "a2-neg-only.tql", "ms": 56.6, "time": "17:21:28", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 10, "query": "a2-neg-only.tql", "ms": 228.9, "time": "17:21:29", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "a2-neg-only.tql", "ms": 96.9, "time": "17:21:33", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 12, "query": "a2-neg-only.tql", "ms": 55.4, "time": "17:21:33", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 13, "query": "a2-neg-only.tql", "ms": 257.9, "time": "17:21:34", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "a2-neg-only.tql", "ms": 168.1, "time": "17:21:38", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 15, "query": "a2-neg-only.tql", "ms": 244.7, "time": "17:21:43", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "a2-neg-only.tql", "runs": 15, "died": 9, "answered": 6, "death_rate": 0.6, "answer_signatures": {"1 rows/6edde9610b": 6}, "died_on_runs": [1, 2, 4, 5, 7, 10, 13, 14, 15]}}
+{"run": 1, "query": "a3-join-only.tql", "ms": 73.7, "time": "17:21:49", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 2, "query": "a3-join-only.tql", "ms": 64.9, "time": "17:21:49", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 3, "query": "a3-join-only.tql", "ms": 103.3, "time": "17:21:50", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "a3-join-only.tql", "ms": 57.8, "time": "17:21:50", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 5, "query": "a3-join-only.tql", "ms": 54.2, "time": "17:21:50", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 6, "query": "a3-join-only.tql", "ms": 53.4, "time": "17:21:50", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 7, "query": "a3-join-only.tql", "ms": 56.5, "time": "17:21:51", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 8, "query": "a3-join-only.tql", "ms": 48.1, "time": "17:21:51", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 9, "query": "a3-join-only.tql", "ms": 60.1, "time": "17:21:51", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 10, "query": "a3-join-only.tql", "ms": 61.9, "time": "17:21:52", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 11, "query": "a3-join-only.tql", "ms": 96.0, "time": "17:21:52", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 12, "query": "a3-join-only.tql", "ms": 78.6, "time": "17:21:53", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 13, "query": "a3-join-only.tql", "ms": 43.5, "time": "17:21:53", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 14, "query": "a3-join-only.tql", "ms": 48.0, "time": "17:21:53", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 15, "query": "a3-join-only.tql", "ms": 41.0, "time": "17:21:53", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"summary": {"query": "a3-join-only.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"0 rows/da39a3ee5e": 15}, "died_on_runs": []}}
+{"run": 1, "query": "a4-single-call.tql", "ms": 42.3, "time": "17:21:54", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 2, "query": "a4-single-call.tql", "ms": 39.7, "time": "17:21:54", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 3, "query": "a4-single-call.tql", "ms": 41.7, "time": "17:21:54", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 4, "query": "a4-single-call.tql", "ms": 39.2, "time": "17:21:54", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 5, "query": "a4-single-call.tql", "ms": 39.4, "time": "17:21:55", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 6, "query": "a4-single-call.tql", "ms": 48.3, "time": "17:21:55", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 7, "query": "a4-single-call.tql", "ms": 57.0, "time": "17:21:55", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 8, "query": "a4-single-call.tql", "ms": 55.3, "time": "17:21:55", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 9, "query": "a4-single-call.tql", "ms": 37.0, "time": "17:21:56", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 10, "query": "a4-single-call.tql", "ms": 38.9, "time": "17:21:56", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 11, "query": "a4-single-call.tql", "ms": 43.5, "time": "17:21:56", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 12, "query": "a4-single-call.tql", "ms": 38.5, "time": "17:21:56", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 13, "query": "a4-single-call.tql", "ms": 37.5, "time": "17:21:57", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 14, "query": "a4-single-call.tql", "ms": 42.3, "time": "17:21:57", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"run": 15, "query": "a4-single-call.tql", "ms": 37.0, "time": "17:21:57", "outcome": "answered", "rows": 1, "sig": "6edde9610b"}
+{"summary": {"query": "a4-single-call.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"1 rows/6edde9610b": 15}, "died_on_runs": []}}
+{"run": 1, "query": "a5-call-only.tql", "ms": 37.2, "time": "17:21:57", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 2, "query": "a5-call-only.tql", "ms": 37.5, "time": "17:21:58", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 3, "query": "a5-call-only.tql", "ms": 37.8, "time": "17:21:58", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 4, "query": "a5-call-only.tql", "ms": 37.0, "time": "17:21:58", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 5, "query": "a5-call-only.tql", "ms": 38.4, "time": "17:21:58", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 6, "query": "a5-call-only.tql", "ms": 37.2, "time": "17:21:58", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 7, "query": "a5-call-only.tql", "ms": 37.9, "time": "17:21:59", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 8, "query": "a5-call-only.tql", "ms": 42.1, "time": "17:21:59", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 9, "query": "a5-call-only.tql", "ms": 36.3, "time": "17:21:59", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 10, "query": "a5-call-only.tql", "ms": 36.4, "time": "17:21:59", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 11, "query": "a5-call-only.tql", "ms": 47.8, "time": "17:21:59", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 12, "query": "a5-call-only.tql", "ms": 40.3, "time": "17:22:00", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 13, "query": "a5-call-only.tql", "ms": 37.3, "time": "17:22:00", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 14, "query": "a5-call-only.tql", "ms": 38.1, "time": "17:22:00", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 15, "query": "a5-call-only.tql", "ms": 43.9, "time": "17:22:00", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"summary": {"query": "a5-call-only.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"1 rows/1659f1524c": 15}, "died_on_runs": []}}
+{"run": 1, "query": "b0-base.tql", "ms": 50.4, "time": "17:22:12", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 2, "query": "b0-base.tql", "ms": 44.0, "time": "17:22:12", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 3, "query": "b0-base.tql", "ms": 223.8, "time": "17:22:12", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "b0-base.tql", "ms": 50.9, "time": "17:22:16", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 5, "query": "b0-base.tql", "ms": 46.8, "time": "17:22:16", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 6, "query": "b0-base.tql", "ms": 39.7, "time": "17:22:16", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 7, "query": "b0-base.tql", "ms": 148.4, "time": "17:22:17", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "b0-base.tql", "ms": 44.4, "time": "17:22:20", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 9, "query": "b0-base.tql", "ms": 122.5, "time": "17:22:21", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "b0-base.tql", "ms": 58.6, "time": "17:22:24", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 11, "query": "b0-base.tql", "ms": 41.4, "time": "17:22:24", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 12, "query": "b0-base.tql", "ms": 163.5, "time": "17:22:25", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "b0-base.tql", "ms": 51.6, "time": "17:22:28", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 14, "query": "b0-base.tql", "ms": 49.8, "time": "17:22:28", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 15, "query": "b0-base.tql", "ms": 131.6, "time": "17:22:29", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "b0-base.tql", "runs": 15, "answered": 10, "died": 5, "death_rate": 0.333, "answer_signatures": {"1 rows/1659f1524c": 10}, "died_on_runs": [3, 7, 9, 12, 15]}}
+{"run": 1, "query": "b1-no-members.tql", "ms": 27.8, "time": "17:22:32", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 2, "query": "b1-no-members.tql", "ms": 115.4, "time": "17:22:33", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "b1-no-members.tql", "ms": 146.9, "time": "17:22:36", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "b1-no-members.tql", "ms": 29.2, "time": "17:22:40", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 5, "query": "b1-no-members.tql", "ms": 27.1, "time": "17:22:40", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 6, "query": "b1-no-members.tql", "ms": 27.2, "time": "17:22:40", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 7, "query": "b1-no-members.tql", "ms": 198.4, "time": "17:22:41", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "b1-no-members.tql", "ms": 133.8, "time": "17:22:44", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 9, "query": "b1-no-members.tql", "ms": 28.2, "time": "17:22:48", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 10, "query": "b1-no-members.tql", "ms": 26.9, "time": "17:22:48", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 11, "query": "b1-no-members.tql", "ms": 24.8, "time": "17:22:48", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 12, "query": "b1-no-members.tql", "ms": 140.6, "time": "17:22:48", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "b1-no-members.tql", "ms": 108.4, "time": "17:22:52", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "b1-no-members.tql", "ms": 121.0, "time": "17:22:56", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 15, "query": "b1-no-members.tql", "ms": 34.3, "time": "17:22:59", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"summary": {"query": "b1-no-members.tql", "runs": 15, "answered": 8, "died": 7, "death_rate": 0.467, "answer_signatures": {"1 rows/1659f1524c": 8}, "died_on_runs": [2, 3, 7, 8, 12, 13, 14]}}
+{"run": 1, "query": "b2-no-usable.tql", "ms": 37.4, "time": "17:23:00", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 2, "query": "b2-no-usable.tql", "ms": 39.4, "time": "17:23:00", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 3, "query": "b2-no-usable.tql", "ms": 35.2, "time": "17:23:00", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 4, "query": "b2-no-usable.tql", "ms": 35.2, "time": "17:23:01", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 5, "query": "b2-no-usable.tql", "ms": 176.5, "time": "17:23:01", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "b2-no-usable.tql", "ms": 123.8, "time": "17:23:04", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "b2-no-usable.tql", "ms": 50.3, "time": "17:23:08", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 8, "query": "b2-no-usable.tql", "ms": 38.7, "time": "17:23:08", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 9, "query": "b2-no-usable.tql", "ms": 134.4, "time": "17:23:08", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "b2-no-usable.tql", "ms": 207.1, "time": "17:23:12", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "b2-no-usable.tql", "ms": 43.1, "time": "17:23:16", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 12, "query": "b2-no-usable.tql", "ms": 36.3, "time": "17:23:16", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 13, "query": "b2-no-usable.tql", "ms": 133.7, "time": "17:23:16", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "b2-no-usable.tql", "ms": 40.9, "time": "17:23:20", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 15, "query": "b2-no-usable.tql", "ms": 38.1, "time": "17:23:20", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"summary": {"query": "b2-no-usable.tql", "runs": 15, "answered": 10, "died": 5, "death_rate": 0.333, "answer_signatures": {"1 rows/1659f1524c": 10}, "died_on_runs": [5, 6, 9, 10, 13]}}
+{"run": 1, "query": "b3-no-verdict.tql", "ms": 3.4, "time": "17:23:20", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 2, "query": "b3-no-verdict.tql", "ms": 2.5, "time": "17:23:21", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 3, "query": "b3-no-verdict.tql", "ms": 5.0, "time": "17:23:21", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 4, "query": "b3-no-verdict.tql", "ms": 2.2, "time": "17:23:21", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 5, "query": "b3-no-verdict.tql", "ms": 1.8, "time": "17:23:21", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 6, "query": "b3-no-verdict.tql", "ms": 7.2, "time": "17:23:22", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 7, "query": "b3-no-verdict.tql", "ms": 3.3, "time": "17:23:22", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 8, "query": "b3-no-verdict.tql", "ms": 3.1, "time": "17:23:22", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 9, "query": "b3-no-verdict.tql", "ms": 2.1, "time": "17:23:22", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 10, "query": "b3-no-verdict.tql", "ms": 2.2, "time": "17:23:23", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 11, "query": "b3-no-verdict.tql", "ms": 4.4, "time": "17:23:23", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 12, "query": "b3-no-verdict.tql", "ms": 2.2, "time": "17:23:23", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 13, "query": "b3-no-verdict.tql", "ms": 2.4, "time": "17:23:23", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 14, "query": "b3-no-verdict.tql", "ms": 1.7, "time": "17:23:23", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"run": 15, "query": "b3-no-verdict.tql", "ms": 2.1, "time": "17:23:23", "outcome": "error", "http": 400, "code": "FIN4", "message": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}
+{"summary": {"query": "b3-no-verdict.tql", "runs": 15, "error": 15, "death_rate": 0.0, "answer_signatures": {}, "died_on_runs": [], "first_error": "{\"code\":\"FIN4\",\"message\":\"[FIN4] The types inferred for the return statement of function 'deciding' did not match those declared in the signature. Mismatching index: 1\\n[QUA2] Type inference error while compiling query preamble functions.\\n[QEX8] Error analysing query.\\nNear 1:24\\n-----\\n--> with fu"}}
+{"run": 1, "query": "b4-no-notlinks.tql", "ms": 45.1, "time": "17:23:24", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 2, "query": "b4-no-notlinks.tql", "ms": 175.2, "time": "17:23:24", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "b4-no-notlinks.tql", "ms": 44.7, "time": "17:23:28", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 4, "query": "b4-no-notlinks.tql", "ms": 71.5, "time": "17:23:28", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 5, "query": "b4-no-notlinks.tql", "ms": 43.4, "time": "17:23:28", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 6, "query": "b4-no-notlinks.tql", "ms": 36.7, "time": "17:23:28", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 7, "query": "b4-no-notlinks.tql", "ms": 119.3, "time": "17:23:29", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "b4-no-notlinks.tql", "ms": 43.5, "time": "17:23:32", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 9, "query": "b4-no-notlinks.tql", "ms": 58.9, "time": "17:23:32", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 10, "query": "b4-no-notlinks.tql", "ms": 38.6, "time": "17:23:33", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 11, "query": "b4-no-notlinks.tql", "ms": 43.8, "time": "17:23:33", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 12, "query": "b4-no-notlinks.tql", "ms": 128.5, "time": "17:23:33", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "b4-no-notlinks.tql", "ms": 58.9, "time": "17:23:37", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 14, "query": "b4-no-notlinks.tql", "ms": 43.1, "time": "17:23:37", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"run": 15, "query": "b4-no-notlinks.tql", "ms": 40.9, "time": "17:23:37", "outcome": "answered", "rows": 1, "sig": "1659f1524c"}
+{"summary": {"query": "b4-no-notlinks.tql", "runs": 15, "answered": 12, "died": 3, "death_rate": 0.2, "answer_signatures": {"1 rows/1659f1524c": 12}, "died_on_runs": [2, 7, 12]}}
+{"run": 1, "query": "c0-verdict-only.tql", "ms": 8.8, "time": "17:23:48", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 2, "query": "c0-verdict-only.tql", "ms": 6.2, "time": "17:23:48", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 3, "query": "c0-verdict-only.tql", "ms": 7.4, "time": "17:23:48", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 4, "query": "c0-verdict-only.tql", "ms": 106.7, "time": "17:23:48", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "c0-verdict-only.tql", "ms": 112.1, "time": "17:23:52", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "c0-verdict-only.tql", "ms": 6.9, "time": "17:23:55", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 7, "query": "c0-verdict-only.tql", "ms": 7.5, "time": "17:23:55", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 8, "query": "c0-verdict-only.tql", "ms": 7.4, "time": "17:23:55", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 9, "query": "c0-verdict-only.tql", "ms": 81.6, "time": "17:23:55", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "c0-verdict-only.tql", "ms": 7.9, "time": "17:23:58", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 11, "query": "c0-verdict-only.tql", "ms": 80.7, "time": "17:23:59", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "c0-verdict-only.tql", "ms": 86.8, "time": "17:24:02", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "c0-verdict-only.tql", "ms": 19.9, "time": "17:24:05", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 14, "query": "c0-verdict-only.tql", "ms": 10.2, "time": "17:24:06", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 15, "query": "c0-verdict-only.tql", "ms": 81.9, "time": "17:24:06", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "c0-verdict-only.tql", "runs": 15, "answered": 9, "died": 6, "death_rate": 0.4, "answer_signatures": {"2 rows/11b8f5290c": 9}, "died_on_runs": [4, 5, 9, 11, 12, 15]}}
+{"run": 1, "query": "c1-inside-only.tql", "ms": 87.5, "time": "17:24:10", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "c1-inside-only.tql", "ms": 7.1, "time": "17:24:13", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 3, "query": "c1-inside-only.tql", "ms": 87.0, "time": "17:24:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "c1-inside-only.tql", "ms": 7.5, "time": "17:24:17", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 5, "query": "c1-inside-only.tql", "ms": 8.2, "time": "17:24:17", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 6, "query": "c1-inside-only.tql", "ms": 88.0, "time": "17:24:17", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "c1-inside-only.tql", "ms": 7.5, "time": "17:24:21", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 8, "query": "c1-inside-only.tql", "ms": 6.4, "time": "17:24:22", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 9, "query": "c1-inside-only.tql", "ms": 7.0, "time": "17:24:22", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 10, "query": "c1-inside-only.tql", "ms": 6.0, "time": "17:24:22", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 11, "query": "c1-inside-only.tql", "ms": 98.1, "time": "17:24:22", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "c1-inside-only.tql", "ms": 6.3, "time": "17:24:26", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 13, "query": "c1-inside-only.tql", "ms": 74.3, "time": "17:24:26", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "c1-inside-only.tql", "ms": 7.3, "time": "17:24:29", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 15, "query": "c1-inside-only.tql", "ms": 108.2, "time": "17:24:30", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "c1-inside-only.tql", "runs": 15, "died": 6, "answered": 9, "death_rate": 0.4, "answer_signatures": {"2 rows/11b8f5290c": 9}, "died_on_runs": [1, 3, 6, 11, 13, 15]}}
+{"run": 1, "query": "c2-polarity-attr.tql", "ms": 3.0, "time": "17:24:33", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 2, "query": "c2-polarity-attr.tql", "ms": 2.2, "time": "17:24:34", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 3, "query": "c2-polarity-attr.tql", "ms": 2.5, "time": "17:24:34", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 4, "query": "c2-polarity-attr.tql", "ms": 2.6, "time": "17:24:34", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 5, "query": "c2-polarity-attr.tql", "ms": 2.4, "time": "17:24:34", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 6, "query": "c2-polarity-attr.tql", "ms": 2.6, "time": "17:24:34", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 7, "query": "c2-polarity-attr.tql", "ms": 2.1, "time": "17:24:35", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 8, "query": "c2-polarity-attr.tql", "ms": 2.0, "time": "17:24:35", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 9, "query": "c2-polarity-attr.tql", "ms": 2.2, "time": "17:24:35", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 10, "query": "c2-polarity-attr.tql", "ms": 2.1, "time": "17:24:35", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 11, "query": "c2-polarity-attr.tql", "ms": 2.3, "time": "17:24:35", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 12, "query": "c2-polarity-attr.tql", "ms": 2.2, "time": "17:24:36", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 13, "query": "c2-polarity-attr.tql", "ms": 2.4, "time": "17:24:36", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 14, "query": "c2-polarity-attr.tql", "ms": 2.5, "time": "17:24:36", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 15, "query": "c2-polarity-attr.tql", "ms": 2.2, "time": "17:24:36", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"summary": {"query": "c2-polarity-attr.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"2 rows/11b8f5290c": 15}, "died_on_runs": []}}
+{"run": 1, "query": "c3-verdict-direct.tql", "ms": 6.6, "time": "17:24:37", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 2, "query": "c3-verdict-direct.tql", "ms": 6.6, "time": "17:24:37", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 3, "query": "c3-verdict-direct.tql", "ms": 6.8, "time": "17:24:37", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 4, "query": "c3-verdict-direct.tql", "ms": 6.8, "time": "17:24:37", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 5, "query": "c3-verdict-direct.tql", "ms": 7.5, "time": "17:24:37", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 6, "query": "c3-verdict-direct.tql", "ms": 7.0, "time": "17:24:38", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 7, "query": "c3-verdict-direct.tql", "ms": 7.3, "time": "17:24:38", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 8, "query": "c3-verdict-direct.tql", "ms": 8.5, "time": "17:24:38", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 9, "query": "c3-verdict-direct.tql", "ms": 7.7, "time": "17:24:38", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 10, "query": "c3-verdict-direct.tql", "ms": 7.0, "time": "17:24:38", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 11, "query": "c3-verdict-direct.tql", "ms": 7.0, "time": "17:24:39", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 12, "query": "c3-verdict-direct.tql", "ms": 7.0, "time": "17:24:39", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 13, "query": "c3-verdict-direct.tql", "ms": 6.8, "time": "17:24:39", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 14, "query": "c3-verdict-direct.tql", "ms": 6.1, "time": "17:24:39", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"run": 15, "query": "c3-verdict-direct.tql", "ms": 7.3, "time": "17:24:39", "outcome": "answered", "rows": 2, "sig": "11b8f5290c"}
+{"summary": {"query": "c3-verdict-direct.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"2 rows/11b8f5290c": 15}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 114.2, "time": "17:25:00", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "query.tql", "ms": 7.3, "time": "17:25:03", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 3, "query": "query.tql", "ms": 5.3, "time": "17:25:03", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 4, "query": "query.tql", "ms": 82.7, "time": "17:25:04", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "query.tql", "ms": 75.7, "time": "17:25:06", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "query.tql", "ms": 74.1, "time": "17:25:09", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "query.tql", "ms": 92.4, "time": "17:25:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "query.tql", "ms": 68.2, "time": "17:25:16", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 9, "query": "query.tql", "ms": 80.4, "time": "17:25:19", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "query.tql", "ms": 88.4, "time": "17:25:22", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "query.tql", "ms": 7.3, "time": "17:25:25", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 12, "query": "query.tql", "ms": 5.5, "time": "17:25:25", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 13, "query": "query.tql", "ms": 72.8, "time": "17:25:25", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "query.tql", "ms": 80.3, "time": "17:25:28", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 15, "query": "query.tql", "ms": 80.9, "time": "17:25:31", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "query.tql", "runs": 15, "died": 11, "answered": 4, "death_rate": 0.733, "answer_signatures": {"2 rows/ad154394e0": 4}, "died_on_runs": [1, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15]}}
+{"run": 1, "query": "f1-no-instant.tql", "ms": 6.5, "time": "17:25:48", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 2, "query": "f1-no-instant.tql", "ms": 5.6, "time": "17:25:48", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 3, "query": "f1-no-instant.tql", "ms": 5.3, "time": "17:25:48", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 4, "query": "f1-no-instant.tql", "ms": 110.3, "time": "17:25:49", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "f1-no-instant.tql", "ms": 83.8, "time": "17:25:52", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "f1-no-instant.tql", "ms": 66.2, "time": "17:25:55", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "f1-no-instant.tql", "ms": 85.1, "time": "17:25:59", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "f1-no-instant.tql", "ms": 82.8, "time": "17:26:02", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 9, "query": "f1-no-instant.tql", "ms": 5.9, "time": "17:26:05", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 10, "query": "f1-no-instant.tql", "ms": 5.3, "time": "17:26:06", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 11, "query": "f1-no-instant.tql", "ms": 5.3, "time": "17:26:06", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 12, "query": "f1-no-instant.tql", "ms": 5.6, "time": "17:26:06", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 13, "query": "f1-no-instant.tql", "ms": 82.6, "time": "17:26:06", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "f1-no-instant.tql", "ms": 85.3, "time": "17:26:09", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 15, "query": "f1-no-instant.tql", "ms": 4.9, "time": "17:26:12", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"summary": {"query": "f1-no-instant.tql", "runs": 15, "answered": 8, "died": 7, "death_rate": 0.467, "answer_signatures": {"2 rows/ad154394e0": 8}, "died_on_runs": [4, 5, 6, 7, 8, 13, 14]}}
+{"run": 1, "query": "f2-no-existence.tql", "ms": 4.2, "time": "17:26:13", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 2, "query": "f2-no-existence.tql", "ms": 4.3, "time": "17:26:13", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 3, "query": "f2-no-existence.tql", "ms": 80.5, "time": "17:26:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "f2-no-existence.tql", "ms": 8.2, "time": "17:26:16", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 5, "query": "f2-no-existence.tql", "ms": 4.4, "time": "17:26:16", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 6, "query": "f2-no-existence.tql", "ms": 79.1, "time": "17:26:16", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "f2-no-existence.tql", "ms": 100.3, "time": "17:26:20", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "f2-no-existence.tql", "ms": 5.1, "time": "17:26:23", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 9, "query": "f2-no-existence.tql", "ms": 76.3, "time": "17:26:23", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "f2-no-existence.tql", "ms": 4.4, "time": "17:26:27", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 11, "query": "f2-no-existence.tql", "ms": 4.3, "time": "17:26:27", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 12, "query": "f2-no-existence.tql", "ms": 68.0, "time": "17:26:27", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "f2-no-existence.tql", "ms": 72.7, "time": "17:26:30", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "f2-no-existence.tql", "ms": 73.2, "time": "17:26:34", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 15, "query": "f2-no-existence.tql", "ms": 9.3, "time": "17:26:37", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"summary": {"query": "f2-no-existence.tql", "runs": 15, "answered": 8, "died": 7, "death_rate": 0.467, "answer_signatures": {"2 rows/ad154394e0": 8}, "died_on_runs": [3, 6, 7, 9, 12, 13, 14]}}
+{"run": 1, "query": "f3-only-b3.tql", "ms": 3.8, "time": "17:26:37", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 2, "query": "f3-only-b3.tql", "ms": 4.7, "time": "17:26:37", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 3, "query": "f3-only-b3.tql", "ms": 3.7, "time": "17:26:38", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 4, "query": "f3-only-b3.tql", "ms": 4.6, "time": "17:26:38", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 5, "query": "f3-only-b3.tql", "ms": 91.7, "time": "17:26:38", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "f3-only-b3.tql", "ms": 71.8, "time": "17:26:41", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "f3-only-b3.tql", "ms": 91.4, "time": "17:26:45", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "f3-only-b3.tql", "ms": 4.2, "time": "17:26:48", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 9, "query": "f3-only-b3.tql", "ms": 75.0, "time": "17:26:48", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "f3-only-b3.tql", "ms": 5.3, "time": "17:26:52", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 11, "query": "f3-only-b3.tql", "ms": 3.9, "time": "17:26:52", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 12, "query": "f3-only-b3.tql", "ms": 3.4, "time": "17:26:52", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 13, "query": "f3-only-b3.tql", "ms": 99.8, "time": "17:26:52", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "f3-only-b3.tql", "ms": 4.6, "time": "17:26:56", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 15, "query": "f3-only-b3.tql", "ms": 4.0, "time": "17:26:56", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"summary": {"query": "f3-only-b3.tql", "runs": 15, "answered": 10, "died": 5, "death_rate": 0.333, "answer_signatures": {"2 rows/ad154394e0": 10}, "died_on_runs": [5, 6, 7, 9, 13]}}
+{"run": 1, "query": "f4-b3-no-from.tql", "ms": 2.8, "time": "17:26:56", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 2, "query": "f4-b3-no-from.tql", "ms": 2.8, "time": "17:26:56", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 3, "query": "f4-b3-no-from.tql", "ms": 3.3, "time": "17:26:56", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 4, "query": "f4-b3-no-from.tql", "ms": 3.2, "time": "17:26:56", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 5, "query": "f4-b3-no-from.tql", "ms": 3.6, "time": "17:26:56", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 6, "query": "f4-b3-no-from.tql", "ms": 3.0, "time": "17:26:57", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 7, "query": "f4-b3-no-from.tql", "ms": 3.2, "time": "17:26:57", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 8, "query": "f4-b3-no-from.tql", "ms": 3.4, "time": "17:26:57", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 9, "query": "f4-b3-no-from.tql", "ms": 2.9, "time": "17:26:57", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 10, "query": "f4-b3-no-from.tql", "ms": 2.9, "time": "17:26:57", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 11, "query": "f4-b3-no-from.tql", "ms": 3.6, "time": "17:26:57", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 12, "query": "f4-b3-no-from.tql", "ms": 3.4, "time": "17:26:57", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 13, "query": "f4-b3-no-from.tql", "ms": 2.9, "time": "17:26:57", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 14, "query": "f4-b3-no-from.tql", "ms": 3.3, "time": "17:26:58", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 15, "query": "f4-b3-no-from.tql", "ms": 3.1, "time": "17:26:58", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"summary": {"query": "f4-b3-no-from.tql", "runs": 15, "answered": 15, "death_rate": 0.0, "answer_signatures": {"2 rows/ad154394e0": 15}, "died_on_runs": []}}
+{"run": 1, "query": "schema-fn.tql", "ms": 12.6, "time": "17:31:08", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 2, "query": "schema-fn.tql", "ms": 7.0, "time": "17:31:08", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"run": 3, "query": "schema-fn.tql", "ms": 169.8, "time": "17:31:09", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "schema-fn.tql", "ms": 144.6, "time": "17:31:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "schema-fn.tql", "runs": 4, "answered": 2, "died": 2, "death_rate": 0.5, "answer_signatures": {"2 rows/ad154394e0": 2}, "died_on_runs": [3, 4]}}
+{"run": 1, "query": "query.tql", "ms": 7.9, "time": "17:32:32", "outcome": "answered", "rows": 2, "sig": "ad154394e0"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"2 rows/ad154394e0": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 6.2, "time": "17:32:35", "outcome": "answered", "rows": 1, "sig": "5029e3b3e7"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/5029e3b3e7": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 124.2, "time": "17:32:39", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "query.tql", "runs": 1, "died": 1, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1]}}
+{"run": 1, "query": "query.tql", "ms": 2.2, "time": "17:32:45", "outcome": "answered", "rows": 1, "sig": "c501bace80"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/c501bace80": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 3.1, "time": "17:32:49", "outcome": "answered", "rows": 1, "sig": "c501bace80"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/c501bace80": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 3.1, "time": "17:32:52", "outcome": "answered", "rows": 1, "sig": "c501bace80"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/c501bace80": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 102.1, "time": "17:33:08", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "query.tql", "runs": 1, "died": 1, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1]}}
+{"run": 1, "query": "query.tql", "ms": 3.1, "time": "17:33:15", "outcome": "answered", "rows": 1, "sig": "5cf2041f18"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/5cf2041f18": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 3.2, "time": "17:33:18", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 7.2, "time": "17:33:22", "outcome": "answered", "rows": 1, "sig": "7f310321cf"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/7f310321cf": 1}, "died_on_runs": []}}
+{"run": 1, "query": "pi02a-agg.tql", "ms": 48.8, "time": "17:33:56", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"summary": {"query": "pi02a-agg.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/bf0cf4a771": 1}, "died_on_runs": []}}
+{"run": 1, "query": "pi02a-inline.tql", "ms": 225.0, "time": "17:33:59", "outcome": "answered", "rows": 1, "sig": "bf0cf4a771"}
+{"summary": {"query": "pi02a-inline.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/bf0cf4a771": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 1.7, "time": "17:34:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 2.6, "time": "17:34:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 2.8, "time": "09:53:43", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 2.1, "time": "09:53:44", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 1}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 2.2, "time": "09:55:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 1, "answered": 1, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 1}, "died_on_runs": []}}

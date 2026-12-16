@@ -1,0 +1,21 @@
+# Repro of incident I-4 (TL-P-1 panic, checker.rs:493:83) on e2-x-plant-1 with native/functions/uswm-core.tql: the first value_at template (slot override as a negation over wm_judged/wm_depth). Superseded in native/questions by wm_located_values.
+# BR-11 (branching: slot value in the base): value_at({"world": "w", "type": "located-at", "subject": "seal-n2", "t": "T18", "key_role": "located", "value_role": "place"})
+# scenario: e2-x-plant-1
+# define: uswm-core.tql
+# contract: reader-contracts.md value_at
+# part 0: each value of the slot held or disputed at t after nearer-world override, with its class judgement, basis label and deciding attestations
+# part 1: a slot conflict: a disputed value, or two different values kept (v0.2 5.3 rule 2): DISPUTED
+# part 2: alternatives
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "seal-n2"; let $m in wm_members($x, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa located-at (located: $m, place: $v);
+  let $j in wm_judged($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  { $j == "holds"; let $d = wm_depth($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+    not { $q isa located-at (located: $m, place: $u); let $jq in wm_judged($q, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $jq == "holds";
+          let $dq = wm_depth($q, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $dq < $d; }; } or { $j == "disputed"; };
+  $v has wm-id $vid;
+  let $lab = wm_basis_label($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  let $a, $pv, $pd in wm_deciding($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $a has wm-id $aid;
+select $vid, $j, $lab, $aid;
+distinct;

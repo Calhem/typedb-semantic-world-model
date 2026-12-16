@@ -1,0 +1,49 @@
+server: {"distribution":"TypeDB CE","version":"3.14.1"}
+--- schema (schema, commit): HTTP 200, 13.2 ms
+    > define
+    > attribute name, value string;
+    > entity place, owns name @key, plays located-at:place;
+    > entity item, owns name @key, plays located-at:located;
+    > relation located-at, relates located, relates place;
+    {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+--- composite key over two role players (FAILS: syntax) (schema): HTTP 400, 2.3 ms
+    > define relation pair-test, relates l, relates r, owns name @key(l, r);
+    {"code":"TQL0","message":"[TQL0] [TQL03] TypeQL Error: There is a syntax error
+    parsing error: expected annotation
+    Near 1:63:
+    --> define relation pair-test, relates l, relates r, owns name @key(l, r);
+                                                                       ^
+    Caused: Error in usage of TypeQL.
+    [QEX1] Failed to parse TypeQL query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}
+--- @unique on relates (FAILS) (schema): HTTP 400, 1.4 ms
+    > define relation pair-test2, relates l @unique;
+    {"code":"ANN5","message":"[ANN5] Annotation '@unique' is not supported for relates.
+    [DEX24] Illegal annotation
+    [QEX2] Failed to execute define query.
+    Near 1:39
+    -----
+    --> define relation pair-test2, relates l @unique;
+                                              ^
+    -----
+    [TSV10] Aborting transaction due to failed schema query.
+    [HSR16] Transaction error."}
+--- data (write, commit): HTTP 200, 16.3 ms
+    > insert $x isa item, has name "x"; $p isa place, has name "p";
+    1 rows: [{"p": "place:0x1e00000000000000000000", "x": "item:0x1e00010000000000000000"}]
+--- insert the same role players twice (write, commit): HTTP 200, 4.1 ms
+    > match $x isa item, has name "x"; $p isa place, has name "p"; insert located-at (located: $x, place: $p);
+    1 rows: [{"p": "place:0x1e00000000000000000000", "x": "item:0x1e00010000000000000000"}]
+--- again (identical content) (write, commit): HTTP 200, 3.1 ms
+    > match $x isa item, has name "x"; $p isa place, has name "p"; insert located-at (located: $x, place: $p);
+    1 rows: [{"p": "place:0x1e00000000000000000000", "x": "item:0x1e00010000000000000000"}]
+--- both stored (read): HTTP 200, 1.2 ms
+    > match $r isa located-at; reduce $n = count;
+    1 rows: [{"n": 2}]
+--- put does not give exact content identity either: it matches a pattern (write, commit): HTTP 200, 1.6 ms
+    > match $x isa item, has name "x"; put $r isa located-at (located: $x);
+    2 rows: [{"r": "located-at:0x1f00000000000000000000", "x": "item:0x1e00010000000000000000"}, {"r": "located-at:0x1f00000000000000000001", "x": "item:0x1e00010000000000000000"}]
+--- still 2 (put matched an existing relation that also has a place) (read): HTTP 200, 1.0 ms
+    > match $r isa located-at; reduce $n = count;
+    1 rows: [{"n": 2}]

@@ -1,0 +1,21 @@
+with fun deciding($t: datetime-tz) -> { attestation, boolean, wm-id, basis }:
+  match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "pers-bex"; $x2 isa concept, has wm-id "forklift-certified";
+    let $m1 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+    $c isa classified-as (classified: $m1, class: $x2);
+    not { $c links (context: $cx); };
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t);
+    $a has wm-id $aid0, has basis $bs0;
+  return { $a, $v, $aid0, $bs0 };
+with fun n_other($t: datetime-tz, $v: boolean) -> integer:
+  match let $a2, $v2, $i2, $b2 in deciding($t); $v2 != $v;
+  return count;
+match
+  let $a, $v, $aid, $bs in deciding(2026-11-10T09:00:00Z);
+  let $n = n_other(2026-11-10T09:00:00Z, $v);
+  { $n == 0; let $j = "holds-value"; } or { $n > 0; let $j = "disputed"; };
+select $aid, $v, $j, $bs;
+distinct;

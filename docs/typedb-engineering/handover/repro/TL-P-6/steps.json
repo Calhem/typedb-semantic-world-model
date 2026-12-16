@@ -1,0 +1,17 @@
+[
+ {"label": "create database, commit schema (57 functions) and data", "do": "create-db"},
+ {"label": "idle 10 s", "do": "idle", "seconds": 10},
+ {"label": "BR-01 part 3 (alternatives)", "do": "query", "file": "BR-01-part3.tql", "repeat": 3},
+ {"label": "BR-01 part 2 (wm_deciding)", "do": "query", "file": "BR-01-part2.tql", "repeat": 3},
+ {"label": "BR-01 part 0 (wm_holds_answer)", "do": "query", "file": "BR-01-part0.tql", "repeat": 3},
+ {"label": "BR-01 part 0, other time constant", "do": "query", "file": "BR-01-part0-other-t.tql"},
+ {"label": "idle 30 s", "do": "idle", "seconds": 30},
+ {"label": "schema commit: one trivial function", "do": "define", "file": "trivial-define.tql"},
+ {"label": "BR-01 part 0 after the schema commit", "do": "query", "file": "BR-01-part0.tql", "repeat": 2},
+ {"label": "delete the database", "do": "delete-db"},
+ {"label": "idle 30 s after delete", "do": "idle", "seconds": 30},
+ {"label": "recreate the same database", "do": "create-db"},
+ {"label": "BR-01 part 0 on the recreated database", "do": "query", "file": "BR-01-part0.tql", "repeat": 2},
+ {"label": "delete the database again", "do": "delete-db"},
+ {"label": "idle 30 s after delete", "do": "idle", "seconds": 30}
+]

@@ -1,0 +1,22 @@
+### schema | schema commit
+define
+attribute name, value string;
+entity place, owns name @key, plays located-at:place;
+entity item, owns name @key, plays located-at:located;
+relation located-at, relates located, relates place;
+### composite key over two role players (FAILS: syntax) | schema
+define relation pair-test, relates l, relates r, owns name @key(l, r);
+### @unique on relates (FAILS) | schema
+define relation pair-test2, relates l @unique;
+### data | write commit
+insert $x isa item, has name "x"; $p isa place, has name "p";
+### insert the same role players twice | write commit
+match $x isa item, has name "x"; $p isa place, has name "p"; insert located-at (located: $x, place: $p);
+### again (identical content) | write commit
+match $x isa item, has name "x"; $p isa place, has name "p"; insert located-at (located: $x, place: $p);
+### both stored | read
+match $r isa located-at; reduce $n = count;
+### put does not give exact content identity either: it matches a pattern | write commit
+match $x isa item, has name "x"; put $r isa located-at (located: $x);
+### still 2 (put matched an existing relation that also has a place) | read
+match $r isa located-at; reduce $n = count;

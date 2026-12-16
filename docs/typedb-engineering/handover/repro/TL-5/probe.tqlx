@@ -1,0 +1,7 @@
+### list literal in let (FAILS) | read
+match let $l = [1, 2];
+### list-valued function return (FAILS) | schema
+define
+fun pair() -> integer[]:
+  match let $x = 1;
+  return first [$x, $x];

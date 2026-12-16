@@ -1,0 +1,34 @@
+{
+ "groups": [
+  {
+   "id": "link_state all links",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\";\n  $c isa same-as; let $j in link_state($c, $w, $p, 9999-01-01T00:00:00Z);"
+   ]
+  },
+  {
+   "id": "linked all names",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\";\n  $x isa physical-object; let $y in linked($x, $w, $p, 9999-01-01T00:00:00Z);"
+   ]
+  },
+  {
+   "id": "reach all names",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\";\n  $x isa physical-object; let $y in reach($x, $w, $p, 9999-01-01T00:00:00Z);"
+   ]
+  },
+  {
+   "id": "in_conflict all names",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\";\n  $x isa physical-object; let $b = in_conflict($x, $w, $p, 9999-01-01T00:00:00Z);"
+   ]
+  },
+  {
+   "id": "same_class all names",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\";\n  $x isa physical-object, has wm-id $xid; let $y in same_class($x, $w, $p, 9999-01-01T00:00:00Z);\n  $y has wm-id $yid;"
+   ]
+  }
+ ]
+}

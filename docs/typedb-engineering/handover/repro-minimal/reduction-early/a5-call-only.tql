@@ -1,0 +1,12 @@
+with fun deciding($t: datetime-tz) -> { attestation, boolean }:
+  match
+    $w isa world, has wm-id "w";
+    $x1 isa particular, has wm-id "pers-bex"; $x2 isa concept, has wm-id "forklift-certified";
+    let $m1 in wm_members($x1, "w", "system", 2999-01-01T00:00:00Z);
+    $c isa classified-as (classified: $m1, class: $x2);
+    not { $c links (context: $cx); };
+    $a isa attestation (content: $c, context: $w);
+    let $u = wm_usable($a, "system", 2999-01-01T00:00:00Z); $u == true;
+    let $v in wm_verdict($a, $t);
+  return { $a, $v };
+match let $a, $v in deciding(2026-11-10T09:00:00Z); select $a, $v;

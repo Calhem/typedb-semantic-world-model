@@ -1,0 +1,6 @@
+match
+  $w isa world, has wm-id "v1";
+  let $s = "NOT_YET_KNOWN"; let $h = "null";
+  not { $x1 isa particular, has wm-id "pump-9"; let $m1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa existence (existent: $m1); };
+select $s, $h;

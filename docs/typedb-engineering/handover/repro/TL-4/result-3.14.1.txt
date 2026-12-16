@@ -1,0 +1,32 @@
+server: {"distribution":"TypeDB CE","version":"3.14.1"}
+--- schema: frames with an offset per edge; a recursive function that composes offsets (schema, commit): HTTP 200, 5.4 ms
+    > define
+    > attribute fid, value string; attribute dx, value double;
+    > entity frame, owns fid @key, plays link:child, plays link:parent;
+    > relation link, relates child, relates parent, owns dx;
+    > fun offset_to($f: frame, $to: frame) -> { double }:
+    >   match
+    >     { $l isa link (child: $f, parent: $to), has dx $d; let $o = $d; } or
+    >     { $l isa link (child: $f, parent: $g), has dx $d; let $r in offset_to($g, $to); let $o = $d + $r; };
+    >   return { $o };
+    > fun reach($f: frame) -> { frame }:
+    >   match
+    >     { $l isa link (child: $f, parent: $g); } or { $l isa link (child: $f, parent: $m); let $g in reach($m); };
+    >   return { $g };
+    {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+--- acyclic chain f0 -> f1 -> f2 -> f3 (write, commit): HTTP 200, 3.5 ms
+    > insert $a isa frame, has fid "f0"; $b isa frame, has fid "f1"; $c isa frame, has fid "f2"; $d isa frame, has fid "f3";
+    >   link (child: $a, parent: $b), has dx 1.0; link (child: $b, parent: $c), has dx 2.0; link (child: $c, parent: $d), has dx 4.0;
+    1 rows: [{"a": "frame:0x1e00000000000000000000", "b": "frame:0x1e00000000000000000001", "c": "frame:0x1e00000000000000000002", "d": "frame:0x1e00000000000000000003"}]
+--- acyclic: offset f0 -> f3 is exactly 7.0 (read): HTTP 200, 4.1 ms
+    > match $a isa frame, has fid "f0"; $d isa frame, has fid "f3"; let $o in offset_to($a, $d);
+    1 rows: [{"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 7.0}]
+--- close the cycle f3 -> f0 (write, commit): HTTP 200, 3.8 ms
+    > match $a isa frame, has fid "f0"; $d isa frame, has fid "f3"; insert link (child: $d, parent: $a), has dx 8.0;
+    1 rows: [{"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003"}]
+--- entity-only recursion still terminates on the cycle (set semantics) (read): HTTP 200, 3.7 ms
+    > match $a isa frame, has fid "f0"; let $g in reach($a); $g has fid $id; select $id;
+    4 rows: [{"id": "f0"}, {"id": "f1"}, {"id": "f2"}, {"id": "f3"}]
+--- value-carrying recursion on the cycle: a new answer per trip round the cycle; only limit stops it (read): HTTP 200, 10.4 ms
+    > match $a isa frame, has fid "f0"; $d isa frame, has fid "f3"; let $o in offset_to($a, $d); limit 20;
+    20 rows: [{"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 7.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 22.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 37.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 52.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 67.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 82.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 97.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 112.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 127.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 142.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 157.0}, {"a": "frame:0x1e00000000000000000000", "d": "frame:0x1e00000000000000000003", "o": 172.0}] ...

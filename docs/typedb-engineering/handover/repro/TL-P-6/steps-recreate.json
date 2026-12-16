@@ -1,0 +1,10 @@
+[
+ {"label": "create database, commit schema (57 functions) and data", "do": "create-db"},
+ {"label": "BR-01 part 0 (wm_holds_answer)", "do": "query", "file": "BR-01-part0.tql", "repeat": 2},
+ {"label": "delete the database", "do": "delete-db"},
+ {"label": "idle 20 s after delete", "do": "idle", "seconds": 20},
+ {"label": "recreate the same database (same schema and data)", "do": "create-db"},
+ {"label": "BR-01 part 0 on the recreated database", "do": "query", "file": "BR-01-part0.tql", "repeat": 2},
+ {"label": "delete the database", "do": "delete-db"},
+ {"label": "idle 20 s after delete", "do": "idle", "seconds": 20}
+]

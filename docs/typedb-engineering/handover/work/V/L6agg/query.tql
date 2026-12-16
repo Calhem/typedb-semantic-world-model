@@ -1,0 +1,3 @@
+match let $a, $v in deciding(2026-11-10T09:00:00Z);
+  let $n = n_other(2026-11-10T09:00:00Z, $v); $n == 0;
+select $a, $v;

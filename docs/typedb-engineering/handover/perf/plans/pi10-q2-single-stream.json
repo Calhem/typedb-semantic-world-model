@@ -1,0 +1,10 @@
+{
+ "groups": [
+  {
+   "id": "PI-10 q2",
+   "queries": [
+    "# (a query-local function is local to its query, so the second query repeats it)\nwith fun used($t: datetime-tz) -> { attestation }:\n  match\n    $w isa world, has wm-id \"w\"; $b isa particular, has wm-id \"mast-m5\"; $qk isa quality-kind, has wm-id \"length\";\n    let $m in wm_members($b, \"w\", \"system\", 2999-01-01T00:00:00Z);\n    $c isa has-quality (bearer: $m, quality: $qk);\n    $a isa attestation (content: $c, context: $w), has polarity true;\n    rests-on (attestation: $a, record: $r);\n    let $u = wm_usable($a, \"system\", 2999-01-01T00:00:00Z); $u == true;\n    let $v in wm_verdict($a, $t); $v == true;\n  return { $a };\nmatch\n  let $x in used(2026-11-12T09:00:00Z);\n  $x has wm-id $xid; $x isa attestation (content: $c); $c has lower $lo, has upper $up;\nselect $xid, $lo, $up;"
+   ]
+  }
+ ]
+}

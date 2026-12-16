@@ -1,0 +1,30 @@
+server: {"distribution":"TypeDB CE","version":"3.14.1"}
+--- schema (schema, commit): HTTP 200, 4.0 ms
+    > define
+    > attribute fid, value string;
+    > entity frame, owns fid @key, plays link:a, plays link:b;
+    > relation link, relates a, relates b;
+    {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+--- function with a list parameter (visited set) (FAILS: syntax) (schema): HTTP 400, 1.2 ms
+    > define
+    > fun visit($f: frame, $seen: string[]) -> { frame }:
+    >   match $l isa link (a: $f, b: $g); $g has fid $id; not { $id in $seen; };
+    >   return { $g };
+    {"code":"TQL0","message":"[TQL0] [TQL03] TypeQL Error: There is a syntax error
+    parsing error: expected type_constraint_base, thing_constraint, relation, comparator, list_index, IS, PLUS, MINUS, TIMES, DIVIDE, POWER, or MODULO
+    Near 3:62:
+        define
+        fun visit($f: frame, $seen: string[]) -> { frame }:
+    -->   match $l isa link (a: $f, b: $g); $g has fid $id; not { $id in $seen; };
+                                                                      ^
+          return { $g };
+    Caused: Error in usage of TypeQL.
+    [QEX1] Failed to parse TypeQL query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}
+--- control: scalar parameters (accepted) (schema): HTTP 200, 1.2 ms
+    > define
+    > fun visit1($f: frame, $seen: string) -> { frame }:
+    >   match $l isa link (a: $f, b: $g); $g has fid $id; $id != $seen;
+    >   return { $g };
+    {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}

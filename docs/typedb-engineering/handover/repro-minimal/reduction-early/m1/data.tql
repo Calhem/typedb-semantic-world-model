@@ -1,0 +1,8 @@
+insert
+  $p1 isa person; $p2 isa person;
+  $c1 isa classified-as (classified: $p1);
+  $c2 isa classified-as (classified: $p2);
+  $a1 isa attestation (content: $c1), has end-basis "until-superseded", has polarity true,
+    has valid-from-earliest 2026-11-03T09:00:00Z, has valid-from-latest 2026-11-03T09:00:00Z;
+  $a2 isa attestation (content: $c2), has end-basis "until-superseded", has polarity true,
+    has valid-from-earliest 2026-11-03T09:00:00Z, has valid-from-latest 2026-11-03T09:00:00Z;

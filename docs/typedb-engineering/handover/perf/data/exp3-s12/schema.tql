@@ -1,0 +1,386 @@
+define
+
+attribute wm-id,
+ value string;
+attribute name,
+ value string;
+attribute alt-name,
+ value string;
+attribute description,
+ value string;
+attribute module-name,
+ value string;
+attribute module-version,
+ value string;
+attribute proposition-key,
+ value string;
+attribute time-point @abstract,
+ value datetime-tz;
+attribute valid-from-earliest,
+  sub time-point;
+attribute valid-from-latest,
+  sub time-point;
+attribute valid-to-earliest,
+  sub time-point;
+attribute valid-to-latest,
+  sub time-point;
+attribute recorded-at,
+  sub time-point;
+attribute branch-at,
+  sub time-point;
+attribute knowledge-at,
+  sub time-point;
+attribute end-basis,
+ value string @values("stated", "unknown", "until-superseded", "instant");
+attribute stance,
+ value string @values("asserts", "believes", "doubts", "hypothesises", "stipulates");
+attribute polarity,
+ value boolean;
+attribute basis,
+ value string @values("observation", "testimony", "inference", "stipulation");
+attribute credence,
+ value double @range(0.0..1.0);
+attribute verdict,
+ value string @values("accepted", "rejected", "retracted");
+attribute reason,
+ value string;
+attribute world-kind,
+ value string @values("actual", "hypothetical", "simulated");
+attribute lower,
+ value double;
+attribute upper,
+ value double;
+attribute coverage-level,
+ value double @range(0.0..1.0);
+attribute slot-id,
+ value string;
+attribute slot-predicate,
+ value string;
+attribute slot-role,
+ value string;
+attribute value-role,
+ value string;
+attribute migration-version,
+ value string;
+attribute migrated-at,
+ value datetime-tz;
+attribute prior-end-basis,
+ value string;
+attribute prior-valid-to-earliest,
+ value datetime-tz;
+attribute prior-valid-to-latest,
+ value datetime-tz;
+attribute new-end-basis,
+ value string;
+attribute justification,
+ value string;
+attribute provenance-digest,
+ value string;
+attribute record-digest,
+ value string;
+attribute run-status,
+ value string @values("in-progress", "complete");
+attribute plan-digest,
+ value string;
+attribute run-digest,
+ value string;
+attribute planned-count,
+ value integer;
+entity schema-module,
+  owns module-name @key,
+  owns module-version;
+entity particular @abstract,
+  owns alt-name,
+  owns description,
+  owns name,
+  owns wm-id @key,
+  plays classified-as:classified,
+  plays classified-as:context,
+  plays depends-on:dependee,
+  plays depends-on:dependent,
+  plays event:actor,
+  plays event:destination,
+  plays event:instrument,
+  plays event:location,
+  plays event:origin,
+  plays event:patient,
+  plays existence:existent,
+  plays has-quality:bearer,
+  plays member-of:group,
+  plays member-of:member,
+  plays part-of:part,
+  plays part-of:whole,
+  plays same-as:same;
+entity physical-object,
+  sub particular,
+  plays acceptance:holder,
+  plays attestation:attester,
+  plays located-at:located;
+entity social-object,
+  sub particular,
+  plays acceptance:holder,
+  plays attestation:attester;
+entity place,
+  sub particular,
+  plays located-at:located,
+  plays located-at:place;
+entity information-object,
+  sub particular;
+entity occurrence,
+  sub particular,
+  plays describes:occurrence;
+entity concept @abstract,
+  owns description,
+  owns name,
+  owns wm-id @key,
+  plays classified-as:class,
+  plays has-quality:value;
+entity category,
+  sub concept;
+entity social-role,
+  sub concept;
+entity quality-kind,
+  sub concept,
+  plays has-quality:quality;
+entity reference-system @abstract,
+  owns description,
+  owns name,
+  owns wm-id @key;
+entity clock,
+  sub reference-system,
+  plays attestation:clock;
+entity spatial-frame,
+  sub reference-system;
+entity unit,
+  sub reference-system,
+  plays has-quality:unit;
+entity world,
+  owns description,
+  owns name,
+  owns wm-id @key,
+  owns world-kind,
+  plays attestation:context,
+  plays branching:base,
+  plays branching:variant;
+entity functional-slot,
+  owns slot-id @key,
+  owns slot-predicate @card(1..1),
+  owns slot-role @card(1..),
+  owns value-role @card(1..1);
+entity migration-run,
+  owns migrated-at @card(1..1),
+  owns migration-version @card(1..1),
+  owns plan-digest @card(1..1),
+  owns planned-count @card(1..1),
+  owns run-digest @card(0..1),
+  owns run-status @card(1..1),
+  owns wm-id @key,
+  plays representation-migration:run;
+relation branching,
+  relates base,
+  relates variant,
+  owns branch-at,
+  owns knowledge-at,
+  owns recorded-at;
+relation proposition @abstract,
+  owns proposition-key @key,
+  owns wm-id @key,
+  plays attestation:content,
+  plays initiates:outcome,
+  plays terminates:outcome;
+relation existence,
+  sub proposition,
+  relates existent;
+relation located-at,
+  sub proposition,
+  relates located,
+  relates place;
+relation part-of,
+  sub proposition,
+  relates part,
+  relates whole;
+relation member-of,
+  sub proposition,
+  relates group,
+  relates member;
+relation depends-on,
+  sub proposition,
+  relates dependee,
+  relates dependent;
+relation classified-as,
+  sub proposition,
+  relates class,
+  relates classified,
+  relates context;
+relation has-quality,
+  sub proposition,
+  relates bearer,
+  relates quality,
+  relates unit,
+  relates value,
+  owns coverage-level,
+  owns lower,
+  owns upper;
+relation same-as,
+  sub proposition,
+  relates same @card(2..2);
+relation describes,
+  sub proposition,
+  relates description,
+  relates occurrence;
+relation initiates,
+  sub proposition,
+  relates event,
+  relates outcome;
+relation terminates,
+  sub proposition,
+  relates event,
+  relates outcome;
+relation event,
+  relates actor,
+  relates destination,
+  relates instrument,
+  relates location,
+  relates origin,
+  relates patient,
+  owns description,
+  owns wm-id @key,
+  plays attestation:content,
+  plays classified-as:classified,
+  plays describes:description,
+  plays initiates:event,
+  plays terminates:event;
+relation attestation,
+  relates attester @card(1..1),
+  relates clock @card(0..1),
+  relates content @card(1..1),
+  relates context @card(1..1),
+  owns basis,
+  owns credence,
+  owns description,
+  owns end-basis,
+  owns polarity,
+  owns recorded-at,
+  owns stance,
+  owns valid-from-earliest,
+  owns valid-from-latest,
+  owns valid-to-earliest,
+  owns valid-to-latest,
+  owns wm-id @key,
+  plays acceptance:accepted,
+  plays representation-migration:migrated,
+  plays supersession:new,
+  plays supersession:old;
+relation supersession,
+  relates new @card(1..1),
+  relates old @card(1..1),
+  owns recorded-at;
+relation acceptance,
+  relates accepted @card(1..1),
+  relates holder @card(1..1),
+  owns reason,
+  owns recorded-at,
+  owns verdict,
+  owns wm-id @key;
+relation representation-migration,
+  relates migrated @card(1..1),
+  relates run @card(1..1),
+  owns justification @card(1..1),
+  owns migrated-at @card(1..1),
+  owns migration-version @card(1..1),
+  owns new-end-basis @card(1..1),
+  owns prior-end-basis @card(1..1),
+  owns prior-valid-to-earliest @card(1..1),
+  owns prior-valid-to-latest @card(0..1),
+  owns provenance-digest @card(1..1),
+  owns record-digest @card(1..1),
+  owns wm-id @key;
+fun parts_in($whole: particular, $w: world) -> { particular }:
+  match
+    { $c isa part-of (whole: $whole, part: $p); attestation (content: $c, context: $w); } or
+    { $c isa part-of (whole: $whole, part: $m); attestation (content: $c, context: $w); let $p in parts_in($m, $w); };
+  return { $p };
+fun is_accepted($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match
+    { $a has stance "stipulates"; } or
+    { $d isa acceptance (accepted: $a, holder: $p), has verdict "accepted", has recorded-at $r; $r <= $k;
+      not { acceptance (accepted: $a, holder: $p), has recorded-at $r2; $r2 <= $k; $r2 > $r; };
+      not { acceptance (accepted: $a, holder: $p), has verdict $v3, has recorded-at $r3; $r3 == $r; $v3 != "accepted"; }; } or
+    { $a links (attester: $p);
+      not { acceptance (accepted: $a, holder: $p), has recorded-at $r4; $r4 <= $k; }; };
+  return check;
+fun is_superseded($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match supersession (old: $a, new: $n), has recorded-at $r; $r <= $k;
+    let $ok = is_accepted($n, $p, $k); $ok == true;
+  return check;
+fun is_usable($a: attestation, $p: particular, $k: datetime-tz) -> boolean:
+  match $a has stance $s; { $s == "asserts"; } or { $s == "believes"; } or { $s == "stipulates"; };
+    let $acc = is_accepted($a, $p, $k); $acc == true;
+    let $sup = is_superseded($a, $p, $k); $sup == false;
+  return check;
+fun inside($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    { $a has valid-from-latest $sl; $t < $sl; $a has valid-from-earliest $se; $t < $se; $a has polarity true;
+      $a links (content: $c); $c isa existence; let $v = false; } or
+    { $a has end-basis "instant", has valid-from-earliest $ie, has valid-from-latest $il; $ie == $il; $il == $t;
+      let $v = true; } or
+    { { not { $a has valid-from-latest $s0; }; } or { $a has valid-from-latest $s1; $s1 <= $t; };
+      not { $a has end-basis "instant"; };
+      { $a has valid-to-earliest $te; $t < $te; let $v = true; } or
+      { $a has valid-to-earliest $te2, has valid-to-latest $tl; $t >= $te2; $t >= $tl; let $v = false; } or
+      { not { $a has valid-to-earliest $te3; }; $a has end-basis "until-superseded"; let $v = true; }; };
+  return { $v };
+fun verdict_at($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    { $a links (content: $c1); $c1 isa same-as; $a has polarity $pol; let $v = $pol; } or
+    { $a links (content: $c2); not { $c2 isa same-as; }; $a has polarity true; let $i2 in inside($a, $t); let $v = $i2; } or
+    { $a links (content: $c3); not { $c3 isa same-as; }; $a has polarity false; let $i3 in inside($a, $t); $i3 == true;
+      let $v = false; };
+  return { $v };
+fun deciding($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { attestation, boolean }:
+  match
+    $a isa attestation (content: $c, context: $w), has recorded-at $r; $r <= $k;
+    let $u = is_usable($a, $p, $k); $u == true;
+    let $v in verdict_at($a, $t);
+    not { $v == false; $a has polarity true, has valid-to-latest $el;
+          $a2 isa attestation (content: $c, context: $w), has recorded-at $r2, has polarity true,
+            has valid-from-earliest $se2, has valid-from-latest $sl2;
+          $r2 <= $k; $se2 >= $el; $sl2 <= $t;
+          let $u2 = is_usable($a2, $p, $k); $u2 == true;
+          let $v2 in verdict_at($a2, $t); };
+  return { $a, $v };
+fun judged($c: proposition, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    { let $a1, $v1 in deciding($c, $w, $p, $k, $t); $v1 == true;
+      not { let $a2, $v2 in deciding($c, $w, $p, $k, $t); $v2 == false; }; let $j = "holds"; } or
+    { let $a3, $v3 in deciding($c, $w, $p, $k, $t); $v3 == false;
+      not { let $a4, $v4 in deciding($c, $w, $p, $k, $t); $v4 == true; }; let $j = "does-not-hold"; } or
+    { let $a5, $v5 in deciding($c, $w, $p, $k, $t); $v5 == true;
+      let $a6, $v6 in deciding($c, $w, $p, $k, $t); $v6 == false; let $j = "disputed"; };
+  return { $j };
+fun parts_at($whole: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    { $c isa part-of (whole: $whole, part: $x); let $j in judged($c, $w, $p, $k, $t); $j == "holds"; } or
+    { $c2 isa part-of (whole: $whole, part: $m); let $j2 in judged($c2, $w, $p, $k, $t); $j2 == "holds";
+      let $x in parts_at($m, $w, $p, $k, $t); };
+  return { $x };
+fun located_judged($x: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { located-at, place, string }:
+  match $c isa located-at (located: $x, place: $pl); let $j in judged($c, $w, $p, $k, $t);
+  return { $c, $pl, $j };
+fun slot_conflicts($x: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { located-at, located-at }:
+  match let $c1, $pl1, $j1 in located_judged($x, $w, $p, $k, $t); $j1 == "holds";
+        let $c2, $pl2, $j2 in located_judged($x, $w, $p, $k, $t); $j2 == "holds";
+        not { $pl1 is $pl2; };
+  return { $c1, $c2 };
+fun slot_values($x: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { place, string }:
+  match let $c, $pl, $j in located_judged($x, $w, $p, $k, $t);
+    { $j == "holds"; } or { $j == "disputed"; };
+  return { $pl, $j };
+fun excluded_by($x: particular, $pl: particular, $w: world, $p: particular, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match
+    not { $c0 isa located-at (located: $x, place: $pl); let $j0 in judged($c0, $w, $p, $k, $t); };
+    let $o, $opl, $oj in located_judged($x, $w, $p, $k, $t); $oj == "holds"; not { $opl is $pl; };
+    not { let $d, $dpl, $dj in located_judged($x, $w, $p, $k, $t); $dj == "disputed"; };
+    not { let $r1, $r2 in slot_conflicts($x, $w, $p, $k, $t); };
+    let $a, $v in deciding($o, $w, $p, $k, $t);
+  return { $a };

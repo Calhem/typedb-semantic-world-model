@@ -1,0 +1,3 @@
+match $a isa attestation; let $v in wm_verdict($a, 2026-11-10T09:00:00Z);
+  not { $a2 isa attestation; let $v2 in wm_verdict($a2, 2026-11-10T09:00:00Z); $v2 != $v; };
+select $a, $v;

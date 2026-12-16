@@ -1,0 +1,18 @@
+### schema | schema commit
+define
+attribute slot-predicate, value string;
+entity slot-decl, owns slot-predicate;
+relation located-at, relates located, relates place;
+entity thing0, plays located-at:located, plays located-at:place;
+### data | write commit
+insert $s isa slot-decl, has slot-predicate "located-at";
+### TL-2a bind a type variable from a computed string (FAILS) | read
+match let $n = "located-at"; $t label $n;
+### TL-2b compare a type variable with a string attribute (FAILS) | read
+match $t label located-at; $s isa slot-decl, has slot-predicate $p; $p == $t;
+### the opposite direction works: label() | read
+match $t label located-at; $s isa slot-decl, has slot-predicate $p; let $l = label($t); $p == $l;
+select $p;
+### role labels come back scoped | read
+match located-at relates $r; let $l = label($r);
+select $l;

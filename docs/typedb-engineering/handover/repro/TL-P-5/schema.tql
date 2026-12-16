@@ -1,0 +1,840 @@
+define
+
+attribute wm-id,
+ value string;
+attribute name,
+ value string;
+attribute alt-name,
+ value string;
+attribute description,
+ value string;
+attribute module-name,
+ value string;
+attribute module-version,
+ value string;
+attribute proposition-key,
+ value string;
+attribute time-point @abstract,
+ value datetime-tz;
+attribute valid-from-earliest,
+  sub time-point;
+attribute valid-from-latest,
+  sub time-point;
+attribute valid-to-earliest,
+  sub time-point;
+attribute valid-to-latest,
+  sub time-point;
+attribute recorded-at,
+  sub time-point;
+attribute branch-at,
+  sub time-point;
+attribute knowledge-at,
+  sub time-point;
+attribute end-basis,
+ value string @values("stated", "unknown", "until-superseded", "instant");
+attribute stance,
+ value string @values("asserts", "believes", "doubts", "hypothesises", "stipulates");
+attribute polarity,
+ value boolean;
+attribute basis,
+ value string @values("observation", "testimony", "inference", "stipulation");
+attribute credence,
+ value double @range(0.0..1.0);
+attribute verdict,
+ value string @values("accepted", "rejected", "retracted");
+attribute reason,
+ value string;
+attribute world-kind,
+ value string @values("actual", "hypothetical", "simulated");
+attribute lower,
+ value double;
+attribute upper,
+ value double;
+attribute coverage-level,
+ value double @range(0.0..1.0);
+attribute slot-id,
+ value string;
+attribute slot-predicate,
+ value string;
+attribute slot-role,
+ value string;
+attribute value-role,
+ value string;
+attribute x-min,
+ value double;
+attribute x-max,
+ value double;
+attribute y-min,
+ value double;
+attribute y-max,
+ value double;
+attribute z-min,
+ value double;
+attribute z-max,
+ value double;
+attribute qw,
+ value double;
+attribute qx,
+ value double;
+attribute qy,
+ value double;
+attribute qz,
+ value double;
+attribute tx,
+ value double;
+attribute ty,
+ value double;
+attribute tz,
+ value double;
+attribute dimension,
+ value string;
+attribute si-factor,
+ value double;
+attribute si-offset,
+ value double;
+attribute raw-value,
+ value double;
+attribute standard-uncertainty,
+ value double;
+attribute coverage-factor,
+ value double;
+attribute condition,
+ value string;
+attribute calibration-ref,
+ value string;
+attribute event-role-constraint-id,
+ value string;
+attribute constrained-event-type,
+ value string;
+attribute constrained-role,
+ value string;
+attribute constraint-kind,
+ value string;
+attribute declaring-module,
+ value string;
+attribute role-multiplicity,
+ value string @values("one", "set");
+attribute migration-version,
+ value string;
+attribute migrated-at,
+ value datetime-tz;
+attribute prior-end-basis,
+ value string;
+attribute prior-valid-to-earliest,
+ value datetime-tz;
+attribute prior-valid-to-latest,
+ value datetime-tz;
+attribute new-end-basis,
+ value string;
+attribute justification,
+ value string;
+attribute provenance-digest,
+ value string;
+attribute record-digest,
+ value string;
+attribute run-status,
+ value string @values("in-progress", "complete");
+attribute plan-digest,
+ value string;
+attribute run-digest,
+ value string;
+attribute planned-count,
+ value integer;
+entity schema-module,
+  owns module-name @key,
+  owns module-version;
+entity particular @abstract,
+  owns alt-name,
+  owns description,
+  owns name,
+  owns wm-id @key,
+  plays anchored-to:anchor,
+  plays classified-as:classified,
+  plays classified-as:context,
+  plays constitution:constituent,
+  plays constitution:constituted,
+  plays depends-on:dependee,
+  plays depends-on:dependent,
+  plays event:actor,
+  plays event:destination,
+  plays event:instrument,
+  plays event:location,
+  plays event:origin,
+  plays event:patient,
+  plays existence:existent,
+  plays has-quality:bearer,
+  plays member-of:group,
+  plays member-of:member,
+  plays part-of:part,
+  plays part-of:whole,
+  plays positioned-in:positioned,
+  plays same-as:same;
+entity physical-object,
+  sub particular,
+  plays acceptance:holder,
+  plays attestation:attester,
+  plays located-at:located;
+entity social-object,
+  sub particular,
+  plays acceptance:holder,
+  plays attestation:attester;
+entity place,
+  sub particular,
+  plays located-at:located,
+  plays located-at:place;
+entity information-object,
+  sub particular,
+  owns calibration-ref,
+  owns condition @card(0..),
+  owns coverage-factor,
+  owns raw-value,
+  owns standard-uncertainty,
+  plays expressed-in:record,
+  plays produced:result,
+  plays reports:result,
+  plays rests-on:record;
+entity occurrence,
+  sub particular,
+  plays causes:cause,
+  plays causes:effect,
+  plays describes:occurrence;
+entity concept @abstract,
+  owns description,
+  owns name,
+  owns wm-id @key,
+  plays classified-as:class,
+  plays classified-as:classified,
+  plays has-quality:value;
+entity category,
+  sub concept,
+  plays depends-on:kind;
+entity social-role,
+  sub concept;
+entity quality-kind,
+  sub concept,
+  owns dimension,
+  plays has-quality:quality;
+entity reference-system @abstract,
+  owns description,
+  owns name,
+  owns wm-id @key;
+entity clock,
+  sub reference-system,
+  plays attestation:clock;
+entity spatial-frame,
+  sub reference-system,
+  plays anchored-to:frame,
+  plays frame-transform:child,
+  plays frame-transform:parent,
+  plays positioned-in:frame;
+entity unit,
+  sub reference-system,
+  owns dimension,
+  owns si-factor,
+  owns si-offset,
+  plays expressed-in:unit,
+  plays has-quality:unit;
+entity world,
+  owns description,
+  owns name,
+  owns wm-id @key,
+  owns world-kind,
+  plays attestation:context,
+  plays branching:base,
+  plays branching:variant;
+entity functional-slot,
+  owns slot-id @key,
+  owns slot-predicate @card(1..1),
+  owns slot-role @card(1..),
+  owns value-role @card(1..1);
+entity capability,
+  sub concept;
+entity event-role-constraint,
+  owns constrained-event-type @card(1..1),
+  owns constrained-role @card(1..1),
+  owns constraint-kind @card(0..1),
+  owns declaring-module @card(1..1),
+  owns event-role-constraint-id @key,
+  owns role-multiplicity @card(0..1);
+entity migration-run,
+  owns migrated-at @card(1..1),
+  owns migration-version @card(1..1),
+  owns plan-digest @card(1..1),
+  owns planned-count @card(1..1),
+  owns run-digest @card(0..1),
+  owns run-status @card(1..1),
+  owns wm-id @key,
+  plays representation-migration:run;
+relation branching,
+  relates base,
+  relates variant,
+  owns branch-at,
+  owns knowledge-at,
+  owns recorded-at;
+relation proposition @abstract,
+  owns proposition-key @key,
+  owns wm-id @key,
+  plays attestation:content,
+  plays initiates:outcome,
+  plays reports:content,
+  plays terminates:outcome;
+relation existence,
+  sub proposition,
+  relates existent;
+relation located-at,
+  sub proposition,
+  relates located,
+  relates place;
+relation part-of,
+  sub proposition,
+  relates part,
+  relates whole;
+relation member-of,
+  sub proposition,
+  relates group,
+  relates member;
+relation depends-on,
+  sub proposition,
+  relates dependee,
+  relates dependent,
+  relates kind @card(0..1);
+relation classified-as,
+  sub proposition,
+  relates class,
+  relates classified,
+  relates context;
+relation has-quality,
+  sub proposition,
+  relates bearer,
+  relates quality,
+  relates unit,
+  relates value,
+  owns coverage-level,
+  owns lower,
+  owns upper;
+relation same-as,
+  sub proposition,
+  relates same @card(2..2);
+relation describes,
+  sub proposition,
+  relates description,
+  relates occurrence;
+relation initiates,
+  sub proposition,
+  relates event,
+  relates outcome;
+relation terminates,
+  sub proposition,
+  relates event,
+  relates outcome;
+relation event,
+  relates actor @card(0..),
+  relates destination,
+  relates instrument,
+  relates location,
+  relates origin,
+  relates patient @card(0..),
+  owns description,
+  owns wm-id @key,
+  plays attestation:content,
+  plays causes:cause,
+  plays causes:effect,
+  plays classified-as:classified,
+  plays describes:description,
+  plays initiates:event,
+  plays produced:activity,
+  plays terminates:event;
+relation attestation,
+  relates attester @card(1..1),
+  relates clock @card(0..1),
+  relates content @card(1..1),
+  relates context @card(1..1),
+  owns basis,
+  owns credence,
+  owns description,
+  owns end-basis,
+  owns polarity,
+  owns recorded-at,
+  owns stance,
+  owns valid-from-earliest,
+  owns valid-from-latest,
+  owns valid-to-earliest,
+  owns valid-to-latest,
+  owns wm-id @key,
+  plays acceptance:accepted,
+  plays representation-migration:migrated,
+  plays rests-on:attestation,
+  plays supersession:new,
+  plays supersession:old;
+relation supersession,
+  relates new @card(1..1),
+  relates old @card(1..1),
+  owns recorded-at;
+relation acceptance,
+  relates accepted @card(1..1),
+  relates holder @card(1..1),
+  owns reason,
+  owns recorded-at,
+  owns verdict,
+  owns wm-id @key;
+relation constitution,
+  sub proposition,
+  relates constituent,
+  relates constituted;
+relation positioned-in,
+  sub proposition,
+  relates frame,
+  relates positioned,
+  owns qw,
+  owns qx,
+  owns qy,
+  owns qz,
+  owns x-max,
+  owns x-min,
+  owns y-max,
+  owns y-min,
+  owns z-max,
+  owns z-min;
+relation anchored-to,
+  sub proposition,
+  relates anchor,
+  relates frame;
+relation frame-transform,
+  sub proposition,
+  relates child,
+  relates parent,
+  owns qw,
+  owns qx,
+  owns qy,
+  owns qz,
+  owns tx,
+  owns ty,
+  owns tz;
+relation causes,
+  sub proposition,
+  relates cause,
+  relates effect;
+relation expressed-in,
+  relates record @card(1..1),
+  relates unit @card(1..1);
+relation rests-on,
+  relates attestation @card(1..1),
+  relates record @card(1..1);
+relation produced,
+  sub proposition,
+  relates activity,
+  relates result;
+relation reports,
+  sub proposition,
+  relates content,
+  relates result;
+relation representation-migration,
+  relates migrated @card(1..1),
+  relates run @card(1..1),
+  owns justification @card(1..1),
+  owns migrated-at @card(1..1),
+  owns migration-version @card(1..1),
+  owns new-end-basis @card(1..1),
+  owns prior-end-basis @card(1..1),
+  owns prior-valid-to-earliest @card(1..1),
+  owns prior-valid-to-latest @card(0..1),
+  owns provenance-digest @card(1..1),
+  owns record-digest @card(1..1),
+  owns wm-id @key;
+fun parts_in($whole: particular, $w: world) -> { particular }:
+  match
+    { $c isa part-of (whole: $whole, part: $p); attestation (content: $c, context: $w); } or
+    { $c isa part-of (whole: $whole, part: $m); attestation (content: $c, context: $w); let $p in parts_in($m, $w); };
+  return { $p };
+fun frames_linked($f: spatial-frame, $w: world) -> { spatial-frame }:
+  match
+    { $c1 isa frame-transform (parent: $f, child: $g); attestation (content: $c1, context: $w); } or
+    { $c2 isa frame-transform (child: $f, parent: $g); attestation (content: $c2, context: $w); } or
+    { $c3 isa frame-transform (parent: $f, child: $m3); attestation (content: $c3, context: $w);
+      let $g in frames_linked($m3, $w); } or
+    { $c4 isa frame-transform (child: $f, parent: $m4); attestation (content: $c4, context: $w);
+      let $g in frames_linked($m4, $w); };
+  return { $g };
+fun wm_tmin($a: datetime-tz, $b: datetime-tz) -> { datetime-tz }:
+  match { $a <= $b; let $m = $a; } or { $a > $b; let $m = $b; };
+  return { $m };
+fun wm_chain($w: world, $k: datetime-tz) -> { world, integer, datetime-tz, datetime-tz }:
+  match
+    { $x isa world, has wm-id $xid; $w has wm-id $xid;
+      let $d = 0; let $vl = 2999-01-01T00:00:00Z; let $kl = $k; } or
+    { let $x, $d1, $vl1, $kl1 in wm_chain_up($w, $k); let $d = $d1; let $vl = $vl1; let $kl = $kl1; };
+  return { $x, $d, $vl, $kl };
+fun wm_chain_up($w: world, $k: datetime-tz) -> { world, integer, datetime-tz, datetime-tz }:
+  match
+    $br isa branching (base: $b, variant: $w), has branch-at $at, has knowledge-at $kat, has recorded-at $rec;
+    $rec <= $k;
+    let $katv = $kat; let $atv = $at;
+    let $k1 in wm_tmin($k, $katv);
+    let $x, $d0, $vl0, $kl in wm_chain($b, $k1);
+    let $vl in wm_tmin($vl0, $atv);
+    let $d = $d0 + 1;
+  return { $x, $d, $vl, $kl };
+fun wm_seen($a: attestation, $w: world, $k: datetime-tz) -> { integer, datetime-tz }:
+  match
+    let $x, $d, $vl, $kl in wm_chain($w, $k);
+    $a isa attestation (context: $x), has recorded-at $r;
+    $r <= $kl;
+    { not { $a has valid-from-earliest $s0; }; } or { $a has valid-from-earliest $s1; $s1 < $vl; };
+  return { $d, $kl };
+fun wm_accepted($a: attestation, $p: string, $k: datetime-tz) -> boolean:
+  match
+    { $a has stance "stipulates"; } or
+    { $acc isa acceptance (holder: $h, accepted: $a), has verdict "accepted", has recorded-at $r;
+      $h has wm-id == $p; $r <= $k;
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $k; $r2 > $r; };
+      not { $acc3 isa acceptance (holder: $h3, accepted: $a), has recorded-at $r3, has verdict $v3;
+            $h3 has wm-id == $p; $r3 == $r; $v3 != "accepted"; }; } or
+    { $a links (attester: $who); $who has wm-id == $p;
+      not { $acc4 isa acceptance (holder: $h4, accepted: $a), has recorded-at $r4; $h4 has wm-id == $p;
+            $r4 <= $k; }; };
+  return check;
+fun wm_acceptance($a: attestation, $p: string, $k: datetime-tz) -> { string }:
+  match
+    { let $ok = wm_accepted($a, $p, $k); $ok == true; let $s = "accepted"; } or
+    { $acc isa acceptance (holder: $h, accepted: $a), has verdict $v, has recorded-at $r; $h has wm-id == $p;
+      $r <= $k; $v != "accepted";
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $k; $r2 > $r; };
+      not { $acc5 isa acceptance (holder: $h5, accepted: $a), has recorded-at $r5, has verdict "retracted";
+            $h5 has wm-id == $p; $r5 == $r; $v == "rejected"; };
+      let $vv = $v; let $s = $vv; } or
+    { let $ur = wm_unreviewed($a, $p, $k); $ur == true; let $s = "unreviewed"; };
+  return { $s };
+fun wm_unreviewed($a: attestation, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $a has stance $st; $st != "stipulates";
+    $a links (attester: $who); $who has wm-id $wid; $wid != $p;
+    not { $acc isa acceptance (holder: $h, accepted: $a), has recorded-at $r; $h has wm-id == $p; $r <= $k; };
+  return check;
+fun wm_superseded($a: attestation, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $s isa supersession (old: $a, new: $n), has recorded-at $sr;
+    let $x, $d, $vl, $kl in wm_chain($w, $k);
+    $n isa attestation (context: $x);
+    $sr <= $kl;
+    { not { $n has valid-from-earliest $ns0; }; } or { $n has valid-from-earliest $ns1; $ns1 < $vl; };
+    let $ok = wm_accepted($n, $p, $kl); $ok == true;
+  return check;
+fun wm_usable($a: attestation, $w: world, $p: string, $k: datetime-tz) -> { integer }:
+  match
+    let $d, $kl in wm_seen($a, $w, $k);
+    $a has stance $st; { $st == "asserts"; } or { $st == "believes"; } or { $st == "stipulates"; };
+    let $acc = wm_accepted($a, $p, $kl); $acc == true;
+    let $sup = wm_superseded($a, $w, $p, $k); $sup == false;
+  return { $d };
+fun wm_inside($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a has end-basis $eb;
+    { $eb == "instant"; $a has valid-from-earliest $se, has valid-from-latest $sl; $se == $t; $sl == $t;
+      let $v = true; } or
+    { $a isa attestation (content: $c), has polarity true; $c isa existence;
+      $a has valid-from-earliest $se2; $t < $se2; let $v = false; } or
+    { $eb != "instant";
+      { not { $a has valid-from-latest $x0; }; } or { $a has valid-from-latest $x1; $x1 <= $t; };
+      { $a has valid-to-earliest $te; $t < $te; let $v = true; } or
+      { $a has valid-to-earliest $te2, has valid-to-latest $tl; $te2 <= $t; $tl <= $t; let $v = false; } or
+      { not { $a has valid-to-earliest $te3; }; $eb == "until-superseded"; let $v = true; }; };
+  return { $v };
+fun wm_verdict($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a isa attestation (content: $c), has polarity $pol;
+    { $t == 0001-01-01T00:00:00Z; $pol == true; let $v = true; } or
+    { $t == 0001-01-01T00:00:00Z; $pol == false; let $v = false; } or
+    { $t != 0001-01-01T00:00:00Z; $c isa same-as; $pol == true; let $v = true; } or
+    { $t != 0001-01-01T00:00:00Z; $c isa same-as; $pol == false; let $v = false; } or
+    { $t != 0001-01-01T00:00:00Z; not { $c isa same-as; }; $pol == true; let $i1 in wm_inside($a, $t);
+      let $v = $i1; } or
+    { $t != 0001-01-01T00:00:00Z; not { $c isa same-as; }; $pol == false; let $i in wm_inside($a, $t); $i == true;
+      let $v = false; };
+  return { $v };
+fun wm_applicability($a: attestation, $t: datetime-tz) -> { string }:
+  match
+    $a has end-basis $eb;
+    { let $i1 in wm_inside($a, $t); $i1 == true; let $s = "established"; } or
+    { let $i2 in wm_inside($a, $t); $i2 == false; let $s = "excluded"; } or
+    { let $n3 = wm_n_inside($a, $t); $n3 == 0;
+      { $eb == "instant"; $a has valid-from-earliest $ie, has valid-from-latest $il; $ie <= $t; $t <= $il;
+        let $s = "possible"; } or
+      { $eb != "instant";
+        { not { $a has valid-from-earliest $q0; }; } or { $a has valid-from-earliest $q1; $q1 <= $t; };
+        { $eb == "stated";
+          { not { $a has valid-to-latest $el0; }; } or { $a has valid-to-latest $el1; $t < $el1; };
+          let $s = "possible"; } or
+        { $eb == "until-superseded"; let $s = "possible"; } or
+        { $eb == "unknown"; $a has valid-from-latest $ul; $t < $ul; let $s = "possible"; }; }; };
+  return { $s };
+fun wm_n_inside($a: attestation, $t: datetime-tz) -> integer:
+  match let $i in wm_inside($a, $t);
+  return count($i);
+fun wm_link_judged($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match
+    let $nt = wm_link_count($c, $w, $p, $k, true); let $nf = wm_link_count($c, $w, $p, $k, false);
+    { $nt > 0; $nf == 0; let $j = "holds"; } or { $nt == 0; $nf > 0; let $j = "does-not-hold"; } or
+    { $nt > 0; $nf > 0; let $j = "disputed"; };
+  return { $j };
+fun wm_link_depth($c: same-as, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match $a isa attestation (content: $c); let $d in wm_usable($a, $w, $p, $k);
+  return min($d);
+fun wm_link_count($c: same-as, $w: world, $p: string, $k: datetime-tz, $pol: boolean) -> integer:
+  match
+    let $n = wm_link_depth($c, $w, $p, $k);
+    $a isa attestation (content: $c), has polarity $pa; $pa == $pol;
+    let $d in wm_usable($a, $w, $p, $k); $d == $n;
+  return count($a);
+fun wm_same_established($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    $c isa same-as (same: $x, same: $y); not { $x is $y; };
+    let $j in wm_link_judged($c, $w, $p, $k); $j == "holds";
+  return { $y };
+fun wm_same_reach($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { let $y in wm_same_established($x, $w, $p, $k); } or
+    { let $m in wm_same_established($x, $w, $p, $k); let $y in wm_same_reach($m, $w, $p, $k); };
+  return { $y };
+fun wm_identity_blocked($x: particular, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $u in wm_same_reach($x, $w, $p, $k);
+    let $v in wm_same_reach($x, $w, $p, $k);
+    $c isa same-as (same: $u, same: $v);
+    let $j in wm_link_judged($c, $w, $p, $k); $j != "holds";
+  return check;
+fun wm_members($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { $m isa particular, has wm-id $xid; $x has wm-id $xid; } or
+    { let $b = wm_identity_blocked($x, $w, $p, $k); $b == false; let $m in wm_same_reach($x, $w, $p, $k); };
+  return { $m };
+fun wm_equiv($x: particular, $y: particular, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $m in wm_members($x, $w, $p, $k); $m is $y;
+  return check;
+fun wm_class_of($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match
+    $c isa! $T; $c2 isa! $T;
+    { $c isa same-as;
+      not { $c links ($r: $x); not { $c2 links ($r: $x); }; };
+      not { $c2 links ($r2: $y); not { $c links ($r2: $y); }; }; } or
+    { not { $c isa same-as; };
+      not { $c links ($r3: $x3);
+            not { $c2 links ($r3: $y3);
+                  { $y3 is $x3; } or
+                  { $x3 isa particular; $y3 isa particular; let $e3 = wm_equiv($x3, $y3, $w, $p, $k); $e3 == true; }; }; };
+      not { $c2 links ($r4: $y4);
+            not { $c links ($r4: $x4);
+                  { $x4 is $y4; } or
+                  { $x4 isa particular; $y4 isa particular; let $e4 = wm_equiv($x4, $y4, $w, $p, $k); $e4 == true; }; }; }; };
+  return { $c2 };
+fun wm_items($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    let $c2 in wm_class_of($c, $w, $p, $k);
+    $a isa attestation (content: $c2);
+    let $d in wm_usable($a, $w, $p, $k);
+    let $v in wm_verdict($a, $t);
+  return { $a, $v, $d };
+fun wm_kept($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    let $a, $v, $d in wm_items($c, $w, $p, $k, $t);
+    not { $v == false; $a has polarity true, has valid-to-latest $el;
+          let $r, $rv, $rd in wm_items($c, $w, $p, $k, $t);
+          $r has polarity true, has valid-from-earliest $rse, has valid-from-latest $rsl; $rse >= $el; $rsl <= $t; };
+  return { $a, $v, $d };
+fun wm_near($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $a, $v, $d in wm_kept($c, $w, $p, $k, $t);
+  return min($d);
+fun wm_deciding($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    let $n = wm_near($c, $w, $p, $k, $t);
+    let $a, $v, $d in wm_kept($c, $w, $p, $k, $t); $d == $n;
+  return { $a, $v, $d };
+fun wm_count($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz, $val: boolean) -> integer:
+  match let $a, $v, $d in wm_deciding($c, $w, $p, $k, $t); $v == $val;
+  return count($a);
+fun wm_judged($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    let $nt = wm_count($c, $w, $p, $k, $t, true); let $nf = wm_count($c, $w, $p, $k, $t, false);
+    { $nt > 0; $nf == 0; let $j = "holds"; } or { $nt == 0; $nf > 0; let $j = "does-not-hold"; } or
+    { $nt > 0; $nf > 0; let $j = "disputed"; };
+  return { $j };
+fun wm_depth($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $a, $v, $d in wm_kept($c, $w, $p, $k, $t);
+  return min($d);
+fun wm_basis_label($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> string:
+  match
+    let $ns = wm_count_basis($c, $w, $p, $k, $t, "stipulation");
+    let $nt = wm_count_basis($c, $w, $p, $k, $t, "testimony");
+    let $no = wm_count_basis($c, $w, $p, $k, $t, "observation");
+    let $na = $nt + $no;
+    { $ns > 0; let $s = "STIPULATED"; } or { $ns == 0; $na > 0; let $s = "ASSERTED"; } or
+    { $ns == 0; $na == 0; let $s = "INFERRED"; };
+  return first $s;
+fun wm_count_basis($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz, $b: string) -> integer:
+  match let $a, $v, $d in wm_deciding($c, $w, $p, $k, $t); $a has basis $ab; $ab == $b;
+  return count($a);
+fun wm_recorded($c: proposition, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $c2 in wm_class_of($c, $w, $p, $k);
+    $a isa attestation (content: $c2);
+    let $d, $kl in wm_seen($a, $w, $k);
+  return check;
+fun wm_holds_answer($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string, string }:
+  match
+    let $nt = wm_count($c, $w, $p, $k, $t, true); let $nf = wm_count($c, $w, $p, $k, $t, false);
+    { $nt > 0; $nf > 0; let $s = "DISPUTED"; let $h = "null"; } or
+    { $nt > 0; $nf == 0; let $s2 = wm_basis_label($c, $w, $p, $k, $t); let $s = $s2; let $h = "true"; } or
+    { $nt == 0; $nf > 0; let $s3 = wm_basis_label($c, $w, $p, $k, $t); let $s = $s3; let $h = "false"; } or
+    { $nt == 0; $nf == 0; let $r5 = wm_recorded($c, $w, $p, $k); $r5 == true; let $s = "UNKNOWN"; let $h = "null"; } or
+    { $nt == 0; $nf == 0; let $r7 = wm_recorded($c, $w, $p, $k); $r7 == false;
+      let $s = "NOT_YET_KNOWN"; let $h = "null"; };
+  return { $s, $h };
+fun wm_alternative($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> boolean:
+  match
+    let $d, $kl in wm_seen($a, $w, $k);
+    let $r = wm_unreviewed($a, $p, $kl); $r == true;
+    let $s = wm_superseded($a, $w, $p, $k); $s == false;
+    let $v in wm_verdict($a, $t);
+  return check;
+fun wm_accounts($e: event, $w: world, $p: string, $k: datetime-tz) -> { attestation }:
+  match
+    $a isa attestation (content: $e), has polarity true;
+    let $d in wm_usable($a, $w, $p, $k);
+  return { $a };
+fun wm_empty_interval($a: attestation) -> boolean:
+  match
+    $a has end-basis "stated", has valid-from-earliest $s1, has valid-from-latest $s2, has valid-to-earliest $e1,
+      has valid-to-latest $e2; $s1 == $s2; $s2 == $e1; $e1 == $e2;
+  return check;
+fun wm_precedes($a: attestation, $b: attestation) -> boolean:
+  match
+    $b has valid-from-earliest $bs;
+    let $ea = wm_empty_interval($a); $ea == false;
+    let $eb = wm_empty_interval($b); $eb == false;
+    { $a has end-basis "instant", has valid-from-latest $asl; $asl < $bs; } or
+    { $a has end-basis "stated", has valid-to-latest $ael; $ael <= $bs; };
+  return check;
+fun wm_before($da: event, $db: event, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $a0 in wm_accounts($da, $w, $p, $k);
+    let $b0 in wm_accounts($db, $w, $p, $k);
+    not { let $a1 in wm_accounts($da, $w, $p, $k); let $b1 in wm_accounts($db, $w, $p, $k);
+          let $pr = wm_precedes($a1, $b1); $pr == false; };
+  return check;
+fun wm_before_answer($da: event, $db: event, $w: world, $p: string, $k: datetime-tz) -> string:
+  match
+    let $ab = wm_before($da, $db, $w, $p, $k);
+    let $ba = wm_before($db, $da, $w, $p, $k);
+    { $ab == true; let $s = "true"; } or { $ab == false; $ba == true; let $s = "false"; } or
+    { $ab == false; $ba == false; let $s = "null"; };
+  return first $s;
+fun wm_link_established($d: event, $o: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> boolean:
+  match
+    let $om in wm_members($o, $w, $p, $k);
+    $c isa describes (description: $d, occurrence: $om);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+  return check;
+fun wm_occurrence_accepted($o: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> boolean:
+  match
+    let $om in wm_members($o, $w, $p, $k);
+    $c isa existence (existent: $om);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+  return check;
+fun wm_occurrence_status($o: occurrence, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    let $n = wm_n_existence($o, $w, $p, $k, $t);
+    { $n > 0; let $om1 in wm_members($o, $w, $p, $k); $c1 isa existence (existent: $om1);
+      let $j1 in wm_judged($c1, $w, $p, $k, $t);
+      { $j1 == "holds"; let $s = "accepted"; } or { $j1 == "does-not-hold"; let $s = "denied"; } or
+      { $j1 == "disputed"; let $s = "disputed"; }; } or
+    { $n == 0; let $s = "not established"; };
+  return { $s };
+fun wm_n_existence($o: occurrence, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match
+    let $om in wm_members($o, $w, $p, $k); $c isa existence (existent: $om);
+    let $j in wm_judged($c, $w, $p, $k, $t);
+  return count($j);
+fun wm_claim_label($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match
+    let $nj = wm_n_judged($c, $w, $p, $k, 0001-01-01T00:00:00Z);
+    let $nu = wm_n_state($c, $w, $p, $k, "unreviewed");
+    { $nj > 0; let $j1 in wm_judged($c, $w, $p, $k, 0001-01-01T00:00:00Z);
+      { $j1 == "holds"; let $s = "accepted"; } or { $j1 == "does-not-hold"; let $s = "denied"; } or
+      { $j1 == "disputed"; let $s = "disputed"; }; } or
+    { $nj == 0; $nu > 0; let $s = "unreviewed"; } or
+    { $nj == 0; $nu == 0; let $nr = wm_n_state($c, $w, $p, $k, "rejected"); $nr > 0; let $s = "rejected"; } or
+    { $nj == 0; $nu == 0; let $nr2 = wm_n_state($c, $w, $p, $k, "rejected"); $nr2 == 0;
+      let $nx = wm_n_state($c, $w, $p, $k, "retracted"); $nx > 0; let $s = "retracted"; };
+  return { $s };
+fun wm_n_judged($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $j in wm_judged($c, $w, $p, $k, $t);
+  return count($j);
+fun wm_n_state($c: proposition, $w: world, $p: string, $k: datetime-tz, $state: string) -> integer:
+  match
+    $a isa attestation (content: $c); let $d, $kl in wm_seen($a, $w, $k);
+    let $st in wm_acceptance($a, $p, $kl); $st == $state;
+  return count($a);
+fun wm_described($d: event, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { occurrence }:
+  match
+    $c isa describes (description: $d, occurrence: $o);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+  return { $o };
+fun wm_cause_claims($o: occurrence, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { causes, boolean }:
+  match
+    { let $om in wm_members($o, $w, $p, $k); $c isa causes (effect: $om); let $l = false; } or
+    { $tg isa event; let $od in wm_described($tg, $w, $p, $k, $t); let $om2 in wm_members($o, $w, $p, $k);
+      $od is $om2;
+      $c isa causes (effect: $tg, cause: $x2);
+      { $x2 isa occurrence; } or { $x2 isa event; let $xo in wm_described($x2, $w, $p, $k, $t); };
+      let $l = true; };
+    $a isa attestation (content: $c); let $d, $kl in wm_seen($a, $w, $k);
+  return { $c, $l };
+fun wm_involved($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { occurrence, string }:
+  match
+    $c links ($r: $x);
+    { $x isa occurrence, has wm-id $xid; $o isa occurrence, has wm-id $xid; } or
+    { $x isa event; let $o in wm_described($x, $w, $p, $k, $t); };
+    let $s in wm_occurrence_status($o, $w, $p, $k, $t);
+  return { $o, $s };
+fun wm_claim_applies($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> string:
+  match
+    let $nd = wm_n_involved($c, $w, $p, $k, $t, "denied");
+    let $ns = wm_n_involved($c, $w, $p, $k, $t, "disputed");
+    { $nd > 0; let $a = "false"; } or { $nd == 0; $ns > 0; let $a = "null"; } or
+    { $nd == 0; $ns == 0; let $a = "true"; };
+  return first $a;
+fun wm_n_involved($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz, $state: string) -> integer:
+  match let $o, $s in wm_involved($c, $w, $p, $k, $t); $s == $state;
+  return count($o);
+fun wm_parts($whole: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    { let $y in wm_parts_direct($whole, $w, $p, $k, $t); } or
+    { let $m in wm_parts_direct($whole, $w, $p, $k, $t); let $y in wm_parts($m, $w, $p, $k, $t); };
+  return { $y };
+fun wm_parts_direct($whole: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    let $m in wm_members($whole, $w, $p, $k);
+    $c isa part-of (whole: $m, part: $y);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+  return { $y };
+fun wm_deciding_neg($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    let $a, $v, $d in wm_kept($c, $w, $p, $k, $t);
+    not { let $a2, $v2, $d2 in wm_kept($c, $w, $p, $k, $t); $d2 < $d; };
+  return { $a, $v, $d };
+fun wm_judged_neg($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    { let $a1, $v1, $d1 in wm_deciding_neg($c, $w, $p, $k, $t); $v1 == true;
+      not { let $a2, $v2, $d2 in wm_deciding_neg($c, $w, $p, $k, $t); $v2 == false; }; let $j = "holds"; } or
+    { let $a3, $v3, $d3 in wm_deciding_neg($c, $w, $p, $k, $t); $v3 == false;
+      not { let $a4, $v4, $d4 in wm_deciding_neg($c, $w, $p, $k, $t); $v4 == true; }; let $j = "does-not-hold"; } or
+    { let $a5, $v5, $d5 in wm_deciding_neg($c, $w, $p, $k, $t); $v5 == true;
+      let $a6, $v6, $d6 in wm_deciding_neg($c, $w, $p, $k, $t); $v6 == false; let $j = "disputed"; };
+  return { $j };

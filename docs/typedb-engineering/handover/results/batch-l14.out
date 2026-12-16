@@ -1,0 +1,11 @@
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+Wed Dec 16 09:57:28 UTC 2026
+L14 100: SUMMARY {"query": "query.tql", "runs": 100, "died": 40, "answered": 60, "death_rate": 0.4, "answer_signatures": {"1 rows/ee45f63edb": 60}, }
+L14agg SUMMARY {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, }
+L14inline SUMMARY {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, }
+Wed Dec 16 10:00:08 UTC 2026
+2026-12-16 08:31:07 +0000 Wake Requests       	[*process=dasd request=SleepService deltaSecs=1008 wakeAt=2026-12-16 08:47:55 info="com.apple.dasd:501:com.apple.searchd.heartbeat"] [process=powerd request=TCPKATurnOff deltaSecs=291760 wakeAt=2026-12-19 17:33:47] [process=powerd request=CSPNEvaluation deltaSecs=3413 wakeAt=2026-12-16 09:28:00] [process=powerd request=UserWake deltaSecs=5446 wakeAt=2026-12-16 10:01:53 info="com.apple.alarm.user-invisible-com.apple.calaccessd.travelEngine.periodicRefreshTimer,408"]           
+2026-12-16 08:47:55 +0000 DarkWake            	DarkWake from Deep Idle [CDNP] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/SleepService Using BATT (Charge:88%) 2 secs    
+2026-12-16 08:47:57 +0000 Sleep               	Entering Sleep state due to 'Sleep Service Back to Sleep':TCPKeepAlive=active Using Batt (Charge:88%) 625 secs  
+2026-12-16 08:48:00 +0000 Wake Requests       	[*process=dasd request=SleepService deltaSecs=954 wakeAt=2026-12-16 09:03:54 info="com.apple.dasd:501:com.apple.searchd.heartbeat"] [process=powerd request=TCPKATurnOff deltaSecs=290747 wakeAt=2026-12-19 17:33:47] [process=powerd request=CSPNEvaluation deltaSecs=2400 wakeAt=2026-12-16 09:28:00] [process=powerd request=UserWake deltaSecs=4433 wakeAt=2026-12-16 10:01:53 info="com.apple.alarm.user-invisible-com.apple.calaccessd.travelEngine.periodicRefreshTimer,408"]           
+2026-12-16 08:58:22 +0000 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using BATT (Charge:88%)           

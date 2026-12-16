@@ -1,0 +1,62 @@
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+TypeDB server 127.0.0.1:1735 is locked by running test sessions; refusing to start a exclusive run
+Wed Dec 16 09:48:46 UTC 2026
+ Container wm-e3-crash Started 
+{"step": "server before anything", "anon_MB": 80.1, "file_MB": 15.3, "kernel_MB": 7.6, "time": "09:48:55"}
+{"step": "create database, commit schema (57 functions) and data", "ms": 296.0, "outcome": "ok", "anon_MB": 119.1, "file_MB": 15.6, "kernel_MB": 7.9, "time": "09:48:56"}
+{"step": "BR-01 part 0 (wm_holds_answer) #1", "ms": 1223.6, "outcome": "ok", "rows": 1, "anon_MB": 571.9, "file_MB": 15.6, "kernel_MB": 8.9, "time": "09:48:57"}
+{"step": "BR-01 part 0 (wm_holds_answer) #2", "ms": 161.3, "outcome": "ok", "rows": 1, "anon_MB": 579.7, "file_MB": 15.6, "kernel_MB": 8.9, "time": "09:48:57"}
+{"step": "delete the database", "ms": 29.2, "outcome": "ok", "anon_MB": 583.3, "file_MB": 15.3, "kernel_MB": 8.7, "time": "09:48:57"}
+{"step": "idle 20 s after delete", "ms": 20005.2, "outcome": "ok", "anon_MB": 576.7, "file_MB": 15.3, "kernel_MB": 8.6, "time": "09:49:18"}
+{"step": "recreate the same database (same schema and data)", "ms": 371.3, "outcome": "ok", "anon_MB": 590.3, "file_MB": 15.6, "kernel_MB": 8.9, "time": "09:49:18"}
+{"step": "BR-01 part 0 on the recreated database #1", "ms": 1031.4, "outcome": "ok", "rows": 1, "anon_MB": 1309.9, "file_MB": 15.6, "kernel_MB": 10.3, "time": "09:49:19"}
+{"step": "BR-01 part 0 on the recreated database #2", "ms": 213.1, "outcome": "ok", "rows": 1, "anon_MB": 1323.5, "file_MB": 15.6, "kernel_MB": 10.3, "time": "09:49:19"}
+{"step": "delete the database", "ms": 57.9, "outcome": "ok", "anon_MB": 884.0, "file_MB": 15.3, "kernel_MB": 9.3, "time": "09:49:20"}
+{"step": "idle 20 s after delete", "ms": 20004.4, "outcome": "ok", "anon_MB": 883.9, "file_MB": 15.3, "kernel_MB": 9.2, "time": "09:49:40"}
+Running=true OOMKilled=false
+Wed Dec 16 09:49:40 UTC 2026
+2026-12-16 08:31:07 +0000 Wake Requests       	[*process=dasd request=SleepService deltaSecs=1008 wakeAt=2026-12-16 08:47:55 info="com.apple.dasd:501:com.apple.searchd.heartbeat"] [process=powerd request=TCPKATurnOff deltaSecs=291760 wakeAt=2026-12-19 17:33:47] [process=powerd request=CSPNEvaluation deltaSecs=3413 wakeAt=2026-12-16 09:28:00] [process=powerd request=UserWake deltaSecs=5446 wakeAt=2026-12-16 10:01:53 info="com.apple.alarm.user-invisible-com.apple.calaccessd.travelEngine.periodicRefreshTimer,408"]           
+2026-12-16 08:47:55 +0000 DarkWake            	DarkWake from Deep Idle [CDNP] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/SleepService Using BATT (Charge:88%) 2 secs    
+2026-12-16 08:47:57 +0000 Sleep               	Entering Sleep state due to 'Sleep Service Back to Sleep':TCPKeepAlive=active Using Batt (Charge:88%) 625 secs  
+2026-12-16 08:48:00 +0000 Wake Requests       	[*process=dasd request=SleepService deltaSecs=954 wakeAt=2026-12-16 09:03:54 info="com.apple.dasd:501:com.apple.searchd.heartbeat"] [process=powerd request=TCPKATurnOff deltaSecs=290747 wakeAt=2026-12-19 17:33:47] [process=powerd request=CSPNEvaluation deltaSecs=2400 wakeAt=2026-12-16 09:28:00] [process=powerd request=UserWake deltaSecs=4433 wakeAt=2026-12-16 10:01:53 info="com.apple.alarm.user-invisible-com.apple.calaccessd.travelEngine.periodicRefreshTimer,408"]           
+2026-12-16 08:58:22 +0000 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using BATT (Charge:88%)           

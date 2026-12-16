@@ -1,0 +1,10 @@
+### schema: at most one location per object | schema commit
+define
+attribute name, value string; attribute valid-from, value datetime-tz;
+entity place, owns name, plays located-at:place;
+entity item, owns name, plays located-at:located @card(0..1);
+relation located-at, relates located, relates place, owns valid-from;
+### the object located at two places at DIFFERENT times (FAILS at commit) | write commit
+insert $x isa item, has name "x"; $p isa place, has name "p"; $q isa place, has name "q";
+  located-at (located: $x, place: $p), has valid-from 2026-11-01T00:00:00Z;
+  located-at (located: $x, place: $q), has valid-from 2026-11-05T00:00:00Z;

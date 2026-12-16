@@ -1,0 +1,40 @@
+{
+ "groups": [
+  {
+   "id": "q0 parts_at",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $y in parts_at($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z); $y has wm-id $yid;"
+   ]
+  },
+  {
+   "id": "q1 slot_values",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $pl, $j in slot_values($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z); $pl has wm-id $plid;"
+   ]
+  },
+  {
+   "id": "q2 slot_conflicts",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid;\n  let $c1, $c2 in slot_conflicts($x, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);"
+   ]
+  },
+  {
+   "id": "q3 judged (all located-at)",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $j in judged($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);"
+   ]
+  },
+  {
+   "id": "q4 deciding (all located-at)",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $c isa located-at (located: $x, place: $pl);\n  $x has wm-id $xid; $pl has wm-id $plid; let $a, $v in deciding($c, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  },
+  {
+   "id": "q5 excluded_by",
+   "queries": [
+    "match $w isa world, has wm-id \"w\"; $p isa social-object, has wm-id \"system\"; $x isa physical-object, has wm-id $xid; $pl isa place, has wm-id $plid;\n  let $a in excluded_by($x, $pl, $w, $p, 9999-01-01T00:00:00Z, 2026-01-01T07:00:00Z);\n  $a has wm-id $aid;"
+   ]
+  }
+ ]
+}

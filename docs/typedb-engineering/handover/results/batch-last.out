@@ -1,0 +1,30 @@
+Wed Dec 16 09:49:45 UTC 2026
+## breakdowns
+  q0 parts_at                              median     815.1 ms  (n=5)
+  q1 slot_values                           median     113.5 ms  (n=5)
+  q2 slot_conflicts                        median     349.6 ms  (n=5)
+  q3 judged (all located-at)               median      96.0 ms  (n=5)
+  q4 deciding (all located-at)             median      17.5 ms  (n=5)
+  q5 excluded_by                           median    1986.4 ms  (n=5)
+SUMMARY {"plan": "exp3-breakdown-s11-system-far-t7.json", "database_size": ["<handover>/perf/data/exp3-s11/data.tql"], "groups": 6, "n": 30, "median_ms": 193.7, "p95_ms": 2126.0, "min_ms": 15.2, "max_ms": 2599.2}
+  link_state all links                     median     228.9 ms  (n=3)
+  linked all names                         median     170.7 ms  (n=3)
+  reach all names                          median    1162.7 ms  (n=3)
+  in_conflict all names                    median    2400.3 ms  (n=3)
+  same_class all names                     median   38119.9 ms  (n=3)
+SUMMARY {"plan": "exp2-breakdown-system-far.json", "database_size": ["<handover>/perf/data/exp2-s3/data.tql"], "groups": 5, "n": 15, "median_ms": 1162.7, "p95_ms": 38119.9, "min_ms": 168.5, "max_ms": 39809.7}
+Wed Dec 16 09:53:03 UTC 2026
+## TL-P-5 with memory (fresh server process)
+ Container wm-e3-crash Started 
+{"step": "server before anything", "anon_MB": 83.6, "file_MB": 8.0, "kernel_MB": 6.8, "time": "09:53:12"}
+{"step": "create database (schema with wm_judged_neg) and data", "ms": 220.3, "outcome": "ok", "anon_MB": 122.7, "file_MB": 8.3, "kernel_MB": 7.1, "time": "09:53:12"}
+{"step": "TL-P-5 query (wm_judged_neg)", "ms": 2153.8, "outcome": "ok", "rows": 1, "anon_MB": 1423.6, "file_MB": 11.7, "kernel_MB": 8.6, "time": "09:53:14"}
+{"step": "TL-P-5 query again", "ms": 691.5, "outcome": "ok", "rows": 1, "anon_MB": 1448.9, "file_MB": 12.1, "kernel_MB": 8.8, "time": "09:53:15"}
+{"step": "delete the database", "ms": 36.7, "outcome": "ok", "anon_MB": 1449.2, "file_MB": 11.9, "kernel_MB": 8.5, "time": "09:53:15"}
+Running=true OOMKilled=false ExitCode=0
+Wed Dec 16 09:53:15 UTC 2026
+2026-12-16 08:31:07 +0000 Wake Requests       	[*process=dasd request=SleepService deltaSecs=1008 wakeAt=2026-12-16 08:47:55 info="com.apple.dasd:501:com.apple.searchd.heartbeat"] [process=powerd request=TCPKATurnOff deltaSecs=291760 wakeAt=2026-12-19 17:33:47] [process=powerd request=CSPNEvaluation deltaSecs=3413 wakeAt=2026-12-16 09:28:00] [process=powerd request=UserWake deltaSecs=5446 wakeAt=2026-12-16 10:01:53 info="com.apple.alarm.user-invisible-com.apple.calaccessd.travelEngine.periodicRefreshTimer,408"]           
+2026-12-16 08:47:55 +0000 DarkWake            	DarkWake from Deep Idle [CDNP] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/SleepService Using BATT (Charge:88%) 2 secs    
+2026-12-16 08:47:57 +0000 Sleep               	Entering Sleep state due to 'Sleep Service Back to Sleep':TCPKeepAlive=active Using Batt (Charge:88%) 625 secs  
+2026-12-16 08:48:00 +0000 Wake Requests       	[*process=dasd request=SleepService deltaSecs=954 wakeAt=2026-12-16 09:03:54 info="com.apple.dasd:501:com.apple.searchd.heartbeat"] [process=powerd request=TCPKATurnOff deltaSecs=290747 wakeAt=2026-12-19 17:33:47] [process=powerd request=CSPNEvaluation deltaSecs=2400 wakeAt=2026-12-16 09:28:00] [process=powerd request=UserWake deltaSecs=4433 wakeAt=2026-12-16 10:01:53 info="com.apple.alarm.user-invisible-com.apple.calaccessd.travelEngine.periodicRefreshTimer,408"]           
+2026-12-16 08:58:22 +0000 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/UserActivity Assertion Using BATT (Charge:88%)           

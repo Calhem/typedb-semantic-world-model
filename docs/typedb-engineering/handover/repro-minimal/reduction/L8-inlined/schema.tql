@@ -1,0 +1,12 @@
+define
+attribute valid-from-latest, value datetime-tz;
+attribute valid-to-earliest, value datetime-tz;
+entity attestation, owns valid-from-latest, owns valid-to-earliest;
+
+fun deciding($t: datetime-tz) -> { attestation, boolean }:
+  match
+    $a isa attestation;
+    { not { $a has valid-from-latest $x0; }; } or { $a has valid-from-latest $x1; $x1 <= $t; };
+    { $a has valid-to-earliest $te; $t < $te; let $v = true; } or
+    { not { $a has valid-to-earliest $te3; }; let $v = true; };
+  return { $a, $v };

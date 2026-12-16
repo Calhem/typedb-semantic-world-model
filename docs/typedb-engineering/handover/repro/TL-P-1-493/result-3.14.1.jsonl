@@ -1,0 +1,42 @@
+{"run": 1, "query": "query-part0.tql", "ms": 2427.2, "time": "08:58:27", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "query-part0.tql", "ms": 1425.8, "time": "08:58:32", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "query-part0.tql", "ms": 2388.6, "time": "08:58:38", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "query-part0.tql", "ms": 1174.5, "time": "08:58:43", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "query-part0.tql", "ms": 1158.5, "time": "08:58:48", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "query-part0.tql", "ms": 948.8, "time": "08:58:52", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "query-part0.tql", "ms": 619.2, "time": "08:58:57", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "query-part0.tql", "ms": 1077.1, "time": "08:59:01", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 9, "query": "query-part0.tql", "ms": 876.5, "time": "08:59:06", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 10, "query": "query-part0.tql", "ms": 19263.4, "time": "08:59:28", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "query-part0.tql", "ms": 984.7, "time": "08:59:33", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "query-part0.tql", "ms": 145145.2, "time": "09:02:02", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "query-part0.tql", "ms": 1029.1, "time": "09:02:06", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "query-part0.tql", "ms": 2559.8, "time": "09:02:12", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 15, "query": "query-part0.tql", "ms": 840.5, "time": "09:02:17", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 16, "query": "query-part0.tql", "ms": 10326.4, "time": "09:02:31", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 17, "query": "query-part0.tql", "ms": 7864.7, "time": "09:02:42", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 18, "query": "query-part0.tql", "ms": 2859.0, "time": "09:02:48", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 19, "query": "query-part0.tql", "ms": 1168.8, "time": "09:02:53", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 20, "query": "query-part0.tql", "ms": 1013.1, "time": "09:02:58", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "query-part0.tql", "runs": 20, "died": 20, "death_rate": 1.0, "answer_signatures": {}, "died_on_runs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}}
+{"run": 1, "query": "query-part1.tql", "ms": 972.1, "time": "09:03:02", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 2, "query": "query-part1.tql", "ms": 1419.3, "time": "09:03:07", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "query-part1.tql", "ms": 685.7, "time": "09:03:12", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 4, "query": "query-part1.tql", "ms": 957.5, "time": "09:03:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "query-part1.tql", "ms": 8045.3, "time": "09:03:25", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "query-part1.tql", "ms": 1144.8, "time": "09:03:29", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "query-part1.tql", "ms": 1265.7, "time": "09:03:34", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "query-part1.tql", "ms": 551.7, "time": "09:03:38", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 9, "query": "query-part1.tql", "ms": 4671.6, "time": "09:03:47", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 10, "query": "query-part1.tql", "ms": 622.2, "time": "09:03:47", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "query-part1.tql", "ms": 759.7, "time": "09:03:52", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "query-part1.tql", "ms": 14760.9, "time": "09:04:10", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 13, "query": "query-part1.tql", "ms": 636.1, "time": "09:04:11", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 14, "query": "query-part1.tql", "ms": 12607.3, "time": "09:04:27", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 15, "query": "query-part1.tql", "ms": 582.5, "time": "09:04:28", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 16, "query": "query-part1.tql", "ms": 1101.9, "time": "09:04:33", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 17, "query": "query-part1.tql", "ms": 632.9, "time": "09:04:37", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 18, "query": "query-part1.tql", "ms": 1126.4, "time": "09:04:42", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 19, "query": "query-part1.tql", "ms": 2688.7, "time": "09:04:48", "outcome": "answered", "rows": 0, "sig": "da39a3ee5e"}
+{"run": 20, "query": "query-part1.tql", "ms": 8987.3, "time": "09:04:57", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "query-part1.tql", "runs": 20, "died": 15, "answered": 5, "death_rate": 0.75, "answer_signatures": {"0 rows/da39a3ee5e": 5}, "died_on_runs": [1, 2, 4, 5, 6, 7, 8, 10, 11, 13, 15, 16, 17, 18, 20]}}

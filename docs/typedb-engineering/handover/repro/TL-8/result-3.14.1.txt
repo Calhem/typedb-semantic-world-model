@@ -1,0 +1,40 @@
+server: {"distribution":"TypeDB CE","version":"3.14.1"}
+--- schema: a struct and a struct-valued attribute (accepted) (schema, commit): HTTP 200, 4.4 ms
+    > define
+    > struct window: earliest value datetime-tz, latest value datetime-tz?;
+    > attribute probe-window, value window;
+    > entity world, owns probe-window;
+    {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+--- insert form 1 (FAILS) (write): HTTP 400, 1.1 ms
+    > insert $x isa world, has probe-window window { earliest: 2026-01-01T00:00:00Z };
+    {"code":"TQL0","message":"[TQL0] [TQL03] TypeQL Error: There is a syntax error
+    parsing error: expected PLUS, MINUS, TIMES, DIVIDE, POWER, MODULO, or NAMESPACE_SEP
+    Near 1:45:
+    --> insert $x isa world, has probe-window window { earliest: 2026-01-01T00:00:00Z };
+                                                     ^
+    Caused: Error in usage of TypeQL.
+    [QEX1] Failed to parse TypeQL query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}
+--- insert form 2 (FAILS) (write): HTTP 400, 1.1 ms
+    > insert $x isa world, has probe-window { earliest: 2026-01-01T00:00:00Z, latest: 2026-01-02T00:00:00Z };
+    {"code":"TQL0","message":"[TQL0] [TQL03] TypeQL Error: There is a syntax error
+    parsing error: expected comparator, expression_base, or var
+    Near 1:38:
+    --> insert $x isa world, has probe-window { earliest: 2026-01-01T00:00:00Z, latest: 2026-01-02T00:00:00Z };
+                                              ^
+    Caused: Error in usage of TypeQL.
+    [QEX1] Failed to parse TypeQL query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}
+--- insert form 3: struct literal in a let (FAILS?) (write): HTTP 400, 1.1 ms
+    > match let $w = window { earliest: 2026-01-01T00:00:00Z }; insert $x isa world, has probe-window == $w;
+    {"code":"TQL0","message":"[TQL0] [TQL03] TypeQL Error: There is a syntax error
+    parsing error: expected PLUS, MINUS, TIMES, DIVIDE, POWER, MODULO, or NAMESPACE_SEP
+    Near 1:22:
+    --> match let $w = window { earliest: 2026-01-01T00:00:00Z }; insert $x isa world, has probe-window == $w;
+                              ^
+    Caused: Error in usage of TypeQL.
+    [QEX1] Failed to parse TypeQL query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}

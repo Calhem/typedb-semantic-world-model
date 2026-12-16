@@ -1,0 +1,5 @@
+{"step": "server before anything", "anon_MB": 83.6, "file_MB": 8.0, "kernel_MB": 6.8, "time": "09:53:12"}
+{"step": "create database (schema with wm_judged_neg) and data", "ms": 220.3, "outcome": "ok", "anon_MB": 122.7, "file_MB": 8.3, "kernel_MB": 7.1, "time": "09:53:12"}
+{"step": "TL-P-5 query (wm_judged_neg)", "ms": 2153.8, "outcome": "ok", "rows": 1, "anon_MB": 1423.6, "file_MB": 11.7, "kernel_MB": 8.6, "time": "09:53:14"}
+{"step": "TL-P-5 query again", "ms": 691.5, "outcome": "ok", "rows": 1, "anon_MB": 1448.9, "file_MB": 12.1, "kernel_MB": 8.8, "time": "09:53:15"}
+{"step": "delete the database", "ms": 36.7, "outcome": "ok", "anon_MB": 1449.2, "file_MB": 11.9, "kernel_MB": 8.5, "time": "09:53:15"}

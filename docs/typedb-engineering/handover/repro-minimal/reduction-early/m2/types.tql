@@ -1,0 +1,16 @@
+define
+attribute time-point @abstract, value datetime-tz;
+attribute valid-from-earliest, sub time-point;
+attribute valid-from-latest, sub time-point;
+attribute valid-to-earliest, sub time-point;
+attribute valid-to-latest, sub time-point;
+attribute end-basis, value string;
+attribute polarity, value boolean;
+entity person, plays existence:existent, plays classified-as:classified;
+relation proposition @abstract, plays attestation:content;
+relation existence, sub proposition, relates existent;
+relation classified-as, sub proposition, relates classified;
+relation attestation, relates content,
+  owns end-basis, owns polarity, owns valid-from-earliest, owns valid-from-latest, owns valid-to-earliest,
+  owns valid-to-latest;
+

@@ -1,0 +1,566 @@
+{"run": 1, "query": "query.tql", "ms": 2.0, "time": "09:54:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 2, "query": "query.tql", "ms": 300.4, "time": "09:54:08", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 3, "query": "query.tql", "ms": 129.8, "time": "09:54:11", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 4, "query": "query.tql", "ms": 107.3, "time": "09:54:14", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 5, "query": "query.tql", "ms": 101.7, "time": "09:54:17", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "query.tql", "ms": 111.4, "time": "09:54:19", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "query.tql", "ms": 1.9, "time": "09:54:22", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 8, "query": "query.tql", "ms": 1.7, "time": "09:54:22", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 9, "query": "query.tql", "ms": 1.7, "time": "09:54:22", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 10, "query": "query.tql", "ms": 104.5, "time": "09:54:23", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 11, "query": "query.tql", "ms": 143.1, "time": "09:54:26", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "query.tql", "ms": 4.4, "time": "09:54:29", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 13, "query": "query.tql", "ms": 1.8, "time": "09:54:29", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 14, "query": "query.tql", "ms": 1.8, "time": "09:54:29", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 15, "query": "query.tql", "ms": 112.3, "time": "09:54:29", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 16, "query": "query.tql", "ms": 2.1, "time": "09:54:32", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 17, "query": "query.tql", "ms": 1.8, "time": "09:54:32", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 18, "query": "query.tql", "ms": 1.7, "time": "09:54:32", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 19, "query": "query.tql", "ms": 110.6, "time": "09:54:33", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 20, "query": "query.tql", "ms": 2.2, "time": "09:54:35", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 20, "answered": 11, "died": 9, "death_rate": 0.45, "answer_signatures": {"1 rows/ee45f63edb": 11}, "died_on_runs": [2, 3, 4, 5, 6, 10, 11, 15, 19]}}
+{"run": 1, "query": "query.tql", "ms": 1.5, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 2, "query": "query.tql", "ms": 1.9, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 3, "query": "query.tql", "ms": 1.5, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 4, "query": "query.tql", "ms": 1.6, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 5, "query": "query.tql", "ms": 1.4, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 6, "query": "query.tql", "ms": 1.5, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 7, "query": "query.tql", "ms": 1.8, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 8, "query": "query.tql", "ms": 1.9, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 9, "query": "query.tql", "ms": 1.9, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 10, "query": "query.tql", "ms": 1.5, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 11, "query": "query.tql", "ms": 1.6, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 12, "query": "query.tql", "ms": 1.9, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 13, "query": "query.tql", "ms": 1.9, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 14, "query": "query.tql", "ms": 1.8, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 15, "query": "query.tql", "ms": 1.7, "time": "09:54:36", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 16, "query": "query.tql", "ms": 1.5, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 17, "query": "query.tql", "ms": 1.6, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 18, "query": "query.tql", "ms": 1.4, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 19, "query": "query.tql", "ms": 1.8, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 20, "query": "query.tql", "ms": 1.5, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 20, "answered": 20, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 20}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 1.6, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 2, "query": "query.tql", "ms": 1.8, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 3, "query": "query.tql", "ms": 1.9, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 4, "query": "query.tql", "ms": 1.8, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 5, "query": "query.tql", "ms": 1.7, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 6, "query": "query.tql", "ms": 1.8, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 7, "query": "query.tql", "ms": 1.8, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 8, "query": "query.tql", "ms": 1.7, "time": "09:54:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 9, "query": "query.tql", "ms": 1.6, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 10, "query": "query.tql", "ms": 1.7, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 11, "query": "query.tql", "ms": 1.6, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 12, "query": "query.tql", "ms": 1.8, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 13, "query": "query.tql", "ms": 1.8, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 14, "query": "query.tql", "ms": 1.7, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 15, "query": "query.tql", "ms": 1.8, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 16, "query": "query.tql", "ms": 1.7, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 17, "query": "query.tql", "ms": 1.8, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 18, "query": "query.tql", "ms": 1.9, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 19, "query": "query.tql", "ms": 1.7, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 20, "query": "query.tql", "ms": 1.9, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 20, "answered": 20, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 20}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 1.7, "time": "09:54:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 2, "query": "query.tql", "ms": 1.8, "time": "09:54:39", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 3, "query": "query.tql", "ms": 2.0, "time": "09:54:39", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 4, "query": "query.tql", "ms": 1.8, "time": "09:54:39", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 5, "query": "query.tql", "ms": 120.2, "time": "09:54:39", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 6, "query": "query.tql", "ms": 148.9, "time": "09:54:42", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 7, "query": "query.tql", "ms": 167.0, "time": "09:54:45", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 8, "query": "query.tql", "ms": 2.2, "time": "09:54:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 9, "query": "query.tql", "ms": 2.5, "time": "09:54:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 10, "query": "query.tql", "ms": 1.9, "time": "09:54:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 11, "query": "query.tql", "ms": 173.2, "time": "09:54:48", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 12, "query": "query.tql", "ms": 115.5, "time": "09:54:51", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 13, "query": "query.tql", "ms": 2.9, "time": "09:54:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 14, "query": "query.tql", "ms": 2.1, "time": "09:54:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 15, "query": "query.tql", "ms": 1.8, "time": "09:54:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 16, "query": "query.tql", "ms": 1.9, "time": "09:54:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 17, "query": "query.tql", "ms": 124.4, "time": "09:54:54", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 18, "query": "query.tql", "ms": 2.5, "time": "09:54:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 19, "query": "query.tql", "ms": 136.5, "time": "09:54:57", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 20, "query": "query.tql", "ms": 2.6, "time": "09:55:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 21, "query": "query.tql", "ms": 1.8, "time": "09:55:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 22, "query": "query.tql", "ms": 135.1, "time": "09:55:00", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 23, "query": "query.tql", "ms": 2.6, "time": "09:55:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 24, "query": "query.tql", "ms": 1.9, "time": "09:55:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 25, "query": "query.tql", "ms": 2.1, "time": "09:55:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 26, "query": "query.tql", "ms": 1.7, "time": "09:55:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 27, "query": "query.tql", "ms": 1.7, "time": "09:55:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 28, "query": "query.tql", "ms": 2.4, "time": "09:55:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 29, "query": "query.tql", "ms": 1.9, "time": "09:55:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 30, "query": "query.tql", "ms": 134.0, "time": "09:55:04", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 31, "query": "query.tql", "ms": 1.8, "time": "09:55:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 32, "query": "query.tql", "ms": 108.7, "time": "09:55:06", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 33, "query": "query.tql", "ms": 1.9, "time": "09:55:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 34, "query": "query.tql", "ms": 1.8, "time": "09:55:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 35, "query": "query.tql", "ms": 1.9, "time": "09:55:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 36, "query": "query.tql", "ms": 1.8, "time": "09:55:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 37, "query": "query.tql", "ms": 1.9, "time": "09:55:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 38, "query": "query.tql", "ms": 1.8, "time": "09:55:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 39, "query": "query.tql", "ms": 111.1, "time": "09:55:10", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 40, "query": "query.tql", "ms": 133.2, "time": "09:55:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 41, "query": "query.tql", "ms": 3.5, "time": "09:55:15", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 42, "query": "query.tql", "ms": 2.0, "time": "09:55:15", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 43, "query": "query.tql", "ms": 105.9, "time": "09:55:16", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 44, "query": "query.tql", "ms": 101.0, "time": "09:55:19", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 45, "query": "query.tql", "ms": 2.5, "time": "09:55:21", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 46, "query": "query.tql", "ms": 115.5, "time": "09:55:21", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 47, "query": "query.tql", "ms": 2.6, "time": "09:55:25", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 48, "query": "query.tql", "ms": 1.7, "time": "09:55:25", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 49, "query": "query.tql", "ms": 122.5, "time": "09:55:25", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 50, "query": "query.tql", "ms": 2.7, "time": "09:55:28", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 51, "query": "query.tql", "ms": 1.9, "time": "09:55:28", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 52, "query": "query.tql", "ms": 128.3, "time": "09:55:28", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 53, "query": "query.tql", "ms": 130.5, "time": "09:55:31", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 54, "query": "query.tql", "ms": 133.1, "time": "09:55:34", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 55, "query": "query.tql", "ms": 2.3, "time": "09:55:37", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 56, "query": "query.tql", "ms": 105.6, "time": "09:55:37", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 57, "query": "query.tql", "ms": 2.6, "time": "09:55:40", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 58, "query": "query.tql", "ms": 1.7, "time": "09:55:40", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 59, "query": "query.tql", "ms": 158.6, "time": "09:55:40", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 60, "query": "query.tql", "ms": 2.1, "time": "09:55:43", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 61, "query": "query.tql", "ms": 2.1, "time": "09:55:43", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 62, "query": "query.tql", "ms": 1.8, "time": "09:55:43", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 63, "query": "query.tql", "ms": 112.7, "time": "09:55:43", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 64, "query": "query.tql", "ms": 135.0, "time": "09:55:46", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 65, "query": "query.tql", "ms": 2.7, "time": "09:55:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 66, "query": "query.tql", "ms": 117.3, "time": "09:55:49", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 67, "query": "query.tql", "ms": 2.4, "time": "09:55:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 68, "query": "query.tql", "ms": 207.4, "time": "09:55:52", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 69, "query": "query.tql", "ms": 135.8, "time": "09:55:55", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 70, "query": "query.tql", "ms": 113.6, "time": "09:55:58", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 71, "query": "query.tql", "ms": 3.4, "time": "09:56:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 72, "query": "query.tql", "ms": 138.4, "time": "09:56:01", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 73, "query": "query.tql", "ms": 111.8, "time": "09:56:04", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 74, "query": "query.tql", "ms": 153.4, "time": "09:56:07", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 75, "query": "query.tql", "ms": 2.1, "time": "09:56:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 76, "query": "query.tql", "ms": 115.0, "time": "09:56:10", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 77, "query": "query.tql", "ms": 127.6, "time": "09:56:13", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 78, "query": "query.tql", "ms": 3.0, "time": "09:56:16", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 79, "query": "query.tql", "ms": 145.0, "time": "09:56:16", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 80, "query": "query.tql", "ms": 2.3, "time": "09:56:19", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 81, "query": "query.tql", "ms": 4.7, "time": "09:56:19", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 82, "query": "query.tql", "ms": 123.9, "time": "09:56:19", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 83, "query": "query.tql", "ms": 5.4, "time": "09:56:22", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 84, "query": "query.tql", "ms": 130.1, "time": "09:56:22", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 85, "query": "query.tql", "ms": 4.7, "time": "09:56:25", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 86, "query": "query.tql", "ms": 124.4, "time": "09:56:26", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 87, "query": "query.tql", "ms": 2.3, "time": "09:56:28", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 88, "query": "query.tql", "ms": 1.9, "time": "09:56:29", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 89, "query": "query.tql", "ms": 1.9, "time": "09:56:29", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 90, "query": "query.tql", "ms": 1.9, "time": "09:56:29", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 91, "query": "query.tql", "ms": 120.8, "time": "09:56:29", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 92, "query": "query.tql", "ms": 2.6, "time": "09:56:32", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 93, "query": "query.tql", "ms": 125.2, "time": "09:56:32", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 94, "query": "query.tql", "ms": 122.4, "time": "09:56:35", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 95, "query": "query.tql", "ms": 3.6, "time": "09:56:38", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 96, "query": "query.tql", "ms": 100.0, "time": "09:56:38", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 97, "query": "query.tql", "ms": 2.8, "time": "09:56:41", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 98, "query": "query.tql", "ms": 1.9, "time": "09:56:41", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 99, "query": "query.tql", "ms": 144.0, "time": "09:56:41", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"run": 100, "query": "query.tql", "ms": 102.9, "time": "09:56:44", "outcome": "died", "transport": "RemoteDisconnected: Remote end closed connection without response"}
+{"summary": {"query": "query.tql", "runs": 100, "answered": 58, "died": 42, "death_rate": 0.42, "answer_signatures": {"1 rows/ee45f63edb": 58}, "died_on_runs": [5, 6, 7, 11, 12, 17, 19, 22, 30, 32, 39, 40, 43, 44, 46, 49, 52, 53, 54, 56, 59, 63, 64, 66, 68, 69, 70, 72, 73, 74, 76, 77, 79, 82, 84, 86, 91, 93, 94, 96, 99, 100]}}
+{"run": 1, "query": "query.tql", "ms": 2.7, "time": "09:56:47", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 2, "query": "query.tql", "ms": 1.8, "time": "09:56:47", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 3, "query": "query.tql", "ms": 1.9, "time": "09:56:47", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 4, "query": "query.tql", "ms": 2.0, "time": "09:56:47", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 5, "query": "query.tql", "ms": 2.5, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 6, "query": "query.tql", "ms": 1.8, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 7, "query": "query.tql", "ms": 1.9, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 8, "query": "query.tql", "ms": 1.7, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 9, "query": "query.tql", "ms": 1.7, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 10, "query": "query.tql", "ms": 2.3, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 11, "query": "query.tql", "ms": 1.7, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 12, "query": "query.tql", "ms": 1.9, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 13, "query": "query.tql", "ms": 1.7, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 14, "query": "query.tql", "ms": 1.8, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 15, "query": "query.tql", "ms": 1.8, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 16, "query": "query.tql", "ms": 1.7, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 17, "query": "query.tql", "ms": 1.7, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 18, "query": "query.tql", "ms": 2.1, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 19, "query": "query.tql", "ms": 2.1, "time": "09:56:48", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 20, "query": "query.tql", "ms": 1.7, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 21, "query": "query.tql", "ms": 2.6, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 22, "query": "query.tql", "ms": 1.7, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 23, "query": "query.tql", "ms": 1.8, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 24, "query": "query.tql", "ms": 1.8, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 25, "query": "query.tql", "ms": 2.0, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 26, "query": "query.tql", "ms": 1.9, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 27, "query": "query.tql", "ms": 1.9, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 28, "query": "query.tql", "ms": 1.8, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 29, "query": "query.tql", "ms": 1.8, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 30, "query": "query.tql", "ms": 2.1, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 31, "query": "query.tql", "ms": 1.8, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 32, "query": "query.tql", "ms": 1.7, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 33, "query": "query.tql", "ms": 1.8, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 34, "query": "query.tql", "ms": 1.9, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 35, "query": "query.tql", "ms": 1.6, "time": "09:56:49", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 36, "query": "query.tql", "ms": 1.9, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 37, "query": "query.tql", "ms": 1.9, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 38, "query": "query.tql", "ms": 1.8, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 39, "query": "query.tql", "ms": 1.8, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 40, "query": "query.tql", "ms": 1.9, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 41, "query": "query.tql", "ms": 1.8, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 42, "query": "query.tql", "ms": 1.7, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 43, "query": "query.tql", "ms": 1.8, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 44, "query": "query.tql", "ms": 1.9, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 45, "query": "query.tql", "ms": 1.8, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 46, "query": "query.tql", "ms": 1.9, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 47, "query": "query.tql", "ms": 1.7, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 48, "query": "query.tql", "ms": 1.8, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 49, "query": "query.tql", "ms": 1.8, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 50, "query": "query.tql", "ms": 1.9, "time": "09:56:50", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 51, "query": "query.tql", "ms": 1.6, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 52, "query": "query.tql", "ms": 2.1, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 53, "query": "query.tql", "ms": 1.8, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 54, "query": "query.tql", "ms": 1.8, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 55, "query": "query.tql", "ms": 1.7, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 56, "query": "query.tql", "ms": 1.8, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 57, "query": "query.tql", "ms": 1.7, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 58, "query": "query.tql", "ms": 1.8, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 59, "query": "query.tql", "ms": 1.7, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 60, "query": "query.tql", "ms": 1.8, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 61, "query": "query.tql", "ms": 1.6, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 62, "query": "query.tql", "ms": 5.2, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 63, "query": "query.tql", "ms": 2.3, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 64, "query": "query.tql", "ms": 1.9, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 65, "query": "query.tql", "ms": 1.7, "time": "09:56:51", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 66, "query": "query.tql", "ms": 1.8, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 67, "query": "query.tql", "ms": 1.8, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 68, "query": "query.tql", "ms": 1.7, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 69, "query": "query.tql", "ms": 1.9, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 70, "query": "query.tql", "ms": 2.0, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 71, "query": "query.tql", "ms": 1.9, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 72, "query": "query.tql", "ms": 1.9, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 73, "query": "query.tql", "ms": 2.8, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 74, "query": "query.tql", "ms": 1.8, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 75, "query": "query.tql", "ms": 1.8, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 76, "query": "query.tql", "ms": 1.8, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 77, "query": "query.tql", "ms": 1.9, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 78, "query": "query.tql", "ms": 1.9, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 79, "query": "query.tql", "ms": 1.8, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 80, "query": "query.tql", "ms": 2.2, "time": "09:56:52", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 81, "query": "query.tql", "ms": 3.8, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 82, "query": "query.tql", "ms": 1.9, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 83, "query": "query.tql", "ms": 1.9, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 84, "query": "query.tql", "ms": 1.6, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 85, "query": "query.tql", "ms": 1.9, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 86, "query": "query.tql", "ms": 1.7, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 87, "query": "query.tql", "ms": 2.2, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 88, "query": "query.tql", "ms": 2.2, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 89, "query": "query.tql", "ms": 1.8, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 90, "query": "query.tql", "ms": 1.8, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 91, "query": "query.tql", "ms": 1.8, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 92, "query": "query.tql", "ms": 1.9, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 93, "query": "query.tql", "ms": 1.9, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 94, "query": "query.tql", "ms": 1.9, "time": "09:56:53", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 95, "query": "query.tql", "ms": 1.8, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 96, "query": "query.tql", "ms": 1.7, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 97, "query": "query.tql", "ms": 1.8, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 98, "query": "query.tql", "ms": 2.0, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 99, "query": "query.tql", "ms": 2.0, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 100, "query": "query.tql", "ms": 1.5, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 101, "query": "query.tql", "ms": 1.7, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 102, "query": "query.tql", "ms": 1.9, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 103, "query": "query.tql", "ms": 1.9, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 104, "query": "query.tql", "ms": 1.9, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 105, "query": "query.tql", "ms": 1.8, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 106, "query": "query.tql", "ms": 1.8, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 107, "query": "query.tql", "ms": 1.9, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 108, "query": "query.tql", "ms": 1.6, "time": "09:56:54", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 109, "query": "query.tql", "ms": 2.1, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 110, "query": "query.tql", "ms": 1.8, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 111, "query": "query.tql", "ms": 2.1, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 112, "query": "query.tql", "ms": 2.0, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 113, "query": "query.tql", "ms": 1.7, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 114, "query": "query.tql", "ms": 1.8, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 115, "query": "query.tql", "ms": 1.7, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 116, "query": "query.tql", "ms": 2.0, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 117, "query": "query.tql", "ms": 2.0, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 118, "query": "query.tql", "ms": 1.8, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 119, "query": "query.tql", "ms": 1.8, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 120, "query": "query.tql", "ms": 1.7, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 121, "query": "query.tql", "ms": 1.8, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 122, "query": "query.tql", "ms": 1.9, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 123, "query": "query.tql", "ms": 1.9, "time": "09:56:55", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 124, "query": "query.tql", "ms": 1.7, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 125, "query": "query.tql", "ms": 1.8, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 126, "query": "query.tql", "ms": 1.8, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 127, "query": "query.tql", "ms": 1.9, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 128, "query": "query.tql", "ms": 1.8, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 129, "query": "query.tql", "ms": 1.7, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 130, "query": "query.tql", "ms": 1.8, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 131, "query": "query.tql", "ms": 1.9, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 132, "query": "query.tql", "ms": 1.6, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 133, "query": "query.tql", "ms": 1.7, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 134, "query": "query.tql", "ms": 1.7, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 135, "query": "query.tql", "ms": 2.0, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 136, "query": "query.tql", "ms": 1.7, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 137, "query": "query.tql", "ms": 1.8, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 138, "query": "query.tql", "ms": 2.7, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 139, "query": "query.tql", "ms": 1.8, "time": "09:56:56", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 140, "query": "query.tql", "ms": 2.2, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 141, "query": "query.tql", "ms": 1.9, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 142, "query": "query.tql", "ms": 2.0, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 143, "query": "query.tql", "ms": 1.7, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 144, "query": "query.tql", "ms": 2.1, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 145, "query": "query.tql", "ms": 1.7, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 146, "query": "query.tql", "ms": 1.8, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 147, "query": "query.tql", "ms": 1.7, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 148, "query": "query.tql", "ms": 1.9, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 149, "query": "query.tql", "ms": 1.8, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 150, "query": "query.tql", "ms": 2.0, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 151, "query": "query.tql", "ms": 1.8, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 152, "query": "query.tql", "ms": 1.8, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 153, "query": "query.tql", "ms": 2.1, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 154, "query": "query.tql", "ms": 1.8, "time": "09:56:57", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 155, "query": "query.tql", "ms": 2.0, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 156, "query": "query.tql", "ms": 4.2, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 157, "query": "query.tql", "ms": 1.9, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 158, "query": "query.tql", "ms": 2.0, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 159, "query": "query.tql", "ms": 2.9, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 160, "query": "query.tql", "ms": 2.0, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 161, "query": "query.tql", "ms": 2.0, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 162, "query": "query.tql", "ms": 1.9, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 163, "query": "query.tql", "ms": 2.0, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 164, "query": "query.tql", "ms": 1.8, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 165, "query": "query.tql", "ms": 1.9, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 166, "query": "query.tql", "ms": 1.8, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 167, "query": "query.tql", "ms": 1.7, "time": "09:56:58", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 168, "query": "query.tql", "ms": 2.0, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 169, "query": "query.tql", "ms": 1.9, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 170, "query": "query.tql", "ms": 1.8, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 171, "query": "query.tql", "ms": 1.7, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 172, "query": "query.tql", "ms": 1.9, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 173, "query": "query.tql", "ms": 1.7, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 174, "query": "query.tql", "ms": 1.9, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 175, "query": "query.tql", "ms": 1.8, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 176, "query": "query.tql", "ms": 2.0, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 177, "query": "query.tql", "ms": 1.9, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 178, "query": "query.tql", "ms": 1.7, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 179, "query": "query.tql", "ms": 1.8, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 180, "query": "query.tql", "ms": 1.7, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 181, "query": "query.tql", "ms": 1.8, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 182, "query": "query.tql", "ms": 1.7, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 183, "query": "query.tql", "ms": 1.7, "time": "09:56:59", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 184, "query": "query.tql", "ms": 1.6, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 185, "query": "query.tql", "ms": 1.8, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 186, "query": "query.tql", "ms": 1.7, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 187, "query": "query.tql", "ms": 1.9, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 188, "query": "query.tql", "ms": 2.0, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 189, "query": "query.tql", "ms": 2.0, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 190, "query": "query.tql", "ms": 1.8, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 191, "query": "query.tql", "ms": 1.9, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 192, "query": "query.tql", "ms": 1.9, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 193, "query": "query.tql", "ms": 1.8, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 194, "query": "query.tql", "ms": 1.8, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 195, "query": "query.tql", "ms": 1.8, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 196, "query": "query.tql", "ms": 1.8, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 197, "query": "query.tql", "ms": 1.7, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 198, "query": "query.tql", "ms": 1.9, "time": "09:57:00", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 199, "query": "query.tql", "ms": 1.7, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 200, "query": "query.tql", "ms": 1.7, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, "died_on_runs": []}}
+{"run": 1, "query": "query.tql", "ms": 2.4, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 2, "query": "query.tql", "ms": 2.4, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 3, "query": "query.tql", "ms": 2.3, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 4, "query": "query.tql", "ms": 2.1, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 5, "query": "query.tql", "ms": 2.2, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 6, "query": "query.tql", "ms": 2.2, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 7, "query": "query.tql", "ms": 2.2, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 8, "query": "query.tql", "ms": 2.3, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 9, "query": "query.tql", "ms": 2.1, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 10, "query": "query.tql", "ms": 2.3, "time": "09:57:01", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 11, "query": "query.tql", "ms": 2.3, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 12, "query": "query.tql", "ms": 2.3, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 13, "query": "query.tql", "ms": 2.0, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 14, "query": "query.tql", "ms": 2.3, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 15, "query": "query.tql", "ms": 2.2, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 16, "query": "query.tql", "ms": 2.5, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 17, "query": "query.tql", "ms": 2.5, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 18, "query": "query.tql", "ms": 2.3, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 19, "query": "query.tql", "ms": 2.0, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 20, "query": "query.tql", "ms": 2.1, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 21, "query": "query.tql", "ms": 2.1, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 22, "query": "query.tql", "ms": 2.2, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 23, "query": "query.tql", "ms": 2.0, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 24, "query": "query.tql", "ms": 2.1, "time": "09:57:02", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 25, "query": "query.tql", "ms": 2.6, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 26, "query": "query.tql", "ms": 2.1, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 27, "query": "query.tql", "ms": 2.6, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 28, "query": "query.tql", "ms": 2.2, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 29, "query": "query.tql", "ms": 2.1, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 30, "query": "query.tql", "ms": 1.9, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 31, "query": "query.tql", "ms": 2.0, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 32, "query": "query.tql", "ms": 2.1, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 33, "query": "query.tql", "ms": 2.0, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 34, "query": "query.tql", "ms": 2.2, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 35, "query": "query.tql", "ms": 2.8, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 36, "query": "query.tql", "ms": 2.1, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 37, "query": "query.tql", "ms": 2.3, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 38, "query": "query.tql", "ms": 1.9, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 39, "query": "query.tql", "ms": 2.4, "time": "09:57:03", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 40, "query": "query.tql", "ms": 2.2, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 41, "query": "query.tql", "ms": 2.7, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 42, "query": "query.tql", "ms": 1.9, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 43, "query": "query.tql", "ms": 7.1, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 44, "query": "query.tql", "ms": 2.4, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 45, "query": "query.tql", "ms": 2.3, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 46, "query": "query.tql", "ms": 2.3, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 47, "query": "query.tql", "ms": 2.0, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 48, "query": "query.tql", "ms": 2.6, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 49, "query": "query.tql", "ms": 2.4, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 50, "query": "query.tql", "ms": 2.4, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 51, "query": "query.tql", "ms": 2.1, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 52, "query": "query.tql", "ms": 2.2, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 53, "query": "query.tql", "ms": 2.5, "time": "09:57:04", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 54, "query": "query.tql", "ms": 2.3, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 55, "query": "query.tql", "ms": 2.1, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 56, "query": "query.tql", "ms": 2.4, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 57, "query": "query.tql", "ms": 2.0, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 58, "query": "query.tql", "ms": 2.0, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 59, "query": "query.tql", "ms": 2.1, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 60, "query": "query.tql", "ms": 2.0, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 61, "query": "query.tql", "ms": 2.3, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 62, "query": "query.tql", "ms": 2.6, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 63, "query": "query.tql", "ms": 2.1, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 64, "query": "query.tql", "ms": 2.3, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 65, "query": "query.tql", "ms": 2.1, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 66, "query": "query.tql", "ms": 1.9, "time": "09:57:05", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 67, "query": "query.tql", "ms": 2.0, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 68, "query": "query.tql", "ms": 2.0, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 69, "query": "query.tql", "ms": 2.0, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 70, "query": "query.tql", "ms": 2.0, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 71, "query": "query.tql", "ms": 2.0, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 72, "query": "query.tql", "ms": 2.6, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 73, "query": "query.tql", "ms": 2.2, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 74, "query": "query.tql", "ms": 2.5, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 75, "query": "query.tql", "ms": 2.2, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 76, "query": "query.tql", "ms": 2.2, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 77, "query": "query.tql", "ms": 2.0, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 78, "query": "query.tql", "ms": 2.0, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 79, "query": "query.tql", "ms": 2.3, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 80, "query": "query.tql", "ms": 2.2, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 81, "query": "query.tql", "ms": 2.1, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 82, "query": "query.tql", "ms": 2.3, "time": "09:57:06", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 83, "query": "query.tql", "ms": 2.5, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 84, "query": "query.tql", "ms": 2.0, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 85, "query": "query.tql", "ms": 2.2, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 86, "query": "query.tql", "ms": 2.2, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 87, "query": "query.tql", "ms": 2.3, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 88, "query": "query.tql", "ms": 1.8, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 89, "query": "query.tql", "ms": 2.1, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 90, "query": "query.tql", "ms": 2.2, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 91, "query": "query.tql", "ms": 2.0, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 92, "query": "query.tql", "ms": 1.9, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 93, "query": "query.tql", "ms": 2.0, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 94, "query": "query.tql", "ms": 2.2, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 95, "query": "query.tql", "ms": 2.2, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 96, "query": "query.tql", "ms": 2.4, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 97, "query": "query.tql", "ms": 2.0, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 98, "query": "query.tql", "ms": 2.4, "time": "09:57:07", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 99, "query": "query.tql", "ms": 2.0, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 100, "query": "query.tql", "ms": 2.3, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 101, "query": "query.tql", "ms": 2.0, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 102, "query": "query.tql", "ms": 2.5, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 103, "query": "query.tql", "ms": 2.3, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 104, "query": "query.tql", "ms": 2.2, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 105, "query": "query.tql", "ms": 1.9, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 106, "query": "query.tql", "ms": 2.1, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 107, "query": "query.tql", "ms": 2.0, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 108, "query": "query.tql", "ms": 2.0, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 109, "query": "query.tql", "ms": 2.2, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 110, "query": "query.tql", "ms": 2.2, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 111, "query": "query.tql", "ms": 2.0, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 112, "query": "query.tql", "ms": 2.1, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 113, "query": "query.tql", "ms": 2.2, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 114, "query": "query.tql", "ms": 2.3, "time": "09:57:08", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 115, "query": "query.tql", "ms": 2.0, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 116, "query": "query.tql", "ms": 2.1, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 117, "query": "query.tql", "ms": 2.4, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 118, "query": "query.tql", "ms": 2.1, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 119, "query": "query.tql", "ms": 2.0, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 120, "query": "query.tql", "ms": 2.1, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 121, "query": "query.tql", "ms": 2.3, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 122, "query": "query.tql", "ms": 2.1, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 123, "query": "query.tql", "ms": 2.2, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 124, "query": "query.tql", "ms": 2.0, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 125, "query": "query.tql", "ms": 3.1, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 126, "query": "query.tql", "ms": 2.2, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 127, "query": "query.tql", "ms": 2.0, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 128, "query": "query.tql", "ms": 2.1, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 129, "query": "query.tql", "ms": 2.1, "time": "09:57:09", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 130, "query": "query.tql", "ms": 2.2, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 131, "query": "query.tql", "ms": 2.5, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 132, "query": "query.tql", "ms": 2.0, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 133, "query": "query.tql", "ms": 2.1, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 134, "query": "query.tql", "ms": 2.2, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 135, "query": "query.tql", "ms": 3.7, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 136, "query": "query.tql", "ms": 3.1, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 137, "query": "query.tql", "ms": 2.5, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 138, "query": "query.tql", "ms": 2.0, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 139, "query": "query.tql", "ms": 2.2, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 140, "query": "query.tql", "ms": 2.0, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 141, "query": "query.tql", "ms": 2.0, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 142, "query": "query.tql", "ms": 2.2, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 143, "query": "query.tql", "ms": 2.1, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 144, "query": "query.tql", "ms": 2.0, "time": "09:57:10", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 145, "query": "query.tql", "ms": 2.0, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 146, "query": "query.tql", "ms": 2.1, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 147, "query": "query.tql", "ms": 2.2, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 148, "query": "query.tql", "ms": 2.0, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 149, "query": "query.tql", "ms": 2.4, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 150, "query": "query.tql", "ms": 2.1, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 151, "query": "query.tql", "ms": 2.1, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 152, "query": "query.tql", "ms": 2.2, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 153, "query": "query.tql", "ms": 3.4, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 154, "query": "query.tql", "ms": 2.1, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 155, "query": "query.tql", "ms": 2.6, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 156, "query": "query.tql", "ms": 2.0, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 157, "query": "query.tql", "ms": 1.9, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 158, "query": "query.tql", "ms": 2.1, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 159, "query": "query.tql", "ms": 2.2, "time": "09:57:11", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 160, "query": "query.tql", "ms": 2.1, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 161, "query": "query.tql", "ms": 2.1, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 162, "query": "query.tql", "ms": 2.0, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 163, "query": "query.tql", "ms": 2.0, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 164, "query": "query.tql", "ms": 2.1, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 165, "query": "query.tql", "ms": 2.0, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 166, "query": "query.tql", "ms": 2.0, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 167, "query": "query.tql", "ms": 3.8, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 168, "query": "query.tql", "ms": 2.2, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 169, "query": "query.tql", "ms": 2.2, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 170, "query": "query.tql", "ms": 2.0, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 171, "query": "query.tql", "ms": 2.1, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 172, "query": "query.tql", "ms": 2.2, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 173, "query": "query.tql", "ms": 2.0, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 174, "query": "query.tql", "ms": 2.1, "time": "09:57:12", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 175, "query": "query.tql", "ms": 2.0, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 176, "query": "query.tql", "ms": 2.4, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 177, "query": "query.tql", "ms": 2.9, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 178, "query": "query.tql", "ms": 2.7, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 179, "query": "query.tql", "ms": 2.1, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 180, "query": "query.tql", "ms": 2.0, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 181, "query": "query.tql", "ms": 2.3, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 182, "query": "query.tql", "ms": 2.2, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 183, "query": "query.tql", "ms": 2.0, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 184, "query": "query.tql", "ms": 1.9, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 185, "query": "query.tql", "ms": 2.7, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 186, "query": "query.tql", "ms": 2.4, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 187, "query": "query.tql", "ms": 2.1, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 188, "query": "query.tql", "ms": 2.0, "time": "09:57:13", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 189, "query": "query.tql", "ms": 2.2, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 190, "query": "query.tql", "ms": 2.1, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 191, "query": "query.tql", "ms": 2.0, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 192, "query": "query.tql", "ms": 2.0, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 193, "query": "query.tql", "ms": 2.2, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 194, "query": "query.tql", "ms": 2.1, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 195, "query": "query.tql", "ms": 2.1, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 196, "query": "query.tql", "ms": 2.4, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 197, "query": "query.tql", "ms": 2.1, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 198, "query": "query.tql", "ms": 3.8, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 199, "query": "query.tql", "ms": 2.3, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"run": 200, "query": "query.tql", "ms": 2.3, "time": "09:57:14", "outcome": "answered", "rows": 1, "sig": "ee45f63edb"}
+{"summary": {"query": "query.tql", "runs": 200, "answered": 200, "death_rate": 0.0, "answer_signatures": {"1 rows/ee45f63edb": 200}, "died_on_runs": []}}

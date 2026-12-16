@@ -1,0 +1,36 @@
+server: {"distribution":"TypeDB CE","version":"3.14.1"}
+--- schema (schema, commit): HTTP 200, 3.2 ms
+    > define
+    > attribute slot-predicate, value string;
+    > entity slot-decl, owns slot-predicate;
+    > relation located-at, relates located, relates place;
+    > entity thing0, plays located-at:located, plays located-at:place;
+    {"queryType":"schema","answerType":"ok","answers":null,"query":null,"warning":null}
+--- data (write, commit): HTTP 200, 3.0 ms
+    > insert $s isa slot-decl, has slot-predicate "located-at";
+    1 rows: [{"s": "slot-decl:0x1e00000000000000000000"}]
+--- TL-2a bind a type variable from a computed string (FAILS) (read): HTTP 400, 1.1 ms
+    > match let $n = "located-at"; $t label $n;
+    {"code":"TQL0","message":"[TQL0] [TQL03] TypeQL Error: There is a syntax error
+    parsing error: expected identifier
+    Near 1:38:
+    --> match let $n = \"located-at\"; $t label $n;
+                                              ^
+    Caused: Error in usage of TypeQL.
+    [QEX1] Failed to parse TypeQL query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}
+--- TL-2b compare a type variable with a string attribute (FAILS) (read): HTTP 400, 1.2 ms
+    > match $t label located-at; $s isa slot-decl, has slot-predicate $p; $p == $t;
+    {"code":"REP1","message":"[REP1] The variable 't' cannot be declared as both a 'AttributeOrValue' and as a 'Type'.
+    [QEX7] Error in provided query.
+    [TSV11] Query failed.
+    [HSR16] Transaction error."}
+--- the opposite direction works: label() (read): HTTP 200, 1.7 ms
+    > match $t label located-at; $s isa slot-decl, has slot-predicate $p; let $l = label($t); $p == $l;
+    > select $p;
+    1 rows: [{"p": "located-at"}]
+--- role labels come back scoped (read): HTTP 200, 1.4 ms
+    > match located-at relates $r; let $l = label($r);
+    > select $l;
+    2 rows: [{"l": "located-at:located"}, {"l": "located-at:place"}]

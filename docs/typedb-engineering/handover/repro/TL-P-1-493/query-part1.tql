@@ -1,0 +1,19 @@
+# scenario: e2-x-plant-1
+match
+  $w isa world, has wm-id "w";
+  $x isa particular, has wm-id "seal-n2"; let $m1 in wm_members($x, $w, "system", 2999-01-01T00:00:00Z);
+  $x2 isa particular, has wm-id "seal-n2"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c1 isa located-at (located: $m1, place: $v1);
+  let $j1 in wm_judged($c1, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  { $j1 == "holds"; let $d1 = wm_depth($c1, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+    not { $q1 isa located-at (located: $m1, place: $u1); let $jq1 in wm_judged($q1, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $jq1 == "holds";
+          let $dq1 = wm_depth($q1, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $dq1 < $d1; }; } or { $j1 == "disputed"; };
+  $c2 isa located-at (located: $m2, place: $v2);
+  let $j2 in wm_judged($c2, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+  { $j2 == "holds"; let $d2 = wm_depth($c2, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z);
+    not { $q2 isa located-at (located: $m2, place: $u2); let $jq2 in wm_judged($q2, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $jq2 == "holds";
+          let $dq2 = wm_depth($q2, $w, "system", 2999-01-01T00:00:00Z, 2026-11-18T09:00:00Z); $dq2 < $d2; }; } or { $j2 == "disputed"; };
+  { $j1 == "disputed"; } or { not { $v1 is $v2; }; };
+  let $flag = "DISPUTED";
+select $flag;
+distinct;

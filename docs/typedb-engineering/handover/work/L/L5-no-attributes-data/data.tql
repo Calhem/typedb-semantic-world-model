@@ -1,0 +1,4 @@
+insert
+  $p1 isa person;
+  $c1 isa claim (subject: $p1);
+  $a1 isa attestation (content: $c1);
