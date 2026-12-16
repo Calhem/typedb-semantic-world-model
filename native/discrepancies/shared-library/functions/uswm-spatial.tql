@@ -1,0 +1,103 @@
+# USWM native semantic function library, spatial part (experimental; LABS-1.080 E3-B0, tag `pin`). Needs
+# uswm-core.tql. Convention (frame-transform/v1, <repo>/src/worldmodel/physical.py RULE): p_parent = R(q) p_child + t,
+# q = (qw, qx, qy, qz). Started from the LABS-1.079 pilot (docs/stage-e/labs-1079/audit/py-independent/queries/
+# functions-spatial.tql), now lineage-aware and judged by the polarity layer (wm_judged).
+define
+
+# wm_tf_edge($f: spatial-frame, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+#     -> { spatial-frame, double x7 }
+# One frame-transform edge leaving $f whose content is judged to hold at $t (undisputed, nearest world): forward
+# (child $f -> parent $g) as stored, or inverse (parent $f -> child $g): q* and -R(q*) t.
+# Mirrors spatial.py transform_between's edge collection (usable, holding, not disputed) and frame-transform/v1.
+# Limits: the class is judged by its roles, and the parameters are read from every content of a holding class, so a
+# corrected edge also yields its old parameters (the Python takes them from the deciding support). Reading them
+# through wm_deciding timed out or exhausted memory (native/INCIDENTS.md I-14, I-15). Disputed edges are skipped
+# silently (the Python reports them).
+fun wm_tf_edge_raw($f: spatial-frame, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { spatial-frame, double, double, double, double, double, double, double }:
+  match
+    $c isa frame-transform, has qw $qw, has qx $qx, has qy $qy, has qz $qz, has tx $tx, has ty $ty, has tz $tz;
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+    let $own = wm_tf_own($c, $w, $p, $k, $t); $own > 0;
+    { $c links (child: $f, parent: $g);
+      let $rw = $qw; let $rx = $qx; let $ry = $qy; let $rz = $qz; let $sx = $tx; let $sy = $ty; let $sz = $tz; } or
+    { $c links (parent: $f, child: $g);
+      let $rw = $qw; let $rx = 0.0 - $qx; let $ry = 0.0 - $qy; let $rz = 0.0 - $qz;
+      # -R(q*) t, with u = (rx, ry, rz): v' = v + 2 w (u x v) + 2 u x (u x v)
+      let $c1x = $ry * $tz - $rz * $ty; let $c1y = $rz * $tx - $rx * $tz; let $c1z = $rx * $ty - $ry * $tx;
+      let $c2x = $ry * $c1z - $rz * $c1y; let $c2y = $rz * $c1x - $rx * $c1z; let $c2z = $rx * $c1y - $ry * $c1x;
+      let $sx = 0.0 - ($tx + 2.0 * $rw * $c1x + 2.0 * $c2x);
+      let $sy = 0.0 - ($ty + 2.0 * $rw * $c1y + 2.0 * $c2y);
+      let $sz = 0.0 - ($tz + 2.0 * $rw * $c1z + 2.0 * $c2z); };
+  return { $g, $rw, $rx, $ry, $rz, $sx, $sy, $sz };
+
+# wm_tf_mul(a: 7 doubles, e: 7 doubles) -> 7 doubles
+# Composition of rigid transforms, frame-transform/v1: (a o e)(p) = a(e(p)), q = q_a x q_e, t = R(q_a) t_e + t_a.
+fun wm_tf_mul($aw: double, $ax: double, $ay: double, $az: double, $atx: double, $aty: double, $atz: double,
+              $ew: double, $ex: double, $ey: double, $ez: double, $etx: double, $ety: double, $etz: double)
+    -> double, double, double, double, double, double, double:
+  match
+    let $qw = $aw * $ew - $ax * $ex - $ay * $ey - $az * $ez;
+    let $qx = $aw * $ex + $ax * $ew + $ay * $ez - $az * $ey;
+    let $qy = $aw * $ey - $ax * $ez + $ay * $ew + $az * $ex;
+    let $qz = $aw * $ez + $ax * $ey - $ay * $ex + $az * $ew;
+    let $d1x = $ay * $etz - $az * $ety; let $d1y = $az * $etx - $ax * $etz; let $d1z = $ax * $ety - $ay * $etx;
+    let $d2x = $ay * $d1z - $az * $d1y; let $d2y = $az * $d1x - $ax * $d1z; let $d2z = $ax * $d1y - $ay * $d1x;
+    let $px = $etx + 2.0 * $aw * $d1x + 2.0 * $d2x + $atx;
+    let $py = $ety + 2.0 * $aw * $d1y + 2.0 * $d2y + $aty;
+    let $pz = $etz + 2.0 * $aw * $d1z + 2.0 * $d2z + $atz;
+  return first $qw, $qx, $qy, $qz, $px, $py, $pz;
+
+# wm_tf_path($f, $to, $w, $p, $k, $t) -> { double x7, integer }
+# Composed transforms from $f to $to over simple chains of one, two or three judged edges (one row per chain), with
+# the chain's number of edges (hops).
+# Mirrors spatial.py transform_between's composition (frame-transform/v1).
+# Design: written as three unrolled branches, not as a recursive function. The recursive version (a depth-bounded
+# wm_tf_path calling itself over wm_tf_edge, which calls the recursive world chain through wm_judged) exhausted the
+# 1.5 GB dev server on a fresh start (native/INCIDENTS.md I-9). Limits: chains longer than three edges are not
+# searched; with no visited set across calls (TL-P-2: lists cannot be function arguments) the search cannot report
+# `complete`, cycles, edges examined, disputed edges or inconsistent alternative paths.
+fun wm_tf_path($f: spatial-frame, $to: spatial-frame, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { double, double, double, double, double, double, double, integer }:
+  match
+    let $g1, $aw, $ax, $ay, $az, $atx, $aty, $atz in wm_tf_edge($f, $w, $p, $k, $t);
+    { $g1 is $to;
+      let $qw = $aw; let $qx = $ax; let $qy = $ay; let $qz = $az; let $px = $atx; let $py = $aty; let $pz = $atz;
+      let $n = 1; } or
+    { not { $g1 is $to; };
+      let $g2, $bw, $bx, $by, $bz, $btx, $bty, $btz in wm_tf_edge($g1, $w, $p, $k, $t); not { $g2 is $f; };
+      { $g2 is $to;
+        let $cw, $cx, $cy, $cz, $ctx, $cty, $ctz = wm_tf_mul($bw, $bx, $by, $bz, $btx, $bty, $btz,
+                                                         $aw, $ax, $ay, $az, $atx, $aty, $atz);
+        let $qw = $cw; let $qx = $cx; let $qy = $cy; let $qz = $cz; let $px = $ctx; let $py = $cty; let $pz = $ctz;
+        let $n = 2; } or
+      { not { $g2 is $to; };
+        let $g3, $hw, $hx, $hy, $hz, $htx, $hty, $htz in wm_tf_edge($g2, $w, $p, $k, $t);
+        $g3 is $to; not { $g3 is $g1; };
+        let $iw, $ix, $iy, $iz, $itx, $ity, $itz = wm_tf_mul($bw, $bx, $by, $bz, $btx, $bty, $btz,
+                                                         $aw, $ax, $ay, $az, $atx, $aty, $atz);
+        let $jw, $jx, $jy, $jz, $jtx, $jty, $jtz = wm_tf_mul($hw, $hx, $hy, $hz, $htx, $hty, $htz,
+                                                         $iw, $ix, $iy, $iz, $itx, $ity, $itz);
+        let $qw = $jw; let $qx = $jx; let $qy = $jy; let $qz = $jz; let $px = $jtx; let $py = $jty; let $pz = $jtz;
+        let $n = 3; }; };
+  return { $qw, $qx, $qy, $qz, $px, $py, $pz, $n };
+
+# wm_tf_hops($f, $to, $w, $p, $k, $t) -> integer: the fewest edges of any judged chain from $f to $to.
+# Mirrors spatial.py transform_between's breadth-first search (the answer uses a shortest chain; search.hops).
+fun wm_tf_hops($f: spatial-frame, $to: spatial-frame, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> integer:
+  match let $qw, $qx, $qy, $qz, $px, $py, $pz, $n in wm_tf_path($f, $to, $w, $p, $k, $t);
+  return min($n);
+
+# wm_tf_own($c, ...) -> integer: usable attestations of exactly this content (these parameters) that hold at $t.
+# 0 for the old parameters of a corrected edge (PI-09).
+fun wm_tf_own($c: frame-transform, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match $a isa attestation (content: $c); let $d, $v in wm_tf_own_rows($a, $w, $p, $k, $t); $v == true;
+  return count($a);
+fun wm_tf_own_rows($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { integer, boolean }:
+  match let $d in wm_usable($a, $w, $p, $k); let $v in wm_verdict($a, $t);
+  return { $d, $v };
+
+fun wm_tf_edge($f: spatial-frame, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { spatial-frame, double, double, double, double, double, double, double }:
+  match { let $o0, $p1, $p2, $p3, $p4, $p5, $p6, $p7 in wm_tf_edge_raw($f, $w, $p, $k, $t); let $o1 = $p1; let $o2 = $p2; let $o3 = $p3; let $o4 = $p4; let $o5 = $p5; let $o6 = $p6; let $o7 = $p7; } or { let $o0, $q1, $q2, $q3, $q4, $q5, $q6, $q7 in wm_tf_edge($f, $w, $p, $k, $t); let $o1 = $q1; let $o2 = $q2; let $o3 = $q3; let $o4 = $q4; let $o5 = $q5; let $o6 = $q6; let $o7 = $q7; };
+  return { $o0, $o1, $o2, $o3, $o4, $o5, $o6, $o7 };

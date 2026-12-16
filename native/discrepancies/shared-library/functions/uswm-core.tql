@@ -1,0 +1,805 @@
+# USWM native semantic function library, experimental (LABS-1.080 E3-B0, tag `pin`). TypeDB 3.14.1.
+#
+# NOT production: kept apart from <repo>/schema/. The harness defines it (with uswm-spatial.tql) into disposable
+# `b0-pin-*` databases only. Each function mirrors one rule of the Python reference implementation; the header of each
+# gives its signature, responsibility, the Python it mirrors (<repo>/src/worldmodel/<file>:<line>) and known limits.
+#
+# Conventions for every function:
+#   $w  the world asked about (a `world` concept);  $p  the perspective's wm-id (string);
+#   $k  knowledge time (as_of; "now" is passed as 2999-01-01T00:00:00Z);  $t  valid time.
+#   A "level limit" ($kl, $vl) is the knowledge and valid-time limit of one world of the lineage (wm_chain).
+# Layering (each layer only calls the ones above it):
+#   1 lineage and visibility  2 acceptance and supersession  3 validity in time  4 identity  5 the polarity layer
+#   (judgement of one content class)  6 answers (status labels, NOT_YET_KNOWN vs UNKNOWN, alternatives)
+#   7 ordering  8 causal links  9 structure.
+# TypeQL workarounds used throughout (see native/README.md "Readability and composability"):
+#   - min() does not take datetimes (TL-1): wm_tmin.
+#   - an attribute cannot be passed where a function expects a value: copy it first (`let $v = $attr;`).
+#   - a value variable cannot be assigned from function calls in two disjunction branches (TL-P-3, CEX7/CEX18):
+#     assign each branch's function output to its own variable, then copy it (`let $d = $d1;`).
+define
+
+# ======================================================================================================================
+# 1. Lineage and visibility
+# ======================================================================================================================
+
+# wm_tmin($a: datetime-tz, $b: datetime-tz) -> { datetime-tz }
+# The earlier of two datetimes. Mirrors the `min(...)` calls of model.py:1078-1079 (_world_chain).
+# Limit: exists only because the built-in min() rejects datetimes (TL-1).
+fun wm_tmin($a: datetime-tz, $b: datetime-tz) -> { datetime-tz }:
+  match { $a <= $b; let $m = $a; } or { $a > $b; let $m = $b; };
+  return { $m };
+
+# wm_chain($w: world, $k: datetime-tz) -> { world, integer, datetime-tz, datetime-tz }
+# The world lineage seen from $w at knowledge time $k: ($x, depth, valid-time limit, knowledge limit) for $w itself
+# (depth 0, no valid limit, knowledge limit $k) and every base world up the branching relation, with the tightest
+# branch-at (valid-time) and knowledge-at (knowledge) limits so far. A branching recorded after the running knowledge
+# limit is not followed. Mirrors model.py:1067-1081 (_world_chain).
+# Limits: "no valid-time limit" is the sentinel 2999-01-01; a world with two recorded bases would give both chains
+# (the Python takes the first row; the writers never create two).
+fun wm_chain($w: world, $k: datetime-tz) -> { world, integer, datetime-tz, datetime-tz }:
+  match
+    { $x isa world, has wm-id $xid; $w has wm-id $xid;
+      let $d = 0; let $vl = 2999-01-01T00:00:00Z; let $kl = $k; } or
+    { let $x, $d1, $vl1, $kl1 in wm_chain_up($w, $k); let $d = $d1; let $vl = $vl1; let $kl = $kl1; };
+  return { $x, $d, $vl, $kl };
+
+# wm_chain_up($w: world, $k: datetime-tz) -> { world, integer, datetime-tz, datetime-tz }
+# The base worlds of $w (depth >= 1): one recursive step of wm_chain. Mirrors model.py:1071-1081.
+fun wm_chain_up($w: world, $k: datetime-tz) -> { world, integer, datetime-tz, datetime-tz }:
+  match
+    $br isa branching (base: $b, variant: $w), has branch-at $at, has knowledge-at $kat, has recorded-at $rec;
+    $rec <= $k;
+    let $katv = $kat; let $atv = $at;
+    let $k1 in wm_tmin($k, $katv);
+    let $x, $d0, $vl0, $kl in wm_chain($b, $k1);
+    let $vl in wm_tmin($vl0, $atv);
+    let $d = $d0 + 1;
+  return { $x, $d, $vl, $kl };
+
+# wm_seen($a: attestation, $w: world, $k: datetime-tz) -> { integer, datetime-tz }
+# Visibility (reader contracts 0.2): $a is visible from $w at $k when its world is in the lineage, it was recorded by
+# that level's knowledge limit and, for an inherited level, it starts before the branch point (or has no start).
+# Returns its depth and its level's knowledge limit. Mirrors model.py:1083-1109 (_filters: $rec <= $klim, vlim) and
+# 1246-1293 (_load: one level per world).
+fun wm_seen($a: attestation, $w: world, $k: datetime-tz) -> { integer, datetime-tz }:
+  match
+    let $x, $d, $vl, $kl in wm_chain($w, $k);
+    $a isa attestation (context: $x), has recorded-at $r;
+    $r <= $kl;
+    { not { $a has valid-from-earliest $s0; }; } or { $a has valid-from-earliest $s1; $s1 < $vl; };
+  return { $d, $kl };
+
+# ======================================================================================================================
+# 2. Acceptance and supersession (per perspective, per level knowledge limit)
+# ======================================================================================================================
+
+# wm_accepted($a: attestation, $p: string, $k: datetime-tz) -> boolean
+# acceptance_state(a, p, k) == "accepted": a stipulation; else the perspective's latest decision by $k (a rejection or
+# retraction winning ties); else the perspective's own attestation. Mirrors semantics.py:86-103.
+# $k is the level knowledge limit (wm_seen), as model.py:1176-1179 filters acceptances per level.
+fun wm_accepted($a: attestation, $p: string, $k: datetime-tz) -> boolean:
+  match
+    { $a has stance "stipulates"; } or
+    { $acc isa acceptance (holder: $h, accepted: $a), has verdict "accepted", has recorded-at $r;
+      $h has wm-id == $p; $r <= $k;
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $k; $r2 > $r; };
+      not { $acc3 isa acceptance (holder: $h3, accepted: $a), has recorded-at $r3, has verdict $v3;
+            $h3 has wm-id == $p; $r3 == $r; $v3 != "accepted"; }; } or
+    { $a links (attester: $who); $who has wm-id == $p;
+      not { $acc4 isa acceptance (holder: $h4, accepted: $a), has recorded-at $r4; $h4 has wm-id == $p;
+            $r4 <= $k; }; };
+  return check;
+
+# wm_acceptance($a: attestation, $p: string, $k: datetime-tz) -> { string }
+# acceptance_state(a, p, k) as its label: accepted / rejected / retracted / unreviewed. Mirrors semantics.py:86-103.
+fun wm_acceptance($a: attestation, $p: string, $k: datetime-tz) -> { string }:
+  match
+    { let $ok = wm_accepted($a, $p, $k); $ok == true; let $s = "accepted"; } or
+    { $acc isa acceptance (holder: $h, accepted: $a), has verdict $v, has recorded-at $r; $h has wm-id == $p;
+      $r <= $k; $v != "accepted";
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $k; $r2 > $r; };
+      not { $acc5 isa acceptance (holder: $h5, accepted: $a), has recorded-at $r5, has verdict "retracted";
+            $h5 has wm-id == $p; $r5 == $r; $v == "rejected"; };
+      let $vv = $v; let $s = $vv; } or
+    { let $ur = wm_unreviewed($a, $p, $k); $ur == true; let $s = "unreviewed"; };
+  return { $s };
+
+# wm_unreviewed($a: attestation, $p: string, $k: datetime-tz) -> boolean
+# acceptance_state(a, p, k) == "unreviewed": another attester's non-stipulation with no decision by $p by $k.
+# Mirrors semantics.py:86-103.
+fun wm_unreviewed($a: attestation, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $a has stance $st; $st != "stipulates";
+    $a links (attester: $who); $who has wm-id $wid; $wid != $p;
+    not { $acc isa acceptance (holder: $h, accepted: $a), has recorded-at $r; $h has wm-id == $p; $r <= $k; };
+  return check;
+
+# wm_superseded($a: attestation, $w: world, $p: string, $k: datetime-tz) -> boolean
+# Superseded for $p: a supersession of $a whose replacement is visible in the lineage (its world in the chain, the
+# supersession recorded by that level's knowledge limit, the replacement starting before that level's branch point)
+# and accepted by $p at that level's limit. Mirrors semantics.py:106-112 and model.py:1281-1291 (_load: replacements
+# filtered per level).
+fun wm_superseded($a: attestation, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $s isa supersession (old: $a, new: $n), has recorded-at $sr;
+    let $x, $d, $vl, $kl in wm_chain($w, $k);
+    $n isa attestation (context: $x);
+    $sr <= $kl;
+    { not { $n has valid-from-earliest $ns0; }; } or { $n has valid-from-earliest $ns1; $ns1 < $vl; };
+    let $ok = wm_accepted($n, $p, $kl); $ok == true;
+  return check;
+
+# wm_usable($a: attestation, $w: world, $p: string, $k: datetime-tz) -> { integer }
+# usable(a, p, k) for an attestation visible from $w: a supporting stance (asserts, believes, stipulates), accepted
+# by $p at its level's knowledge limit, not superseded for $p. Returns its depth. Mirrors semantics.py:115-118.
+fun wm_usable_raw($a: attestation, $w: world, $p: string, $k: datetime-tz) -> { integer }:
+  match
+    let $d, $kl in wm_seen($a, $w, $k);
+    $a has stance $st; { $st == "asserts"; } or { $st == "believes"; } or { $st == "stipulates"; };
+    let $acc = wm_accepted($a, $p, $kl); $acc == true;
+    let $sup = wm_superseded($a, $w, $p, $k); $sup == false;
+  return { $d };
+
+# ======================================================================================================================
+# 3. Validity in time
+# ======================================================================================================================
+
+# wm_inside($a: attestation, $t: datetime-tz) -> { boolean }
+# in_interval(a, t): true (certainly inside), false (certainly after its end; for a positive existence, before its
+# creation), no row (silent). Half-open [start, end); a certain instant is inside at its instant only; an uncertain
+# instant never; until-superseded holds from its start; unknown ends decide nothing after the start.
+# Mirrors semantics.py:121-146.
+fun wm_inside($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a has end-basis $eb;
+    { $eb == "instant"; $a has valid-from-earliest $se, has valid-from-latest $sl; $se == $t; $sl == $t;
+      let $v = true; } or
+    { $a isa attestation (content: $c), has polarity true; $c isa existence;
+      $a has valid-from-earliest $se2; $t < $se2; let $v = false; } or
+    { $eb != "instant";
+      { not { $a has valid-from-latest $x0; }; } or { $a has valid-from-latest $x1; $x1 <= $t; };
+      { $a has valid-to-earliest $te; $t < $te; let $v = true; } or
+      { $a has valid-to-earliest $te2, has valid-to-latest $tl; $te2 <= $t; $tl <= $t; let $v = false; } or
+      { not { $a has valid-to-earliest $te3; }; $eb == "until-superseded"; let $v = true; }; };
+  return { $v };
+
+# wm_verdict($a: attestation, $t: datetime-tz) -> { boolean }
+# verdict(a, t): a positive attestation says its interval's in_interval; a denial says false inside its interval and
+# nothing outside; same-as is timeless (ID-3: its polarity at every t). The valid time 0001-01-01T00:00:00Z is the
+# TIMELESS marker (SD-CAU-7, DI-35 35-A): every attestation says its polarity, no interval is consulted.
+# Mirrors semantics.py:198-230 (_Timeless, verdict).
+fun wm_verdict($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a isa attestation (content: $c), has polarity $pol;
+    { $t == 0001-01-01T00:00:00Z; $pol == true; let $v = true; } or
+    { $t == 0001-01-01T00:00:00Z; $pol == false; let $v = false; } or
+    { $t != 0001-01-01T00:00:00Z; $c isa same-as; $pol == true; let $v = true; } or
+    { $t != 0001-01-01T00:00:00Z; $c isa same-as; $pol == false; let $v = false; } or
+    { $t != 0001-01-01T00:00:00Z; not { $c isa same-as; }; $pol == true; let $i1 in wm_inside($a, $t);
+      let $v = $i1; } or
+    { $t != 0001-01-01T00:00:00Z; not { $c isa same-as; }; $pol == false; let $i in wm_inside($a, $t); $i == true;
+      let $v = false; };
+  return { $v };
+
+# wm_applicability($a: attestation, $t: datetime-tz) -> { string }
+# applicability(a, t): "established" (in_interval true), "excluded" (false), "possible" (t may be inside given the
+# uncertainty of the start/end windows or of an uncertain instant), no row (nothing said). Mirrors semantics.py:174-194.
+fun wm_applicability($a: attestation, $t: datetime-tz) -> { string }:
+  match
+    $a has end-basis $eb;
+    { let $i1 in wm_inside($a, $t); $i1 == true; let $s = "established"; } or
+    { let $i2 in wm_inside($a, $t); $i2 == false; let $s = "excluded"; } or
+    { let $n3 = wm_n_inside($a, $t); $n3 == 0;
+      { $eb == "instant"; $a has valid-from-earliest $ie, has valid-from-latest $il; $ie <= $t; $t <= $il;
+        let $s = "possible"; } or
+      { $eb != "instant";
+        { not { $a has valid-from-earliest $q0; }; } or { $a has valid-from-earliest $q1; $q1 <= $t; };
+        { $eb == "stated";
+          { not { $a has valid-to-latest $el0; }; } or { $a has valid-to-latest $el1; $t < $el1; };
+          let $s = "possible"; } or
+        { $eb == "until-superseded"; let $s = "possible"; } or
+        { $eb == "unknown"; $a has valid-from-latest $ul; $t < $ul; let $s = "possible"; }; }; };
+  return { $s };
+
+# wm_n_inside($a, $t) -> integer: how many verdicts wm_inside gives (0: silent). An aggregate instead of a negation
+# over a function stream (see README: negation over streams exhausted memory on 3.14.1).
+fun wm_n_inside($a: attestation, $t: datetime-tz) -> integer:
+  match let $i in wm_inside($a, $t);
+  return count($i);
+
+# ======================================================================================================================
+# 4. Identity (ID-1 to ID-9)
+# ======================================================================================================================
+
+# wm_link_judged($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { string }
+# The judgement of one identity link by its stated names (ID-1), timelessly (ID-3), with world-depth precedence
+# (ID-6, ID-7): "holds" (established), "does-not-hold" (denied) or "disputed". Mirrors semantics.py:375-388 (Identity:
+# decide() over the usable same-as attestations of the pair).
+# Limit: the restart rule is not applied to links (identity has no valid time; the Python passes t=None).
+fun wm_link_judged_raw($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match
+    let $nt = wm_link_count($c, $w, $p, $k, true); let $nf = wm_link_count($c, $w, $p, $k, false);
+    { $nt > 0; $nf == 0; let $j = "holds"; } or { $nt == 0; $nf > 0; let $j = "does-not-hold"; } or
+    { $nt > 0; $nf > 0; let $j = "disputed"; };
+  return { $j };
+
+# wm_link_depth($c: same-as, ...) -> integer: the nearest depth with a usable attestation of the link.
+fun wm_link_depth($c: same-as, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match $a isa attestation (content: $c); let $d in wm_usable($a, $w, $p, $k);
+  return min($d);
+
+# wm_link_count($c: same-as, ..., $pol: boolean) -> integer: usable attestations of the link with polarity $pol at the
+# nearest depth. Mirrors semantics.py:341-346 (decide: nearest depth, then polarity).
+fun wm_link_count($c: same-as, $w: world, $p: string, $k: datetime-tz, $pol: boolean) -> integer:
+  match
+    let $n = wm_link_depth($c, $w, $p, $k);
+    $a isa attestation (content: $c), has polarity $pa; $pa == $pol;
+    let $d in wm_usable($a, $w, $p, $k); $d == $n;
+  return count($a);
+
+# wm_same_established($x: particular, $w, $p, $k) -> { particular }: names linked to $x by an established link.
+# Mirrors semantics.py:389-392 (union of established links).
+fun wm_same_established_raw($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    $c isa same-as (same: $x, same: $y); not { $x is $y; };
+    let $j in wm_link_judged($c, $w, $p, $k); $j == "holds";
+  return { $y };
+
+# wm_same_reach($x: particular, $w, $p, $k) -> { particular }: the connected component of $x through established
+# links (ID-2, ID-4), recursive. Mirrors semantics.py:389-396 (union-find).
+fun wm_same_reach($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { let $y in wm_same_established($x, $w, $p, $k); } or
+    { let $m in wm_same_established($x, $w, $p, $k); let $y in wm_same_reach($m, $w, $p, $k); };
+  return { $y };
+
+# wm_identity_blocked($x: particular, $w, $p, $k) -> boolean
+# ID-5: the component of $x contains two names whose own link is disputed or denied. Mirrors semantics.py:397-405.
+fun wm_identity_blocked($x: particular, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $u in wm_same_reach($x, $w, $p, $k);
+    let $v in wm_same_reach($x, $w, $p, $k);
+    $c isa same-as (same: $u, same: $v);
+    let $j in wm_link_judged($c, $w, $p, $k); $j != "holds";
+  return check;
+
+# wm_members($x: particular, $w, $p, $k) -> { particular }
+# Identity.members(x): x itself, plus its component unless the component is in conflict (ID-5).
+# Mirrors semantics.py:420-430 (members / canonical).
+fun wm_members_raw($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { $m isa particular, has wm-id $xid; $x has wm-id $xid; } or
+    { let $b = wm_identity_blocked($x, $w, $p, $k); $b == false; let $m in wm_same_reach($x, $w, $p, $k); };
+  return { $m };
+
+# wm_equiv($x: particular, $y: particular, $w, $p, $k) -> boolean: $y is in $x's identity class.
+fun wm_equiv($x: particular, $y: particular, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $m in wm_members($x, $w, $p, $k); $m is $y;
+  return check;
+
+# ======================================================================================================================
+# 5. The polarity layer: judgement of one content class
+# ======================================================================================================================
+
+# wm_class_of($c: proposition, $w, $p, $k) -> { proposition }
+# The content equivalence class of $c under the perspective's identity: contents of exactly the same type whose role
+# bindings are the same roles with identity-equivalent players (a same-as content: the same stated names, ID-1).
+# Mirrors model.py:1391-1399 (_class). Players that are not particulars (concepts, event descriptions, frames) must be
+# the same concept.
+# Limits: content parameters (has-quality ranges, positions) are not compared (the Python class includes them, D-A2-5);
+# a role with two players is compared as a set.
+fun wm_class_of_raw($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match
+    $c isa! $T; $c2 isa! $T;
+    { $c isa same-as;
+      not { $c links ($r: $x); not { $c2 links ($r: $x); }; };
+      not { $c2 links ($r2: $y); not { $c links ($r2: $y); }; }; } or
+    { not { $c isa same-as; };
+      not { $c links ($r3: $x3);
+            not { $c2 links ($r3: $y3);
+                  { $y3 is $x3; } or
+                  { $x3 isa particular; $y3 isa particular; let $e3 = wm_equiv($x3, $y3, $w, $p, $k); $e3 == true; }; }; };
+      not { $c2 links ($r4: $y4);
+            not { $c links ($r4: $x4);
+                  { $x4 is $y4; } or
+                  { $x4 isa particular; $y4 isa particular; let $e4 = wm_equiv($x4, $y4, $w, $p, $k); $e4 == true; }; }; }; };
+  return { $c2 };
+
+# wm_items($c: proposition, $w, $p, $k, $t) -> { attestation, boolean, integer }
+# The class's usable attestations (visible in the lineage) with a verdict at $t, and their world depth: the input of
+# decide(). Mirrors model.py:1408-1414 (_judge: usable, verdict not None, grouped by _class).
+fun wm_items_raw($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    let $c2 in wm_class_of($c, $w, $p, $k);
+    $a isa attestation (content: $c2);
+    let $d in wm_usable($a, $w, $p, $k);
+    let $v in wm_verdict($a, $t);
+  return { $a, $v, $d };
+
+# wm_kept(...) -> { attestation, boolean, integer }
+# decide()'s restart rule: an ended positive attestation's "does not hold" is dropped when a usable positive
+# attestation of the class started after that end and by $t (C03 D5). Mirrors semantics.py:337-340.
+fun wm_kept_raw($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    let $a, $v, $d in wm_items($c, $w, $p, $k, $t);
+    not { $v == false; $a has polarity true, has valid-to-latest $el;
+          let $r, $rv, $rd in wm_items($c, $w, $p, $k, $t);
+          $r has polarity true, has valid-from-earliest $rse, has valid-from-latest $rsl; $rse >= $el; $rsl <= $t; };
+  return { $a, $v, $d };
+
+# wm_near($c, $w, $p, $k, $t) -> integer: the nearest world depth among the kept items (decide(): depth = min).
+# Mirrors semantics.py:343.
+fun wm_near($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $a, $v, $d in wm_kept($c, $w, $p, $k, $t);
+  return min($d);
+
+# wm_deciding(...) -> { attestation, boolean, integer }
+# decide()'s world precedence: the kept items at the nearest depth (the support). Mirrors semantics.py:341-346.
+fun wm_deciding_raw($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    let $n = wm_near($c, $w, $p, $k, $t);
+    let $a, $v, $d in wm_kept($c, $w, $p, $k, $t); $d == $n;
+  return { $a, $v, $d };
+
+# wm_support($c, $w, $p, $k, $t) -> { string, boolean, boolean }
+# The answer's support as (attestation id, verdict, stored polarity): wm_deciding with the attributes read inside the
+# function. Reading `has wm-id` / `has polarity` in the calling query instead let the planner start from the
+# attestations and time out on the identity-cycle fixture (ST-14, EV-02: TSV17 after 60 s).
+fun wm_support($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string, boolean, boolean }:
+  match
+    let $a, $v, $d in wm_deciding($c, $w, $p, $k, $t);
+    $a has wm-id $aidattr, has polarity $polattr; let $aid = $aidattr; let $pol = $polattr;
+  return { $aid, $v, $pol };
+
+# wm_count($c, ..., $val: boolean) -> integer: deciding attestations whose verdict is $val.
+fun wm_count($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz, $val: boolean) -> integer:
+  match let $a, $v, $d in wm_deciding($c, $w, $p, $k, $t); $v == $val;
+  return count($a);
+
+# wm_judged(...) -> { string }
+# decide()'s value: "holds", "does-not-hold" or "disputed" (an assertion and a denial at the nearest depth); no row
+# when nothing decides. Mirrors semantics.py:341-346.
+fun wm_judged_raw($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    let $nt = wm_count($c, $w, $p, $k, $t, true); let $nf = wm_count($c, $w, $p, $k, $t, false);
+    { $nt > 0; $nf == 0; let $j = "holds"; } or { $nt == 0; $nf > 0; let $j = "does-not-hold"; } or
+    { $nt > 0; $nf > 0; let $j = "disputed"; };
+  return { $j };
+
+# wm_depth(...) -> integer: the world depth that decided the class. Mirrors semantics.py:344 (depth).
+fun wm_depth($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $a, $v, $d in wm_kept($c, $w, $p, $k, $t);
+  return min($d);
+
+# ======================================================================================================================
+# 6. Answers: status labels, NOT_YET_KNOWN vs UNKNOWN, alternatives
+# ======================================================================================================================
+
+# wm_basis_label($c, $w, $p, $k, $t) -> string
+# answer_status(support): STIPULATED if a deciding attestation has basis stipulation, else ASSERTED if one has basis
+# testimony or observation, else INFERRED. Mirrors semantics.py:317-325 (answer_status).
+fun wm_basis_label($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> string:
+  match
+    let $ns = wm_count_basis($c, $w, $p, $k, $t, "stipulation");
+    let $nt = wm_count_basis($c, $w, $p, $k, $t, "testimony");
+    let $no = wm_count_basis($c, $w, $p, $k, $t, "observation");
+    let $na = $nt + $no;
+    { $ns > 0; let $s = "STIPULATED"; } or { $ns == 0; $na > 0; let $s = "ASSERTED"; } or
+    { $ns == 0; $na == 0; let $s = "INFERRED"; };
+  return first $s;
+
+# wm_count_basis($c, ..., $b: string) -> integer: deciding attestations with basis $b.
+fun wm_count_basis($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz, $b: string) -> integer:
+  match let $a, $v, $d in wm_deciding($c, $w, $p, $k, $t); $a has basis $ab; $ab == $b;
+  return count($a);
+
+# wm_recorded($c: proposition, $w, $p, $k) -> boolean
+# Something relevant is visible: an attestation of the class visible from $w at $k, whatever its stance, polarity,
+# acceptance or time (UNKNOWN rather than NOT_YET_KNOWN). Mirrors model.py:1550-1555 (holds: `about` empty ->
+# NOT_YET_KNOWN) and reader contracts 0.3.
+fun wm_recorded($c: proposition, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $c2 in wm_class_of($c, $w, $p, $k);
+    $a isa attestation (content: $c2);
+    let $d, $kl in wm_seen($a, $w, $k);
+  return check;
+
+# wm_holds_answer($c: proposition, $w, $p, $k, $t) -> { string, string }
+# holds()'s (status, holds) for an existing content: DISPUTED/null; STIPULATED|ASSERTED|INFERRED with true or false;
+# UNKNOWN/null when something is recorded but nothing decides; NOT_YET_KNOWN/null when nothing is visible.
+# Mirrors model.py:1540-1555 (holds) and semantics.py:315-346.
+# Limits: declared-slot disputes and exclusivity (INFERRED false via value_of) and attested constraints are not here
+# (they are the question template's or not covered: see the manifest).
+fun wm_holds_answer($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string, string }:
+  match
+    let $nt = wm_count($c, $w, $p, $k, $t, true); let $nf = wm_count($c, $w, $p, $k, $t, false);
+    { $nt > 0; $nf > 0; let $s = "DISPUTED"; let $h = "null"; } or
+    { $nt > 0; $nf == 0; let $q1 = wm_content_conflicts($c, $w, $p, $k, $t); $q1 == 0;
+      let $s2 = wm_basis_label($c, $w, $p, $k, $t); let $s = $s2; let $h = "true"; } or
+    { $nt > 0; $nf == 0; let $q2 = wm_content_conflicts($c, $w, $p, $k, $t); $q2 > 0; let $s = "DISPUTED"; let $h = "null"; } or
+    { $nt == 0; $nf > 0; let $s3 = wm_basis_label($c, $w, $p, $k, $t); let $s = $s3; let $h = "false"; } or
+    { $nt == 0; $nf == 0; let $r5 = wm_recorded($c, $w, $p, $k); $r5 == true; let $s = "UNKNOWN"; let $h = "null"; } or
+    { $nt == 0; $nf == 0; let $r7 = wm_recorded($c, $w, $p, $k); $r7 == false;
+      let $s = "NOT_YET_KNOWN"; let $h = "null"; };
+  return { $s, $h };
+
+# wm_alternative($a: attestation, $w, $p, $k, $t) -> boolean
+# An alternative (v0.2 6.2): visible, unreviewed for $p, not superseded for $p, with a verdict at $t.
+# Mirrors model.py:1458-1461 (_alternatives).
+fun wm_alternative($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> boolean:
+  match
+    let $d, $kl in wm_seen($a, $w, $k);
+    let $r = wm_unreviewed($a, $p, $kl); $r == true;
+    let $s = wm_superseded($a, $w, $p, $k); $s == false;
+    let $v in wm_verdict($a, $t);
+  return check;
+
+# ======================================================================================================================
+# 6b. A declared functional slot: located-at (located -> place), A0 F-4
+# One set of functions per declared slot: a function cannot turn the slot record's role names (strings) into roles
+# (TL-2), so the slot's roles are written here. Same shape for any other declared slot.
+# ======================================================================================================================
+
+# wm_located_judged($x: particular, $w, $p, $k, $t) -> { located-at, particular, string, integer }
+# Every located-at class keyed by $x (any name of its identity class) that holds or is disputed at $t, with its
+# value (place), judgement and deciding depth. Mirrors model.py:1499-1530 (_value: keyed classes, _judge).
+# Limit: the value (place) is compared as stored, not through the place's identity class.
+fun wm_located_judged_raw($x: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { located-at, particular, string, integer }:
+  match
+    let $m in wm_members($x, $w, $p, $k);
+    $c isa located-at (located: $m, place: $pl);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j != "does-not-hold";
+    let $d = wm_depth($c, $w, $p, $k, $t);
+  return { $c, $pl, $j, $d };
+
+# wm_located_slot_depth($x, ...) -> integer: the nearest depth at which some value holds (the slot's depth).
+# Mirrors model.py:1424-1428 (slot_depth = min over holding classes).
+fun wm_located_slot_depth($x: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $c, $pl, $j, $d in wm_located_judged($x, $w, $p, $k, $t); $j == "holds";
+  return min($d);
+
+# wm_located_values($x, ...) -> { located-at, particular, string }
+# The slot's values at $t after nearer-world override: disputed classes, and holding classes decided at the slot's
+# depth (a holding class from a deeper world is overridden). Mirrors model.py:1424-1433 (_judge exclusivity).
+fun wm_located_values_raw($x: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { located-at, particular, string }:
+  match
+    let $c, $pl, $j, $d in wm_located_judged($x, $w, $p, $k, $t);
+    { $j == "disputed"; } or { $j == "holds"; let $sd = wm_located_slot_depth($x, $w, $p, $k, $t); $d <= $sd; };
+  return { $c, $pl, $j };
+
+# wm_located_conflicts($x, ...) -> integer: pairs of slot values that make the answer DISPUTED: a disputed value, or
+# two different values (v0.2 5.3 rule 2; model.py:1435-1456 _conflicts). 0: no dispute.
+fun wm_located_conflicts($x: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match
+    let $c1, $p1, $j1 in wm_located_values($x, $w, $p, $k, $t);
+    let $c2, $p2, $j2 in wm_located_values($x, $w, $p, $k, $t);
+    { $j1 == "disputed"; } or { $p1 has wm-id $i1; $p2 has wm-id $i2; $i1 != $i2; };
+  return count($c1);
+
+# ======================================================================================================================
+# 7. Ordering of occurrences (DI-36)
+# ======================================================================================================================
+
+# wm_accounts($e: event, $w, $p, $k) -> { attestation }: the admissible temporal accounts of an event description:
+# positive, usable in the lineage. Mirrors dynamics.py:188-197.
+fun wm_accounts_raw($e: event, $w: world, $p: string, $k: datetime-tz) -> { attestation }:
+  match
+    $a isa attestation (content: $e), has polarity true;
+    let $d in wm_usable($a, $w, $p, $k);
+  return { $a };
+
+# wm_empty_interval($a) -> boolean: temporal_kind(a) == "empty-interval". Mirrors semantics.py:161-172.
+fun wm_empty_interval($a: attestation) -> boolean:
+  match
+    $a has end-basis "stated", has valid-from-earliest $s1, has valid-from-latest $s2, has valid-to-earliest $e1,
+      has valid-to-latest $e2; $s1 == $s2; $s2 == $e1; $e1 == $e2;
+  return check;
+
+# wm_precedes($a, $b) -> boolean: occurrence_precedes(a, b) for one account of each. Mirrors semantics.py:241-260.
+fun wm_precedes($a: attestation, $b: attestation) -> boolean:
+  match
+    $b has valid-from-earliest $bs;
+    let $ea = wm_empty_interval($a); $ea == false;
+    let $eb = wm_empty_interval($b); $eb == false;
+    { $a has end-basis "instant", has valid-from-latest $asl; $asl < $bs; } or
+    { $a has end-basis "stated", has valid-to-latest $ael; $ael <= $bs; };
+  return check;
+
+# wm_before($da: event, $db: event, $w, $p, $k) -> boolean: every admissible pair is ordered $da first.
+# Mirrors semantics.py:283-294 (precedes_across == True).
+fun wm_before($da: event, $db: event, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    let $a0 in wm_accounts($da, $w, $p, $k);
+    let $b0 in wm_accounts($db, $w, $p, $k);
+    let $n = wm_n_unordered($da, $db, $w, $p, $k); $n == 0;
+  return check;
+
+# wm_n_unordered($da, $db, $w, $p, $k) -> integer: admissible account pairs not ordered $da first. A count helper
+# compared with 0 instead of a negated function call (the minimal TL-P-1 trigger is a function negated in the query
+# that consumes it).
+fun wm_n_unordered($da: event, $db: event, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    let $a1 in wm_accounts($da, $w, $p, $k); let $b1 in wm_accounts($db, $w, $p, $k);
+    let $pr = wm_precedes($a1, $b1); $pr == false;
+  return count($a1);
+
+# wm_before_answer($da: event, $db: event, $w, $p, $k) -> string
+# before(a, b): "true" (every pair a first), "false" (every pair b first), "null" otherwise or without accounts.
+# Mirrors semantics.py:283-294 and the before() contract (reader-contracts.md "before").
+fun wm_before_answer($da: event, $db: event, $w: world, $p: string, $k: datetime-tz) -> string:
+  match
+    let $ab = wm_before($da, $db, $w, $p, $k);
+    let $ba = wm_before($db, $da, $w, $p, $k);
+    { $ab == true; let $s = "true"; } or { $ab == false; $ba == true; let $s = "false"; } or
+    { $ab == false; $ba == false; let $s = "null"; };
+  return first $s;
+
+# ======================================================================================================================
+# 8. Causal links (DI-28)
+# ======================================================================================================================
+
+# wm_link_established($d: event, $o: particular, $w, $p, $k, $t) -> boolean
+# DI-28 link state "established": a describes content from description $d to the occurrence $o (or a member of its
+# identity class) is judged to hold at $t. Mirrors dynamics.py:560-572 and docs/readers/causal.md.
+fun wm_link_established($d: event, $o: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> boolean:
+  match
+    let $om in wm_members($o, $w, $p, $k);
+    $c isa describes (description: $d, occurrence: $om);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+  return check;
+
+# wm_occurrence_accepted($o: particular, $w, $p, $k, $t) -> boolean
+# occurrence_status == "accepted" at $t: the occurrence's existence is judged to hold. Mirrors dynamics.py:727-737.
+fun wm_occurrence_accepted($o: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> boolean:
+  match
+    let $om in wm_members($o, $w, $p, $k);
+    $c isa existence (existent: $om);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+  return check;
+
+# wm_occurrence_status($o: occurrence, $w, $p, $k, $t) -> { string }
+# occurrence_status: "accepted", "denied", "disputed" or "not established", judged only from the occurrence's own
+# existence attestations (any name of its identity class). Mirrors dynamics.py:727-738.
+fun wm_occurrence_status($o: occurrence, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    let $n = wm_n_existence($o, $w, $p, $k, $t);
+    { $n > 0; let $om1 in wm_members($o, $w, $p, $k); $c1 isa existence (existent: $om1);
+      let $j1 in wm_judged($c1, $w, $p, $k, $t);
+      { $j1 == "holds"; let $s = "accepted"; } or { $j1 == "does-not-hold"; let $s = "denied"; } or
+      { $j1 == "disputed"; let $s = "disputed"; }; } or
+    { $n == 0; let $s = "not established"; };
+  return { $s };
+
+# wm_n_existence($o, ...) -> integer: decided existence judgements of the occurrence's class (0: not established).
+fun wm_n_existence($o: occurrence, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match
+    let $om in wm_members($o, $w, $p, $k); $c isa existence (existent: $om);
+    let $j in wm_judged($c, $w, $p, $k, $t);
+  return count($j);
+
+# wm_claim_label($c: proposition, $w, $p, $k) -> { string }
+# claim_label for a claim judged timelessly (SD-CAU-7): accepted, disputed, denied; when nothing decides, the best
+# state of its visible claims in STATE_ORDER (unreviewed, rejected, retracted); "unknown" otherwise.
+# Mirrors judgement.py:212-233 and STATE_ORDER (judgement.py:43).
+# Limits: "not established" (an ended claim) and "superseded" states are not distinguished (no question needs them).
+fun wm_claim_label($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match
+    let $nj = wm_n_judged($c, $w, $p, $k, 0001-01-01T00:00:00Z);
+    let $nu = wm_n_state($c, $w, $p, $k, "unreviewed");
+    { $nj > 0; let $j1 in wm_judged($c, $w, $p, $k, 0001-01-01T00:00:00Z);
+      { $j1 == "holds"; let $s = "accepted"; } or { $j1 == "does-not-hold"; let $s = "denied"; } or
+      { $j1 == "disputed"; let $s = "disputed"; }; } or
+    { $nj == 0; $nu > 0; let $s = "unreviewed"; } or
+    { $nj == 0; $nu == 0; let $nr = wm_n_state($c, $w, $p, $k, "rejected"); $nr > 0; let $s = "rejected"; } or
+    { $nj == 0; $nu == 0; let $nr2 = wm_n_state($c, $w, $p, $k, "rejected"); $nr2 == 0;
+      let $nx = wm_n_state($c, $w, $p, $k, "retracted"); $nx > 0; let $s = "retracted"; };
+  return { $s };
+
+# wm_n_judged($c, ...) -> integer: 1 when the class is decided, else 0.
+fun wm_n_judged($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $j in wm_judged($c, $w, $p, $k, $t);
+  return count($j);
+
+# wm_n_state($c, ..., $state: string) -> integer: visible attestations of $c in acceptance state $state.
+fun wm_n_state($c: proposition, $w: world, $p: string, $k: datetime-tz, $state: string) -> integer:
+  match
+    $a isa attestation (content: $c); let $d, $kl in wm_seen($a, $w, $k);
+    let $st in wm_acceptance($a, $p, $kl); $st == $state;
+  return count($a);
+
+# wm_described($d: event, $w, $p, $k, $t) -> { occurrence }
+# The occurrences description $d is established (DI-28) to describe at $t. Mirrors dynamics.py:_established_occurrences.
+fun wm_described_raw($d: event, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { occurrence }:
+  match
+    $c isa describes (description: $d, occurrence: $o);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+  return { $o };
+
+# wm_cause_claims($o: occurrence, $w, $p, $k, $t) -> { causes, boolean }
+# causes_of(occurrence): every causal claim with a visible attestation whose effect is the occurrence (any name of
+# its class; direct, lifted false) or a description established to describe it at $t (lifted true); a lifted claim
+# whose cause is a description needs an established cause link too (D-CO-1). Mirrors dynamics.py:971-1051.
+fun wm_cause_claims_raw($o: occurrence, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { causes, boolean }:
+  match
+    { let $om in wm_members($o, $w, $p, $k); $c isa causes (effect: $om); let $l = false; } or
+    { let $om2 in wm_members($o, $w, $p, $k);
+      $dl isa describes (description: $tg, occurrence: $om2); $tg isa event;
+      let $jd in wm_judged($dl, $w, $p, $k, $t); $jd == "holds";
+      $c isa causes (effect: $tg, cause: $x2);
+      { $x2 isa occurrence; } or { $x2 isa event; let $xo in wm_described($x2, $w, $p, $k, $t); };
+      let $l = true; };
+    $a isa attestation (content: $c); let $d, $kl in wm_seen($a, $w, $k);
+  return { $c, $l };
+
+# wm_claim_cause_occurrences($c: causes, $w, $p, $k, $t) -> { string }
+# The ids of the occurrences a claim's cause stands for: the cause itself (an occurrence) or the occurrences its
+# description is established to describe. Mirrors semantics.py causes_of (cause_occurrences). Written as a function:
+# the same disjunction inline in the calling query timed out (TSV17 after 60 s, PI-08).
+fun wm_claim_cause_occurrences($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    { $c links (cause: $x); $x isa occurrence, has wm-id $ida; let $id = $ida; } or
+    { $c links (cause: $x2); $x2 isa event; let $co in wm_described($x2, $w, $p, $k, $t);
+      $co has wm-id $idb; let $id = $idb; };
+  return { $id };
+
+# wm_cause_occurrences($o: occurrence, $w, $p, $k, $t) -> { string, string }
+# For each causal claim about $o (wm_cause_claims), the claim's cause id and the occurrences it stands for.
+# Written as a function: the same join in the calling query timed out (TSV17 after 60 s on PI-08) although each
+# function answers in under 0.3 s alone; inside a function it answers in 2.6 s.
+fun wm_cause_occurrences($o: occurrence, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string, string }:
+  match
+    let $c, $l in wm_cause_claims($o, $w, $p, $k, $t);
+    $c links (cause: $x); $x has wm-id $xida; let $xid = $xida;
+    let $coid in wm_claim_cause_occurrences($c, $w, $p, $k, $t);
+  return { $xid, $coid };
+
+# wm_involved($c: causes, $w, $p, $k, $t) -> { occurrence, string }
+# The occurrences a claim involves (its cause and effect when occurrences, else the occurrences their descriptions are
+# established to describe) with their occurrence status. Mirrors dynamics.py:1028-1034 (_applicability input).
+fun wm_involved_raw($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { occurrence, string }:
+  match
+    { $c links ($r: $o); $o isa occurrence; } or
+    { $c links ($r2: $x); $x isa event; let $o in wm_described($x, $w, $p, $k, $t); };
+    let $s in wm_occurrence_status($o, $w, $p, $k, $t);
+  return { $o, $s };
+
+# wm_claim_applies($c: causes, $w, $p, $k, $t) -> string
+# applies: "false" when an involved occurrence is denied, "null" when one is disputed, "true" otherwise.
+# Mirrors dynamics.py:663-667.
+fun wm_claim_applies($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> string:
+  match
+    let $r = wm_applies_rank($c, $w, $p, $k, $t);
+    { $r == 0; let $a = "false"; } or { $r == 1; let $a = "null"; } or { $r == 2; let $a = "true"; };
+  return first $a;
+
+# wm_applies_rank($c, ...) -> integer: the worst judgement among the claim's involved occurrences, as a rank
+# (0 denied, 1 disputed, 2 otherwise; an occurrence that is not established counts as 2, and so does a claim with no
+# judged occurrence: the constant branch). One aggregate over one stream: the two-count version cost 10 s and 350 MB
+# of compiled-plan memory on e2-c-plant, and computing "not established" per occurrence timed out at 180 s (CA-02).
+fun wm_applies_rank($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match
+    { let $j in wm_involved_judged($c, $w, $p, $k, $t);
+      { $j == "does-not-hold"; let $r1 = 0; } or { $j == "disputed"; let $r1 = 1; } or { $j == "holds"; let $r1 = 2; };
+      let $r = $r1; } or
+    { let $r = 2; };
+  return min($r);
+
+# wm_involved_judged($c, ...) -> { string }: the existence judgement of each occurrence the claim involves (directly,
+# or through an established describes link). Mirrors semantics.py causes_of (occurrences / applies).
+fun wm_involved_judged_raw($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    { $c links ($r: $o); $o isa occurrence; } or
+    { $c links ($r2: $x); $x isa event; let $o in wm_described($x, $w, $p, $k, $t); };
+    let $om in wm_members($o, $w, $p, $k); $ce isa existence (existent: $om);
+    let $j in wm_judged($ce, $w, $p, $k, $t);
+  return { $j };
+
+# ======================================================================================================================
+# 9. Structure: epistemic parts
+# ======================================================================================================================
+
+# wm_parts($whole, $w, $p, $k, $t) -> { particular }
+# The epistemic parts of $whole at $t: chains of up to four part-of links judged to hold (decide() per link, nearest
+# world), through the identity class of each whole. Mirrors model.py parts() (closure over established part-of).
+# Design: unrolled, not recursive. Both recursive forms (right- and left-recursive over wm_parts_direct) were killed
+# for out-of-memory on a fresh 1.5 GB server (native/INCIDENTS.md I-12, I-13), as was the recursive frame path (I-9).
+# Limit: parts more than four links below $whole are not found (the Python closure is unbounded).
+fun wm_parts($whole: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    { let $y in wm_parts_direct($whole, $w, $p, $k, $t); } or
+    { let $a1 in wm_parts_direct($whole, $w, $p, $k, $t); let $y in wm_parts_direct($a1, $w, $p, $k, $t); } or
+    { let $b1 in wm_parts_direct($whole, $w, $p, $k, $t); let $b2 in wm_parts_direct($b1, $w, $p, $k, $t);
+      let $y in wm_parts_direct($b2, $w, $p, $k, $t); } or
+    { let $c1 in wm_parts_direct($whole, $w, $p, $k, $t); let $c2 in wm_parts_direct($c1, $w, $p, $k, $t);
+      let $c3 in wm_parts_direct($c2, $w, $p, $k, $t); let $y in wm_parts_direct($c3, $w, $p, $k, $t); };
+  return { $y };
+
+fun wm_parts_direct($whole: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { particular }:
+  match
+    let $m in wm_members($whole, $w, $p, $k);
+    $c isa part-of (whole: $m, part: $y);
+    let $j in wm_judged($c, $w, $p, $k, $t); $j == "holds";
+  return { $y };
+
+# wm_content_conflicts($c, ...) -> integer: more than 0 when $c is a value of a declared slot whose values conflict at
+# $t (model.py _conflicts). Only the slot the fixtures declare (located-at) is written out here. The second branch is
+# required: without it TypeDB 3.14.1 narrows $c to located-at and drops every other content in the caller (TL-P-10).
+fun wm_content_conflicts($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match
+    { $c isa located-at (located: $x); let $n1 = wm_located_conflicts($x, $w, $p, $k, $t); let $n = $n1; } or
+    { not { $c isa located-at; }; let $n = 0; };
+  return max($n);
+
+fun wm_usable($a: attestation, $w: world, $p: string, $k: datetime-tz) -> { integer }:
+  match { let $p0 in wm_usable_raw($a, $w, $p, $k); let $o0 = $p0; } or { let $q0 in wm_usable($a, $w, $p, $k); let $o0 = $q0; };
+  return { $o0 };
+
+fun wm_class_of($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match { let $o0 in wm_class_of_raw($c, $w, $p, $k); } or { let $o0 in wm_class_of($c, $w, $p, $k); };
+  return { $o0 };
+
+fun wm_items($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation, boolean, integer }:
+  match { let $o0, $p1, $p2 in wm_items_raw($c, $w, $p, $k, $t); let $o1 = $p1; let $o2 = $p2; } or { let $o0, $q1, $q2 in wm_items($c, $w, $p, $k, $t); let $o1 = $q1; let $o2 = $q2; };
+  return { $o0, $o1, $o2 };
+
+fun wm_kept($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation, boolean, integer }:
+  match { let $o0, $p1, $p2 in wm_kept_raw($c, $w, $p, $k, $t); let $o1 = $p1; let $o2 = $p2; } or { let $o0, $q1, $q2 in wm_kept($c, $w, $p, $k, $t); let $o1 = $q1; let $o2 = $q2; };
+  return { $o0, $o1, $o2 };
+
+fun wm_deciding($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation, boolean, integer }:
+  match { let $o0, $p1, $p2 in wm_deciding_raw($c, $w, $p, $k, $t); let $o1 = $p1; let $o2 = $p2; } or { let $o0, $q1, $q2 in wm_deciding($c, $w, $p, $k, $t); let $o1 = $q1; let $o2 = $q2; };
+  return { $o0, $o1, $o2 };
+
+fun wm_members($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match { let $o0 in wm_members_raw($x, $w, $p, $k); } or { let $o0 in wm_members($x, $w, $p, $k); };
+  return { $o0 };
+
+fun wm_link_judged($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match { let $p0 in wm_link_judged_raw($c, $w, $p, $k); let $o0 = $p0; } or { let $q0 in wm_link_judged($c, $w, $p, $k); let $o0 = $q0; };
+  return { $o0 };
+
+fun wm_same_established($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match { let $o0 in wm_same_established_raw($x, $w, $p, $k); } or { let $o0 in wm_same_established($x, $w, $p, $k); };
+  return { $o0 };
+
+fun wm_judged($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match { let $p0 in wm_judged_raw($c, $w, $p, $k, $t); let $o0 = $p0; } or { let $q0 in wm_judged($c, $w, $p, $k, $t); let $o0 = $q0; };
+  return { $o0 };
+
+fun wm_located_judged($x: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { located-at, particular, string, integer }:
+  match { let $o0, $o1, $p2, $p3 in wm_located_judged_raw($x, $w, $p, $k, $t); let $o2 = $p2; let $o3 = $p3; } or { let $o0, $o1, $q2, $q3 in wm_located_judged($x, $w, $p, $k, $t); let $o2 = $q2; let $o3 = $q3; };
+  return { $o0, $o1, $o2, $o3 };
+
+fun wm_located_values($x: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { located-at, particular, string }:
+  match { let $o0, $o1, $p2 in wm_located_values_raw($x, $w, $p, $k, $t); let $o2 = $p2; } or { let $o0, $o1, $q2 in wm_located_values($x, $w, $p, $k, $t); let $o2 = $q2; };
+  return { $o0, $o1, $o2 };
+
+fun wm_described($d: event, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { occurrence }:
+  match { let $o0 in wm_described_raw($d, $w, $p, $k, $t); } or { let $o0 in wm_described($d, $w, $p, $k, $t); };
+  return { $o0 };
+
+fun wm_cause_claims($o: occurrence, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { causes, boolean }:
+  match { let $o0, $p1 in wm_cause_claims_raw($o, $w, $p, $k, $t); let $o1 = $p1; } or { let $o0, $q1 in wm_cause_claims($o, $w, $p, $k, $t); let $o1 = $q1; };
+  return { $o0, $o1 };
+
+fun wm_involved($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { occurrence, string }:
+  match { let $o0, $p1 in wm_involved_raw($c, $w, $p, $k, $t); let $o1 = $p1; } or { let $o0, $q1 in wm_involved($c, $w, $p, $k, $t); let $o1 = $q1; };
+  return { $o0, $o1 };
+
+fun wm_involved_judged($c: causes, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match { let $p0 in wm_involved_judged_raw($c, $w, $p, $k, $t); let $o0 = $p0; } or { let $q0 in wm_involved_judged($c, $w, $p, $k, $t); let $o0 = $q0; };
+  return { $o0 };
+
+fun wm_accounts($e: event, $w: world, $p: string, $k: datetime-tz) -> { attestation }:
+  match { let $o0 in wm_accounts_raw($e, $w, $p, $k); } or { let $o0 in wm_accounts($e, $w, $p, $k); };
+  return { $o0 };

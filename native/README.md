@@ -60,7 +60,10 @@ Environment variables (`run_all.sh` header):
 
 ### One server process per group (F-2)
 
-TypeDB 3.14.1 keeps the memory it uses to compile a query plan. Neither a schema commit nor deleting the database
+**Corrected in LABS-1.081:** the memory is an execution peak kept by the allocator, not plan memory. See
+`discrepancies/README.md`, which also has a library that needs no restarts. The measurements below stand.
+
+(Original reading, superseded:) TypeDB 3.14.1 keeps the memory it uses to compile a query plan. Neither a schema commit nor deleting the database
 returns it. Compiling the composed functions is expensive. Measured on the dev server with a 1.5 GB cap, using the
 cgroup `memory.stat` `anon` figure (INCIDENTS.md I-7 and F-2):
 - the first `wm_holds_answer` query: about +500 MB;
@@ -158,7 +161,7 @@ and taking the one answer row from part 0 or part 1.
 - There is no root `thing` type (INF2), so "any player" needs an inline disjunction (`wm_class_of`).
 - Role names cannot be function parameters (TL-2), so each declared slot gets its own functions; one slot
   (`located-at`) is written.
-- Query compilation keeps its memory (F-2). This is the operational limit: a full run needs a fresh server per group.
+- Composed functions need a large memory peak, which the allocator keeps (F-2, corrected). For this library, this is the operational limit: a full run needs a fresh server per group.
 - TL-P-1 (the `checker.rs` unreachable-code panic) was hit once, by the first slot template (I-4). PI-05b, which
   panicked in the pilot, answers with this library.
 

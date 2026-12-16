@@ -70,7 +70,14 @@ The same family also panicked, TL-P-1 at `executor/instruction/checker.rs:493:83
 - query: `native/repro/tlp1-value-at-negation.tql`, the BR-11 text of the time, on e2-x-plant-1 (I-4);
 - shape: a negation over `wm_judged` / `wm_depth` inside a disjunction branch.
 
-### F-2: compiled-plan memory is never returned
+### F-2: compiled-plan memory is never returned (WITHDRAWN as explained below; measurements stand)
+
+**Correction, 2026-12-16 (LABS-1.081).** The "Reading" below was wrong. A heap probe showed that this memory is not
+held by compiled plans. It is the peak that each execution needs, already freed by the program and kept by the C
+allocator. Plans take about 0.9 MB each in a bounded cache. No leak was found. The cause of the peak is repeated
+evaluation of nested functions (TL-P-9). With shared calls, all 60 questions ran 8 times in one server process. See
+the engineering handover, sections 3.5 and 3.8. Earlier mentions of F-2 in this file should be read that way.
+
 
 Steps, on a fresh server, nx-lineage database with the library defined:
 

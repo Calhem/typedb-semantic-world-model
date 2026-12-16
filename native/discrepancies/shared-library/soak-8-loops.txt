@@ -1,0 +1,19 @@
+start anon=125 MB
+loop 1: match 60, mismatch 0
+  anon=257 MB state=running oom=false 14:21:15
+loop 2: match 60, mismatch 0
+  anon=311 MB state=running oom=false 14:22:22
+loop 3: match 60, mismatch 0
+  anon=314 MB state=running oom=false 14:23:31
+loop 4: match 60, mismatch 0
+  anon=314 MB state=running oom=false 14:24:37
+loop 5: match 60, mismatch 0
+  anon=321 MB state=running oom=false 14:25:43
+loop 6: match 60, mismatch 0
+  anon=322 MB state=running oom=false 14:26:50
+loop 7: match 60, mismatch 0
+  anon=324 MB state=running oom=false 14:27:55
+loop 8: match 60, mismatch 0
+  anon=313 MB state=running oom=false 14:29:02
+panics: 0
+SOAKDONE
