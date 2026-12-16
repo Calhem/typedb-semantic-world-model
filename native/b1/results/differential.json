@@ -1,0 +1,410 @@
+{
+ "summary": {
+  "fixtures": 65,
+  "questions": 6521,
+  "different": 0,
+  "errors": 0,
+  "failed": 0,
+  "equal": 6521,
+  "ms": {
+   "p50": 65.3,
+   "p95": 282.8,
+   "max": 5384.7
+  }
+ },
+ "fixtures": {
+  "conf-events": {
+   "questions": 132,
+   "errors": 0,
+   "different": 0,
+   "seconds": 11.7
+  },
+  "conf-location": {
+   "questions": 142,
+   "errors": 0,
+   "different": 0,
+   "seconds": 20.1
+  },
+  "e2-c-plant": {
+   "questions": 176,
+   "errors": 0,
+   "different": 0,
+   "seconds": 21.7
+  },
+  "e2-c-press": {
+   "questions": 141,
+   "errors": 0,
+   "different": 0,
+   "seconds": 10.5
+  },
+  "e2-c-yard": {
+   "questions": 78,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.4
+  },
+  "e2-f-anchor-assembly": {
+   "questions": 40,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.1
+  },
+  "e2-f-disputes": {
+   "questions": 138,
+   "errors": 0,
+   "different": 0,
+   "seconds": 23.3
+  },
+  "e2-f-variant": {
+   "questions": 66,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.5
+  },
+  "e2-f-workshop": {
+   "questions": 180,
+   "errors": 0,
+   "different": 0,
+   "seconds": 25.2
+  },
+  "e2-m-calib-1": {
+   "questions": 153,
+   "errors": 0,
+   "different": 0,
+   "seconds": 15.5
+  },
+  "e2-m-length-1": {
+   "questions": 175,
+   "errors": 0,
+   "different": 0,
+   "seconds": 63.0
+  },
+  "e2-m-mass-1": {
+   "questions": 133,
+   "errors": 0,
+   "different": 0,
+   "seconds": 19.4
+  },
+  "e2-m-thermal-1": {
+   "questions": 134,
+   "errors": 0,
+   "different": 0,
+   "seconds": 13.7
+  },
+  "e2-p-accounts": {
+   "questions": 0,
+   "errors": 0,
+   "different": 0,
+   "seconds": 0.0
+  },
+  "e2-p-batch": {
+   "questions": 213,
+   "errors": 0,
+   "different": 0,
+   "seconds": 22.5
+  },
+  "e2-p-timing": {
+   "questions": 94,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.2
+  },
+  "e2-s-gantry": {
+   "questions": 126,
+   "errors": 0,
+   "different": 0,
+   "seconds": 10.5
+  },
+  "e2-s-mesh": {
+   "questions": 86,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.3
+  },
+  "e2-s-survey": {
+   "questions": 186,
+   "errors": 0,
+   "different": 0,
+   "seconds": 12.5
+  },
+  "e2-sup-a-alias": {
+   "questions": 52,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.7
+  },
+  "e2-sup-a-calib": {
+   "questions": 33,
+   "errors": 0,
+   "different": 0,
+   "seconds": 1.7
+  },
+  "e2-sup-a-meas": {
+   "questions": 103,
+   "errors": 0,
+   "different": 0,
+   "seconds": 7.6
+  },
+  "e2-sup-a-meascal": {
+   "questions": 128,
+   "errors": 0,
+   "different": 0,
+   "seconds": 7.8
+  },
+  "e2-sup-a-spatial": {
+   "questions": 60,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.8
+  },
+  "e2-sup-cip-line": {
+   "questions": 0,
+   "errors": 0,
+   "different": 0,
+   "seconds": 0.0
+  },
+  "e2-sup-identity-yard": {
+   "questions": 107,
+   "errors": 0,
+   "different": 0,
+   "seconds": 16.7
+  },
+  "e2-sup-pumphall-causes": {
+   "questions": 66,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.4
+  },
+  "e2-sup-substation-lifting": {
+   "questions": 95,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.2
+  },
+  "e2-sup-tank-farm": {
+   "questions": 82,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.8
+  },
+  "e2-x-core-1": {
+   "questions": 19,
+   "errors": 0,
+   "different": 0,
+   "seconds": 1.1
+  },
+  "e2-x-lab-1": {
+   "questions": 241,
+   "errors": 0,
+   "different": 0,
+   "seconds": 42.5
+  },
+  "e2-x-plant-1": {
+   "questions": 171,
+   "errors": 0,
+   "different": 0,
+   "seconds": 18.9
+  },
+  "e2-x-proc-1": {
+   "questions": 254,
+   "errors": 0,
+   "different": 0,
+   "seconds": 30.4
+  },
+  "e2-x-slot-1": {
+   "questions": 27,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.1
+  },
+  "e2-xi-chain-1": {
+   "questions": 69,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.8
+  },
+  "e2-xi-cycle-1": {
+   "questions": 159,
+   "errors": 0,
+   "different": 0,
+   "seconds": 18.9
+  },
+  "id-1": {
+   "questions": 36,
+   "errors": 0,
+   "different": 0,
+   "seconds": 1.6
+  },
+  "id-2": {
+   "questions": 103,
+   "errors": 0,
+   "different": 0,
+   "seconds": 7.3
+  },
+  "id-3": {
+   "questions": 52,
+   "errors": 0,
+   "different": 0,
+   "seconds": 2.7
+  },
+  "id-4": {
+   "questions": 139,
+   "errors": 0,
+   "different": 0,
+   "seconds": 20.4
+  },
+  "lab-1": {
+   "questions": 172,
+   "errors": 0,
+   "different": 0,
+   "seconds": 16.2
+  },
+  "lab-2": {
+   "questions": 135,
+   "errors": 0,
+   "different": 0,
+   "seconds": 25.5
+  },
+  "mech-1": {
+   "questions": 155,
+   "errors": 0,
+   "different": 0,
+   "seconds": 8.7
+  },
+  "mech-2": {
+   "questions": 97,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.8
+  },
+  "mech-3": {
+   "questions": 140,
+   "errors": 0,
+   "different": 0,
+   "seconds": 13.7
+  },
+  "mech-4": {
+   "questions": 95,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.2
+  },
+  "nx-lineage": {
+   "questions": 144,
+   "errors": 0,
+   "different": 0,
+   "seconds": 8.5
+  },
+  "org-acts": {
+   "questions": 93,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.9
+  },
+  "org-authority": {
+   "questions": 61,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.5
+  },
+  "org-capability": {
+   "questions": 59,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.1
+  },
+  "org-offices": {
+   "questions": 129,
+   "errors": 0,
+   "different": 0,
+   "seconds": 9.6
+  },
+  "temp-1": {
+   "questions": 31,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.1
+  },
+  "temp-2": {
+   "questions": 59,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.6
+  },
+  "temp-3": {
+   "questions": 17,
+   "errors": 0,
+   "different": 0,
+   "seconds": 1.5
+  },
+  "temp-4": {
+   "questions": 14,
+   "errors": 0,
+   "different": 0,
+   "seconds": 0.9
+  },
+  "temp-5": {
+   "questions": 29,
+   "errors": 0,
+   "different": 0,
+   "seconds": 1.5
+  },
+  "temp-6": {
+   "questions": 120,
+   "errors": 0,
+   "different": 0,
+   "seconds": 23.0
+  },
+  "world-agents": {
+   "questions": 43,
+   "errors": 0,
+   "different": 0,
+   "seconds": 2.2
+  },
+  "world-nested": {
+   "questions": 73,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.4
+  },
+  "world-snapshot": {
+   "questions": 101,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.8
+  },
+  "x-identity": {
+   "questions": 28,
+   "errors": 0,
+   "different": 0,
+   "seconds": 1.9
+  },
+  "x-move": {
+   "questions": 45,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.1
+  },
+  "x-reorg": {
+   "questions": 101,
+   "errors": 0,
+   "different": 0,
+   "seconds": 9.2
+  },
+  "x-replace": {
+   "questions": 116,
+   "errors": 0,
+   "different": 0,
+   "seconds": 7.4
+  },
+  "x-sample": {
+   "questions": 75,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.1
+  }
+ },
+ "different": [],
+ "errors": [],
+ "failed": []
+}

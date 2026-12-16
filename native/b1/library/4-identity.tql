@@ -1,0 +1,55 @@
+# LAYER 4, IDENTITY (ID-1 to ID-9). Which names stand for one thing, and which contents are one statement.
+define
+
+# One identity link, judged by its stated names, timelessly, nearest world first: "holds", "does-not-hold" or
+# "disputed"; no row when nothing usable bears on it. Mirrors semantics.py Identity (decide per pair).
+fun wm_link_judged($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match
+    $a isa attestation (content: $c), has polarity $pol;
+    let $d in wm_usable($a, $w, $p, $k);
+    { $pol == true; let $pos = 1; let $neg = 0; } or { $pol == false; let $pos = 0; let $neg = 1; };
+  select $a, $d, $pos, $neg; distinct;
+  reduce $np = sum($pos), $nn = sum($neg) groupby $d;
+  sort $d asc; limit 1;
+  match
+    { $np > 0; $nn == 0; let $j = "holds"; } or { $np == 0; $nn > 0; let $j = "does-not-hold"; } or
+    { $np > 0; $nn > 0; let $j = "disputed"; };
+  return { $j };
+
+# Names joined to $x by one established link.
+fun wm_same_established($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    $c isa same-as (same: $x, same: $y); not { $x is $y; };
+    let $j in wm_link_judged($c, $w, $p, $k); $j == "holds";
+  return { $y };
+
+# Every name reachable from $x through established links, $x included, whether or not the group merges. Grows from the
+# known group, so each name is expanded once. Mirrors Identity.reach.
+fun wm_reach($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular, has wm-id $xid; $x has wm-id $xid; } or
+    { let $m in wm_reach($x, $w, $p, $k); let $y in wm_same_established($m, $w, $p, $k); };
+  return { $y };
+
+# ID-5: how many links inside $x's group are denied or disputed. Above 0, the group does not merge.
+fun wm_identity_conflicts($x: particular, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    let $y in wm_reach($x, $w, $p, $k);
+    $c isa same-as (same: $y);
+  select $c, $y, $w, $p, $k; distinct;
+  reduce $n = count($y) groupby $c, $w, $p, $k;
+  match
+    $n == 2;
+    let $j in wm_link_judged($c, $w, $p, $k); $j != "holds";
+  return count($c);
+
+# The names that count as $x: itself, and its group unless the group is in conflict. The conflict check guards only the
+# first step away from $x. Mirrors Identity.members.
+# Written as a recursion on purpose: TypeDB 3.14.1 shares the results of a recursive function between all its calls in
+# one query, and evaluates any other function again at every call (TL-P-9). Nearly everything above this layer calls it.
+fun wm_members($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular, has wm-id $xid; $x has wm-id $xid; } or
+    { let $n = wm_identity_conflicts($x, $w, $p, $k); $n == 0; let $y in wm_same_established($x, $w, $p, $k); } or
+    { let $m in wm_members($x, $w, $p, $k); not { $m is $x; }; let $y in wm_same_established($m, $w, $p, $k); };
+  return { $y };
