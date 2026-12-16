@@ -289,17 +289,3 @@ def _official_at(wm, world, official, office, context, power, at, as_of, perspec
         mine["capability"] = {"judgement": c["judgement"], "status": c["status"]}
     mine["agent"] = wm.is_agent(world, official, at, as_of, perspective)["judgement"]
     return mine
-    held = [o for o in offices_of(wm, world, official, at, as_of, perspective)
-            if o["office"] == office and o["context"] == context]
-    report["office_held"] = ({"judgement": held[0]["judgement"], "status": held[0]["status"],
-                              "conflict": held[0]["conflict"]} if held
-                             else {"judgement": "not established", "status": None, "conflict": None})
-    if power is not None:
-        a = authorised(wm, world, official, power, context, at, as_of, perspective)
-        c = wm.capable(world, official, power, at, context, as_of, perspective)
-        report["authority"] = {"judgement": a["judgement"], "status": a["status"],
-                               "grantors": [g["grantor"] for g in a["grants"] if g["judgement"] == "established"],
-                               "grantor_entitlement": NOT_ASSESSED}
-        report["capability"] = {"judgement": c["judgement"], "status": c["status"]}
-    report["agent"] = wm.is_agent(world, official, at, as_of, perspective)["judgement"]
-    return report

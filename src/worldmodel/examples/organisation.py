@@ -30,7 +30,6 @@ def build_organisation(wm):
     which the gearbox's Stage C extension also defines) are reused, so the world composes with the others."""
     from .. import organisation as o
     from .. import typeql as q
-    from ..model import READ
     w = wm.create_world("Acme, actual", id="org")
     wanted = [*(("organisation", n, i) for i, n in (("acme", "Acme"), ("depot-7", "Depot 7"), ("hr", "Acme HR"),
                                                     ("auditor", "External auditor"))),

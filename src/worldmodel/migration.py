@@ -42,7 +42,7 @@ progress; it reads only the attestations it targets and the migration types.
 import hashlib
 import json
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import timezone
 
 from typedb.driver import TransactionType
 
@@ -353,7 +353,3 @@ def representation_history(driver, database, attestation):
     prior = {"end_basis": rec["prior_end_basis"], "end": (rec["prior_valid_to_earliest"], rec["prior_valid_to_latest"]),
              "from": None, "record": None}
     return [prior, {**current, "from": rec["migrated_at"], "record": rec["id"]}]
-
-
-def now_utc():
-    return datetime.now(timezone.utc)

@@ -1,0 +1,16 @@
+2026-12-15T17:11:01Z hygiene e4fc36d dirty=0 base 9b77344
+2026-12-15T17:11:02Z freezes before rc=0 ok=10
+2026-12-15T17:11:57Z base e1 original rc=0 267/272 correct in 53.5 s
+2026-12-15T17:12:54Z base e1 revised rc=0 272/272 correct in 56.9 s
+2026-12-15T17:14:38Z base e2 rc=0 [e2-r2] 191/192 scored correct, 30 probes, 7/7 conformance checks pass, 188/192 under r1 on the same answers, 24 changed, 0 unattributed, in 103.7 s
+2026-12-15T17:14:55Z base e2s rc=0 [e2-r2] 29/29 scored correct, 2 probes, 0/0 conformance checks pass, 29/29 under r1 on the same answers, 6 changed, 0 unattributed, in 15.8 s
+2026-12-15T17:15:49Z hygiene e1 original rc=0 267/272 correct in 53.3 s
+2026-12-15T17:16:48Z hygiene e1 revised rc=0 272/272 correct in 59.0 s
+2026-12-15T17:18:59Z hygiene e2 rc=0 [e2-r2] 191/192 scored correct, 30 probes, 7/7 conformance checks pass, 188/192 under r1 on the same answers, 24 changed, 0 unattributed, in 130.3 s
+2026-12-15T17:19:22Z hygiene e2s rc=0 [e2-r2] 29/29 scored correct, 2 probes, 0/0 conformance checks pass, 29/29 under r1 on the same answers, 6 changed, 0 unattributed, in 21.5 s
+2026-12-15T17:36:40Z suite sel1-prof0 rc=0 1983 passed, 1 warning in 1037.45s (0:17:17)
+2026-12-15T17:54:43Z suite sel1-prof1 rc=0 1983 passed in 1082.13s (0:18:02)
+2026-12-15T18:10:35Z suite sel0-prof0 rc=0 1983 passed in 951.95s (0:15:51)
+2026-12-15T18:28:06Z suite sel0-prof1 rc=0 1983 passed in 1050.12s (0:17:30)
+2026-12-15T18:28:08Z freezes after rc=0 ok=10
+2026-12-15T18:28:08Z DONE

@@ -260,7 +260,7 @@ def _requirement_error(profile, installed, action):
         return ProfileError(f"profile {profile.name!r} needs the full core; missing modules {missing}")
     steps = [{EVENT_ROLES_MODULE: "wm.upgrade_to_event_roles()",
               MULTIPLICITY_MODULE: "wm.upgrade_to_event_multiplicity()"}[m] for m in upgrades]
-    why = (f"declares event-role constraints or opens roles to several players" if profile.opens or
+    why = ("declares event-role constraints or opens roles to several players" if profile.opens or
            any(er.multiplicity != "one" for er in profile.event_roles) else "declares event-role constraints")
     return ProfileError(f"profile {profile.name!r} {profile.version} {why}, which need the core module(s) "
                         f"{upgrades}; this database was created without them: run {', then '.join(steps)} first, "
