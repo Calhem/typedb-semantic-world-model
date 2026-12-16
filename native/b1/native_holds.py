@@ -24,6 +24,9 @@ def stamp(t, default=NOW):
     return t.strftime("%Y-%m-%dT%H:%M:%S") + (f".{t.microsecond:06d}" if t.microsecond else "") + "Z"
 
 
+HOLDS = {"true": True, "false": False, "null": None}       # a function cannot return "no value", so wm_status spells it
+
+
 def quoted(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -104,7 +107,7 @@ select $id; distinct;""")})
             rows = self.combined(head, self.head(type, roles, p, k, "b"), ctx, p, k)
         if not rows:
             return {**self.undecided(type, roles, head, ctx, p, k), "conflicts": [], "alternatives": alternatives}
-        return {"status": rows[0]["s"], "holds": {"true": True, "false": False, "null": None}[rows[0]["h"]],
+        return {"status": rows[0]["s"], "holds": HOLDS[rows[0]["h"]],
                 "support": sorted({r["id"] for r in rows if r["role"] == "support"}),
                 "conflicts": sorted({r["id"] for r in rows if r["role"] == "conflict"}), "alternatives": alternatives}
 
@@ -139,17 +142,19 @@ match
   let $c, $d in wm_slot_{decl.replace('-', '_')}_excluding({', '.join(f'$x{i}' for i in range(len(keys)))}, $v, $w, {ctx});
 select $c, $d, $w; distinct;
 match let $a in wm_support($c, $d, $w, {ctx}); $a has wm-id $id;
-select $id; distinct;""")
+match let $s, $h in wm_status("does-not-hold", 0);
+select $id, $s, $h; distinct;""")
                 if found:
-                    return {"status": "INFERRED", "holds": False, "support": sorted({r["id"] for r in found})}
+                    return {"status": found[0]["s"], "holds": HOLDS[found[0]["h"]], "support": sorted({r["id"] for r in found})}
         n = self._run(f"""match
   {head}
 select $c, $w; distinct;
 match let $n = wm_recorded($c, $w, {k});
 reduce $all = sum($n);
-match {{ $all > 0; let $s = "UNKNOWN"; }} or {{ $all == 0; let $s = "NOT_YET_KNOWN"; }};
-select $s;""")
-        return {"status": n[0]["s"], "holds": None, "support": []}
+match {{ $all > 0; let $s = "UNKNOWN"; let $h = "null"; }} or
+  {{ $all == 0; let $s = "NOT_YET_KNOWN"; let $h = "null"; }};
+select $s, $h;""")
+        return {"status": n[0]["s"], "holds": HOLDS[n[0]["h"]], "support": []}
 
     # ---- detail on request: what Answer.evidence and Answer.constraint_support carry ----------------------------------
     def evidence(self, world, ids, as_of=None):

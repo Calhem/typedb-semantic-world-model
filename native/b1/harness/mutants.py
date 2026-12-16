@@ -39,7 +39,7 @@ MUTANTS = {                                     # rule: (text, replacement, ever
 
 def main():
     databases.guard()
-    ids = (sys.argv[1] if len(sys.argv) > 1 else "nx-lineage,nx-random-1,nx-random-2,nx-random-5,nx-identity-5,conf-location,x-reorg").split(",")
+    ids = (sys.argv[1] if len(sys.argv) > 1 else "nx-lineage,nx-random-1,nx-random-2,nx-identity-5,conf-location,nx-constraints,e2-f-variant").split(",")
     c, real, asked = stability.client(), DF.text_for, 0
     only = sys.argv[2:]                                 # rule names, to run some mutants only
     out = {m: {"different": 0, "errors": 0, "text_found": 0} for m in ("(no change)", *MUTANTS) if not only or m in only}

@@ -1,122 +1,128 @@
 {
  "fixtures": [
-  "nx-constraints"
+  "nx-lineage",
+  "nx-random-1",
+  "nx-random-2",
+  "nx-identity-5",
+  "conf-location",
+  "nx-constraints",
+  "e2-f-variant"
  ],
- "questions": 145,
+ "questions": 949,
  "mutants": {
   "(no change)": {
    "different": 0,
    "errors": 0,
-   "text_found": 1,
+   "text_found": 7,
    "noticed": false
   },
   "branch point hides later base records": {
-   "different": 0,
+   "different": 30,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "knowledge limit of the inherited world": {
-   "different": 0,
+   "different": 69,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "a later rejection undoes an acceptance": {
-   "different": 0,
+   "different": 19,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "a supersession needs the perspective's acceptance": {
-   "different": 0,
+   "different": 8,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "doubts never support": {
-   "different": 0,
+   "different": 12,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "half-open end": {
-   "different": 1,
+   "different": 6,
    "errors": 0,
-   "text_found": 1,
+   "text_found": 7,
    "noticed": true
   },
   "existence begins at creation": {
-   "different": 0,
+   "different": 2,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "a restart cancels an ended attestation": {
-   "different": 0,
+   "different": 4,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "the nearest world wins": {
-   "different": 0,
+   "different": 4,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "a conflict in a group blocks merging (ID-5)": {
-   "different": 0,
+   "different": 16,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "identity is transitive": {
-   "different": 0,
+   "different": 21,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "a denied link is no link": {
-   "different": 0,
+   "different": 1,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   },
   "a replacement is listed only once visible": {
    "different": 0,
    "errors": 0,
-   "text_found": 1,
+   "text_found": 7,
    "noticed": false
   },
   "one value per slot": {
-   "different": 0,
+   "different": 9,
    "errors": 0,
-   "text_found": 4,
-   "noticed": false
+   "text_found": 28,
+   "noticed": true
   },
   "a nearer world overrides a slot": {
-   "different": 0,
+   "different": 3,
    "errors": 0,
-   "text_found": 4,
-   "noticed": false
+   "text_found": 28,
+   "noticed": true
   },
   "attested constraints need to be established": {
    "different": 5,
    "errors": 0,
-   "text_found": 1,
+   "text_found": 3,
    "noticed": true
   },
   "stipulation outranks testimony": {
-   "different": 2,
+   "different": 43,
    "errors": 0,
-   "text_found": 1,
+   "text_found": 7,
    "noticed": true
   },
   "alternatives leave out superseded claims": {
-   "different": 0,
+   "different": 1,
    "errors": 0,
-   "text_found": 1,
-   "noticed": false
+   "text_found": 7,
+   "noticed": true
   }
  }
 }

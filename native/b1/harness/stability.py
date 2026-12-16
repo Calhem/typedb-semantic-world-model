@@ -96,7 +96,7 @@ def first(a, ids, rec):
         for q in pick(q2[i]):
             runs += 1
             try:
-                bad += wrong(n, q)
+                bad += wrong(n, q, detail=True)      # detail: the evidence and constraint queries too
             except (ServerDown, DF.QueryError) as e:
                 down += 1
                 rec.setdefault("failures", []).append({"fixture": i, "kind": kind(q), "error": str(e)[:200], "state": state()})
@@ -114,19 +114,21 @@ def soak(a, ids, rec):
     c = client()
     ns = {i: DF.native(c, dbs[i]) for i in ids if DF.install(c, dbs[i])}
     todo = [(i, q) for i in ids for q in qs[i]]
-    t0, done, bad, times, mem = time.time(), 0, 0, [], []
+    # monotonic() stands still while the Mac sleeps, so the hour is an hour of work; a gap to time() means it slept
+    t0, wall, done, bad, times, mem = time.monotonic(), time.time(), 0, 0, [], []
     rec.update(memory=mem, distinct_questions=len(todo))
-    while done < a.n or time.time() - t0 < a.minutes * 60:
+    while done < a.n or time.monotonic() - t0 < a.minutes * 60:
         i, q = todo[done % len(todo)]
         s = time.perf_counter()
         bad += wrong(ns[i], q)
         times.append((time.perf_counter() - s) * 1000)
         done += 1
         if done % 500 == 0:
-            mem.append([done, round(time.time() - t0), memory()])
+            mem.append([done, round(time.monotonic() - t0), memory()])
             print(*mem[-1], "MB wrong", bad, flush=True)
     times.sort()
-    rec.update(judgements=done, seconds=round(time.time() - t0), wrong=bad,
+    slept = round(time.time() - wall - (time.monotonic() - t0))
+    rec.update(judgements=done, seconds=round(time.monotonic() - t0), slept_s=slept, valid=slept < 5, wrong=bad,
                ms={p: round(times[int(float(p) * (len(times) - 1))], 1) for p in ("0.5", "0.95", "0.99", "1")})
 
 
@@ -228,7 +230,15 @@ def shape(a, ids, rec):
     dbs, qs = prepare(ids)
     c = client()
     rows = rec["questions"] = []
+    from worldmodel import WorldModel, connect
+    from worldmodel.semantics import TIMELESS
+    drv = connect()
+
+    def production(q):
+        _, _, _, t, as_of, p = DF.params(q)
+        return TIMELESS if q["timeless"] else t, as_of, p
     for i in ids:
+        wm = WorldModel.open(dbs[i]["database"], driver=drv)
         DF.install(c, dbs[i])
         n = DF.native(c, dbs[i])
         for q in pick(qs[i]):
@@ -238,8 +248,15 @@ def shape(a, ids, rec):
                 assert not wrong(n, q), q
                 ms.append((time.perf_counter() - s) * 1000)
             warm = sorted(ms[1:])
+            prod = []                                    # the unchanged production reader, same question, same server
+            for _ in range(a.n + 1):
+                s = time.perf_counter()
+                wm.holds(*DF.params(q)[:3], *production(q))
+                prod.append((time.perf_counter() - s) * 1000)
+            prod = sorted(prod[1:])
             rows.append({"fixture": i, "type": q["type"], "kind": kind(q), "round_trips": n.round_trips - r0, "first_ms": round(ms[0], 1),
-                         "p50_ms": round(warm[len(warm) // 2], 1), "p95_ms": round(warm[int(.95 * (len(warm) - 1))], 1)})
+                         "p50_ms": round(warm[len(warm) // 2], 1), "p95_ms": round(warm[int(.95 * (len(warm) - 1))], 1),
+                         "production_p50_ms": round(prod[len(prod) // 2], 1), "production_p95_ms": round(prod[int(.95 * (len(prod) - 1))], 1)})
             print(rows[-1], flush=True)
 
 
