@@ -7,6 +7,10 @@ TypeQL function can take neither a role nor a type as an argument (TL-2): each d
 They all come from one template, filled in from the database's own `functional-slot` records and installed profiles.
 This file rearranges text. It holds no rule of the world model beyond the templates below, which run in TypeDB.
 
+House rule for every function: one costly call per `match` stage, and never a call in the same stage as the records it
+selects. In one stage TypeDB 3.14.1 may scan all records of the type first: a question over 2,400 statements took 2 s
+instead of 0.08 s.
+
 Two builds of the same rules:
 - canonical (the default): the functions as written, with no self-recursion that the meaning does not need;
 - shared: the canonical text after `share()`, a build step that works around TL-P-9 in TypeDB 3.14.1."""
@@ -103,7 +107,7 @@ fun wm_slot_{n}_fillers($c: {t}{"" if plain else ", " + CTX}) -> {{ {t} }}:
   match
     $c links ({links(keys, "$x")});
 {bind_keys(t, keys)}
-    $c2 isa {t}, links ({links(keys, "$m")});
+  match $c2 isa {t}, links ({links(keys, "$m")});
   select $c2; distinct;
   return {{ $c2 }};
 
@@ -134,7 +138,7 @@ fun wm_slot_{n}_rivals($c: {t}, $d: integer, {CTX}, $t: datetime-tz) -> {{ {t}, 
 fun wm_slot_{n}_asked({xs}, {CTX}, $t: datetime-tz) -> {{ proposition, string, integer }}:
   match
 {bind_keys(t, keys)}
-    $c isa {t}, links ({links(keys, "$m")});
+  match $c isa {t}, links ({links(keys, "$m")});
   select $c, $w, $p, $k, $t; distinct;
   match let $s in wm_statement($c, $w, $p, $k);
   select $s, $w, $p, $k, $t; distinct;
@@ -184,8 +188,8 @@ fun wm_scope_{n}_others($c: {t}, {CTX}) -> {{ {t} }}:
   match
     $c links ({links(keys, "$x")}, {value}: $v1);
 {bind_keys(t, keys)}
-    $c2 isa {t}, links ({links(keys, "$m")}, {value}: $v2);
-    let $same = wm_scope_{n}_is($v1, $v2, $w, $p, $k); $same == 0;
+  match $c2 isa {t}, links ({links(keys, "$m")}, {value}: $v2);
+  match let $same = wm_scope_{n}_is($v1, $v2, $w, $p, $k); $same == 0;
   select $c2; distinct;
   return {{ $c2 }};
 
@@ -198,7 +202,7 @@ fun wm_scope_{n}_applying($c: {t}, {CTX}, $t: datetime-tz) -> {{ {ctype} }}:
   match
     $c links ({links(keys, "$x")});
 {bind_keys(t, keys)}
-    $s isa {ctype}, links ({links(ck, "$m")});
+  match $s isa {ctype}, links ({links(ck, "$m")});
   select $s, $w, $p, $k, $t; distinct;
   match let $j, $d, $r in wm_decision($s, $w, $p, $k, $t); $j == "holds";
   return {{ $s }};

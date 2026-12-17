@@ -1,6 +1,6 @@
 """What the differential comparisons consist of: by source, by world, by answer and by the rule the question exercises.
 
-    python3 native/b1/harness/breakdown.py [results/differential-canonical.json]
+    python3 native/b1/harness/breakdown.py [results/differential-shared.json]
 
 Reads results/questions/ (written by the differential run) and the fixtures. Writes results/breakdown.json and prints
 Markdown tables. The rules overlap: one question can exercise several."""
@@ -34,7 +34,7 @@ RULES = {
 
 
 def main():
-    run = json.loads((B1 / (sys.argv[1] if len(sys.argv) > 1 else "results/differential-canonical.json")).read_text())
+    run = json.loads((B1 / (sys.argv[1] if len(sys.argv) > 1 else "results/differential-shared.json")).read_text())
     table, rules, status, types, refused = collections.defaultdict(collections.Counter), collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
     worlds, empty = collections.Counter(), []
     for suite, d in SUITES.items():

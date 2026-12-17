@@ -1,0 +1,103 @@
+{
+ "worlds": {
+  "E1": 30,
+  "E2": 24,
+  "e2s": 10,
+  "reference (nx)": 14
+ },
+ "worlds_without_questions": [
+  "e2-p-accounts",
+  "e2-sup-cip-line"
+ ],
+ "by_source": {
+  "E1": {
+   "judged": 219,
+   "asked": 88,
+   "generated": 2285
+  },
+  "E2": {
+   "judged": 654,
+   "generated": 2326,
+   "asked": 79
+  },
+  "e2s": {
+   "asked": 9,
+   "generated": 664,
+   "judged": 53
+  },
+  "reference (nx)": {
+   "generated": 2100
+  }
+ },
+ "by_answer": {
+  "ASSERTED": 3138,
+  "NOT_YET_KNOWN": 2384,
+  "UNKNOWN": 2434,
+  "DISPUTED": 250,
+  "INFERRED": 112,
+  "STIPULATED": 159
+ },
+ "by_type": {
+  "describes": 750,
+  "classified-as": 1049,
+  "existence": 268,
+  "employment": 14,
+  "located-at": 921,
+  "same-as": 1230,
+  "calibration-of": 345,
+  "initiates": 270,
+  "part-of": 818,
+  "connected-to": 17,
+  "terminates": 103,
+  "depends-on": 106,
+  "authorisation": 66,
+  "exclusive-office": 156,
+  "office-holding": 446,
+  "causes": 156,
+  "positioned-in": 421,
+  "anchored-to": 11,
+  "frame-transform": 464,
+  "reports": 266,
+  "produced": 243,
+  "has-quality": 207,
+  "member-of": 150
+ },
+ "by_rule": {
+  "asked in a branched world": 1923,
+  "knowledge time in the past": 3518,
+  "a perspective other than the system": 2921,
+  "timeless question": 384,
+  "identity link asked about": 1230,
+  "world that holds identity links": 3177,
+  "cites a denial or an ended claim (answer: no)": 513,
+  "conflicting evidence (disputed)": 250,
+  "conflict: one value per slot": 86,
+  "conflict: attested constraint": 34,
+  "unreviewed alternatives listed": 1752,
+  "cites a claim whose source replaced it": 28,
+  "cites an uncertain start or end": 131,
+  "cites evidence from a base world": 498,
+  "several attestations cited": 359,
+  "nothing recorded (empty result)": 2384,
+  "recorded but undecided": 2434
+ },
+ "refused_by_production": {
+  "TypeError": 22,
+  "UnknownRoleError": 2,
+  "IncompleteContentError": 1
+ },
+ "total": 8477,
+ "run": {
+  "fixtures": 78,
+  "questions": 8477,
+  "different": 0,
+  "errors": 0,
+  "failed": 0,
+  "equal": 8477,
+  "ms": {
+   "p50": 44.1,
+   "p95": 219.4,
+   "max": 2272.0
+  }
+ }
+}

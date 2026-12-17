@@ -27,6 +27,7 @@ MUTANTS = {                                     # rule: (text, replacement, ever
     "a conflict in a group blocks merging (ID-5)": ("let $n = wm_identity_conflicts($x, $w, $p, $k); $n == 0;", "let $n = wm_identity_conflicts($x, $w, $p, $k); $n >= 0;"),
     "identity is transitive": ("let $m in wm_reach($x, $w, $p, $k); let $y in wm_same_established($m, $w, $p, $k); };",
                                "let $m in wm_reach($x, $w, $p, $k); $m is $x; let $y in wm_same_established($m, $w, $p, $k); };"),
+    "another value in the slot means no": ("$decided == 0; $excluded > 0; let $o", "$decided == 0; $excluded > 999999; let $o"),
     "a denied link is no link": ('let $j in wm_link_state($c, $w, $p, $k); $j == "holds";', 'let $j in wm_link_state($c, $w, $p, $k);'),
     "a replacement is listed only once visible": ("$sr <= $kl;\n  return { $n };", "$sr > 0001-01-01T00:00:00Z; $kl > $sr;\n  return { $n };"),
     "one value per slot": ("$sn == 0; $sr > 0; let $s = \"conflict\";", "$sn == 0; $sr > 0; let $s = \"holds\";"),

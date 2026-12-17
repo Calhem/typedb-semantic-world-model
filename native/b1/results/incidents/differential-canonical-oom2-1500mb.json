@@ -1,0 +1,1018 @@
+{
+ "summary": {
+  "fixtures": 46,
+  "questions": 5417,
+  "different": 0,
+  "errors": 10,
+  "failed": 23,
+  "equal": 5407,
+  "ms": {
+   "p50": 79.2,
+   "p95": 646.0,
+   "max": 55003.2
+  }
+ },
+ "fixtures": {
+  "e2-m-calib-1": {
+   "questions": 153,
+   "errors": 0,
+   "different": 0,
+   "seconds": 15.2
+  },
+  "e2-m-length-1": {
+   "questions": 175,
+   "errors": 0,
+   "different": 0,
+   "seconds": 19.1
+  },
+  "e2-m-mass-1": {
+   "questions": 133,
+   "errors": 0,
+   "different": 0,
+   "seconds": 21.0
+  },
+  "e2-m-thermal-1": {
+   "questions": 134,
+   "errors": 0,
+   "different": 0,
+   "seconds": 14.7
+  },
+  "e2-p-accounts": {
+   "questions": 0,
+   "errors": 0,
+   "different": 0,
+   "seconds": 0.0
+  },
+  "e2-p-batch": {
+   "questions": 213,
+   "errors": 0,
+   "different": 0,
+   "seconds": 17.7
+  },
+  "e2-p-timing": {
+   "questions": 94,
+   "errors": 0,
+   "different": 0,
+   "seconds": 8.3
+  },
+  "e2-s-gantry": {
+   "questions": 126,
+   "errors": 0,
+   "different": 0,
+   "seconds": 13.7
+  },
+  "e2-s-mesh": {
+   "questions": 86,
+   "errors": 0,
+   "different": 0,
+   "seconds": 6.3
+  },
+  "e2-s-survey": {
+   "questions": 186,
+   "errors": 0,
+   "different": 0,
+   "seconds": 14.3
+  },
+  "e2-sup-a-alias": {
+   "questions": 52,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.1
+  },
+  "e2-sup-a-calib": {
+   "questions": 33,
+   "errors": 0,
+   "different": 0,
+   "seconds": 2.1
+  },
+  "e2-sup-a-meas": {
+   "questions": 103,
+   "errors": 0,
+   "different": 0,
+   "seconds": 6.8
+  },
+  "e2-sup-a-meascal": {
+   "questions": 128,
+   "errors": 0,
+   "different": 0,
+   "seconds": 9.1
+  },
+  "e2-sup-a-spatial": {
+   "questions": 60,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.6
+  },
+  "e2-sup-cip-line": {
+   "questions": 0,
+   "errors": 0,
+   "different": 0,
+   "seconds": 0.0
+  },
+  "e2-sup-identity-yard": {
+   "questions": 107,
+   "errors": 0,
+   "different": 0,
+   "seconds": 10.2
+  },
+  "e2-sup-pumphall-causes": {
+   "questions": 66,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.6
+  },
+  "e2-sup-substation-lifting": {
+   "questions": 95,
+   "errors": 0,
+   "different": 0,
+   "seconds": 5.9
+  },
+  "e2-sup-tank-farm": {
+   "questions": 82,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.6
+  },
+  "e2-x-core-1": {
+   "questions": 19,
+   "errors": 0,
+   "different": 0,
+   "seconds": 1.9
+  },
+  "e2-x-lab-1": {
+   "questions": 241,
+   "errors": 0,
+   "different": 0,
+   "seconds": 24.8
+  },
+  "e2-x-plant-1": {
+   "questions": 171,
+   "errors": 0,
+   "different": 0,
+   "seconds": 17.1
+  },
+  "e2-x-proc-1": {
+   "questions": 254,
+   "errors": 0,
+   "different": 0,
+   "seconds": 24.0
+  },
+  "e2-x-slot-1": {
+   "questions": 27,
+   "errors": 0,
+   "different": 0,
+   "seconds": 3.0
+  },
+  "e2-xi-chain-1": {
+   "questions": 69,
+   "errors": 0,
+   "different": 0,
+   "seconds": 8.6
+  },
+  "e2-xi-cycle-1": {
+   "questions": 159,
+   "errors": 0,
+   "different": 0,
+   "seconds": 27.4
+  },
+  "id-1": {
+   "questions": 36,
+   "errors": 0,
+   "different": 0,
+   "seconds": 2.4
+  },
+  "id-2": {
+   "questions": 103,
+   "errors": 0,
+   "different": 0,
+   "seconds": 6.4
+  },
+  "id-3": {
+   "questions": 52,
+   "errors": 0,
+   "different": 0,
+   "seconds": 4.3
+  },
+  "id-4": {
+   "questions": 139,
+   "errors": 0,
+   "different": 0,
+   "seconds": 20.2
+  },
+  "lab-1": {
+   "questions": 172,
+   "errors": 0,
+   "different": 0,
+   "seconds": 18.0
+  },
+  "lab-2": {
+   "questions": 135,
+   "errors": 0,
+   "different": 0,
+   "seconds": 12.5
+  },
+  "mech-1": {
+   "questions": 155,
+   "errors": 0,
+   "different": 0,
+   "seconds": 15.0
+  },
+  "mech-2": {
+   "questions": 97,
+   "errors": 0,
+   "different": 0,
+   "seconds": 8.3
+  },
+  "mech-3": {
+   "questions": 140,
+   "errors": 0,
+   "different": 0,
+   "seconds": 10.1
+  },
+  "mech-4": {
+   "questions": 95,
+   "errors": 0,
+   "different": 0,
+   "seconds": 7.8
+  },
+  "nx-constraints": {
+   "questions": 145,
+   "errors": 0,
+   "different": 0,
+   "seconds": 24.5
+  },
+  "nx-identity-10": {
+   "questions": 138,
+   "errors": 0,
+   "different": 0,
+   "seconds": 236.7
+  },
+  "nx-identity-20": {
+   "questions": 142,
+   "errors": 0,
+   "different": 0,
+   "seconds": 591.9
+  },
+  "nx-identity-40": {
+   "questions": 152,
+   "errors": 10,
+   "different": 0,
+   "seconds": 953.1
+  },
+  "nx-identity-5": {
+   "questions": 138,
+   "errors": 0,
+   "different": 0,
+   "seconds": 99.5
+  },
+  "nx-lineage": {
+   "questions": 144,
+   "errors": 0,
+   "different": 0,
+   "seconds": 18.1
+  },
+  "nx-random-1": {
+   "questions": 156,
+   "errors": 0,
+   "different": 0,
+   "seconds": 78.5
+  },
+  "nx-random-2": {
+   "questions": 158,
+   "errors": 0,
+   "different": 0,
+   "seconds": 127.8
+  },
+  "nx-random-3": {
+   "questions": 154,
+   "errors": 0,
+   "different": 0,
+   "seconds": 161.5
+  }
+ },
+ "different": [],
+ "errors": [
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [
+      "s55"
+     ],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [
+      {
+       "attestation": "s52",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:33+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s53",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:36+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s54",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:39+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      }
+     ],
+     "holds": true,
+     "status": "ASSERTED",
+     "support": [
+      "s52",
+      "s53",
+      "s54"
+     ]
+    },
+    "as_of": null,
+    "perspective": "tracker",
+    "roles": {
+     "part": [
+      "a36"
+     ],
+     "whole": [
+      "rig-a"
+     ]
+    },
+    "source": "generated",
+    "t": null,
+    "timeless": true,
+    "type": "part-of",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [
+      "s49",
+      "s50"
+     ],
+     "constraint_support": [],
+     "evidence": [
+      {
+       "attestation": "s49",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:24+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s50",
+       "attester": "clerk",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:27+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s51",
+       "attester": "clerk",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:30+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-06T09:00:00+00:00",
+        "2026-11-06T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      }
+     ],
+     "holds": null,
+     "status": "DISPUTED",
+     "support": [
+      "s51"
+     ]
+    },
+    "as_of": null,
+    "perspective": "system",
+    "roles": {
+     "located": [
+      "a35"
+     ],
+     "place": [
+      "dock"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-06T09:00:01+00:00",
+    "timeless": false,
+    "type": "located-at",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [
+      {
+       "attestation": "s52",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:33+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s53",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:36+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s54",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:39+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      }
+     ],
+     "holds": true,
+     "status": "ASSERTED",
+     "support": [
+      "s52",
+      "s53",
+      "s54"
+     ]
+    },
+    "as_of": null,
+    "perspective": "system",
+    "roles": {
+     "part": [
+      "a36"
+     ],
+     "whole": [
+      "rig-a"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-01T09:00:00+00:00",
+    "timeless": false,
+    "type": "part-of",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [],
+     "holds": null,
+     "status": "UNKNOWN",
+     "support": []
+    },
+    "as_of": null,
+    "perspective": "system",
+    "roles": {
+     "part": [
+      "a36"
+     ],
+     "whole": [
+      "rig-a"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-01T08:59:59+00:00",
+    "timeless": false,
+    "type": "part-of",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [
+      {
+       "attestation": "s49",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:24+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s50",
+       "attester": "clerk",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:27+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      }
+     ],
+     "holds": true,
+     "status": "ASSERTED",
+     "support": [
+      "s49",
+      "s50"
+     ]
+    },
+    "as_of": null,
+    "perspective": "system",
+    "roles": {
+     "located": [
+      "a20"
+     ],
+     "place": [
+      "yard"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-01T09:00:01+00:00",
+    "timeless": false,
+    "type": "located-at",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [],
+     "holds": null,
+     "status": "UNKNOWN",
+     "support": []
+    },
+    "as_of": "2030-01-01T00:02:55+00:00",
+    "perspective": "tracker",
+    "roles": {
+     "located": [
+      "a20"
+     ],
+     "place": [
+      "yard"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-01T08:59:59+00:00",
+    "timeless": false,
+    "type": "located-at",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [
+      {
+       "attestation": "s52",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:33+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s53",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:36+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s54",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:39+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      }
+     ],
+     "holds": true,
+     "status": "ASSERTED",
+     "support": [
+      "s52",
+      "s53",
+      "s54"
+     ]
+    },
+    "as_of": null,
+    "perspective": "system",
+    "roles": {
+     "part": [
+      "a1"
+     ],
+     "whole": [
+      "rig-a"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-01T09:00:00+00:00",
+    "timeless": false,
+    "type": "part-of",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [
+      {
+       "attestation": "s116",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:05:41+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      }
+     ],
+     "holds": true,
+     "status": "ASSERTED",
+     "support": [
+      "s116"
+     ]
+    },
+    "as_of": null,
+    "perspective": "system",
+    "roles": {
+     "part": [
+      "a1"
+     ],
+     "whole": [
+      "rig-b"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-01T09:00:01+00:00",
+    "timeless": false,
+    "type": "part-of",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [],
+     "holds": null,
+     "status": "UNKNOWN",
+     "support": []
+    },
+    "as_of": null,
+    "perspective": "system",
+    "roles": {
+     "located": [
+      "a20"
+     ],
+     "place": [
+      "yard"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-01T08:59:59+00:00",
+    "timeless": false,
+    "type": "located-at",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  },
+  {
+   "fixture": "nx-identity-40",
+   "question": {
+    "answer": {
+     "alternatives": [],
+     "conflicts": [],
+     "constraint_support": [],
+     "evidence": [
+      {
+       "attestation": "s52",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:33+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s53",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:36+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      },
+      {
+       "attestation": "s54",
+       "attester": "tracker",
+       "basis": "testimony",
+       "end": null,
+       "polarity": true,
+       "recorded_at": "2030-01-01T00:02:39+00:00",
+       "stance": "asserts",
+       "start": [
+        "2026-11-01T09:00:00+00:00",
+        "2026-11-01T09:00:00+00:00"
+       ],
+       "superseded_by_source": [],
+       "world": "w"
+      }
+     ],
+     "holds": true,
+     "status": "ASSERTED",
+     "support": [
+      "s52",
+      "s53",
+      "s54"
+     ]
+    },
+    "as_of": null,
+    "perspective": "system",
+    "roles": {
+     "part": [
+      "a2"
+     ],
+     "whole": [
+      "rig-a"
+     ]
+    },
+    "source": "generated",
+    "t": "2026-11-01T09:00:00+00:00",
+    "timeless": false,
+    "type": "part-of",
+    "world": "w"
+   },
+   "error": "QueryError: [TSV17] Operation failed: transaction timeout.\n[HSR16] Transaction error."
+  }
+ ],
+ "failed": [
+  {
+   "fixture": "nx-random-4",
+   "step": "one",
+   "message": "\": [], \"world\": \"w\"}, {\"attestation\": \"r62\", \"attester\": \"bo\", \"basis\": \"testimony\", \"end\": null, \"polarity\": true, \"recorded_at\": \"2030-01-01T00:02:43+00:00\", \"stance\": \"believes\", \"start\": [\"2026-11-16T09:00:00+00:00\", \"2026-11-16T09:00:00+00:00\"], \"superseded_by_source\": [], \"world\": \"w\"}], \"holds\": null, \"status\": \"DISPUTED\", \"support\": [\"r24\"]}, \"as_of\": null, \"perspective\": \"system\", \"roles\": {\"located\": [\"u2\"], \"place\": [\"yard\"]}, \"source\": \"generated\", \"t\": \"2026-11-18T09:00:00+00:00\", \"timeless\": false, \"type\": \"located-at\", \"world\": \"w\"}\nRemote end closed connection without response\n"
+  },
+  {
+   "fixture": "nx-random-5",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "nx-random-6",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "nx-random-7",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "nx-random-8",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "org-acts",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "org-authority",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "org-capability",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "org-offices",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "temp-1",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "temp-2",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "temp-3",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "temp-4",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "temp-5",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "temp-6",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "world-agents",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "world-nested",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "world-snapshot",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "x-identity",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "x-move",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "x-reorg",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "x-replace",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  },
+  {
+   "fixture": "x-sample",
+   "step": "databases.py",
+   "message": "-explorer/3a43515d-c2ce-4926-b678-2840c238dc15/scratchpad/l1080/n5/.venv/lib/python3.15/site-packages/typedb/connection/driver.py\", line 75, in __init__\n    raise TypeDBDriverException.of(e) from None\ntypedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.1:1738].\nTried accessing addresses: [127.0.0.1:1738]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: \ntcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)\n"
+  }
+ ]
+}

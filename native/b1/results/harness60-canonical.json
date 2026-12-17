@@ -8,9 +8,7 @@
   "gold": 21,
   "gold_ok": 21,
   "reader_functions_defined": [
-   "wm_acceptance",
    "wm_accounts",
-   "wm_applicability",
    "wm_applies_rank",
    "wm_before",
    "wm_before_answer",
@@ -22,7 +20,6 @@
    "wm_described",
    "wm_empty_interval",
    "wm_involved_judged",
-   "wm_n_inside",
    "wm_n_judged",
    "wm_n_state",
    "wm_n_unordered",
@@ -37,12 +34,11 @@
    "wm_tf_path"
   ],
   "core_functions_they_use": [
-   "wm_accepted",
-   "wm_inside",
+   "wm_acceptance",
+   "wm_applicability",
    "wm_judgement",
    "wm_members",
    "wm_seen",
-   "wm_unreviewed",
    "wm_usable",
    "wm_verdict"
   ]
@@ -58,7 +54,7 @@
     "ids": true
    },
    "round_trips": 1,
-   "first_ms": 70.4
+   "first_ms": 13.7
   },
   {
    "id": "PI-02a",
@@ -74,7 +70,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 1530.7,
+   "first_ms": 1118.6,
    "gold": {
     "ref": "X-023 s1",
     "checks": {
@@ -98,7 +94,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 496.6,
+   "first_ms": 202.8,
    "gold": {
     "ref": "X-023 s2",
     "checks": {
@@ -122,7 +118,7 @@
     "alternatives": true
    },
    "round_trips": 3,
-   "first_ms": 74.5,
+   "first_ms": 68.9,
    "gold": {
     "ref": "X-023 s3",
     "checks": {
@@ -145,7 +141,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 424.4
+   "first_ms": 805.7
   },
   {
    "id": "PI-03a",
@@ -161,7 +157,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 776.7,
+   "first_ms": 478.7,
    "gold": {
     "ref": "X-101 s4",
     "checks": {
@@ -185,7 +181,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 208.4,
+   "first_ms": 109.4,
    "gold": {
     "ref": "X-102 s5",
     "checks": {
@@ -208,7 +204,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 422.0,
+   "first_ms": 154.2,
    "gold": {
     "ref": "X-104 s4",
     "checks": {
@@ -231,7 +227,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 154.2
+   "first_ms": 122.8
   },
   {
    "id": "PI-05a",
@@ -247,7 +243,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 204.3,
+   "first_ms": 129.2,
    "gold": {
     "ref": "X-102 s4",
     "checks": {
@@ -270,7 +266,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 204.5,
+   "first_ms": 84.4,
    "gold": {
     "ref": "X-103 s2",
     "checks": {
@@ -292,7 +288,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 171.8,
+   "first_ms": 205.2,
    "gold": {
     "ref": "X-031 s1",
     "checks": {
@@ -315,7 +311,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 72.8,
+   "first_ms": 78.0,
    "gold": {
     "ref": "X-031 s3",
     "checks": {
@@ -333,7 +329,7 @@
     "before": true
    },
    "round_trips": 1,
-   "first_ms": 33.9
+   "first_ms": 30.7
   },
   {
    "id": "PI-07b",
@@ -345,7 +341,7 @@
     "before": true
    },
    "round_trips": 1,
-   "first_ms": 8.4
+   "first_ms": 8.6
   },
   {
    "id": "PI-07c",
@@ -357,7 +353,7 @@
     "before": true
    },
    "round_trips": 1,
-   "first_ms": 8.0
+   "first_ms": 7.1
   },
   {
    "id": "PI-07d",
@@ -369,7 +365,7 @@
     "before": true
    },
    "round_trips": 1,
-   "first_ms": 8.8
+   "first_ms": 7.8
   },
   {
    "id": "PI-08",
@@ -382,7 +378,7 @@
     "cause_occurrences": true
    },
    "round_trips": 4,
-   "first_ms": 127855.6,
+   "first_ms": 4265.6,
    "gold": {
     "ref": "C-001 s1",
     "checks": {
@@ -400,7 +396,7 @@
     "transform": true
    },
    "round_trips": 1,
-   "first_ms": 3362.6
+   "first_ms": 1879.6
   },
   {
    "id": "PI-10",
@@ -414,7 +410,7 @@
     "status": true
    },
    "round_trips": 2,
-   "first_ms": 2186.7
+   "first_ms": 2822.3
   },
   {
    "id": "BR-01",
@@ -430,7 +426,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 413.2
+   "first_ms": 200.8
   },
   {
    "id": "BR-02",
@@ -446,7 +442,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 58.8
+   "first_ms": 129.4
   },
   {
    "id": "BR-03",
@@ -462,7 +458,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 55.6
+   "first_ms": 50.9
   },
   {
    "id": "BR-04",
@@ -478,7 +474,7 @@
     "alternatives": true
    },
    "round_trips": 3,
-   "first_ms": 251.0
+   "first_ms": 194.4
   },
   {
    "id": "BR-05",
@@ -494,7 +490,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 67.2
+   "first_ms": 58.1
   },
   {
    "id": "BR-06",
@@ -509,8 +505,8 @@
     "conflicts": true,
     "alternatives": true
    },
-   "round_trips": 4,
-   "first_ms": 270.5
+   "round_trips": 3,
+   "first_ms": 217.3
   },
   {
    "id": "BR-07",
@@ -526,7 +522,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 197.3
+   "first_ms": 149.6
   },
   {
    "id": "BR-08",
@@ -542,7 +538,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 67.0
+   "first_ms": 65.9
   },
   {
    "id": "BR-09",
@@ -558,7 +554,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 61.1
+   "first_ms": 62.2
   },
   {
    "id": "BR-10",
@@ -573,7 +569,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 242.0,
+   "first_ms": 181.5,
    "gold": {
     "ref": "X-010 s2",
     "checks": {
@@ -596,7 +592,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 100.6,
+   "first_ms": 76.9,
    "gold": {
     "ref": "X-010 s3",
     "checks": {
@@ -620,7 +616,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 251.6
+   "first_ms": 125.7
   },
   {
    "id": "BR-13",
@@ -632,7 +628,7 @@
     "ids": true
    },
    "round_trips": 1,
-   "first_ms": 14.8
+   "first_ms": 12.3
   },
   {
    "id": "ST-01",
@@ -648,7 +644,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 73.1
+   "first_ms": 59.8
   },
   {
    "id": "ST-02",
@@ -664,7 +660,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 52.3
+   "first_ms": 67.5
   },
   {
    "id": "ST-03",
@@ -680,7 +676,7 @@
     "alternatives": true
    },
    "round_trips": 3,
-   "first_ms": 125.7,
+   "first_ms": 137.9,
    "gold": {
     "ref": "M-029 s2",
     "checks": {
@@ -703,7 +699,7 @@
     "alternatives": true
    },
    "round_trips": 3,
-   "first_ms": 56.1
+   "first_ms": 81.3
   },
   {
    "id": "ST-05",
@@ -719,7 +715,7 @@
     "alternatives": true
    },
    "round_trips": 3,
-   "first_ms": 74.1
+   "first_ms": 125.4
   },
   {
    "id": "ST-06",
@@ -735,7 +731,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 50.6
+   "first_ms": 69.1
   },
   {
    "id": "ST-07",
@@ -751,7 +747,7 @@
     "alternatives": true
    },
    "round_trips": 3,
-   "first_ms": 71.7
+   "first_ms": 141.4
   },
   {
    "id": "ST-08",
@@ -767,7 +763,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 83.8
+   "first_ms": 90.9
   },
   {
    "id": "ST-09",
@@ -783,7 +779,7 @@
     "alternatives": true
    },
    "round_trips": 3,
-   "first_ms": 93.8
+   "first_ms": 115.6
   },
   {
    "id": "ST-10",
@@ -799,7 +795,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 67.1
+   "first_ms": 50.2
   },
   {
    "id": "ST-11",
@@ -815,7 +811,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 115.1,
+   "first_ms": 121.5,
    "gold": {
     "ref": "X-105 s3",
     "checks": {
@@ -839,7 +835,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 51.3,
+   "first_ms": 42.7,
    "gold": {
     "ref": "X-107 s1",
     "checks": {
@@ -862,7 +858,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 231.4,
+   "first_ms": 223.3,
    "gold": {
     "ref": "X-031 s2",
     "checks": {
@@ -886,7 +882,7 @@
     "alternatives": true
    },
    "round_trips": 2,
-   "first_ms": 467.8,
+   "first_ms": 230.3,
    "gold": {
     "ref": "X-109 s5",
     "checks": {
@@ -907,7 +903,7 @@
     "against": true
    },
    "round_trips": 4,
-   "first_ms": 218.2
+   "first_ms": 178.1
   },
   {
    "id": "EV-02",
@@ -921,7 +917,7 @@
     "against": true
    },
    "round_trips": 4,
-   "first_ms": 330.6,
+   "first_ms": 145.6,
    "gold": {
     "ref": "X-108 s4",
     "checks": {
@@ -939,7 +935,7 @@
     "applicability": true
    },
    "round_trips": 2,
-   "first_ms": 32.4
+   "first_ms": 48.2
   },
   {
    "id": "TV-02",
@@ -963,7 +959,7 @@
     "applicability": true
    },
    "round_trips": 2,
-   "first_ms": 7.0
+   "first_ms": 8.3
   },
   {
    "id": "CI-01",
@@ -975,7 +971,7 @@
     "ids": true
    },
    "round_trips": 1,
-   "first_ms": 30.5
+   "first_ms": 29.7
   },
   {
    "id": "CI-02",
@@ -987,7 +983,7 @@
     "ids": true
    },
    "round_trips": 1,
-   "first_ms": 13.9
+   "first_ms": 14.3
   },
   {
    "id": "CI-03",
@@ -999,7 +995,7 @@
     "ids": true
    },
    "round_trips": 1,
-   "first_ms": 18.7
+   "first_ms": 11.5
   },
   {
    "id": "CI-04",
@@ -1011,7 +1007,7 @@
     "ids": true
    },
    "round_trips": 1,
-   "first_ms": 20.9
+   "first_ms": 12.7
   },
   {
    "id": "SR-01",
@@ -1023,7 +1019,7 @@
     "ids": true
    },
    "round_trips": 1,
-   "first_ms": 5157.6
+   "first_ms": 2467.3
   },
   {
    "id": "SR-02",
@@ -1035,7 +1031,7 @@
     "ids": true
    },
    "round_trips": 1,
-   "first_ms": 2948.2
+   "first_ms": 1403.8
   },
   {
    "id": "CA-01",
@@ -1048,7 +1044,7 @@
     "cause_occurrences": true
    },
    "round_trips": 4,
-   "first_ms": 141797.7,
+   "first_ms": 3891.7,
    "gold": {
     "ref": "C-003 s1",
     "checks": {
@@ -1067,7 +1063,7 @@
     "cause_occurrences": true
    },
    "round_trips": 4,
-   "first_ms": 125602.4,
+   "first_ms": 3735.2,
    "gold": {
     "ref": "C-005 s1",
     "checks": {

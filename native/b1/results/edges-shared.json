@@ -1,0 +1,132 @@
+{
+ "groups": {
+  "stored type, before anything": {
+   "questions": 31,
+   "same_answer": 31,
+   "both_refuse": 0,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "UNKNOWN": 23,
+    "ASSERTED": 8
+   }
+  },
+  "stored type, far future": {
+   "questions": 31,
+   "same_answer": 31,
+   "both_refuse": 0,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "UNKNOWN": 6,
+    "ASSERTED": 22,
+    "DISPUTED": 3
+   }
+  },
+  "known before the world began": {
+   "questions": 31,
+   "same_answer": 31,
+   "both_refuse": 0,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "NOT_YET_KNOWN": 31
+   }
+  },
+  "a perspective nobody holds": {
+   "questions": 31,
+   "same_answer": 31,
+   "both_refuse": 0,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "UNKNOWN": 31
+   }
+  },
+  "a world that does not exist": {
+   "questions": 31,
+   "same_answer": 31,
+   "both_refuse": 0,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "NOT_YET_KNOWN": 31
+   }
+  },
+  "a name that does not exist": {
+   "questions": 62,
+   "same_answer": 62,
+   "both_refuse": 0,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "NOT_YET_KNOWN": 61,
+    "INFERRED": 1
+   }
+  },
+  "a role left out": {
+   "questions": 62,
+   "same_answer": 5,
+   "both_refuse": 57,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "refused: IncompleteContentError": 57,
+    "NOT_YET_KNOWN": 5
+   }
+  },
+  "a role the type does not have": {
+   "questions": 31,
+   "same_answer": 0,
+   "both_refuse": 31,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "refused: UnknownRoleError": 31
+   }
+  },
+  "more general type": {
+   "questions": 34,
+   "same_answer": 3,
+   "both_refuse": 31,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "refused: UnknownRoleError": 31,
+    "DISPUTED": 2,
+    "ASSERTED": 1
+   }
+  },
+  "type with nothing stored": {
+   "questions": 116,
+   "same_answer": 116,
+   "both_refuse": 0,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "NOT_YET_KNOWN": 116
+   }
+  },
+  "not a kind of statement": {
+   "questions": 35,
+   "same_answer": 0,
+   "both_refuse": 35,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "refused: UnknownRoleError": 35
+   }
+  },
+  "more special type": {
+   "questions": 2,
+   "same_answer": 2,
+   "both_refuse": 0,
+   "production_error": 0,
+   "different": 0,
+   "statuses": {
+    "NOT_YET_KNOWN": 2
+   }
+  }
+ },
+ "different": []
+}

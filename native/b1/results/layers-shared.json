@@ -1,0 +1,784 @@
+{
+ "judged_contents_recorded_only_in_other_worlds": 20,
+ "operations": {
+  "world lineage": {
+   "layer": 1,
+   "contexts": 504,
+   "rows": 638,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {}
+  },
+  "visibility": {
+   "layer": 1,
+   "contexts": 504,
+   "rows": 8917,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {}
+  },
+  "acceptance and rejection": {
+   "layer": 2,
+   "contexts": 504,
+   "rows": 8917,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "accepted": 4876,
+    "rejected": 79,
+    "unreviewed": 3908,
+    "retracted": 54
+   }
+  },
+  "accepted": {
+   "layer": 2,
+   "contexts": 504,
+   "rows": 8917,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "True": 4876,
+    "False": 4041
+   }
+  },
+  "supersession": {
+   "layer": 2,
+   "contexts": 504,
+   "rows": 8917,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "False": 8830,
+    "True": 87
+   }
+  },
+  "usability": {
+   "layer": 2,
+   "contexts": 504,
+   "rows": 4749,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {}
+  },
+  "interval": {
+   "layer": 3,
+   "contexts": 504,
+   "rows": 6532,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "True": 5923,
+    "False": 609
+   }
+  },
+  "verdict and polarity": {
+   "layer": 3,
+   "contexts": 504,
+   "rows": 6648,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "True": 5481,
+    "False": 1167
+   }
+  },
+  "timeless verdict": {
+   "layer": 3,
+   "contexts": 504,
+   "rows": 8917,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "True": 7993,
+    "False": 924
+   }
+  },
+  "temporal uncertainty": {
+   "layer": 3,
+   "contexts": 504,
+   "rows": 6638,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "established": 5923,
+    "excluded": 609,
+    "possible": 106
+   }
+  },
+  "identity groups": {
+   "layer": 4,
+   "contexts": 504,
+   "rows": 24164,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {}
+  },
+  "identity reach": {
+   "layer": 4,
+   "contexts": 504,
+   "rows": 26462,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {}
+  },
+  "same statement": {
+   "layer": 5,
+   "contexts": 504,
+   "rows": 10532,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {}
+  },
+  "deciding level, restarts and basis": {
+   "layer": 5,
+   "contexts": 504,
+   "rows": 3345,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "holds": 2880,
+    "does-not-hold": 378,
+    "disputed": 87
+   }
+  },
+  "support": {
+   "layer": 5,
+   "contexts": 504,
+   "rows": 3679,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {}
+  },
+  "judgement under constraints": {
+   "layer": 7,
+   "contexts": 504,
+   "rows": 3345,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {
+    "holds": 2745,
+    "does-not-hold": 378,
+    "conflict": 114,
+    "disputed": 87,
+    "overridden": 21
+   }
+  },
+  "alternatives": {
+   "layer": 7,
+   "contexts": 504,
+   "rows": 2766,
+   "missing": 0,
+   "extra": 0,
+   "different": 0,
+   "values": {}
+  }
+ },
+ "worlds": {
+  "conf-events": {
+   "attestations": 28,
+   "worlds": 1,
+   "perspectives": 8,
+   "contexts": 6,
+   "seconds": 1.9
+  },
+  "conf-location": {
+   "attestations": 15,
+   "worlds": 2,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 1.6
+  },
+  "e2-c-plant": {
+   "attestations": 41,
+   "worlds": 1,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 3.1
+  },
+  "e2-c-press": {
+   "attestations": 33,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 2.2
+  },
+  "e2-c-yard": {
+   "attestations": 18,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.9
+  },
+  "e2-f-anchor-assembly": {
+   "attestations": 6,
+   "worlds": 1,
+   "perspectives": 2,
+   "contexts": 6,
+   "seconds": 1.1
+  },
+  "e2-f-disputes": {
+   "attestations": 23,
+   "worlds": 1,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 2.5
+  },
+  "e2-f-variant": {
+   "attestations": 7,
+   "worlds": 2,
+   "perspectives": 2,
+   "contexts": 6,
+   "seconds": 1.1
+  },
+  "e2-f-workshop": {
+   "attestations": 28,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 2.6
+  },
+  "e2-m-calib-1": {
+   "attestations": 37,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 4.2
+  },
+  "e2-m-length-1": {
+   "attestations": 78,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 8.1
+  },
+  "e2-m-mass-1": {
+   "attestations": 26,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 2.8
+  },
+  "e2-m-thermal-1": {
+   "attestations": 23,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 2.6
+  },
+  "e2-p-accounts": {
+   "attestations": 4,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 0.7
+  },
+  "e2-p-batch": {
+   "attestations": 36,
+   "worlds": 2,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 2.5
+  },
+  "e2-p-timing": {
+   "attestations": 25,
+   "worlds": 1,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 1.8
+  },
+  "e2-s-gantry": {
+   "attestations": 10,
+   "worlds": 2,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.3
+  },
+  "e2-s-mesh": {
+   "attestations": 10,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.5
+  },
+  "e2-s-survey": {
+   "attestations": 14,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.8
+  },
+  "e2-sup-a-alias": {
+   "attestations": 6,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.5
+  },
+  "e2-sup-a-calib": {
+   "attestations": 4,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.7
+  },
+  "e2-sup-a-meas": {
+   "attestations": 22,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 3.9
+  },
+  "e2-sup-a-meascal": {
+   "attestations": 20,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 2.3
+  },
+  "e2-sup-a-spatial": {
+   "attestations": 8,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.6
+  },
+  "e2-sup-cip-line": {
+   "attestations": 8,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 0.9
+  },
+  "e2-sup-identity-yard": {
+   "attestations": 13,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 2.1
+  },
+  "e2-sup-pumphall-causes": {
+   "attestations": 12,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.7
+  },
+  "e2-sup-substation-lifting": {
+   "attestations": 19,
+   "worlds": 1,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 2.0
+  },
+  "e2-sup-tank-farm": {
+   "attestations": 13,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.6
+  },
+  "e2-x-core-1": {
+   "attestations": 2,
+   "worlds": 1,
+   "perspectives": 2,
+   "contexts": 6,
+   "seconds": 1.0
+  },
+  "e2-x-lab-1": {
+   "attestations": 50,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 3.4
+  },
+  "e2-x-plant-1": {
+   "attestations": 30,
+   "worlds": 3,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 2.4
+  },
+  "e2-x-proc-1": {
+   "attestations": 29,
+   "worlds": 3,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 2.1
+  },
+  "e2-x-slot-1": {
+   "attestations": 3,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.0
+  },
+  "e2-xi-chain-1": {
+   "attestations": 7,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.8
+  },
+  "e2-xi-cycle-1": {
+   "attestations": 22,
+   "worlds": 1,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 3.4
+  },
+  "id-1": {
+   "attestations": 8,
+   "worlds": 1,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 1.8
+  },
+  "id-2": {
+   "attestations": 21,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 3.0
+  },
+  "id-3": {
+   "attestations": 7,
+   "worlds": 5,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 1.5
+  },
+  "id-4": {
+   "attestations": 30,
+   "worlds": 1,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 2.5
+  },
+  "lab-1": {
+   "attestations": 19,
+   "worlds": 2,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 2.2
+  },
+  "lab-2": {
+   "attestations": 27,
+   "worlds": 1,
+   "perspectives": 5,
+   "contexts": 6,
+   "seconds": 2.5
+  },
+  "mech-1": {
+   "attestations": 14,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.8
+  },
+  "mech-2": {
+   "attestations": 13,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.6
+  },
+  "mech-3": {
+   "attestations": 47,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 6.3
+  },
+  "mech-4": {
+   "attestations": 10,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.6
+  },
+  "nx-constraints": {
+   "attestations": 23,
+   "worlds": 2,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 3.2
+  },
+  "nx-identity-10": {
+   "attestations": 44,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 10.6
+  },
+  "nx-identity-20": {
+   "attestations": 68,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 15.1
+  },
+  "nx-identity-40": {
+   "attestations": 116,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 38.3
+  },
+  "nx-identity-5": {
+   "attestations": 32,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 4.8
+  },
+  "nx-lineage": {
+   "attestations": 19,
+   "worlds": 3,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.7
+  },
+  "nx-random-1": {
+   "attestations": 84,
+   "worlds": 3,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 8.0
+  },
+  "nx-random-2": {
+   "attestations": 88,
+   "worlds": 3,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 10.4
+  },
+  "nx-random-3": {
+   "attestations": 91,
+   "worlds": 3,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 6.7
+  },
+  "nx-random-4": {
+   "attestations": 81,
+   "worlds": 3,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 4.9
+  },
+  "nx-random-5": {
+   "attestations": 101,
+   "worlds": 3,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 6.5
+  },
+  "nx-random-6": {
+   "attestations": 83,
+   "worlds": 3,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 4.9
+  },
+  "nx-random-7": {
+   "attestations": 98,
+   "worlds": 3,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 5.6
+  },
+  "nx-random-8": {
+   "attestations": 96,
+   "worlds": 3,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 5.1
+  },
+  "org-acts": {
+   "attestations": 17,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.5
+  },
+  "org-authority": {
+   "attestations": 7,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.3
+  },
+  "org-capability": {
+   "attestations": 6,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.1
+  },
+  "org-offices": {
+   "attestations": 11,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 2.2
+  },
+  "temp-1": {
+   "attestations": 5,
+   "worlds": 1,
+   "perspectives": 2,
+   "contexts": 6,
+   "seconds": 1.8
+  },
+  "temp-2": {
+   "attestations": 6,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.3
+  },
+  "temp-3": {
+   "attestations": 2,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.8
+  },
+  "temp-4": {
+   "attestations": 2,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 0.9
+  },
+  "temp-5": {
+   "attestations": 4,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.0
+  },
+  "temp-6": {
+   "attestations": 13,
+   "worlds": 1,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 3.1
+  },
+  "world-agents": {
+   "attestations": 7,
+   "worlds": 4,
+   "perspectives": 6,
+   "contexts": 6,
+   "seconds": 1.3
+  },
+  "world-nested": {
+   "attestations": 8,
+   "worlds": 4,
+   "perspectives": 3,
+   "contexts": 6,
+   "seconds": 1.4
+  },
+  "world-snapshot": {
+   "attestations": 9,
+   "worlds": 3,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 2.6
+  },
+  "x-identity": {
+   "attestations": 6,
+   "worlds": 2,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.5
+  },
+  "x-move": {
+   "attestations": 5,
+   "worlds": 2,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 1.3
+  },
+  "x-reorg": {
+   "attestations": 13,
+   "worlds": 2,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 2.0
+  },
+  "x-replace": {
+   "attestations": 17,
+   "worlds": 2,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 3.1
+  },
+  "x-sample": {
+   "attestations": 9,
+   "worlds": 2,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 3.1
+  },
+  "nx-depth-2": {
+   "attestations": 48,
+   "worlds": 2,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 7.0
+  },
+  "nx-depth-4": {
+   "attestations": 48,
+   "worlds": 4,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 4.0
+  },
+  "nx-depth-8": {
+   "attestations": 48,
+   "worlds": 8,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 5.9
+  },
+  "nx-depth-12": {
+   "attestations": 48,
+   "worlds": 12,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 5.7
+  },
+  "nx-views-2": {
+   "attestations": 40,
+   "worlds": 1,
+   "perspectives": 4,
+   "contexts": 6,
+   "seconds": 5.3
+  },
+  "nx-views-8": {
+   "attestations": 40,
+   "worlds": 1,
+   "perspectives": 10,
+   "contexts": 6,
+   "seconds": 3.5
+  }
+ },
+ "problems": [],
+ "errors": []
+}

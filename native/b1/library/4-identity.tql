@@ -6,7 +6,8 @@ define
 fun wm_link_state($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { string }:
   match
     $a isa attestation (content: $c), has polarity $pol;
-    let $d in wm_usable($a, $w, $p, $k);
+  match let $d in wm_usable($a, $w, $p, $k);
+  match
     { $pol == true; let $pos = 1; let $neg = 0; } or { $pol == false; let $pos = 0; let $neg = 1; };
   select $a, $d, $pos, $neg; distinct;
   reduce $np = sum($pos), $nn = sum($neg) groupby $d;
@@ -20,7 +21,7 @@ fun wm_link_state($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { stri
 fun wm_same_established($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
   match
     $c isa same-as (same: $x, same: $y); not { $x is $y; };
-    let $j in wm_link_state($c, $w, $p, $k); $j == "holds";
+  match let $j in wm_link_state($c, $w, $p, $k); $j == "holds";
   return { $y };
 
 # Every name reachable from $x through established links, $x included, whether or not the group merges. Grows from the
@@ -35,12 +36,12 @@ fun wm_reach($x: particular, $w: world, $p: string, $k: datetime-tz) -> { partic
 fun wm_identity_conflicts($x: particular, $w: world, $p: string, $k: datetime-tz) -> integer:
   match
     let $y in wm_reach($x, $w, $p, $k);
-    $c isa same-as (same: $y);
+  match $c isa same-as (same: $y);
   select $c, $y, $w, $p, $k; distinct;
   reduce $n = count($y) groupby $c, $w, $p, $k;
   match
     $n == 2;
-    let $j in wm_link_state($c, $w, $p, $k); $j != "holds";
+  match let $j in wm_link_state($c, $w, $p, $k); $j != "holds";
   return count($c);
 
 # The names that count as $x: itself, and its group unless the group is in conflict. Mirrors Identity.members.

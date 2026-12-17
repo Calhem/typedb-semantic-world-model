@@ -34,6 +34,7 @@ fun wm_restatements($c: proposition, $w: world, $p: string, $k: datetime-tz) -> 
     not { $c isa same-as; };
     $c links ($r: $x); $x isa particular;
     let $y in wm_members($x, $w, $p, $k); not { $y is $x; };
+  match
     $c isa! $T; $c2 isa! $T, links ($r: $y); $c2 isa proposition;
   select $c, $c2, $w, $p, $k; distinct;
   match
@@ -64,7 +65,7 @@ fun wm_statement($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { p
 fun wm_restarts($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
   match $a isa attestation (content: $c), has valid-to-latest $el; $c isa proposition;
   match let $c2 in wm_class_of($c, $w, $p, $k);
-    $b isa attestation (content: $c2), has polarity true, has valid-from-earliest $se, has valid-from-latest $sl;
+  match $b isa attestation (content: $c2), has polarity true, has valid-from-earliest $se, has valid-from-latest $sl;
     $se >= $el; $sl <= $t;
   select $b, $w, $p, $k, $t; distinct;
   match let $d in wm_usable($b, $w, $p, $k);
@@ -76,7 +77,8 @@ fun wm_restarts($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: dat
 # One costly call per stage: in a single stage TypeDB 3.14.1 chose orders that cost about three times as much.
 fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
     -> { attestation, boolean, integer }:
-  match let $c2 in wm_class_of($c, $w, $p, $k); $a isa attestation (content: $c2);
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $a isa attestation (content: $c2);
   select $a, $w, $p, $k, $t; distinct;
   match let $d in wm_usable($a, $w, $p, $k);
   match let $v in wm_verdict($a, $t);
