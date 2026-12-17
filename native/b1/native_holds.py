@@ -2,13 +2,17 @@
 
 What this file does, and nothing else (each step is classified in docs/stage-e/stage-e3-b1-review.md):
 - mechanical: builds the query text that binds the question's players, sends it, sorts ids, converts types;
-- orchestration: sends the second query only when the first returns no decision.
+- orchestration: sends a further query only when it can add something. TypeDB says what the answer rests on
+  (wm_outcome), and asking every query every time gives the same answers (harness/edges.py --all-queries checks it).
 It holds no rule of the world model: what counts, what wins, what is disputed and what status that gives are all
 decided by the TypeQL functions. It imports nothing from `worldmodel`."""
 from datetime import datetime, timezone
 
 NOW, TIMELESS = "2999-01-01T00:00:00Z", "0001-01-01T00:00:00Z"
 SET_ROLES = {("same-as", "same"), ("connected-to", "endpoint")}      # roles with several players (@card(2..2))
+# Roles a question may leave out (input checking only). Mirrors model.py OPTIONAL_ROLES; subtypes inherit them.
+OPTIONAL = {"classified-as": {"context"}, "depends-on": {"kind"}, "has-quality": {"value", "unit"},
+            "connected-to": {"joint-kind"}}
 
 
 class Unsupported(Exception):
@@ -35,7 +39,7 @@ class Native:
     """ask(text) -> rows as {variable: value}. One object per database."""
 
     def __init__(self, ask, slots, scopes=()):
-        self.ask, self.round_trips = ask, 0
+        self.ask, self.round_trips, self.all_queries = ask, 0, False
         self.roles = {}                # type -> {role: {True if particulars play it (they have identity), False if others do}}
         for r in self._run("""match relation $T sub proposition; $T relates $r; $q plays $r; $q sub $top;
             { $top label particular; let $i = true; } or { $top label concept; let $i = false; } or
@@ -85,6 +89,9 @@ class Native:
         roles = {r: sorted({v} if isinstance(v, str) else set(v)) for r, v in roles.items() if v}
         if type not in self.roles or set(roles) - set(self.roles[type]):
             raise Unsupported(f"{type} {sorted(roles)}")
+        optional = set().union(*(o for x, o in OPTIONAL.items() if x in self.super[type]))
+        if set(self.roles[type]) - optional - set(roles):
+            raise Unsupported(f"{type} needs {sorted(set(self.roles[type]) - optional - set(roles))}")
         p, k, t = quoted(perspective), stamp(as_of), stamp(t, TIMELESS)
         ctx = f"{p}, {k}, {t}"
         head = self.head(type, roles, p, k)
@@ -103,8 +110,12 @@ select $c, $w; distinct;
 match let $a in wm_alternatives($c, $w, {ctx});
 match $a has wm-id $id;
 select $id; distinct;""")})
-        if len({r["cid"] for r in rows}) > 1:            # several decided contents: TypeDB combines them
+        if self.all_queries or len({r["cid"] for r in rows}) > 1:            # several decided contents: TypeDB combines them
             rows = self.combined(head, self.head(type, roles, p, k, "b"), ctx, p, k)
+        if self.all_queries:
+            o = self.outcome(type, roles, head, ctx, k)["o"]
+            if (o == "statement") != bool(rows):
+                raise AssertionError(f"wm_outcome says {o}, with {len(rows)} rows")
         if not rows:
             return {**self.undecided(type, roles, head, ctx, p, k), "conflicts": [], "alternatives": alternatives}
         return {"status": rows[0]["s"], "holds": HOLDS[rows[0]["h"]],
@@ -128,33 +139,44 @@ select $s, $h, $o, $sb, $wb; distinct;
 match let $a, $role in wm_combined_cites($sb, $o, $wb, {ctx}); $a has wm-id $id;
 select $s, $h, $role, $id; distinct;""")
 
-    def undecided(self, type, roles, head, ctx, p, k):
-        """Nothing decides the statement itself: does its slot hold another value (then "no")? Otherwise TypeDB says
-        whether it is unknown or not yet known."""
-        for decl, keys, value in self.slots:
-            if decl in self.super[type] and set(keys) <= set(roles) and value in roles:
-                xs = "\n  ".join(f"$x{i} has wm-id {quoted(roles[r][0])};" for i, r in enumerate(keys))
-                found = self._run(f"""match
-  $w isa world, has wm-id {quoted(self.world)};
-  {xs}
-  $v isa particular, has wm-id {quoted(roles[value][0])};
-match
-  let $c, $d in wm_slot_{decl.replace('-', '_')}_excluding({', '.join(f'$x{i}' for i in range(len(keys)))}, $v, $w, {ctx});
-select $c, $d, $w; distinct;
-match let $a in wm_support($c, $d, $w, {ctx}); $a has wm-id $id;
-match let $s, $h in wm_status("does-not-hold", 0);
-select $id, $s, $h; distinct;""")
-                if found:
-                    return {"status": found[0]["s"], "holds": HOLDS[found[0]["h"]], "support": sorted({r["id"] for r in found})}
-        n = self._run(f"""match
+    def slot_for(self, type, roles):
+        """The single-value slot whose key and value the question names: (function name part, key names, value name)."""
+        found = [(d.replace("-", "_"), [roles[k][0] for k in keys], roles[v][0]) for d, keys, v in self.slots
+                 if d in self.super[type] and set(keys) <= set(roles) and v in roles]
+        if len(found) > 1:
+            raise Unsupported(f"{type}: several single-value slots apply, and the library defines no order between them")
+        return found[0] if found else None
+
+    def outcome(self, type, roles, head, ctx, k):
+        """What the answer rests on. One query: TypeDB counts the three cases and wm_outcome decides between them. It is
+        right for every question; holds() sends it only when no statement decided, to save a request."""
+        slot = self.slot_for(type, roles)
+        excluded = "let $e = 0;" if not slot else \
+            f"let $e = wm_slot_{slot[0]}_excluded({', '.join(quoted(x) for x in slot[1] + [slot[2]])}, $w0, {ctx});"
+        rows = self._run(f"""match
   {head}
 select $c, $w; distinct;
 match let $n = wm_recorded($c, $w, {k});
-reduce $all = sum($n);
-match {{ $all > 0; let $s = "UNKNOWN"; let $h = "null"; }} or
-  {{ $all == 0; let $s = "NOT_YET_KNOWN"; let $h = "null"; }};
-select $s, $h;""")
-        return {"status": n[0]["s"], "holds": HOLDS[n[0]["h"]], "support": []}
+match let $m = wm_decides($c, $w, {ctx});
+reduce $recorded = sum($n), $decided = sum($m);
+match $w0 isa world, has wm-id {quoted(self.world)};
+match {excluded}
+match let $o, $s, $h in wm_outcome($decided, $e, $recorded);
+select $o, $s, $h;""")
+        return rows[0] if rows else {"o": "nothing", "s": "NOT_YET_KNOWN", "h": "null"}       # no such world
+
+    def undecided(self, type, roles, head, ctx, p, k):
+        r = self.outcome(type, roles, head, ctx, k)
+        support = []
+        if r["o"] == "excluded":
+            slot = self.slot_for(type, roles)
+            xs = " ".join(f"$x{i} has wm-id {quoted(x)};" for i, x in enumerate(slot[1]))
+            support = sorted({a["id"] for a in self._run(f"""match $w isa world, has wm-id {quoted(self.world)}; {xs}
+match let $c, $d in wm_slot_{slot[0]}_excluding({', '.join(f'$x{i}' for i in range(len(slot[1])))}, {quoted(slot[2])}, $w, {ctx});
+select $c, $d, $w; distinct;
+match let $a in wm_support($c, $d, $w, {ctx}); $a has wm-id $id;
+select $id; distinct;""")})
+        return {"status": r["s"], "holds": HOLDS[r["h"]], "support": support}
 
     # ---- detail on request: what Answer.evidence and Answer.constraint_support carry ----------------------------------
     def evidence(self, world, ids, as_of=None):

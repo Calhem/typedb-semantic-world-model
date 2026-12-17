@@ -53,6 +53,26 @@ fun wm_recorded($c: proposition, $w: world, $k: datetime-tz) -> integer:
   match $a isa attestation (content: $c); let $d, $kl in wm_seen($a, $w, $k);
   return count($a);
 
+# 1 or more when the statement $c belongs to decides something itself, else 0.
+fun wm_decides($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $st in wm_statement($c, $w, $p, $k);
+  match let $j, $d, $r in wm_judged($st, $w, $p, $k, $t);
+  match let $s, $h in wm_status($j, $r);
+  return count($s);
+
+# What a question's answer rests on, from three counts over everything that matches it: statements that decide, contents
+# that give the slot another value, visible records. The first that applies wins: "statement" (see wm_answer and
+# wm_combined), "excluded" (the slot holds another value, so "no"), "open" (recorded, undecided), "nothing" (no record).
+# Mirrors the order of the cases in model.py holds and _question.
+fun wm_outcome($decided: integer, $excluded: integer, $recorded: integer) -> { string, string, string }:
+  match
+    { $decided > 0; let $o = "statement"; let $s = "-"; let $h = "-"; } or
+    { $decided == 0; $excluded > 0; let $o = "excluded"; let $s1, $h1 in wm_status("does-not-hold", 0);
+      let $s = $s1; let $h = $h1; } or
+    { $decided == 0; $excluded == 0; $recorded > 0; let $o = "open"; let $s = "UNKNOWN"; let $h = "null"; } or
+    { $decided == 0; $excluded == 0; $recorded == 0; let $o = "nothing"; let $s = "NOT_YET_KNOWN"; let $h = "null"; };
+  return { $o, $s, $h };
+
 # Visible replacements of $a, accepted or not (evidence only). Mirrors AttestationRecord.superseded_by.
 fun wm_replacements($a: attestation, $w: world, $k: datetime-tz) -> { attestation }:
   match

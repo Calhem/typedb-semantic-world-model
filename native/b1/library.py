@@ -1,12 +1,17 @@
 """The native core judgement library (E3-B1): assembles the TypeQL text for one database.
 
-    python3 -I library.py [--out FILE]        # print the library for the core slots (no database needed)
+    python3 -I library.py [--shared] [--modules M ...]   # print the library for the core slots (no database needed)
 
 Layers 1-5 and 7 are plain TypeQL files in library/. Layer 6 (single-value constraints) is written here, because a
 TypeQL function can take neither a role nor a type as an argument (TL-2): each declared slot needs its own functions.
 They all come from one template, filled in from the database's own `functional-slot` records and installed profiles.
-This file rearranges text. It holds no rule of the world model beyond the templates below, which run in TypeDB."""
+This file rearranges text. It holds no rule of the world model beyond the templates below, which run in TypeDB.
+
+Two builds of the same rules:
+- canonical (the default): the functions as written, with no self-recursion that the meaning does not need;
+- shared: the canonical text after `share()`, a build step that works around TL-P-9 in TypeDB 3.14.1."""
 import argparse
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent / "library"
@@ -86,6 +91,8 @@ fun wm_slot_{n}_turned($c: {t}, $c2: {t}) -> integer:
 def slot(n, t, keys, value):
     xs = ", ".join(f"$x{i}: {key_type(t, r)}" for i, r in enumerate(keys))
     xv = ", ".join(f"$x{i}" for i in range(len(keys)))
+    names = ", ".join(f"$i{i}: string" for i in range(len(keys)))
+    named = " ".join(f"$x{i} isa {key_type(t, r)}, has wm-id == $i{i};" for i, r in enumerate(keys))
     plain = all((t, r) in PLAIN for r in keys)
     extra = "" if value == PARAMS_VALUE else ", $w, $p, $k"      # only named values depend on identity
     return f"""
@@ -124,7 +131,7 @@ fun wm_slot_{n}_rivals($c: {t}, $d: integer, {CTX}, $t: datetime-tz) -> {{ {t}, 
   return {{ $c2, $d2 }};
 """ + same_value(t, n, value) + ("" if value == PARAMS_VALUE else f"""
 # The slot's statements for named players, each once, with its final judgement.
-fun wm_slot_{n}_asked_once({xs}, {CTX}, $t: datetime-tz) -> {{ proposition, string, integer }}:
+fun wm_slot_{n}_asked({xs}, {CTX}, $t: datetime-tz) -> {{ proposition, string, integer }}:
   match
 {bind_keys(t, keys)}
     $c isa {t}, links ({links(keys, "$m")});
@@ -134,21 +141,14 @@ fun wm_slot_{n}_asked_once({xs}, {CTX}, $t: datetime-tz) -> {{ proposition, stri
   match let $j, $d, $r in wm_judged($s, $w, $p, $k, $t);
   return {{ $s, $j, $d }};
 
-# The same, shared. The second branch is the WORKAROUND explained at wm_link_state; intended design: without it.
-fun wm_slot_{n}_asked({xs}, {CTX}, $t: datetime-tz) -> {{ proposition, string, integer }}:
-  match
-    {{ let $s, $j1, $d1 in wm_slot_{n}_asked_once({xv}, $w, $p, $k, $t); let $j = $j1; let $d = $d1; }} or
-    {{ let $s, $j2, $d2 in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); let $j = $j2; let $d = $d2; }};
-  return {{ $s, $j, $d }};
-
 # How many of them are in dispute.
 fun wm_slot_{n}_unsettled({xs}, {CTX}, $t: datetime-tz) -> integer:
   match let $c, $j, $d in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); {{ $j == "disputed"; }} or {{ $j == "conflict"; }};
   return count($c);
 
-# The contents that give the slot one undisputed value other than $v: they make "the value is $v" false.
-# Mirrors model.py _question (the value_of fallback).
-fun wm_slot_{n}_excluding({xs}, $v: particular, {CTX}, $t: datetime-tz) -> {{ proposition, integer }}:
+# The contents that give the slot one undisputed value other than the thing named $v: they make "the value is $v" false,
+# also when nothing named $v is stored. Mirrors model.py _question (the value_of fallback).
+fun wm_slot_{n}_excluding({xs}, $v: string, {CTX}, $t: datetime-tz) -> {{ proposition, integer }}:
   match
     let $u = wm_slot_{n}_unsettled({xv}, $w, $p, $k, $t); $u == 0;
   match let $c, $j, $d in wm_slot_{n}_asked({xv}, $w, $p, $k, $t); $j == "holds";
@@ -157,9 +157,16 @@ fun wm_slot_{n}_excluding({xs}, $v: particular, {CTX}, $t: datetime-tz) -> {{ pr
     let $n = wm_slot_{n}_is($v, $v2, $w, $p, $k); $n == 0;
   return {{ $c, $d }};
 
-fun wm_slot_{n}_is($v: particular, $v2: particular, {CTX}) -> integer:
-  match let $m in wm_members($v, $w, $p, $k); $m is $v2;
+fun wm_slot_{n}_is($v: string, $v2: particular, {CTX}) -> integer:
+  match $x isa particular, has wm-id == $v;
+  match let $m in wm_members($x, $w, $p, $k); $m is $v2;
   return count($m);
+
+# How many there are, for key players given by name: 0 when the slot leaves the question open.
+fun wm_slot_{n}_excluded({names}, $v: string, {CTX}, $t: datetime-tz) -> integer:
+  match {named}
+  match let $c, $d in wm_slot_{n}_excluding({xv}, $v, $w, $p, $k, $t);
+  return count($c);
 """)
 
 
@@ -279,13 +286,41 @@ def build(slots=None, modules=()):
         [(f.name, f.read_text()) for f in sorted(HERE.glob("7-*.tql"))]
 
 
-def one_text(parts):
+def one_text(parts, shared=False):
     """One define query: functions of several layers refer to each other, so they are defined together."""
-    return "define\n" + "\n".join(t.split("\ndefine\n", 1)[1] for _, t in parts)
+    text = "define\n" + "\n".join(t.split("\ndefine\n", 1)[1] for _, t in parts)
+    return share(text) if shared else text
+
+
+# The functions several callers ask with the same arguments. Each is correct as written; share() only saves work.
+SHARED = re.compile(r"wm_(link_state|members|considered|slot_\w+_asked)")
+
+
+def share(text):
+    """TL-P-9 workaround: TypeDB 3.14.1 keeps the results of recursive functions and evaluates any other function again at
+    every call. For each listed function F this renames the body to F_once and defines F as "F_once, or F itself". The
+    second branch adds no answers. To retire it when the engine shares calls: delete this function and SHARED."""
+    def wrap(m):
+        name, params, returns = m["name"], m["params"], m["returns"]
+        if not SHARED.fullmatch(name):
+            return m[0]
+        args = ", ".join(re.findall(r"\$\w+", params))
+        kinds = [k.strip() for k in returns.split(",")]
+        copied = [k in ("string", "integer", "double", "boolean", "datetime-tz") for k in kinds]      # a value needs a copy per branch (TL-P-3)
+
+        def branch(callee, tag):
+            got = ", ".join(f"${tag}{i}" if c else f"$o{i}" for i, c in enumerate(copied))
+            return f"{{ let {got} in {callee}({args}); " + "".join(
+                f"let $o{i} = ${tag}{i}; " for i, c in enumerate(copied) if c) + "}"
+        out = ", ".join(f"$o{i}" for i in range(len(kinds)))
+        return (f"fun {name}({params})\n    -> {{ {returns} }}:\n  match\n    {branch(name + '_once', 'p')} or\n"
+                f"    {branch(name, 'q')};\n  return {{ {out} }};\n\nfun {name}_once({params})\n    -> {{ {returns} }}:")
+    return re.sub(r"^fun (?P<name>\w+)\((?P<params>[^)]*)\)\s*-> \{ (?P<returns>[^}]*) \}:", wrap, text, flags=re.M)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--modules", nargs="*", default=[])
+    ap.add_argument("--shared", action="store_true", help="apply the TL-P-9 workaround")
     a = ap.parse_args()
-    print(one_text(build(modules=a.modules)))
+    print(one_text(build(modules=a.modules), a.shared))

@@ -45,3 +45,20 @@ fun wm_usable($a: attestation, $w: world, $p: string, $k: datetime-tz) -> { inte
     let $acc = wm_accepted($a, $p, $kl); $acc == true;
     let $sup = wm_superseded($a, $w, $p, $k); $sup == false;
   return { $d };
+
+# The perspective's decision by name: "accepted", "rejected", "retracted" or "unreviewed" (a retraction wins over a
+# rejection at the same instant). Exactly one row for every attestation. Judging needs only wm_accepted; readers that
+# explain why a claim does not count need the name. Mirrors semantics.py acceptance_state.
+fun wm_acceptance($a: attestation, $p: string, $kl: datetime-tz) -> { string }:
+  match
+    { let $ok = wm_accepted($a, $p, $kl); $ok == true; let $s = "accepted"; } or
+    { let $un = wm_unreviewed($a, $p, $kl); $un == true; let $s = "unreviewed"; } or
+    { $a has stance $st; $st != "stipulates";
+      $acc isa acceptance (holder: $h, accepted: $a), has verdict $v, has recorded-at $r; $h has wm-id == $p; $r <= $kl;
+      $v != "accepted";
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $kl; $r2 > $r; };
+      not { $v == "rejected"; $acc3 isa acceptance (holder: $h3, accepted: $a), has recorded-at $r3,
+            has verdict "retracted"; $h3 has wm-id == $p; $r3 == $r; };
+      let $s = $v; };
+  return { $s };

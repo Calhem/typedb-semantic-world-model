@@ -31,3 +31,23 @@ fun wm_verdict($a: attestation, $t: datetime-tz) -> { boolean }:
     { $t != 0001-01-01T00:00:00Z; not { $c isa same-as; }; $pol == false; let $i in wm_inside($a, $t); $i == true;
       let $v = false; };
   return { $v };
+
+# applicability: "established" ($t is certainly inside the interval), "possible" ($t may be inside, given an uncertain
+# start, end or instant), "excluded" (certainly outside), or no row (nothing is said about $t). An uncertain time never
+# decides an answer, so judging uses wm_inside; readers that show the uncertainty use this. Mirrors semantics.py
+# applicability.
+fun wm_applicability($a: attestation, $t: datetime-tz) -> { string }:
+  match
+    { let $i in wm_inside($a, $t); { $i == true; let $s = "established"; } or { $i == false; let $s = "excluded"; }; } or
+    { let $n = wm_inside_rows($a, $t); $n == 0; $a has end-basis $eb;
+      { $eb == "instant"; $a has valid-from-earliest $ie, has valid-from-latest $il; $ie <= $t; $t <= $il;
+        let $s = "possible"; } or
+      { $eb != "instant"; not { $a has valid-from-earliest $q; $q > $t; };
+        { $eb == "stated"; not { $a has valid-to-latest $el; $el <= $t; }; let $s = "possible"; } or
+        { $eb == "until-superseded"; let $s = "possible"; } or
+        { $eb == "unknown"; $a has valid-from-latest $ul; $t < $ul; let $s = "possible"; }; }; };
+  return { $s };
+
+fun wm_inside_rows($a: attestation, $t: datetime-tz) -> integer:
+  match let $i in wm_inside($a, $t);
+  return count($i);

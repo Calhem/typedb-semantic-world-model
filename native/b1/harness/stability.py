@@ -138,7 +138,7 @@ def concurrency(a, ids, rec):
     for i in ids:
         DF.install(c0, dbs[i])
     todo = [(i, q) for i in ids for q in qs[i]]
-    for clients in (1, 4, 8):
+    for clients in (1, 2, 4, 8):
         docker("restart", BOX)
         time.sleep(6)
         out, peak, stop = [], [0], threading.Event()
@@ -171,7 +171,7 @@ def concurrency(a, ids, rec):
         ms = sorted(m for _, m in out if m is not None)
         r = {"judgements": len(out), "wrong": sum(x is True for x, _ in out), "failed": [x for x, m in out if m is None],
              "per_second": round(len(ms) / took, 1), "p50_ms": round(ms[len(ms) // 2], 1),
-             "p95_ms": round(ms[int(.95 * (len(ms) - 1))], 1), "peak_mb": peak[0], "state": state()}
+             "p95_ms": round(ms[int(.95 * (len(ms) - 1))], 1), "max_ms": round(ms[-1], 1), "peak_mb": peak[0], "state": state()}
         rec[f"{clients} clients"] = r
         print(clients, "clients", r, flush=True)
 
@@ -232,7 +232,13 @@ def shape(a, ids, rec):
     rows = rec["questions"] = []
     from worldmodel import WorldModel, connect
     from worldmodel.semantics import TIMELESS
-    drv = connect()
+    import worldmodel.typeql as typeql
+    drv, real, sent = connect(), typeql.run, [0]
+
+    def counted(tx, body, params=None):                 # database requests of the production reader
+        sent[0] += 1
+        return real(tx, body, params)
+    typeql.run = counted
 
     def production(q):
         _, _, _, t, as_of, p = DF.params(q)
@@ -250,11 +256,12 @@ def shape(a, ids, rec):
             warm = sorted(ms[1:])
             prod = []                                    # the unchanged production reader, same question, same server
             for _ in range(a.n + 1):
-                s = time.perf_counter()
+                s, before = time.perf_counter(), sent[0]
                 wm.holds(*DF.params(q)[:3], *production(q))
                 prod.append((time.perf_counter() - s) * 1000)
             prod = sorted(prod[1:])
-            rows.append({"fixture": i, "type": q["type"], "kind": kind(q), "round_trips": n.round_trips - r0, "first_ms": round(ms[0], 1),
+            rows.append({"fixture": i, "type": q["type"], "kind": kind(q), "round_trips": n.round_trips - r0, "production_requests": sent[0] - before,
+                         "first_ms": round(ms[0], 1), "max_ms": round(warm[-1], 1), "production_max_ms": round(prod[-1], 1),
                          "p50_ms": round(warm[len(warm) // 2], 1), "p95_ms": round(warm[int(.95 * (len(warm) - 1))], 1),
                          "production_p50_ms": round(prod[len(prod) // 2], 1), "production_p95_ms": round(prod[int(.95 * (len(prod) - 1))], 1)})
             print(rows[-1], flush=True)
@@ -269,15 +276,16 @@ def main():
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--minutes", type=float, default=0)
     ap.add_argument("--fixtures", default=FIXTURES)
+    ap.add_argument("--out", help="name of the result file; the default is the mode")
     a = ap.parse_args()
     since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    rec = {"mode": a.mode, "server": BOX, "start": since, "fixtures": a.fixtures.split(","), "before": state()}
+    rec = {"mode": a.mode, "build": os.environ.get("B1_BUILD", "canonical"), "server": BOX, "start": since, "fixtures": a.fixtures.split(","), "before": state()}
     try:
         globals()[a.mode](a, a.fixtures.split(","), rec)
     except Exception as e:
         rec["aborted"] = f"{type(e).__name__}: {str(e)[:400]}"
     rec.update(end=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), after=state(), panics=panics(since), memory_end=memory())
-    (B1 / f"results/stability-{a.mode}.json").write_text(json.dumps(rec, indent=1) + "\n")
+    (B1 / f"results/stability-{a.out or a.mode}.json").write_text(json.dumps(rec, indent=1) + "\n")
     print(json.dumps({k: v for k, v in rec.items() if k not in ("memory", "questions")}))
 
 

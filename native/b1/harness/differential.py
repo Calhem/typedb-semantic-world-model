@@ -27,8 +27,11 @@ class QueryError(Exception):
     pass
 
 
+SHARED = {"canonical": False, "shared": True}[os.environ.get("B1_BUILD", "canonical")]      # which build to install
+
+
 def text_for(x):
-    return library.one_text(library.build([(a, tuple(b), v) for a, b, v in x["slots"]], x["modules"]))
+    return library.one_text(library.build([(a, tuple(b), v) for a, b, v in x["slots"]], x["modules"]), SHARED)
 
 
 def install(c, x):
@@ -87,6 +90,7 @@ def main():
     ap.add_argument("--source", default="asked,judged,generated")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--detail", action="store_true", help="also compare evidence and constraint_support")
+    ap.add_argument("--all-queries", action="store_true", help="the client skips no query: proves that skipping is not a decision")
     ap.add_argument("--skip-install", action="store_true")
     ap.add_argument("--out", default="differential")
     a = ap.parse_args()
@@ -100,6 +104,7 @@ def main():
         if not a.skip_install:
             install(c, x)
         n = native(c, x)
+        n.all_queries = a.all_queries
         n0, b0, t0 = total, len(bad), time.perf_counter()
         for q in [q for q in json.loads(f.read_text()) if q["source"] in a.source.split(",") and "answer" in q][:a.limit]:
             total += 1

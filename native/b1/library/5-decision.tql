@@ -74,7 +74,7 @@ fun wm_restarts($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: dat
 # Every attestation the decision considers: usable, with something to say at $t, restarts applied. Returns the
 # attestation, its verdict and its world depth.
 # One costly call per stage: in a single stage TypeDB 3.14.1 chose orders that cost about three times as much.
-fun wm_considered_once($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
     -> { attestation, boolean, integer }:
   match let $c2 in wm_class_of($c, $w, $p, $k); $a isa attestation (content: $c2);
   select $a, $w, $p, $k, $t; distinct;
@@ -84,15 +84,6 @@ fun wm_considered_once($c: proposition, $w: world, $p: string, $k: datetime-tz, 
     $a has polarity $pol;
     { $v == true; } or { $v == false; $pol == false; } or
     { $v == false; $pol == true; let $n = wm_restarts($a, $w, $p, $k, $t); $n == 0; };
-  return { $a, $v, $d };
-
-# The considered attestations, shared: the decision and its support both read them. The second branch adds no answers; it
-# is the WORKAROUND explained at wm_link_state. Intended design: delete this function and rename wm_considered_once.
-fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
-    -> { attestation, boolean, integer }:
-  match
-    { let $a, $v1, $d1 in wm_considered_once($c, $w, $p, $k, $t); let $v = $v1; let $d = $d1; } or
-    { let $a, $v2, $d2 in wm_considered($c, $w, $p, $k, $t); let $v = $v2; let $d = $d2; };
   return { $a, $v, $d };
 
 # The decision at the nearest world that says anything: "holds", "does-not-hold" or "disputed"; that world's depth; and

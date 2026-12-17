@@ -1,0 +1,1079 @@
+{
+ "summary": {
+  "build": "shared",
+  "questions": 60,
+  "match": 60,
+  "core": 49,
+  "core_match": 49,
+  "gold": 21,
+  "gold_ok": 21,
+  "reader_functions_defined": [
+   "wm_acceptance",
+   "wm_accounts",
+   "wm_applicability",
+   "wm_applies_rank",
+   "wm_before",
+   "wm_before_answer",
+   "wm_cause_claims",
+   "wm_cause_occurrences",
+   "wm_claim_applies",
+   "wm_claim_cause_occurrences",
+   "wm_claim_label",
+   "wm_described",
+   "wm_empty_interval",
+   "wm_involved_judged",
+   "wm_n_inside",
+   "wm_n_judged",
+   "wm_n_state",
+   "wm_n_unordered",
+   "wm_parts",
+   "wm_parts_direct",
+   "wm_precedes",
+   "wm_tf_edge",
+   "wm_tf_hops",
+   "wm_tf_mul",
+   "wm_tf_own",
+   "wm_tf_own_rows",
+   "wm_tf_path"
+  ],
+  "core_functions_they_use": [
+   "wm_accepted",
+   "wm_inside",
+   "wm_judgement",
+   "wm_members",
+   "wm_seen",
+   "wm_unreviewed",
+   "wm_usable",
+   "wm_verdict"
+  ]
+ },
+ "questions": [
+  {
+   "id": "PI-01",
+   "area": "record lookup",
+   "fixture": "e2-x-slot-1",
+   "shape": "records",
+   "route": "core",
+   "match": {
+    "ids": true
+   },
+   "round_trips": 1,
+   "first_ms": 14.9
+  },
+  {
+   "id": "PI-02a",
+   "area": "judgement at t",
+   "fixture": "e2-x-core-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 104.8,
+   "gold": {
+    "ref": "X-023 s1",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "PI-02b",
+   "area": "judgement, exact content (context role)",
+   "fixture": "e2-x-core-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 197.5,
+   "gold": {
+    "ref": "X-023 s2",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "PI-02c",
+   "area": "judgement, no content (NOT_YET_KNOWN)",
+   "fixture": "e2-x-core-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 3,
+   "first_ms": 36.6,
+   "gold": {
+    "ref": "X-023 s3",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "PI-02d",
+   "area": "half-open validity, polarity",
+   "fixture": "e2-c-plant",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 84.0
+  },
+  {
+   "id": "PI-03a",
+   "area": "knowledge time (as_of)",
+   "fixture": "e2-xi-chain-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 194.1,
+   "gold": {
+    "ref": "X-101 s4",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "PI-03b",
+   "area": "knowledge time (now)",
+   "fixture": "e2-xi-chain-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 44.5,
+   "gold": {
+    "ref": "X-102 s5",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "PI-04a",
+   "area": "perspectives",
+   "fixture": "e2-xi-chain-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 58.8,
+   "gold": {
+    "ref": "X-104 s4",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "PI-04b",
+   "area": "perspectives",
+   "fixture": "e2-c-plant",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 94.7
+  },
+  {
+   "id": "PI-05a",
+   "area": "identity link (same-as)",
+   "fixture": "e2-xi-chain-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 96.8,
+   "gold": {
+    "ref": "X-102 s4",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "PI-05b",
+   "area": "identity closure (ID-5 conflict)",
+   "fixture": "e2-xi-chain-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 51.9,
+   "gold": {
+    "ref": "X-103 s2",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "PI-06a",
+   "area": "functional-slot conflict",
+   "fixture": "e2-x-slot-1",
+   "shape": "value_at",
+   "route": "core",
+   "match": {
+    "status": true,
+    "values": true,
+    "support": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 164.3,
+   "gold": {
+    "ref": "X-031 s1",
+    "checks": {
+     "status": true,
+     "values": true,
+     "alternatives": true
+    }
+   }
+  },
+  {
+   "id": "PI-06b",
+   "area": "functional slot",
+   "fixture": "e2-x-slot-1",
+   "shape": "value_at",
+   "route": "core",
+   "match": {
+    "status": true,
+    "values": true,
+    "support": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 31.0,
+   "gold": {
+    "ref": "X-031 s3",
+    "checks": {
+     "values": true
+    }
+   }
+  },
+  {
+   "id": "PI-07a",
+   "area": "temporal ordering",
+   "fixture": "e2-p-timing",
+   "shape": "before",
+   "route": "readers",
+   "match": {
+    "before": true
+   },
+   "round_trips": 1,
+   "first_ms": 26.9
+  },
+  {
+   "id": "PI-07b",
+   "area": "temporal ordering",
+   "fixture": "e2-p-timing",
+   "shape": "before",
+   "route": "readers",
+   "match": {
+    "before": true
+   },
+   "round_trips": 1,
+   "first_ms": 5.3
+  },
+  {
+   "id": "PI-07c",
+   "area": "temporal ordering at as_of",
+   "fixture": "e2-p-timing",
+   "shape": "before",
+   "route": "readers",
+   "match": {
+    "before": true
+   },
+   "round_trips": 1,
+   "first_ms": 5.2
+  },
+  {
+   "id": "PI-07d",
+   "area": "temporal ordering now",
+   "fixture": "e2-p-timing",
+   "shape": "before",
+   "route": "readers",
+   "match": {
+    "before": true
+   },
+   "round_trips": 1,
+   "first_ms": 4.8
+  },
+  {
+   "id": "PI-08",
+   "area": "causal lifting",
+   "fixture": "e2-c-plant",
+   "shape": "causes",
+   "route": "readers",
+   "match": {
+    "entries": true,
+    "cause_occurrences": true
+   },
+   "round_trips": 4,
+   "first_ms": 1333.1,
+   "gold": {
+    "ref": "C-001 s1",
+    "checks": {
+     "[*].cause": true
+    }
+   }
+  },
+  {
+   "id": "PI-09",
+   "area": "spatial frame chain",
+   "fixture": "e2-s-gantry",
+   "shape": "transform",
+   "route": "readers",
+   "match": {
+    "transform": true
+   },
+   "round_trips": 1,
+   "first_ms": 322.4
+  },
+  {
+   "id": "PI-10",
+   "area": "measurement comparison",
+   "fixture": "e2-m-length-1",
+   "shape": "compare",
+   "route": "readers",
+   "match": {
+    "pairs": true,
+    "measurements": true,
+    "status": true
+   },
+   "round_trips": 2,
+   "first_ms": 2237.9
+  },
+  {
+   "id": "BR-01",
+   "area": "branching: inheritance",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 106.8
+  },
+  {
+   "id": "BR-02",
+   "area": "branching: nearest-world precedence",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 32.6
+  },
+  {
+   "id": "BR-03",
+   "area": "branching: variant does not leak into base",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 35.7
+  },
+  {
+   "id": "BR-04",
+   "area": "branching: knowledge-at limit (NOT_YET_KNOWN)",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 3,
+   "first_ms": 129.5
+  },
+  {
+   "id": "BR-05",
+   "area": "branching: same content in the base",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 56.8
+  },
+  {
+   "id": "BR-06",
+   "area": "branching: branch-at limit (NOT_YET_KNOWN)",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 4,
+   "first_ms": 169.7
+  },
+  {
+   "id": "BR-07",
+   "area": "branching: acceptances limited by knowledge-at",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 124.8
+  },
+  {
+   "id": "BR-08",
+   "area": "branching: two-level chain, nearest depth",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 23.0
+  },
+  {
+   "id": "BR-09",
+   "area": "branching: restart rule on inherited content",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 18.9
+  },
+  {
+   "id": "BR-10",
+   "area": "branching: slot value overridden by the nearer world",
+   "fixture": "e2-x-plant-1",
+   "shape": "value_at",
+   "route": "core",
+   "match": {
+    "status": true,
+    "values": true,
+    "support": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 125.2,
+   "gold": {
+    "ref": "X-010 s2",
+    "checks": {
+     "status": true,
+     "values": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "BR-11",
+   "area": "branching: slot value in the base",
+   "fixture": "e2-x-plant-1",
+   "shape": "value_at",
+   "route": "core",
+   "match": {
+    "status": true,
+    "values": true,
+    "support": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 27.6,
+   "gold": {
+    "ref": "X-010 s3",
+    "checks": {
+     "status": true,
+     "values": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "BR-12",
+   "area": "branching: stipulated denial in a variant",
+   "fixture": "e2-x-plant-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 92.7
+  },
+  {
+   "id": "BR-13",
+   "area": "branching: record lookup across the lineage",
+   "fixture": "nx-lineage",
+   "shape": "records",
+   "route": "core",
+   "match": {
+    "ids": true
+   },
+   "round_trips": 1,
+   "first_ms": 20.5
+  },
+  {
+   "id": "ST-01",
+   "area": "state: ended then restarted",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 26.2
+  },
+  {
+   "id": "ST-02",
+   "area": "state: ended, not yet restarted",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 19.6
+  },
+  {
+   "id": "ST-03",
+   "area": "state: NOT_YET_KNOWN (corpus)",
+   "fixture": "e2-m-length-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 3,
+   "first_ms": 140.6,
+   "gold": {
+    "ref": "M-029 s2",
+    "checks": {
+     "status": true,
+     "holds": true
+    }
+   }
+  },
+  {
+   "id": "ST-04",
+   "area": "state: UNKNOWN (only an unreviewed claim)",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 3,
+   "first_ms": 21.9
+  },
+  {
+   "id": "ST-05",
+   "area": "state: acceptance rejected",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 3,
+   "first_ms": 39.1
+  },
+  {
+   "id": "ST-06",
+   "area": "state: before the rejection (as_of)",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 15.5
+  },
+  {
+   "id": "ST-07",
+   "area": "state: superseded",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 3,
+   "first_ms": 17.6
+  },
+  {
+   "id": "ST-08",
+   "area": "state: before the correction (as_of)",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 14.2
+  },
+  {
+   "id": "ST-09",
+   "area": "state: uncertain validity (inside the start window)",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 3,
+   "first_ms": 19.9
+  },
+  {
+   "id": "ST-10",
+   "area": "state: uncertain start, after the window",
+   "fixture": "nx-lineage",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 15.5
+  },
+  {
+   "id": "ST-11",
+   "area": "state: disputed identity link",
+   "fixture": "e2-xi-cycle-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 165.2,
+   "gold": {
+    "ref": "X-105 s3",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "ST-12",
+   "area": "state: the denial rejected",
+   "fixture": "e2-xi-cycle-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 40.5,
+   "gold": {
+    "ref": "X-107 s1",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "ST-13",
+   "area": "state: declared-slot dispute in holds",
+   "fixture": "e2-x-slot-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 191.7,
+   "gold": {
+    "ref": "X-031 s2",
+    "checks": {
+     "status": true,
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "ST-14",
+   "area": "state: identity closure membership",
+   "fixture": "e2-xi-cycle-1",
+   "shape": "holds",
+   "route": "core",
+   "match": {
+    "status": true,
+    "holds": true,
+    "support": true,
+    "conflicts": true,
+    "alternatives": true
+   },
+   "round_trips": 2,
+   "first_ms": 146.7,
+   "gold": {
+    "ref": "X-109 s5",
+    "checks": {
+     "holds": true,
+     "support": true
+    }
+   }
+  },
+  {
+   "id": "EV-01",
+   "area": "evidence: supporting and conflicting",
+   "fixture": "nx-lineage",
+   "shape": "evidence",
+   "route": "core",
+   "match": {
+    "status": true,
+    "for": true,
+    "against": true
+   },
+   "round_trips": 4,
+   "first_ms": 119.6
+  },
+  {
+   "id": "EV-02",
+   "area": "evidence through identity",
+   "fixture": "e2-xi-cycle-1",
+   "shape": "evidence",
+   "route": "core",
+   "match": {
+    "status": true,
+    "for": true,
+    "against": true
+   },
+   "round_trips": 4,
+   "first_ms": 75.1,
+   "gold": {
+    "ref": "X-108 s4",
+    "checks": {
+     "status": true
+    }
+   }
+  },
+  {
+   "id": "TV-01",
+   "area": "temporal validity: uncertain start",
+   "fixture": "nx-lineage",
+   "shape": "applicability",
+   "route": "core",
+   "match": {
+    "applicability": true
+   },
+   "round_trips": 2,
+   "first_ms": 41.0
+  },
+  {
+   "id": "TV-02",
+   "area": "temporal validity: half-open end",
+   "fixture": "nx-lineage",
+   "shape": "applicability",
+   "route": "core",
+   "match": {
+    "applicability": true
+   },
+   "round_trips": 2,
+   "first_ms": 10.1
+  },
+  {
+   "id": "TV-03",
+   "area": "temporal validity: restarted interval",
+   "fixture": "nx-lineage",
+   "shape": "applicability",
+   "route": "core",
+   "match": {
+    "applicability": true
+   },
+   "round_trips": 2,
+   "first_ms": 8.8
+  },
+  {
+   "id": "CI-01",
+   "area": "contextual identity: conflict blocks the class",
+   "fixture": "e2-xi-cycle-1",
+   "shape": "members",
+   "route": "core",
+   "match": {
+    "ids": true
+   },
+   "round_trips": 1,
+   "first_ms": 24.5
+  },
+  {
+   "id": "CI-02",
+   "area": "contextual identity: per perspective",
+   "fixture": "e2-xi-cycle-1",
+   "shape": "members",
+   "route": "core",
+   "match": {
+    "ids": true
+   },
+   "round_trips": 1,
+   "first_ms": 9.6
+  },
+  {
+   "id": "CI-03",
+   "area": "contextual identity: after the denial is rejected",
+   "fixture": "e2-xi-cycle-1",
+   "shape": "members",
+   "route": "core",
+   "match": {
+    "ids": true
+   },
+   "round_trips": 1,
+   "first_ms": 12.8
+  },
+  {
+   "id": "CI-04",
+   "area": "contextual identity: tree with an unreviewed link",
+   "fixture": "e2-xi-cycle-1",
+   "shape": "members",
+   "route": "core",
+   "match": {
+    "ids": true
+   },
+   "round_trips": 1,
+   "first_ms": 10.6
+  },
+  {
+   "id": "SR-01",
+   "area": "structural: epistemic parts",
+   "fixture": "nx-lineage",
+   "shape": "parts",
+   "route": "readers",
+   "match": {
+    "ids": true
+   },
+   "round_trips": 1,
+   "first_ms": 1137.6
+  },
+  {
+   "id": "SR-02",
+   "area": "structural: parts in a variant",
+   "fixture": "nx-lineage",
+   "shape": "parts",
+   "route": "readers",
+   "match": {
+    "ids": true
+   },
+   "round_trips": 1,
+   "first_ms": 96.1
+  },
+  {
+   "id": "CA-01",
+   "area": "causal: lifting at an earlier knowledge time",
+   "fixture": "e2-c-plant",
+   "shape": "causes",
+   "route": "readers",
+   "match": {
+    "entries": true,
+    "cause_occurrences": true
+   },
+   "round_trips": 4,
+   "first_ms": 436.5,
+   "gold": {
+    "ref": "C-003 s1",
+    "checks": {
+     "[*].cause": true
+    }
+   }
+  },
+  {
+   "id": "CA-02",
+   "area": "causal: occurrence-level causes",
+   "fixture": "e2-c-plant",
+   "shape": "causes",
+   "route": "readers",
+   "match": {
+    "entries": true,
+    "cause_occurrences": true
+   },
+   "round_trips": 4,
+   "first_ms": 309.8,
+   "gold": {
+    "ref": "C-005 s1",
+    "checks": {
+     "[*].cause": true
+    }
+   }
+  }
+ ]
+}

@@ -21,6 +21,7 @@ def main():
     ap.add_argument("--source", default="asked,judged,generated")
     ap.add_argument("--limit")
     ap.add_argument("--detail", action="store_true")
+    ap.add_argument("--all-queries", action="store_true")
     ap.add_argument("--out", default="differential")
     a = ap.parse_args()
     ids = a.ids or sorted(p.stem for d in ("benchmark/e1/fixtures", "benchmark/e2/fixtures", "benchmark/e2s/fixtures",
@@ -31,7 +32,7 @@ def main():
     for i in ids:
         for cmd in (uv + ["native/b1/harness/databases.py", i], uv + ["native/b1/harness/questions.py", i],
                     [sys.executable, "native/b1/harness/differential.py", i, "--source", a.source, "--out", "one"]
-                    + (["--detail"] if a.detail else [])
+                    + (["--detail"] if a.detail else []) + (["--all-queries"] if a.all_queries else [])
                     + (["--limit", a.limit] if a.limit else [])):
             r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             if r.returncode and "differential.py" not in cmd[1] or "server down" in r.stderr:
