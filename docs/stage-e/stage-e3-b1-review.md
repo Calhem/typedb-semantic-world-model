@@ -1,6 +1,6 @@
 # Stage E3-B1 review: the native core judgement library (LABS-1.082)
 
-Status: **built and checked, with one gate open: the one-hour sustained run has no valid result yet (§7). B2 has not
+Status: **built and checked, with one question open: whether server memory fully levels off (§7). B2 has not
 started.** 2026-12-17. Branch `feature/e3-b1-core`, created
 from `feature/e3-b0-native` (`5938b81`), not merged. No production code, production schema, retained database,
 evaluator, question, gold or historical fixture was changed, and no production path was replaced.
@@ -13,15 +13,16 @@ direction. Anything those two documents add is not covered here.
 - **TypeDB now decides `holds` on its own, and agrees with production every time it was asked.** 8,477 judgements
   over 78 worlds, 0 differences, 0 errors. Compared fields: status, truth value, support, conflicts, alternatives,
   evidence entries and attested-constraint citations.
-- **No instability was seen, but one gate is open.** The Mac slept during all three one-hour runs, so none counts. The
-  other gates pass: no crash, no wrong answer and no out-of-memory kill.
+- **No instability was seen; one memory question is open.** A valid one-hour run gave 181,420 judgements, 0 wrong and
+  0 panics. Memory rose late in that run and then went level, so a longer run is needed to call it settled. The other
+  gates pass: no crash, no wrong answer and no out-of-memory kill.
 - **Ordinary questions run at about production speed, with a few over target.** Outside the identity stress worlds, the median question takes 12 ms
   (a fact) or 21 ms (a slot), about the same as production. Slots meet their 150 ms target (p95), but 4 of the 37
   facts miss the stricter 25 ms target for ordinary questions; the slowest takes 45 ms.
 - **It does not meet the speed target for large identity groups.** Against a target of 150 ms, the slow questions
   take 0.16-0.22 s for groups of 20 names and 0.34-0.68 s for groups of 40 (p95).
 - **One rule is still applied outside TypeDB:** the order in which the three fallback questions are asked (§4).
-- **Recommendation:** accept B1 as the native core once the sustained run passes, keep production as it is, and then decide on
+- **Recommendation:** accept B1 as the native core once the memory question is settled, keep production as it is, and then decide on
   B2 (§9).
 
 ## 2. What was built
@@ -136,11 +137,16 @@ Full table: `native/b1/results/stability-shape.json`.
 
 | Gate | Result | Verdict |
 |---|---|---|
-| Sustained run, one hour | Three runs, all invalid because the Mac slept. The third reached 124,484 judgements in 61 minutes awake, 0 wrong and 0 panics, but slept 17 minutes partway. Memory rose from 0.97 GB to 1.16 GB by 60,000 judgements, then only to 1.19 GB | **open: must be repeated** |
+| Sustained run, one hour: answers | 181,420 judgements in 61 minutes with no sleep, 8 worlds, 0 wrong, 0 panics, no restart; p50 14.8 ms, p95 47.4 ms | pass |
+| Sustained run, one hour: memory | Resident memory about 770-790 MB from minute 6 to 43, then up to 968 MB by minute 54, then level to the end. The cause of the rise is not known, and live heap was not measured separately | **open: longer run needed** |
 | First executions | 100 new databases, 748 first executions, 0 wrong, 0 panics, 321 MB at the end. Repeated on the 1.5 GB server: the same counts, with correctness only, as the Mac slept during it | pass |
 | Schema and database churn | 100 library reinstalls and 100 databases recreated on the 1.5 GB server, 0 wrong, 0 panics, 245 MB to 329 MB, level through the second hundred. The 25-cycle run on a fresh server rose from 104 to 264 MB, which fits warm-up but cannot prove it alone | pass |
 | Server killed mid-question | 10 kills, 10 questions interrupted, 0 wrong before or after | pass |
 | Concurrency, 1, 4 and 8 clients | 1,600 judgements each, 0 wrong; 38, 103 and 158 per second; peak 387, 649 and 1,028 MB of 2.5 GB | pass |
+
+**Earlier sustained runs.** Three were invalid because the Mac slept. The third is kept as
+`stability-soak-invalid-slept.json`: it used a harder mix of 11 worlds, reached 124,484 judgements with 0 wrong, and its
+memory rose in steps from 0.97 GB to 1.19 GB, flattening as it went.
 
 **During development, two out-of-memory kills** happened on the 1.5 GB development server: the first version of the
 library, which expanded to about 25,000 calls (§3.10 of the TypeDB handover), and about 80 library versions installed
@@ -161,9 +167,9 @@ query that stops the server. It is kept out of this public repository until the 
 3. Identity groups of 20 names or more miss the speed target. The largest group in the evaluation worlds
    has 6 names (`e2-xi-cycle-1`).
 4. Everything outside `holds`: values, parts, places, causes and measurements (B2 to B5).
-5. The one-hour sustained run, until a valid repeat passes.
+5. Whether server memory fully levels off in long use, until a longer run settles it.
 
 **What replacing a production path would still need:** your approval, the fallback order in TypeDB or accepted as it
 is, the TypeDB team's answer on the recursive branch, and the evaluation suites run through the native path.
 
-**Decision requested, once the sustained run passes:** accept B1 and authorise planning B2, or ask for changes first.
+**Decision requested, once the memory question is settled:** accept B1 and authorise planning B2, or ask for changes first.
