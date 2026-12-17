@@ -1,0 +1,48 @@
+{
+ "mode": "concurrency",
+ "server": "wm-e3-typedb",
+ "start": "2026-12-16T21:00:03Z",
+ "fixtures": [
+  "nx-lineage",
+  "e2-x-slot-1",
+  "nx-random-1",
+  "nx-identity-10",
+  "org-offices",
+  "conf-location"
+ ],
+ "before": "running oom=false started=2026-12-16T20:59:58.956659715Z",
+ "1 clients": {
+  "judgements": 1600,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 38.3,
+  "p50_ms": 16.5,
+  "p95_ms": 92.4,
+  "peak_mb": 387,
+  "state": "running oom=false started=2026-12-16T21:00:32.500474133Z"
+ },
+ "4 clients": {
+  "judgements": 1600,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 103.1,
+  "p50_ms": 19.1,
+  "p95_ms": 114.5,
+  "peak_mb": 649,
+  "state": "running oom=false started=2026-12-16T21:01:21.483347586Z"
+ },
+ "8 clients": {
+  "judgements": 1600,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 157.5,
+  "p50_ms": 28.0,
+  "p95_ms": 112.1,
+  "peak_mb": 1028,
+  "state": "running oom=false started=2026-12-16T21:01:43.96462068Z"
+ },
+ "end": "2026-12-16T21:02:00Z",
+ "after": "running oom=false started=2026-12-16T21:01:43.96462068Z",
+ "panics": 0,
+ "memory_end": 1020
+}

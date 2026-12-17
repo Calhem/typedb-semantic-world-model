@@ -1,0 +1,19 @@
+{
+ "mode": "kill",
+ "server": "wm-e3-typedb",
+ "start": "2026-12-16T20:58:50Z",
+ "fixtures": [
+  "nx-random-1",
+  "nx-lineage",
+  "conf-location"
+ ],
+ "before": "running oom=false started=2026-12-16T20:44:12.247065555Z",
+ "kills": 10,
+ "interrupted": 10,
+ "wrong_before": 0,
+ "wrong_after": 0,
+ "end": "2026-12-16T21:00:02Z",
+ "after": "running oom=false started=2026-12-16T20:59:58.956659715Z",
+ "panics": 0,
+ "memory_end": 136
+}

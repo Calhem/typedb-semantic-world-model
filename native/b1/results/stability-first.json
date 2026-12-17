@@ -1,7 +1,7 @@
 {
  "mode": "first",
- "server": "wm-e3-dev",
- "start": "2026-12-16T22:41:47Z",
+ "server": "wm-e3-typedb",
+ "start": "2026-12-16T20:49:14Z",
  "fixtures": [
   "nx-random-1",
   "nx-lineage",
@@ -12,13 +12,13 @@
   "org-offices",
   "nx-identity-5"
  ],
- "before": "running oom=false started=2026-12-16T22:41:38.973569009Z",
+ "before": "running oom=false started=2026-12-16T20:44:12.247065555Z",
  "databases": 100,
  "first_executions": 748,
  "wrong": 0,
  "failures_count": 0,
- "end": "2026-12-16T23:00:37Z",
- "after": "running oom=false started=2026-12-16T22:41:38.973569009Z",
+ "end": "2026-12-16T20:58:42Z",
+ "after": "running oom=false started=2026-12-16T20:44:12.247065555Z",
  "panics": 0,
- "memory_end": 245
+ "memory_end": 321
 }
