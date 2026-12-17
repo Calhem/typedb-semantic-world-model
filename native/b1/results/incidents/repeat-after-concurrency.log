@@ -1,0 +1,67 @@
+== quiet shared 1
+PI-08 readers match {'[*].cause': True} 21794.2
+PI-10 readers match  1655.9
+CA-01 readers match {'[*].cause': True} 40385.0
+CA-02 readers match {'[*].cause': True} 87837.9
+== quiet canonical 1
+PI-08 readers match {'[*].cause': True} 10897.1
+PI-10 readers match  1767.1
+CA-01 readers match {'[*].cause': True} 16059.8
+CA-02 readers match {'[*].cause': True} 49505.2
+== quiet shared 2
+PI-08 readers match {'[*].cause': True} 858.8
+PI-10 readers match  1514.5
+CA-01 readers match {'[*].cause': True} 574.3
+CA-02 readers match {'[*].cause': True} 491.1
+== quiet canonical 2
+PI-08 readers match {'[*].cause': True} 17971.1
+PI-10 readers match  1666.7
+CA-01 readers match {'[*].cause': True} 23327.2
+CA-02 readers match {'[*].cause': True} 34055.4
+== quiet shared 3
+PI-08 readers match {'[*].cause': True} 1553.6
+PI-10 readers match  1731.9
+CA-01 readers match {'[*].cause': True} 1247.1
+CA-02 readers match {'[*].cause': True} 1247.6
+== quiet canonical 3
+PI-08 readers QueryError: [TSV17] Operation failed: transaction timeout.
+PI-10 readers match  1703.8
+CA-01 readers QueryError: [TSV17] Operation failed: transaction timeout.
+CA-02 readers QueryError: [TSV17] Operation failed: transaction timeout.
+== pipelines
+{"question": "all things", "form": "composed", "correct": true, "answers": 40, "first_ms": 106.2, "median_ms": 99.7, "max_ms": 109.9}
+{"question": "all things", "form": "pipeline", "correct": true, "answers": 40, "first_ms": 28.7, "median_ms": 28.6, "max_ms": 36.5}
+{"question": "one thing", "form": "composed", "correct": true, "answers": 1, "first_ms": 4.7, "median_ms": 3.3, "max_ms": 11.4}
+{"question": "one thing", "form": "pipeline", "correct": true, "answers": 1, "first_ms": 2.9, "median_ms": 1.9, "max_ms": 2.6}
+== repeat of the sequence
+1 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 8.5, 'p50_ms': 86.9, 'p95_ms': 272.2, 'max_ms': 1396.6, 'peak_mb': 812, 'state': 'running oom=false started=2026-12-17T21:49:16.311806763Z'}
+2 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 17.1, 'p50_ms': 85.2, 'p95_ms': 271.5, 'max_ms': 1202.9, 'peak_mb': 1178, 'state': 'running oom=false started=2026-12-17T21:52:34.348217049Z'}
+4 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 24.8, 'p50_ms': 98.0, 'p95_ms': 391.3, 'max_ms': 1351.0, 'peak_mb': 1524, 'state': 'running oom=false started=2026-12-17T21:54:17.626341583Z'}
+8 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 20.5, 'p50_ms': 236.8, 'p95_ms': 936.5, 'max_ms': 4808.9, 'peak_mb': 2538, 'state': 'running oom=false started=2026-12-17T21:55:31.638377548Z'}
+{"mode": "concurrency", "build": "canonical", "server": "wm-e3-typedb", "start": "2026-12-17T21:48:45Z", "fixtures": ["nx-lineage", "e2-x-slot-1", "nx-random-1", "nx-identity-10", "org-offices", "conf-location"], "before": "running oom=false started=2026-12-17
+state running exit=0 oom=false fin=2026-12-17T21:55:31.397059715Z
+2560151552 2562473984 anon 2535317504 file 8380416 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+-- shared after it, 1
+PI-08 readers match {'[*].cause': True} 5709.1
+PI-10 readers match  1671.0
+CA-01 readers match {'[*].cause': True} 5979.7
+CA-02 readers match {'[*].cause': True} 5524.6
+state running exit=0 oom=false fin=2026-12-17T21:55:31.397059715Z
+2599522304 2602184704 anon 2576707584 file 7479296 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+-- shared after it, 2
+PI-08 readers match {'[*].cause': True} 1158.1
+PI-10 readers match  1693.9
+CA-01 readers match {'[*].cause': True} 592.0
+CA-02 readers match {'[*].cause': True} 730.9
+state running exit=0 oom=false fin=2026-12-17T21:55:31.397059715Z
+2646044672 2649116672 anon 2616451072 file 7503872 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+-- shared after it, 3
+PI-08 readers match {'[*].cause': True} 1022.9
+PI-10 readers match  1658.1
+CA-01 readers match {'[*].cause': True} 783.3
+CA-02 readers match {'[*].cause': True} 816.6
+state running exit=0 oom=false fin=2026-12-17T21:55:31.397059715Z
+2642182144 2656219136 anon 2619060224 file 7516160 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+Thu Dec 17 21:58:25 UTC 2026
+2026-12-17 19:25:18 +0000 Sleep               	Entering Slee
+REP DONE

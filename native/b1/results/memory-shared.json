@@ -1,7 +1,7 @@
 {
  "build": "shared",
- "start": "2026-12-17T14:13:11Z",
- "before": "running oom=false started=2026-12-17T14:12:58.992363847Z",
+ "start": "2026-12-17T19:35:06Z",
+ "before": "running oom=false started=2026-12-17T19:34:53.691309045Z",
  "steps": [
   {
    "step": "server started",
@@ -14,453 +14,961 @@
   {
    "step": "worlds loaded, production answers recorded",
    "databases": 11,
-   "live": 154.6,
-   "kept": 13.4,
-   "resident": 153.2,
-   "trimmed": 150.9,
-   "live_after_trim": 154.6
+   "live": 204.0,
+   "kept": 12.0,
+   "resident": 152.5,
+   "trimmed": 151.2,
+   "live_after_trim": 204.0
   },
   {
    "step": "library installed in every database",
-   "live": 202.2,
-   "kept": 133.1,
-   "resident": 302.1,
-   "trimmed": 206.9,
-   "live_after_trim": 202.2
+   "live": 241.9,
+   "kept": 102.5,
+   "resident": 274.6,
+   "trimmed": 205.5,
+   "live_after_trim": 241.9
   },
   {
    "step": "every kind of question asked twice",
    "kinds": 74,
-   "live": 314.5,
-   "kept": 155.2,
-   "resident": 329.9,
-   "trimmed": 321.8,
-   "live_after_trim": 314.5
+   "live": 315.0,
+   "kept": 95.3,
+   "resident": 329.5,
+   "trimmed": 321.6,
+   "live_after_trim": 315.0
   },
   {
    "step": "one question repeated",
    "more": 500,
-   "live": 314.5,
-   "kept": 155.2,
-   "resident": 340.9,
+   "live": 315.1,
+   "kept": 95.3,
+   "resident": 330.1,
    "trimmed": 321.7,
-   "live_after_trim": 314.5
+   "live_after_trim": 315.1
   },
   {
    "step": "one question repeated",
    "more": 500,
-   "live": 314.5,
-   "kept": 155.2,
-   "resident": 338.6,
-   "trimmed": 321.8,
-   "live_after_trim": 314.5
+   "live": 315.1,
+   "kept": 95.3,
+   "resident": 330.0,
+   "trimmed": 321.7,
+   "live_after_trim": 315.1
   },
   {
    "step": "one question repeated",
    "more": 1000,
-   "live": 314.6,
-   "kept": 155.1,
-   "resident": 338.7,
-   "trimmed": 321.8,
-   "live_after_trim": 314.6
+   "live": 315.4,
+   "kept": 104.9,
+   "resident": 340.7,
+   "trimmed": 323.6,
+   "live_after_trim": 315.4
   },
   {
    "step": "one question repeated",
    "more": 2000,
-   "live": 314.6,
-   "kept": 155.1,
-   "resident": 338.8,
-   "trimmed": 321.8,
-   "live_after_trim": 314.6
+   "live": 315.4,
+   "kept": 105.0,
+   "resident": 332.3,
+   "trimmed": 323.8,
+   "live_after_trim": 315.4
   },
   {
    "step": "new question texts",
    "texts": 150,
-   "live": 349.5,
-   "kept": 152.0,
-   "resident": 387.1,
-   "trimmed": 360.2,
-   "live_after_trim": 349.6
+   "live": 353.4,
+   "kept": 113.3,
+   "resident": 382.5,
+   "trimmed": 365.3,
+   "live_after_trim": 353.4
   },
   {
    "step": "new question texts",
    "texts": 300,
-   "live": 391.5,
-   "kept": 185.7,
-   "resident": 466.8,
-   "trimmed": 403.2,
-   "live_after_trim": 391.5
+   "live": 395.1,
+   "kept": 143.8,
+   "resident": 457.9,
+   "trimmed": 409.1,
+   "live_after_trim": 395.1
   },
   {
    "step": "new question texts",
    "texts": 450,
-   "live": 441.9,
-   "kept": 196.6,
-   "resident": 574.0,
-   "trimmed": 454.2,
-   "live_after_trim": 441.9
+   "live": 448.8,
+   "kept": 158.4,
+   "resident": 528.8,
+   "trimmed": 462.5,
+   "live_after_trim": 448.8
   },
   {
    "step": "new question texts",
    "texts": 600,
-   "live": 471.4,
-   "kept": 194.5,
-   "resident": 606.3,
-   "trimmed": 486.2,
-   "live_after_trim": 471.4
+   "live": 478.0,
+   "kept": 156.6,
+   "resident": 558.0,
+   "trimmed": 492.2,
+   "live_after_trim": 478.0
   },
   {
    "step": "new question texts",
    "texts": 750,
-   "live": 514.1,
-   "kept": 151.8,
-   "resident": 605.4,
-   "trimmed": 526.4,
-   "live_after_trim": 514.1
+   "live": 518.9,
+   "kept": 117.9,
+   "resident": 559.3,
+   "trimmed": 533.0,
+   "live_after_trim": 518.9
   },
   {
    "step": "new question texts",
    "texts": 900,
-   "live": 538.6,
-   "kept": 128.3,
-   "resident": 583.7,
-   "trimmed": 553.9,
-   "live_after_trim": 538.6
+   "live": 541.7,
+   "kept": 105.6,
+   "resident": 575.7,
+   "trimmed": 558.3,
+   "live_after_trim": 541.7
   },
   {
    "step": "new question texts",
    "texts": 1050,
-   "live": 572.0,
-   "kept": 97.2,
-   "resident": 617.1,
-   "trimmed": 584.4,
-   "live_after_trim": 572.0
+   "live": 572.8,
+   "kept": 96.9,
+   "resident": 602.5,
+   "trimmed": 585.2,
+   "live_after_trim": 572.8
   },
   {
    "step": "new question texts",
    "texts": 1200,
-   "live": 626.6,
-   "kept": 78.0,
-   "resident": 659.1,
-   "trimmed": 636.6,
-   "live_after_trim": 626.6
+   "live": 627.7,
+   "kept": 89.9,
+   "resident": 656.0,
+   "trimmed": 642.4,
+   "live_after_trim": 627.7
   },
   {
    "step": "new question texts",
    "texts": 1327,
-   "live": 655.9,
-   "kept": 62.0,
-   "resident": 684.7,
-   "trimmed": 666.0,
-   "live_after_trim": 655.9
+   "live": 660.8,
+   "kept": 77.9,
+   "resident": 682.3,
+   "trimmed": 675.2,
+   "live_after_trim": 660.8
   },
   {
    "step": "whole mix again",
    "passes": 1,
    "judgements": 1327,
-   "seconds": 48,
-   "live": 662.2,
-   "kept": 170.7,
-   "resident": 802.4
+   "seconds": 34,
+   "live": 662.1,
+   "kept": 141.5,
+   "resident": 757.9
   },
   {
    "step": "whole mix again",
    "passes": 2,
    "judgements": 2654,
-   "seconds": 100,
-   "live": 655.1,
-   "kept": 185.6,
-   "resident": 810.2
+   "seconds": 69,
+   "live": 665.6,
+   "kept": 191.6,
+   "resident": 823.6
   },
   {
    "step": "whole mix again",
    "passes": 3,
    "judgements": 3981,
-   "seconds": 151,
-   "live": 657.1,
-   "kept": 183.6,
-   "resident": 810.5
+   "seconds": 107,
+   "live": 663.3,
+   "kept": 193.9,
+   "resident": 823.6
   },
   {
    "step": "whole mix again",
    "passes": 4,
    "judgements": 5308,
-   "seconds": 203,
-   "live": 652.9,
-   "kept": 187.8,
-   "resident": 810.9
+   "seconds": 143,
+   "live": 666.5,
+   "kept": 190.6,
+   "resident": 824.7
   },
   {
    "step": "whole mix again",
    "passes": 5,
    "judgements": 6635,
-   "seconds": 279,
-   "live": 653.3,
-   "kept": 189.5,
-   "resident": 813.9,
-   "trimmed": 685.3,
-   "live_after_trim": 653.3
+   "seconds": 181,
+   "live": 657.0,
+   "kept": 200.2,
+   "resident": 825.0,
+   "trimmed": 684.8,
+   "live_after_trim": 657.0
   },
   {
    "step": "whole mix again",
    "passes": 6,
    "judgements": 7962,
-   "seconds": 337,
-   "live": 652.2,
-   "kept": 202.0,
-   "resident": 805.4
+   "seconds": 218,
+   "live": 656.6,
+   "kept": 197.8,
+   "resident": 747.2
   },
   {
    "step": "whole mix again",
    "passes": 7,
    "judgements": 9289,
-   "seconds": 391,
-   "live": 654.7,
-   "kept": 205.5,
-   "resident": 813.9
+   "seconds": 256,
+   "live": 657.5,
+   "kept": 197.0,
+   "resident": 752.5
   },
   {
    "step": "whole mix again",
    "passes": 8,
    "judgements": 10616,
-   "seconds": 450,
-   "live": 656.8,
-   "kept": 220.1,
-   "resident": 830.8
+   "seconds": 304,
+   "live": 655.4,
+   "kept": 199.2,
+   "resident": 772.8
   },
   {
    "step": "whole mix again",
    "passes": 9,
    "judgements": 11943,
-   "seconds": 505,
-   "live": 653.2,
-   "kept": 225.4,
-   "resident": 833.4
+   "seconds": 346,
+   "live": 656.2,
+   "kept": 198.3,
+   "resident": 807.2
   },
   {
    "step": "whole mix again",
    "passes": 10,
    "judgements": 13270,
-   "seconds": 565,
-   "live": 653.1,
-   "kept": 225.6,
-   "resident": 833.4,
-   "trimmed": 694.0,
-   "live_after_trim": 653.1
+   "seconds": 391,
+   "live": 653.8,
+   "kept": 200.8,
+   "resident": 807.8,
+   "trimmed": 684.5,
+   "live_after_trim": 653.8
   },
   {
    "step": "whole mix again",
    "passes": 11,
    "judgements": 14597,
-   "seconds": 624,
-   "live": 653.9,
-   "kept": 225.2,
-   "resident": 806.5
+   "seconds": 435,
+   "live": 656.2,
+   "kept": 197.4,
+   "resident": 741.9
   },
   {
    "step": "whole mix again",
    "passes": 12,
    "judgements": 15924,
-   "seconds": 678,
-   "live": 655.2,
-   "kept": 224.9,
-   "resident": 817.3
+   "seconds": 476,
+   "live": 659.3,
+   "kept": 194.3,
+   "resident": 772.2
   },
   {
    "step": "whole mix again",
    "passes": 13,
    "judgements": 17251,
-   "seconds": 737,
-   "live": 651.0,
-   "kept": 222.1,
-   "resident": 821.7
+   "seconds": 519,
+   "live": 656.7,
+   "kept": 196.9,
+   "resident": 773.5
   },
   {
    "step": "whole mix again",
    "passes": 14,
    "judgements": 18578,
-   "seconds": 818,
-   "live": 652.3,
-   "kept": 221.2,
-   "resident": 822.4
+   "seconds": 560,
+   "live": 652.1,
+   "kept": 201.5,
+   "resident": 775.0
   },
   {
    "step": "whole mix again",
    "passes": 15,
    "judgements": 19905,
-   "seconds": 897,
-   "live": 654.1,
-   "kept": 219.4,
-   "resident": 823.3,
-   "trimmed": 690.8,
-   "live_after_trim": 654.1
+   "seconds": 604,
+   "live": 652.8,
+   "kept": 200.8,
+   "resident": 775.6,
+   "trimmed": 685.6,
+   "live_after_trim": 652.8
   },
   {
    "step": "whole mix again",
    "passes": 16,
    "judgements": 21232,
-   "seconds": 966,
-   "live": 649.2,
-   "kept": 224.3,
-   "resident": 803.3
+   "seconds": 647,
+   "live": 656.7,
+   "kept": 196.9,
+   "resident": 810.2
   },
   {
    "step": "whole mix again",
    "passes": 17,
    "judgements": 22559,
-   "seconds": 1034,
-   "live": 653.3,
-   "kept": 220.5,
-   "resident": 812.3
+   "seconds": 695,
+   "live": 652.1,
+   "kept": 201.5,
+   "resident": 810.6
   },
   {
    "step": "whole mix again",
    "passes": 18,
    "judgements": 23886,
-   "seconds": 1163,
-   "live": 647.5,
-   "kept": 295.7,
-   "resident": 882.3
+   "seconds": 740,
+   "live": 658.5,
+   "kept": 195.1,
+   "resident": 811.7
   },
   {
    "step": "whole mix again",
    "passes": 19,
    "judgements": 25213,
-   "seconds": 1228,
-   "live": 654.2,
-   "kept": 312.7,
-   "resident": 906.8
+   "seconds": 785,
+   "live": 658.3,
+   "kept": 195.3,
+   "resident": 812.3
   },
   {
    "step": "whole mix again",
    "passes": 20,
    "judgements": 26540,
-   "seconds": 1299,
-   "live": 648.5,
-   "kept": 344.3,
-   "resident": 934.7,
-   "trimmed": 711.5,
-   "live_after_trim": 648.5
+   "seconds": 829,
+   "live": 656.5,
+   "kept": 197.1,
+   "resident": 813.3,
+   "trimmed": 688.0,
+   "live_after_trim": 656.5
   },
   {
    "step": "whole mix again",
    "passes": 21,
    "judgements": 27867,
-   "seconds": 1369,
-   "live": 652.9,
-   "kept": 336.7,
-   "resident": 847.8
+   "seconds": 874,
+   "live": 651.5,
+   "kept": 202.1,
+   "resident": 756.7
   },
   {
    "step": "whole mix again",
    "passes": 22,
    "judgements": 29194,
-   "seconds": 1440,
-   "live": 650.1,
-   "kept": 346.8,
-   "resident": 861.4
+   "seconds": 914,
+   "live": 664.4,
+   "kept": 193.1,
+   "resident": 811.7
   },
   {
    "step": "whole mix again",
    "passes": 23,
    "judgements": 30521,
-   "seconds": 1502,
-   "live": 653.7,
-   "kept": 353.7,
-   "resident": 872.1
+   "seconds": 964,
+   "live": 660.0,
+   "kept": 197.6,
+   "resident": 813.3
   },
   {
    "step": "whole mix again",
    "passes": 24,
    "judgements": 31848,
-   "seconds": 1574,
-   "live": 650.1,
-   "kept": 357.3,
-   "resident": 877.5
+   "seconds": 1009,
+   "live": 657.2,
+   "kept": 200.3,
+   "resident": 814.1
   },
   {
    "step": "whole mix again",
    "passes": 25,
    "judgements": 33175,
-   "seconds": 1654,
-   "live": 651.3,
-   "kept": 356.1,
-   "resident": 918.0,
-   "trimmed": 715.1,
-   "live_after_trim": 651.3
+   "seconds": 1052,
+   "live": 662.6,
+   "kept": 195.0,
+   "resident": 814.4,
+   "trimmed": 700.1,
+   "live_after_trim": 662.6
   },
   {
    "step": "whole mix again",
    "passes": 26,
    "judgements": 34502,
-   "seconds": 1729,
-   "live": 656.8,
-   "kept": 350.6,
-   "resident": 853.2
+   "seconds": 1097,
+   "live": 660.6,
+   "kept": 196.9,
+   "resident": 756.8
   },
   {
    "step": "whole mix again",
    "passes": 27,
    "judgements": 35829,
-   "seconds": 1788,
-   "live": 654.7,
-   "kept": 364.5,
-   "resident": 866.4
+   "seconds": 1133,
+   "live": 665.0,
+   "kept": 212.3,
+   "resident": 819.6
   },
   {
    "step": "whole mix again",
    "passes": 28,
    "judgements": 37156,
-   "seconds": 1864,
-   "live": 651.7,
-   "kept": 374.0,
-   "resident": 873.2
+   "seconds": 1176,
+   "live": 658.5,
+   "kept": 237.3,
+   "resident": 861.9
   },
   {
    "step": "whole mix again",
    "passes": 29,
    "judgements": 38483,
-   "seconds": 1946,
-   "live": 652.9,
-   "kept": 365.1,
-   "resident": 865.7
+   "seconds": 1220,
+   "live": 660.7,
+   "kept": 235.0,
+   "resident": 863.7
   },
   {
    "step": "whole mix again",
    "passes": 30,
    "judgements": 39810,
-   "seconds": 2034,
-   "live": 652.5,
-   "kept": 365.5,
-   "resident": 878.0,
-   "trimmed": 716.8,
-   "live_after_trim": 652.5
+   "seconds": 1262,
+   "live": 659.6,
+   "kept": 236.1,
+   "resident": 864.1,
+   "trimmed": 704.0,
+   "live_after_trim": 659.6
   },
   {
    "step": "whole mix again",
    "passes": 31,
    "judgements": 41137,
-   "seconds": 2135,
-   "live": 652.1,
-   "kept": 365.9,
-   "resident": 828.5
+   "seconds": 1307,
+   "live": 655.6,
+   "kept": 240.2,
+   "resident": 763.7
+  },
+  {
+   "step": "whole mix again",
+   "passes": 32,
+   "judgements": 42464,
+   "seconds": 1349,
+   "live": 664.5,
+   "kept": 231.2,
+   "resident": 814.0
+  },
+  {
+   "step": "whole mix again",
+   "passes": 33,
+   "judgements": 43791,
+   "seconds": 1390,
+   "live": 660.2,
+   "kept": 235.5,
+   "resident": 853.3
+  },
+  {
+   "step": "whole mix again",
+   "passes": 34,
+   "judgements": 45118,
+   "seconds": 1433,
+   "live": 667.3,
+   "kept": 228.5,
+   "resident": 863.9
+  },
+  {
+   "step": "whole mix again",
+   "passes": 35,
+   "judgements": 46445,
+   "seconds": 1475,
+   "live": 665.4,
+   "kept": 230.4,
+   "resident": 881.5,
+   "trimmed": 735.9,
+   "live_after_trim": 665.4
+  },
+  {
+   "step": "whole mix again",
+   "passes": 36,
+   "judgements": 47772,
+   "seconds": 1520,
+   "live": 657.5,
+   "kept": 238.3,
+   "resident": 801.3
+  },
+  {
+   "step": "whole mix again",
+   "passes": 37,
+   "judgements": 49099,
+   "seconds": 1562,
+   "live": 662.8,
+   "kept": 233.0,
+   "resident": 845.1
+  },
+  {
+   "step": "whole mix again",
+   "passes": 38,
+   "judgements": 50426,
+   "seconds": 1600,
+   "live": 653.4,
+   "kept": 242.4,
+   "resident": 901.7
+  },
+  {
+   "step": "whole mix again",
+   "passes": 39,
+   "judgements": 51753,
+   "seconds": 1642,
+   "live": 655.6,
+   "kept": 240.2,
+   "resident": 937.2
+  },
+  {
+   "step": "whole mix again",
+   "passes": 40,
+   "judgements": 53080,
+   "seconds": 1686,
+   "live": 660.3,
+   "kept": 235.5,
+   "resident": 964.7,
+   "trimmed": 815.4,
+   "live_after_trim": 660.3
+  },
+  {
+   "step": "whole mix again",
+   "passes": 41,
+   "judgements": 54407,
+   "seconds": 1729,
+   "live": 666.8,
+   "kept": 229.0,
+   "resident": 886.2
+  },
+  {
+   "step": "whole mix again",
+   "passes": 42,
+   "judgements": 55734,
+   "seconds": 1774,
+   "live": 657.5,
+   "kept": 238.3,
+   "resident": 894.1
+  },
+  {
+   "step": "whole mix again",
+   "passes": 43,
+   "judgements": 57061,
+   "seconds": 1819,
+   "live": 656.7,
+   "kept": 239.1,
+   "resident": 912.7
+  },
+  {
+   "step": "whole mix again",
+   "passes": 44,
+   "judgements": 58388,
+   "seconds": 1862,
+   "live": 664.7,
+   "kept": 231.1,
+   "resident": 913.4
+  },
+  {
+   "step": "whole mix again",
+   "passes": 45,
+   "judgements": 59715,
+   "seconds": 1904,
+   "live": 665.0,
+   "kept": 230.8,
+   "resident": 921.7,
+   "trimmed": 839.9,
+   "live_after_trim": 665.0
+  },
+  {
+   "step": "whole mix again",
+   "passes": 46,
+   "judgements": 61042,
+   "seconds": 1948,
+   "live": 659.8,
+   "kept": 236.0,
+   "resident": 891.8
+  },
+  {
+   "step": "whole mix again",
+   "passes": 47,
+   "judgements": 62369,
+   "seconds": 1989,
+   "live": 655.3,
+   "kept": 240.5,
+   "resident": 893.4
+  },
+  {
+   "step": "whole mix again",
+   "passes": 48,
+   "judgements": 63696,
+   "seconds": 2028,
+   "live": 664.1,
+   "kept": 231.7,
+   "resident": 896.6
+  },
+  {
+   "step": "whole mix again",
+   "passes": 49,
+   "judgements": 65023,
+   "seconds": 2068,
+   "live": 661.7,
+   "kept": 234.1,
+   "resident": 906.1
+  },
+  {
+   "step": "whole mix again",
+   "passes": 50,
+   "judgements": 66350,
+   "seconds": 2108,
+   "live": 664.8,
+   "kept": 231.0,
+   "resident": 906.5,
+   "trimmed": 836.5,
+   "live_after_trim": 664.8
+  },
+  {
+   "step": "whole mix again",
+   "passes": 51,
+   "judgements": 67677,
+   "seconds": 2148,
+   "live": 662.1,
+   "kept": 233.7,
+   "resident": 939.8
+  },
+  {
+   "step": "whole mix again",
+   "passes": 52,
+   "judgements": 69004,
+   "seconds": 2194,
+   "live": 654.3,
+   "kept": 241.5,
+   "resident": 940.4
+  },
+  {
+   "step": "whole mix again",
+   "passes": 53,
+   "judgements": 70331,
+   "seconds": 2239,
+   "live": 656.8,
+   "kept": 239.0,
+   "resident": 945.2
+  },
+  {
+   "step": "whole mix again",
+   "passes": 54,
+   "judgements": 71658,
+   "seconds": 2281,
+   "live": 656.1,
+   "kept": 239.7,
+   "resident": 945.8
+  },
+  {
+   "step": "whole mix again",
+   "passes": 55,
+   "judgements": 72985,
+   "seconds": 2323,
+   "live": 663.0,
+   "kept": 232.8,
+   "resident": 946.6,
+   "trimmed": 834.8,
+   "live_after_trim": 663.0
+  },
+  {
+   "step": "whole mix again",
+   "passes": 56,
+   "judgements": 74312,
+   "seconds": 2365,
+   "live": 657.2,
+   "kept": 238.6,
+   "resident": 947.4
+  },
+  {
+   "step": "whole mix again",
+   "passes": 57,
+   "judgements": 75639,
+   "seconds": 2408,
+   "live": 662.2,
+   "kept": 233.6,
+   "resident": 975.0
+  },
+  {
+   "step": "whole mix again",
+   "passes": 58,
+   "judgements": 76966,
+   "seconds": 2454,
+   "live": 657.4,
+   "kept": 238.4,
+   "resident": 975.6
+  },
+  {
+   "step": "whole mix again",
+   "passes": 59,
+   "judgements": 78293,
+   "seconds": 2499,
+   "live": 653.3,
+   "kept": 242.5,
+   "resident": 975.6
+  },
+  {
+   "step": "whole mix again",
+   "passes": 60,
+   "judgements": 79620,
+   "seconds": 2544,
+   "live": 661.0,
+   "kept": 234.8,
+   "resident": 975.9,
+   "trimmed": 832.0,
+   "live_after_trim": 661.0
+  },
+  {
+   "step": "whole mix again",
+   "passes": 61,
+   "judgements": 80947,
+   "seconds": 2587,
+   "live": 657.3,
+   "kept": 238.5,
+   "resident": 887.8
+  },
+  {
+   "step": "whole mix again",
+   "passes": 62,
+   "judgements": 82274,
+   "seconds": 2630,
+   "live": 662.7,
+   "kept": 233.1,
+   "resident": 890.5
+  },
+  {
+   "step": "whole mix again",
+   "passes": 63,
+   "judgements": 83601,
+   "seconds": 2671,
+   "live": 665.6,
+   "kept": 230.2,
+   "resident": 892.1
+  },
+  {
+   "step": "whole mix again",
+   "passes": 64,
+   "judgements": 84928,
+   "seconds": 2713,
+   "live": 658.3,
+   "kept": 237.5,
+   "resident": 898.7
+  },
+  {
+   "step": "whole mix again",
+   "passes": 65,
+   "judgements": 86255,
+   "seconds": 2754,
+   "live": 658.1,
+   "kept": 237.7,
+   "resident": 898.7,
+   "trimmed": 831.8,
+   "live_after_trim": 658.1
+  },
+  {
+   "step": "whole mix again",
+   "passes": 66,
+   "judgements": 87582,
+   "seconds": 2797,
+   "live": 656.7,
+   "kept": 239.1,
+   "resident": 932.2
+  },
+  {
+   "step": "whole mix again",
+   "passes": 67,
+   "judgements": 88909,
+   "seconds": 2840,
+   "live": 664.6,
+   "kept": 231.2,
+   "resident": 944.3
+  },
+  {
+   "step": "whole mix again",
+   "passes": 68,
+   "judgements": 90236,
+   "seconds": 2880,
+   "live": 661.4,
+   "kept": 234.4,
+   "resident": 952.5
+  },
+  {
+   "step": "whole mix again",
+   "passes": 69,
+   "judgements": 91563,
+   "seconds": 2916,
+   "live": 667.9,
+   "kept": 227.9,
+   "resident": 971.3
+  },
+  {
+   "step": "whole mix again",
+   "passes": 70,
+   "judgements": 92890,
+   "seconds": 2954,
+   "live": 660.3,
+   "kept": 235.5,
+   "resident": 991.9,
+   "trimmed": 845.5,
+   "live_after_trim": 660.3
+  },
+  {
+   "step": "whole mix again",
+   "passes": 71,
+   "judgements": 94217,
+   "seconds": 2992,
+   "live": 665.2,
+   "kept": 247.4,
+   "resident": 909.8
+  },
+  {
+   "step": "whole mix again",
+   "passes": 72,
+   "judgements": 95544,
+   "seconds": 3042,
+   "live": 657.6,
+   "kept": 255.0,
+   "resident": 959.1
+  },
+  {
+   "step": "whole mix again",
+   "passes": 73,
+   "judgements": 96871,
+   "seconds": 3092,
+   "live": 662.9,
+   "kept": 249.7,
+   "resident": 964.0
+  },
+  {
+   "step": "whole mix again",
+   "passes": 74,
+   "judgements": 98198,
+   "seconds": 3139,
+   "live": 663.4,
+   "kept": 249.2,
+   "resident": 972.9
+  },
+  {
+   "step": "whole mix again",
+   "passes": 75,
+   "judgements": 99525,
+   "seconds": 3184,
+   "live": 660.1,
+   "kept": 252.5,
+   "resident": 979.8,
+   "trimmed": 840.3,
+   "live_after_trim": 660.1
+  },
+  {
+   "step": "whole mix again",
+   "passes": 76,
+   "judgements": 100852,
+   "seconds": 3224,
+   "live": 665.1,
+   "kept": 247.5,
+   "resident": 903.8
+  },
+  {
+   "step": "whole mix again",
+   "passes": 77,
+   "judgements": 102179,
+   "seconds": 3267,
+   "live": 658.9,
+   "kept": 253.7,
+   "resident": 929.9
+  },
+  {
+   "step": "whole mix again",
+   "passes": 78,
+   "judgements": 103506,
+   "seconds": 3314,
+   "live": 651.1,
+   "kept": 261.5,
+   "resident": 958.5
+  },
+  {
+   "step": "whole mix again",
+   "passes": 79,
+   "judgements": 104833,
+   "seconds": 3360,
+   "live": 660.1,
+   "kept": 252.5,
+   "resident": 960.7
+  },
+  {
+   "step": "whole mix again",
+   "passes": 80,
+   "judgements": 106160,
+   "seconds": 3405,
+   "live": 662.3,
+   "kept": 250.3,
+   "resident": 967.6,
+   "trimmed": 839.4,
+   "live_after_trim": 662.3
+  },
+  {
+   "step": "whole mix again",
+   "passes": 81,
+   "judgements": 107487,
+   "seconds": 3450,
+   "live": 655.6,
+   "kept": 257.0,
+   "resident": 891.5
+  },
+  {
+   "step": "whole mix again",
+   "passes": 82,
+   "judgements": 108814,
+   "seconds": 3493,
+   "live": 661.5,
+   "kept": 251.1,
+   "resident": 894.6
+  },
+  {
+   "step": "whole mix again",
+   "passes": 83,
+   "judgements": 110141,
+   "seconds": 3533,
+   "live": 666.3,
+   "kept": 246.3,
+   "resident": 953.3
+  },
+  {
+   "step": "whole mix again",
+   "passes": 84,
+   "judgements": 111468,
+   "seconds": 3573,
+   "live": 663.8,
+   "kept": 248.8,
+   "resident": 972.7
+  },
+  {
+   "step": "whole mix again",
+   "passes": 85,
+   "judgements": 112795,
+   "seconds": 3617,
+   "live": 658.3,
+   "kept": 254.4,
+   "resident": 972.8,
+   "trimmed": 838.6,
+   "live_after_trim": 658.3
   },
   {
    "step": "end of the long run",
-   "judgements": 41137,
-   "live": 652.1,
-   "kept": 365.9,
-   "resident": 828.5,
-   "trimmed": 715.1,
-   "live_after_trim": 652.1
+   "judgements": 112795,
+   "live": 658.3,
+   "kept": 254.4,
+   "resident": 838.6,
+   "trimmed": 838.6,
+   "live_after_trim": 658.3
   },
   {
    "step": "every database deleted",
-   "live": 8.9,
-   "kept": 945.0,
-   "resident": 707.9,
-   "trimmed": 38.3,
-   "live_after_trim": 8.9
+   "live": 9.1,
+   "kept": 903.5,
+   "resident": 786.1,
+   "trimmed": 111.9,
+   "live_after_trim": 9.2
   }
  ],
  "peak_per_question": [
@@ -468,84 +976,84 @@
    "fixture": "nx-identity-10",
    "type": "located-at",
    "kind": "slot ASSERTED",
-   "needs": 66.2,
+   "needs": 66.7,
    "left_live": 0.0
   },
   {
    "fixture": "nx-identity-10",
    "type": "located-at",
    "kind": "slot DISPUTED conflict",
-   "needs": 66.0,
+   "needs": 66.5,
    "left_live": 0.0
   },
   {
    "fixture": "nx-random-2",
    "type": "located-at",
    "kind": "slot ASSERTED",
-   "needs": 64.3,
-   "left_live": 0.0
+   "needs": 65.0,
+   "left_live": 0.2
   },
   {
    "fixture": "nx-random-2",
    "type": "located-at",
    "kind": "slot DISPUTED conflict",
-   "needs": 63.4,
-   "left_live": -1.0
+   "needs": 64.1,
+   "left_live": 0.0
   },
   {
    "fixture": "nx-random-2",
    "type": "located-at",
    "kind": "slot INFERRED",
-   "needs": 60.3,
-   "left_live": 0.0
+   "needs": 60.8,
+   "left_live": -4.1
   },
   {
    "fixture": "nx-identity-10",
    "type": "part-of",
    "kind": "DISPUTED",
-   "needs": 58.1,
-   "left_live": 0.0
-  },
-  {
-   "fixture": "nx-random-2",
-   "type": "located-at",
-   "kind": "slot DISPUTED",
-   "needs": 57.3,
+   "needs": 58.7,
    "left_live": 0.0
   },
   {
    "fixture": "nx-identity-10",
    "type": "classified-as",
    "kind": "UNKNOWN",
-   "needs": 55.5,
+   "needs": 56.1,
    "left_live": 0.0
   },
   {
    "fixture": "nx-identity-10",
    "type": "located-at",
    "kind": "slot INFERRED",
-   "needs": 51.9,
-   "left_live": 0.0
+   "needs": 52.5,
+   "left_live": 0.1
   },
   {
    "fixture": "nx-identity-10",
    "type": "located-at",
    "kind": "slot NOT_YET_KNOWN",
-   "needs": 51.0,
+   "needs": 51.3,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "nx-random-2",
+   "type": "located-at",
+   "kind": "slot DISPUTED",
+   "needs": 45.1,
    "left_live": 0.0
   },
   {
    "fixture": "nx-random-1",
    "type": "located-at",
    "kind": "slot INFERRED",
-   "needs": 34.0,
+   "needs": 34.7,
    "left_live": 0.0
   },
   {
    "fixture": "nx-random-1",
    "type": "located-at",
    "kind": "slot NOT_YET_KNOWN",
-   "needs": 32.0,
+   "needs": 32.5,
    "left_live": 0.0
   },
   {
@@ -557,58 +1065,58 @@
   },
   {
    "fixture": "nx-random-1",
-   "type": "located-at",
-   "kind": "slot DISPUTED conflict",
-   "needs": 26.1,
-   "left_live": -1.0
+   "type": "office-holding",
+   "kind": "STIPULATED",
+   "needs": 23.2,
+   "left_live": 0.0
   },
   {
    "fixture": "x-reorg",
    "type": "office-holding",
    "kind": "DISPUTED conflict",
-   "needs": 23.2,
+   "needs": 23.1,
    "left_live": 0.0
   },
   {
    "fixture": "nx-random-1",
-   "type": "office-holding",
-   "kind": "STIPULATED",
-   "needs": 22.9,
-   "left_live": 0.0
+   "type": "located-at",
+   "kind": "slot DISPUTED conflict",
+   "needs": 22.5,
+   "left_live": -4.2
   },
   {
    "fixture": "nx-random-1",
    "type": "office-holding",
    "kind": "UNKNOWN",
-   "needs": 21.7,
-   "left_live": 0.0
-  },
-  {
-   "fixture": "nx-random-2",
-   "type": "located-at",
-   "kind": "slot NOT_YET_KNOWN",
-   "needs": 19.7,
-   "left_live": 0.0
-  },
-  {
-   "fixture": "id-4",
-   "type": "located-at",
-   "kind": "slot DISPUTED conflict",
-   "needs": 19.5,
+   "needs": 22.0,
    "left_live": 0.0
   },
   {
    "fixture": "nx-random-2",
    "type": "located-at",
    "kind": "slot UNKNOWN",
-   "needs": 19.1,
+   "needs": 19.7,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "nx-random-2",
+   "type": "located-at",
+   "kind": "slot NOT_YET_KNOWN",
+   "needs": 19.5,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "id-4",
+   "type": "located-at",
+   "kind": "slot DISPUTED conflict",
+   "needs": 19.4,
    "left_live": 0.0
   },
   {
    "fixture": "org-offices",
    "type": "office-holding",
    "kind": "DISPUTED conflict",
-   "needs": 19.1,
+   "needs": 19.2,
    "left_live": 0.0
   },
   {
@@ -622,14 +1130,14 @@
    "fixture": "nx-random-1",
    "type": "classified-as",
    "kind": "NOT_YET_KNOWN",
-   "needs": 18.4,
-   "left_live": -1.0
+   "needs": 18.8,
+   "left_live": 0.0
   },
   {
    "fixture": "e2-x-slot-1",
    "type": "located-at",
    "kind": "slot INFERRED",
-   "needs": 18.2,
+   "needs": 18.7,
    "left_live": 0.0
   },
   {
@@ -650,64 +1158,64 @@
    "fixture": "e2-x-slot-1",
    "type": "located-at",
    "kind": "slot DISPUTED conflict",
-   "needs": 16.5,
+   "needs": 16.6,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "nx-random-1",
+   "type": "located-at",
+   "kind": "slot UNKNOWN",
+   "needs": 16.4,
    "left_live": 0.0
   },
   {
    "fixture": "e2-x-slot-1",
    "type": "located-at",
    "kind": "slot ASSERTED",
-   "needs": 16.3,
-   "left_live": 0.1
-  },
-  {
-   "fixture": "nx-random-1",
-   "type": "located-at",
-   "kind": "slot UNKNOWN",
    "needs": 16.2,
-   "left_live": 0.0
+   "left_live": -0.1
   },
   {
    "fixture": "conf-location",
    "type": "located-at",
    "kind": "slot INFERRED",
-   "needs": 15.9,
-   "left_live": 0.0
-  },
-  {
-   "fixture": "temp-6",
-   "type": "located-at",
-   "kind": "slot INFERRED",
-   "needs": 15.3,
+   "needs": 15.8,
    "left_live": 0.0
   },
   {
    "fixture": "nx-identity-10",
    "type": "located-at",
    "kind": "slot UNKNOWN",
-   "needs": 15.0,
+   "needs": 15.1,
    "left_live": 0.0
   },
   {
-   "fixture": "id-4",
+   "fixture": "temp-6",
    "type": "located-at",
-   "kind": "slot ASSERTED",
-   "needs": 14.4,
+   "kind": "slot INFERRED",
+   "needs": 15.1,
    "left_live": 0.0
   },
   {
    "fixture": "e2-x-slot-1",
    "type": "located-at",
    "kind": "slot UNKNOWN",
-   "needs": 14.3,
+   "needs": 14.5,
    "left_live": 0.0
   },
   {
    "fixture": "nx-random-1",
    "type": "located-at",
    "kind": "slot ASSERTED",
-   "needs": 14.2,
-   "left_live": -1.0
+   "needs": 14.4,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "id-4",
+   "type": "located-at",
+   "kind": "slot ASSERTED",
+   "needs": 14.3,
+   "left_live": 0.0
   },
   {
    "fixture": "temp-6",
@@ -724,16 +1232,16 @@
    "left_live": 0.0
   },
   {
-   "fixture": "conf-location",
-   "type": "located-at",
-   "kind": "slot NOT_YET_KNOWN",
-   "needs": 13.5,
-   "left_live": 0.0
-  },
-  {
    "fixture": "id-4",
    "type": "describes",
    "kind": "ASSERTED",
+   "needs": 13.8,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "conf-location",
+   "type": "located-at",
+   "kind": "slot NOT_YET_KNOWN",
    "needs": 13.4,
    "left_live": 0.0
   },
@@ -741,83 +1249,83 @@
    "fixture": "temp-6",
    "type": "located-at",
    "kind": "slot DISPUTED conflict",
-   "needs": 13.4,
+   "needs": 13.3,
    "left_live": 0.0
   },
   {
    "fixture": "id-4",
    "type": "located-at",
    "kind": "slot NOT_YET_KNOWN",
-   "needs": 12.8,
+   "needs": 12.7,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "x-reorg",
+   "type": "office-holding",
+   "kind": "STIPULATED",
+   "needs": 10.9,
    "left_live": 0.0
   },
   {
    "fixture": "org-offices",
    "type": "office-holding",
    "kind": "DISPUTED",
-   "needs": 10.3,
+   "needs": 10.4,
    "left_live": 0.0
   },
   {
    "fixture": "x-reorg",
-   "type": "office-holding",
-   "kind": "STIPULATED",
-   "needs": 10.3,
+   "type": "exclusive-office",
+   "kind": "ASSERTED",
+   "needs": 9.6,
    "left_live": 0.0
   },
   {
    "fixture": "conf-location",
    "type": "located-at",
    "kind": "slot ASSERTED",
-   "needs": 9.3,
+   "needs": 9.4,
    "left_live": 0.0
   },
   {
    "fixture": "conf-location",
    "type": "located-at",
    "kind": "slot DISPUTED",
-   "needs": 9.2,
-   "left_live": 0.1
+   "needs": 9.3,
+   "left_live": 0.0
   },
   {
    "fixture": "world-nested",
    "type": "classified-as",
-   "kind": "STIPULATED",
-   "needs": 9.1,
-   "left_live": 0.0
-  },
-  {
-   "fixture": "nx-lineage",
-   "type": "part-of",
-   "kind": "DISPUTED",
-   "needs": 9.0,
-   "left_live": 0.0
-  },
-  {
-   "fixture": "nx-lineage",
-   "type": "part-of",
-   "kind": "STIPULATED",
-   "needs": 8.9,
+   "kind": "ASSERTED",
+   "needs": 9.2,
    "left_live": 0.0
   },
   {
    "fixture": "nx-random-2",
    "type": "same-as",
-   "kind": "STIPULATED",
-   "needs": 8.9,
-   "left_live": -0.1
+   "kind": "UNKNOWN",
+   "needs": 9.1,
+   "left_live": -1.0
   },
   {
-   "fixture": "x-reorg",
-   "type": "exclusive-office",
-   "kind": "ASSERTED",
-   "needs": 8.9,
+   "fixture": "nx-random-2",
+   "type": "same-as",
+   "kind": "STIPULATED",
+   "needs": 9.1,
    "left_live": 0.0
   },
   {
    "fixture": "world-nested",
    "type": "classified-as",
-   "kind": "ASSERTED",
+   "kind": "STIPULATED",
+   "needs": 9.0,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "x-reorg",
+   "type": "exclusive-office",
+   "kind": "UNKNOWN",
    "needs": 8.9,
    "left_live": 0.0
   },
@@ -829,11 +1337,11 @@
    "left_live": 0.0
   },
   {
-   "fixture": "nx-random-2",
-   "type": "same-as",
-   "kind": "UNKNOWN",
+   "fixture": "conf-location",
+   "type": "located-at",
+   "kind": "slot UNKNOWN",
    "needs": 8.7,
-   "left_live": -0.1
+   "left_live": 0.0
   },
   {
    "fixture": "world-nested",
@@ -843,9 +1351,9 @@
    "left_live": 0.0
   },
   {
-   "fixture": "conf-location",
-   "type": "located-at",
-   "kind": "slot UNKNOWN",
+   "fixture": "org-offices",
+   "type": "exclusive-office",
+   "kind": "UNKNOWN",
    "needs": 8.6,
    "left_live": 0.0
   },
@@ -857,10 +1365,10 @@
    "left_live": 0.0
   },
   {
-   "fixture": "temp-6",
-   "type": "located-at",
-   "kind": "slot UNKNOWN",
-   "needs": 8.6,
+   "fixture": "nx-random-2",
+   "type": "same-as",
+   "kind": "ASSERTED",
+   "needs": 8.5,
    "left_live": 0.0
   },
   {
@@ -871,17 +1379,10 @@
    "left_live": 0.0
   },
   {
-   "fixture": "nx-random-2",
-   "type": "same-as",
-   "kind": "ASSERTED",
-   "needs": 8.4,
-   "left_live": 0.0
-  },
-  {
-   "fixture": "x-reorg",
-   "type": "exclusive-office",
-   "kind": "UNKNOWN",
-   "needs": 8.3,
+   "fixture": "temp-6",
+   "type": "located-at",
+   "kind": "slot UNKNOWN",
+   "needs": 8.5,
    "left_live": 0.0
   },
   {
@@ -893,16 +1394,16 @@
   },
   {
    "fixture": "nx-lineage",
-   "type": "located-at",
-   "kind": "slot ASSERTED",
+   "type": "part-of",
+   "kind": "DISPUTED",
    "needs": 8.1,
    "left_live": 0.0
   },
   {
-   "fixture": "org-offices",
-   "type": "exclusive-office",
-   "kind": "UNKNOWN",
-   "needs": 8.1,
+   "fixture": "nx-lineage",
+   "type": "part-of",
+   "kind": "STIPULATED",
+   "needs": 8.0,
    "left_live": 0.0
   },
   {
@@ -913,64 +1414,71 @@
    "left_live": 0.0
   },
   {
-   "fixture": "nx-random-2",
-   "type": "same-as",
-   "kind": "NOT_YET_KNOWN",
-   "needs": 7.7,
+   "fixture": "nx-lineage",
+   "type": "located-at",
+   "kind": "slot ASSERTED",
+   "needs": 7.9,
    "left_live": 0.0
   },
   {
-   "fixture": "nx-identity-10",
+   "fixture": "nx-random-2",
    "type": "same-as",
-   "kind": "ASSERTED",
-   "needs": 7.6,
-   "left_live": -1.0
+   "kind": "NOT_YET_KNOWN",
+   "needs": 7.9,
+   "left_live": 0.0
   },
   {
    "fixture": "nx-lineage",
    "type": "part-of",
    "kind": "ASSERTED",
-   "needs": 7.5,
+   "needs": 7.8,
    "left_live": 0.0
   },
   {
    "fixture": "nx-lineage",
    "type": "located-at",
    "kind": "slot NOT_YET_KNOWN",
-   "needs": 6.9,
+   "needs": 7.4,
    "left_live": 0.0
+  },
+  {
+   "fixture": "nx-identity-10",
+   "type": "same-as",
+   "kind": "ASSERTED",
+   "needs": 7.4,
+   "left_live": -5.2
   },
   {
    "fixture": "nx-lineage",
    "type": "part-of",
    "kind": "UNKNOWN",
-   "needs": 6.5,
-   "left_live": -0.1
+   "needs": 7.3,
+   "left_live": 0.0
   },
   {
    "fixture": "nx-lineage",
    "type": "part-of",
    "kind": "NOT_YET_KNOWN",
-   "needs": 5.8,
+   "needs": 6.8,
+   "left_live": 0.0
+  },
+  {
+   "fixture": "id-4",
+   "type": "classified-as",
+   "kind": "NOT_YET_KNOWN",
+   "needs": 0.5,
    "left_live": 0.0
   },
   {
    "fixture": "nx-identity-10",
    "type": "same-as",
    "kind": "NOT_YET_KNOWN",
-   "needs": 0.5,
+   "needs": 0.4,
    "left_live": 0.0
   },
   {
    "fixture": "org-offices",
    "type": "exclusive-office",
-   "kind": "NOT_YET_KNOWN",
-   "needs": 0.5,
-   "left_live": 0.0
-  },
-  {
-   "fixture": "id-4",
-   "type": "classified-as",
    "kind": "NOT_YET_KNOWN",
    "needs": 0.4,
    "left_live": 0.0
@@ -983,10 +1491,10 @@
    "left_live": 0.0
   }
  ],
- "judgements": 41137,
+ "judgements": 112795,
  "wrong": 0,
  "slept_s": 0,
- "after": "running oom=false started=2026-12-17T14:12:58.992363847Z",
+ "after": "running oom=false started=2026-12-17T19:34:53.691309045Z",
  "panics": 0,
- "end": "2026-12-17T14:54:10Z"
+ "end": "2026-12-17T20:38:32Z"
 }

@@ -1,0 +1,127 @@
+1 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 34.6, 'p50_ms': 19.0, 'p95_ms': 88.3, 'max_ms': 217.3, 'peak_mb': 643, 'state': 'running oom=false started=2026-12-17T21:08:59.374653714Z'}
+2 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 62.5, 'p50_ms': 19.6, 'p95_ms': 97.5, 'max_ms': 272.2, 'peak_mb': 707, 'state': 'running oom=false started=2026-12-17T21:09:52.850604086Z'}
+4 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 99.2, 'p50_ms': 21.6, 'p95_ms': 100.6, 'max_ms': 247.5, 'peak_mb': 898, 'state': 'running oom=false started=2026-12-17T21:10:26.124717421Z'}
+8 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 137.7, 'p50_ms': 33.5, 'p95_ms': 120.4, 'max_ms': 451.8, 'peak_mb': 1150, 'state': 'running oom=false started=2026-12-17T21:10:49.655718126Z'}
+{"mode": "concurrency", "build": "shared", "server": "wm-e3-typedb", "start": "2026-12-17T21:08:29Z", "fixtures": ["nx-lineage", "e2-x-slot-1", "nx-random-1", "nx-identity-10", "org-offices", "conf-location"], "before": "running oom=false started=2026-12-17T21:08:16.667007208Z", "1 clients": {"judgements": 1600, "wrong": 0, "failed": [], "per_second": 34.6, "p50_ms": 19.0, "p95_ms": 88.3, "max_ms": 217.3, "peak_mb": 643, "state": "running oom=false started=2026-12-17T21:08:59.374653714Z"}, "2 clients": {"judgements": 1600, "wrong": 0, "failed": [], "per_second": 62.5, "p50_ms": 19.6, "p95_ms": 97.5, "max_ms": 272.2, "peak_mb": 707, "state": "running oom=false started=2026-12-17T21:09:52.850604086Z"}, "4 clients": {"judgements": 1600, "wrong": 0, "failed": [], "per_second": 99.2, "p50_ms": 21.6, "p95_ms": 100.6, "max_ms": 247.5, "peak_mb": 898, "state": "running oom=false started=2026-12-17T21:10:26.124717421Z"}, "8 clients": {"judgements": 1600, "wrong": 0, "failed": [], "per_second": 137.7, "p50_ms": 33.5, "p95_ms": 120.4, "max_ms": 451.8, "peak_mb": 1150, "state": "running oom=false started=2026-12-17T21:10:49.655718126Z"}, "end": "2026-12-17T21:11:07Z", "after": "running oom=false started=2026-12-17T21:10:49.655718126Z", "panics": 0, "memory_end": 1152}
+1 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 9.3, 'p50_ms': 80.8, 'p95_ms': 256.8, 'max_ms': 1181.4, 'peak_mb': 969, 'state': 'running oom=false started=2026-12-17T21:11:38.472390843Z'}
+2 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 17.6, 'p50_ms': 82.3, 'p95_ms': 265.9, 'max_ms': 1267.8, 'peak_mb': 1131, 'state': 'running oom=false started=2026-12-17T21:14:38.437759843Z'}
+4 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 25.5, 'p50_ms': 91.3, 'p95_ms': 397.8, 'max_ms': 1911.7, 'peak_mb': 1488, 'state': 'running oom=false started=2026-12-17T21:16:18.702844667Z'}
+8 clients {'judgements': 1600, 'wrong': 0, 'failed': [], 'per_second': 12.9, 'p50_ms': 417.8, 'p95_ms': 1618.2, 'max_ms': 4591.8, 'peak_mb': 2491, 'state': 'running oom=false started=2026-12-17T21:17:29.000835255Z'}
+{"mode": "concurrency", "build": "canonical", "server": "wm-e3-typedb", "start": "2026-12-17T21:11:07Z", "fixtures": ["nx-lineage", "e2-x-slot-1", "nx-random-1", "nx-identity-10", "org-offices", "conf-location"], "before": "running oom=false started=2026-12-17T21:10:49.655718126Z", "1 clients": {"judgements": 1600, "wrong": 0, "failed": [], "per_second": 9.3, "p50_ms": 80.8, "p95_ms": 256.8, "max_ms": 1181.4, "peak_mb": 969, "state": "running oom=false started=2026-12-17T21:11:38.472390843Z"}, "2 clients": {"judgements": 1600, "wrong": 0, "failed": [], "per_second": 17.6, "p50_ms": 82.3, "p95_ms": 265.9, "max_ms": 1267.8, "peak_mb": 1131, "state": "running oom=false started=2026-12-17T21:14:38.437759843Z"}, "4 clients": {"judgements": 1600, "wrong": 0, "failed": [], "per_second": 25.5, "p50_ms": 91.3, "p95_ms": 397.8, "max_ms": 1911.7, "peak_mb": 1488, "state": "running oom=false started=2026-12-17T21:16:18.702844667Z"}, "8 clients": {"judgements": 1600, "wrong": 0, "failed": [], "per_second": 12.9, "p50_ms": 417.8, "p95_ms": 1618.2, "max_ms": 4591.8, "peak_mb": 2491, "state": "running oom=false started=2026-12-17T21:17:29.000835255Z"}, "end": "2026-12-17T21:19:39Z", "after": "running oom=false started=2026-12-17T21:17:29.000835255Z", "panics": 0, "memory_end": 2488}
+PI-08 readers match {'[*].cause': True} 786.2
+PI-10 readers match  1739.8
+CA-01 readers match {'[*].cause': True} 395.8
+CA-02 readers match {'[*].cause': True} 417.5
+PI-08 readers match {'[*].cause': True} 997.3
+PI-10 readers match  2000.5
+CA-01 readers match {'[*].cause': True} 681.1
+CA-02 readers match {'[*].cause': True} 657.0
+PI-08 readers match {'[*].cause': True} 6743.7
+PI-10 readers match  1826.3
+CA-01 readers match {'[*].cause': True} 12309.2
+CA-02 readers match {'[*].cause': True} 33363.9
+Traceback (most recent call last):
+  File "<scratch>/n6/native/b1/harness/harness60.py", line 179, in <module>
+    main()
+    ~~~~^^
+  File "<scratch>/n6/native/b1/harness/harness60.py", line 108, in main
+    st, b, _ = c.query(db, text, "schema", True)
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/n6/native/harness/typedb_http.py", line 58, in query
+    st, body, ms = self._query(db, text, kind, commit)
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/n6/native/harness/typedb_http.py", line 66, in _query
+    st, raw = self._post("/v1/query", {"databaseName": db, "transactionType": kind, "query": text,
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                       "commit": commit, "queryOptions": {"includeInstanceTypes": True},
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                       **({"transactionOptions": {"transactionTimeoutMillis": self.tx_timeout_ms}}
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          if self.tx_timeout_ms else {})},
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         self.token)
+                         ^^^^^^^^^^^
+  File "<scratch>/n6/native/harness/typedb_http.py", line 39, in _post
+    raise ServerDown(str(e)) from None
+typedb_http.ServerDown: <urlopen error [Errno 61] Connection refused>
+PI-08 SERVER DOWN
+PI-08 readers ServerDown: Remote end closed connection without response  None
+Traceback (most recent call last):
+  File "<scratch>/n6/native/harness/build.py", line 178, in <module>
+    main()
+    ~~~~^^
+  File "<scratch>/n6/native/harness/build.py", line 105, in main
+    driver = loader.connect()
+  File "<scratch>/n6/src/worldmodel/model.py", line 118, in connect
+    return TypeDB.driver(address or os.environ.get("WM_TYPEDB_ADDRESS", "127.0.0.1:1735"),
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         Credentials(os.environ.get("WM_TYPEDB_USERNAME", "admin"),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     os.environ.get("WM_TYPEDB_PASSWORD", "password")),
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         DriverOptions(DriverTlsConfig.disabled()))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/n6/.venv/lib/python3.15/site-packages/typedb/driver.py", line 74, in driver
+    return _Driver(addresses, credentials, driver_options)
+  File "<scratch>/n6/.venv/lib/python3.15/site-packages/typedb/connection/driver.py", line 75, in __init__
+    raise TypeDBDriverException.of(e) from None
+typedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).
+Initially configured addresses: [127.0.0.1:1736].
+Tried accessing addresses: [127.0.0.1:1736]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: 
+tcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)
+Traceback (most recent call last):
+  File "<scratch>/n6/native/b1/harness/harness60.py", line 179, in <module>
+    main()
+    ~~~~^^
+  File "<scratch>/n6/native/b1/harness/harness60.py", line 92, in main
+    subprocess.run([sys.executable, "native/harness/build.py", "--manifest", "native/questions/manifest.json", "--out", str(build_file),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--reps", "0"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.15.1-macos-aarch64-none/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['<scratch>/n6/.venv/bin/python', 'native/harness/build.py', '--manifest', 'native/questions/manifest.json', '--out', '<scratch>/n6/native/b1/results/harness60-build.json', '--reps', '0'] returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<scratch>/n6/native/harness/build.py", line 178, in <module>
+    main()
+    ~~~~^^
+  File "<scratch>/n6/native/harness/build.py", line 105, in main
+    driver = loader.connect()
+  File "<scratch>/n6/src/worldmodel/model.py", line 118, in connect
+    return TypeDB.driver(address or os.environ.get("WM_TYPEDB_ADDRESS", "127.0.0.1:1735"),
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         Credentials(os.environ.get("WM_TYPEDB_USERNAME", "admin"),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     os.environ.get("WM_TYPEDB_PASSWORD", "password")),
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         DriverOptions(DriverTlsConfig.disabled()))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/n6/.venv/lib/python3.15/site-packages/typedb/driver.py", line 74, in driver
+    return _Driver(addresses, credentials, driver_options)
+  File "<scratch>/n6/.venv/lib/python3.15/site-packages/typedb/connection/driver.py", line 75, in __init__
+    raise TypeDBDriverException.of(e) from None
+typedb.common.exception.TypeDBDriverException: Unable to connect to TypeDB server(s).
+Initially configured addresses: [127.0.0.1:1736].
+Tried accessing addresses: [127.0.0.1:1736]. Details: [CXN04] Connection Error: Unable to connect to TypeDB server(s), received network or protocol error: 
+tcp connect error: transport error: tcp connect error: tcp connect error: Connection refused (os error 61)
+Traceback (most recent call last):
+  File "<scratch>/n6/native/b1/harness/harness60.py", line 179, in <module>
+    main()
+    ~~~~^^
+  File "<scratch>/n6/native/b1/harness/harness60.py", line 92, in main
+    subprocess.run([sys.executable, "native/harness/build.py", "--manifest", "native/questions/manifest.json", "--out", str(build_file),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--reps", "0"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.15.1-macos-aarch64-none/lib/python3.15/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['<scratch>/n6/.venv/bin/python', 'native/harness/build.py', '--manifest', 'native/questions/manifest.json', '--out', '<scratch>/n6/native/b1/results/harness60-build.json', '--reps', '0'] returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<scratch>/ho/docs/typedb-engineering/handover/repro/pipelines/pipelines.py", line 101, in <module>
+    main()
+  File "<scratch>/ho/docs/typedb-engineering/handover/repro/pipelines/pipelines.py", line 60, in main
+    assert s.wait_ready(60)
+AssertionError
+CONC DONE

@@ -5,7 +5,7 @@
 
 MODE   first        N fresh databases; the first execution of every kind of query text in each (TL-P-1 shows there)
        soak         one process, at least N judgements and M minutes, questions from every fixture given
-       concurrency  1, 4 and 8 clients, N judgements each
+       concurrency  1, 2, 4 and 8 clients, N judgements each
        churn        N schema changes (library removed and defined again) and N database recreations
        kill         the server is killed while answering, started again, and must give the same answers
        shape        latency: first execution and warm repeats, per kind of question
@@ -140,7 +140,13 @@ def concurrency(a, ids, rec):
     todo = [(i, q) for i in ids for q in qs[i]]
     for clients in (1, 2, 4, 8):
         docker("restart", BOX)
-        time.sleep(6)
+        for _ in range(60):                             # a server with open databases can need longer than a fixed wait
+            time.sleep(2)
+            try:
+                client()
+                break
+            except (ServerDown, RuntimeError):
+                pass
         out, peak, stop = [], [0], threading.Event()
 
         def work(k):
