@@ -32,6 +32,7 @@ Expect about 40% of runs to end with `died`. The server log will show
 | `repro/TL-P-6/` | memory retention: BR-01 queries, `steps*.json` for `tools/memory_retention.py`, results |
 | `repro/TL-P-6/heap/` | **start here for memory and function cost**: generic reproduction of TL-P-9, heap probe, soaks, results, its own README |
 | `repro/TL-P-8/` | second server panic (`immediate_executor.rs:318:51`): `NOTE.md`, `full/` (standalone schema, data, query, reductions), stored-judgement reductions, results. `extract.py` and `make_data.py` used USWM code only to generate the data |
+| `repro/pipelines/` | a rule written as small functions and as one multi-stage function body: `pipelines.py`, checked answers and timings (§3.11) |
 | `repro/TL-P-10/` | a function body narrows its argument type: script and verbatim result (uses `TL-P-6/heap/start.sh`) |
 | `repro/TL-1` … `TL-9`, `TL-P-2`, `TL-P-3` | `probe.tqlx` (run with `tools/probe.py`) and `result-3.14.1.txt` (verbatim) |
 | `perf/` | `data/<set>/` datasets (schema with functions, data as one insert, counts); `plans/` timing plans (made by `make_plans.py`); `queries/`; `results/` (`timings*.jsonl`, batch outputs); `positive/` queries of the positive findings |

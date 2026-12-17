@@ -1,5 +1,8 @@
 # TypeDB 3.14.1: engineering handover from the USWM native-semantics work
 
+Revision 5, 2026-12-17 (LABS-1.083). New in this revision: multi-stage function bodies are documented with a generic,
+runnable example (§3.11), and the cost of relying on plain function calls alone is measured on real questions, where first-run times of the same question varied by up to 180 times (§3.11).
+
 Revision 4, 2026-12-16 (LABS-1.082), for the TypeDB core team. New in this revision: how the problem of §3.8 was avoided
 in a complete function library, and one planner observation (§3.10). Everything else is as in revision 3.
 
@@ -610,7 +613,7 @@ The workload itself is not in this package; the single query above is.
   parameter type?
 
 ### 3.10 Building a whole function library on 3.14.1: what worked, and one planner observation
-A complete judgement library (74 functions in seven layers) was then built on 3.14.1. It gives the same answers as
+A complete judgement library (77 functions in seven layers) was then built on 3.14.1. It gives the same answers as
 the Python reference in 8,477 of 8,477 judgements over 78 databases. These points from that work bear on §3.8.
 
 **1. Function bodies can be pipelines, and that removes most of the repeated work.**
@@ -645,10 +648,86 @@ is it safe to rely on until the engine shares non-recursive calls?
   for a query that filters two function results against each other (188 ms against 86 ms). So this is an observation
   about cost estimates for function calls, not a rule. We cannot see plans over HTTP, which makes it hard to say more.
 
-**4. Stability of the final library** (TypeDB capped at 2.5 GB). 748 first executions over 100 fresh databases, 25
+**4. Stability of that version of the library** (TypeDB capped at 2.5 GB; §3.11 describes a later version). 748 first executions over 100 fresh databases, 25
 schema changes, 25 database recreations, 10 kills during queries, and 1, 4 and 8 parallel clients: no panic, no wrong
 answer. Peak memory 387, 649 and 1,028 MB for 1, 4 and 8 clients. The TL-P-1 avoidance (count, never negate a
 function's stream) held throughout.
+
+### 3.11 Function bodies as multi-stage pipelines: the most useful thing we found
+**In one sentence:** a function body can be a whole pipeline, so a rule with several steps fits in one function that
+judges each record once, instead of many small functions that keep asking each other the same question.
+
+**Runnable example:** `repro/pipelines/pipelines.py` (standard library, generic data, checked against a direct
+evaluation in Python). The rule: the nearest valid reports about a thing decide, and they may disagree.
+```
+fun decided_pipeline($t: thing) -> { string }:
+  match $r isa report (about: $t), has distance $d, has says $x;
+  match let $v = valid($r); $v == true;                                   # 1. judge each report once
+  match { $x == true; let $y = 1; let $n = 0; } or { $x == false; let $y = 0; let $n = 1; };
+  reduce $yes = sum($y), $no = sum($n) groupby $d;                        # 2. count both sides per distance
+  sort $d asc; limit 1;                                                   # 3. keep the nearest
+  match { $yes > 0; $no == 0; let $a = "yes"; } or { $yes == 0; $no > 0; let $a = "no"; }
+     or { $yes > 0; $no > 0; let $a = "disputed"; };
+  return { $a };                                                          # 4. name the result
+```
+
+| Question, 40 things with 30 reports each, 3.14.1, fresh server | Small functions composed | One pipeline body |
+|---|---|---|
+| all things, median of the runs | 99.7 ms | **28.6 ms** |
+| one thing | 3.3 ms | **1.9 ms** |
+
+Both forms return the same answers, and both agree with the direct evaluation in Python (`result-3.14.1.json`).
+
+**What it changes for someone writing functions**
+| Need | Written as small functions | Written as a pipeline |
+|---|---|---|
+| "nearest level that says anything" | a `min` function, then a second pass with the minimum | `sort ... asc; limit 1;` |
+| "for and against" | two counting functions over the same records | one `reduce` with two sums |
+| one costly test per record | repeated wherever the fact is needed | once, in a stage of its own |
+| "unless the same function returns something" | `not { let $x in f(...); }`, which can hit the TL-P-1 panic | count in a stage, test the number in the next |
+
+**Limits**
+- Stages help inside one function. A costly function that is called from several *different* functions is still evaluated
+  again each time (§3.8). On our library that remains the largest cost:
+
+| Question (same data, same answers) | Plain functions | With the redundant recursive branch of §3.8 on 5 functions |
+|---|---|---|
+| ordinary fact, median of 37 questions | 64 ms | 14 ms |
+| ordinary slot, median of 38 questions | 100 ms | 25 ms |
+| causes of an event (PI-08), first run | 10.9 s, 18.0 s, over 60 s | 0.86 s to 21.8 s |
+| cause of a symptom (CA-01), first run | 16.1 s, 23.3 s, over 60 s | 0.57 s to 40.4 s |
+| cause of a symptom (CA-02), first run | 34.1 s, 49.5 s, over 60 s | 0.49 s to 87.8 s |
+
+- The causal rows are three runs each, each on a freshly restarted server with nothing else running, and every answer that
+  came back was correct. **The same question on the same data varied by up to 180 times between runs.** We did not find why.
+  Our guess, not checked: the plan chosen when a query is compiled differs between runs. TL-P-1 and the index in the private
+  crash report also vary from run to run. NEEDS CLARIFICATION: is plan choice expected to vary between compilations?
+- The static call tree of one answer is about 6,200 calls in plain functions and 150 with the branch.
+- This is why we consider sharing the results of non-recursive calls the most valuable engine improvement for function
+  libraries.
+- One more sighting of TL-P-1: the same judgement function, called inline in a disjunction, stopped the server
+  (`checker.rs:493:83`). Behind a helper function of its own the identical condition ran.
+
+**Where a stage ends matters a great deal (measured in our library, no minimal case)**
+- Two functions held a call and the records it selects in one stage:
+  ```
+  match let $c2 in wm_class_of($c, ...); $b isa attestation (content: $c2), has valid-from-earliest $se, ...;
+  ```
+- Over a database of 2,400 attestations, judging one statement with two or three attestations took 1,950 ms. With the
+  second part in a stage of its own it took 50 ms. The constraint check above it went from 9.2 s to 124 ms. Applying the
+  same split everywhere brought these to 6 ms and 12 ms. All answers were unchanged.
+  Three causal questions on plain functions went from 126-142 s to about 4 s in one run (see the variation above).
+- The time of the one-stage form grew with the whole database, not with the statement. **Suspected, not verified:** the
+  plan scans every record of the type before the call has narrowed it.
+- **Reproduce:** repository `typedb-semantic-world-model`, branch `feature/e3-b1-core`. `5-decision.tql` at commit
+  `e1e056e` has the one-stage form and its successor the split form; the fixture is `native/fixtures/nx-size-2400.json`.
+- **Not reproduced generically.** Two small schemas with the same shape (a plain and a recursive helper, up to 6,400
+  relations) showed no difference, so something else in the library is needed as well. This extends §3.10 point 3.
+
+**Questions for the team**
+1. Are multi-stage function bodies supported and stable? We found them by trying what the grammar allows.
+2. If so, could the documentation show one? They change how functions should be written.
+3. Will the planner keep stage boundaries, or may it merge them? Our timings rely on one costly call per stage.
 
 ## 4. Language and engine items TL-1 to TL-9 and TL-P-2, TL-P-3 (re-verified on 3.14.1)
 
@@ -927,6 +1006,7 @@ Section 3 covers where native execution is slower.
 - `repro/TL-P-1-493/`: the second panic site.
 - `repro/TL-P-5/`, `repro/TL-P-6/`: the memory reproductions and measurements. `repro/TL-P-6/heap/` holds the generic
   reproduction of TL-P-9 and the heap study of TL-P-6, with its own README.
+- `repro/pipelines/`: function bodies as pipelines, compared with small functions (§3.11).
 - `repro/TL-P-10/`: silent narrowing of a function argument.
 - `repro/TL-1` … `repro/TL-9`, `repro/TL-P-2`, `repro/TL-P-3`: probes (`probe.tqlx`) with verbatim results
   (`result-3.14.1.txt`).

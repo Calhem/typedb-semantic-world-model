@@ -1,0 +1,38 @@
+[
+ {
+  "question": "all things",
+  "form": "composed",
+  "correct": true,
+  "answers": 40,
+  "first_ms": 106.2,
+  "median_ms": 99.7,
+  "max_ms": 109.9
+ },
+ {
+  "question": "all things",
+  "form": "pipeline",
+  "correct": true,
+  "answers": 40,
+  "first_ms": 28.7,
+  "median_ms": 28.6,
+  "max_ms": 36.5
+ },
+ {
+  "question": "one thing",
+  "form": "composed",
+  "correct": true,
+  "answers": 1,
+  "first_ms": 4.7,
+  "median_ms": 3.3,
+  "max_ms": 11.4
+ },
+ {
+  "question": "one thing",
+  "form": "pipeline",
+  "correct": true,
+  "answers": 1,
+  "first_ms": 2.9,
+  "median_ms": 1.9,
+  "max_ms": 2.6
+ }
+]
