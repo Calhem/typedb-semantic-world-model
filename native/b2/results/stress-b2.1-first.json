@@ -1,0 +1,103 @@
+{
+ "mode": "first",
+ "fixtures": [
+  "nx-identity-10",
+  "e2-m-length-1",
+  "id-3",
+  "x-identity"
+ ],
+ "container": "wm-e3-dev",
+ "build": "canonical",
+ "state_before": "running oom=false exit=0",
+ "started": "2026-12-18T17:21:15Z",
+ "calls_planned": 272,
+ "runs": [
+  {
+   "run": 0,
+   "reader": "visible",
+   "fixture": "e2-m-length-1",
+   "first_ms": 66.9,
+   "warm_ms": [
+    39.8,
+    35.0,
+    32.7,
+    33.5,
+    34.9
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 0,
+   "reader": "identity",
+   "fixture": "nx-identity-10",
+   "first_ms": 1380.0,
+   "warm_ms": [
+    1136.1,
+    1150.1,
+    1155.2,
+    1278.5,
+    1296.3
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 1,
+   "reader": "visible",
+   "fixture": "e2-m-length-1",
+   "first_ms": 69.2,
+   "warm_ms": [
+    33.1,
+    31.8,
+    30.6,
+    30.8,
+    31.1
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 1,
+   "reader": "identity",
+   "fixture": "nx-identity-10",
+   "first_ms": 1369.9,
+   "warm_ms": [
+    1565.2,
+    1362.2,
+    1185.7,
+    1236.5,
+    1198.4
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 2,
+   "reader": "visible",
+   "fixture": "e2-m-length-1",
+   "first_ms": 67.3,
+   "warm_ms": [
+    36.4,
+    34.1,
+    32.6,
+    35.3,
+    33.0
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 2,
+   "reader": "identity",
+   "fixture": "nx-identity-10",
+   "first_ms": 1384.8,
+   "warm_ms": [
+    1153.0,
+    1100.9,
+    1150.5,
+    1119.2,
+    1217.3
+   ],
+   "wrong": 0
+  }
+ ],
+ "state": "running oom=false exit=0",
+ "finished": "2026-12-18T17:21:57Z",
+ "state_after": "running oom=false exit=0"
+}

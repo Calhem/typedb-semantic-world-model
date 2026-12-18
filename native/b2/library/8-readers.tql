@@ -1,0 +1,51 @@
+# LAYER 8, WHOLE READERS (E3-B2). Listings that whole native readers need, built on layers 1-7.
+# Same conventions as layer 1. "Mirrors" names the Python reference.
+define
+
+# Every attestation visible in $w at $k, with its world depth and its level's knowledge limit (the unfiltered load).
+# Mirrors model.py _load with no filters (_world_chain, _filters, _level).
+fun wm_visible($w: world, $k: datetime-tz) -> { attestation, integer, datetime-tz }:
+  match
+    let $x, $d, $vl, $kl in wm_chain($w, $k);
+    $a isa attestation (context: $x), has recorded-at $r;
+    $r <= $kl;
+    { not { $a has valid-from-earliest $s0; }; } or { $a has valid-from-earliest $s1; $s1 < $vl; };
+  return { $a, $d, $kl };
+
+# The supersessions of $a the loader lists: the new attestation is in the lineage, the supersession is recorded by
+# the knowledge limit of the new attestation's level, and the new attestation started before that level's branch point.
+# The new attestation's own recorded-at is not tested (as in the loader). Returns it, the supersession's recorded-at and
+# that level's knowledge limit. Mirrors model.py _load (the `supers` loop) and _supersessions.
+fun wm_listed_replacements($a: attestation, $w: world, $k: datetime-tz) -> { attestation, datetime-tz, datetime-tz }:
+  match
+    $s isa supersession (old: $a, new: $n), has recorded-at $sr;
+    let $x, $d, $vl, $kl in wm_chain($w, $k);
+    $n isa attestation (context: $x);
+    $sr <= $kl;
+    { not { $n has valid-from-earliest $q0; }; } or { $n has valid-from-earliest $q1; $q1 < $vl; };
+    let $srv = $sr;
+  return { $n, $srv, $kl };
+
+# The attestations that decide an identity link: the usable ones at the nearest world depth, whatever their polarity.
+# Mirrors semantics.py decide (its support and depth) as Identity uses it (ID-1, ID-6).
+fun wm_link_support($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { attestation, integer }:
+  match
+    $a0 isa attestation (content: $c);
+    let $d0 in wm_usable($a0, $w, $p, $k);
+  reduce $m = min($d0) groupby $c, $w, $p, $k;
+  match
+    $a isa attestation (content: $c);
+    let $d in wm_usable($a, $w, $p, $k);
+    $d == $m;
+  return { $a, $d };
+
+# Proposed identity links: visible positive attestations of the link that $p has not reviewed and that are not
+# superseded for $p. Mirrors Identity.proposed.
+fun wm_link_proposed($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { attestation }:
+  match
+    $a isa attestation (content: $c), has polarity true;
+    let $d, $kl in wm_seen($a, $w, $k);
+    let $u = wm_unreviewed($a, $p, $kl); $u == true;
+    let $s = wm_superseded($a, $w, $p, $k); $s == false;
+  return { $a };
+

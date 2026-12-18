@@ -40,6 +40,32 @@ def test_reader_without_native_version_is_refused():
         switch.switched(Production(), lambda p: Native(), env={"WM_NATIVE_READERS": "visible"})
 
 
-def test_native_readers_define_no_reader_yet():
+# The readers that have a native version so far (one increment at a time).
+DONE = {"visible", "identity"}
+
+
+def test_native_readers_are_exactly_the_finished_increments():
     from native.b2.readers import NativeReaders
-    assert not [n for n in switch.READERS if callable(getattr(NativeReaders, n, None))]
+    assert {n for n in switch.READERS if callable(getattr(NativeReaders, n, None))} == DONE
+
+
+def test_parse_datetime_matches_production():
+    from datetime import datetime, timezone
+    from native.b2.transport import parse_datetime
+    assert parse_datetime("2030-01-01T00:00:01.123456789+00:00") == datetime(2030, 1, 1, 0, 0, 1, 123456, timezone.utc)
+    assert parse_datetime("2030-01-01T02:00:00+02:00") == datetime(2030, 1, 1, tzinfo=timezone.utc)
+    assert parse_datetime(None) is None
+
+
+def test_native_identity_only_arranges_typedb_answers():
+    from native.b2.readers import NativeIdentity
+    links = [{"x": "a", "y": "b", "j": [{"j": "holds"}], "sup": [{"a": "s1", "d": 0}], "prop": []},
+             {"x": "b", "y": "c", "j": [{"j": "does-not-hold"}], "sup": [{"a": "s2", "d": 1}], "prop": [{"a": "p1"}]}]
+    groups = [{"xi": "a", "kind": "reach", "yi": "b"}, {"xi": "a", "kind": "members", "yi": "b"},
+              {"xi": "b", "kind": "reach", "yi": "a"}, {"xi": "b", "kind": "members", "yi": "a"}]
+    conflicts = [{"xi": "a", "n": 0}, {"xi": "b", "n": 0}]
+    i = NativeIdentity(links, groups, conflicts)
+    assert i.judged == {("a", "b"): ("established", ("s1",), 0), ("b", "c"): ("denied", ("s2",), 1)}
+    assert i.members("a") == ["a", "b"] and i.canonical("b") == "a" and i.members("z") == ["z"]
+    assert i.proposed == [("p1", "b", "c")] and i.conflicts == []
+    assert i.links == [{"same": ["a", "b"], "judgement": "established", "support": ["s1"], "depth": 0, "merges": True}]

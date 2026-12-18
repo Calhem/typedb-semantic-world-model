@@ -34,6 +34,14 @@ The **Explanation** column separates what is established from what is only suspe
 | R-8 | **A second crash, security-sensitive.** A deliberately broken query stops the server (34 of 34 attempts). Found by a test, not by the library | **Confirmed defect** | confidential package for TypeDB only; **no detail in this repository** | Reported privately | None for the library, which never writes that query |
 | I-1 | **The retained server was killed for memory by my experiments (2026-12-17, 14:36:44 UTC).** It has no memory limit; my test servers' limits added up to more than the Docker VM's memory | **Incident, not an engine finding** | container record `OOMKilled=true`, exit 137; VM log out-of-memory event at 14:36:43 | **Established:** the kill, its time, and that the experiments' limits (8.5 GB at 13:47) exceeded the VM (7.75 GB). *Probable:* the VM as a whole ran out, and the kernel chose the retained server. Restarted 2026-12-18 with approval: no data or log file changed except the storage engine's text logs, and all read-only checks matched their baselines (`docs/stage-e/labs-1085/incident-2026-12-17-oom.md`) | Memory budget for all experiments (`native/b2/membudget.py`) |
 
+## New in LABS-1.085 (B2 increments)
+
+| Id | Finding | Class | Evidence | Explanation | Impact on B2 |
+|---|---|---|---|---|---|
+| R-9 | **Nested fetch subqueries cost far more than the same work as flat rows.** Native `identity` asked each name's reach, members and conflicts as fetch subqueries per name: 1.3 s on `nx-identity-10`. The same functions as two flat queries (rows tagged by kind): 0.18 s, same answers | Optimisation opportunity | `docs/stage-e/labs-1085/b2.1.md`, "Optimisations that only whole readers allow" | *Suspected, not confirmed:* each fetch subquery is evaluated as its own query, so recursive results are not shared between rows | Readers use flat row queries for function results; fetch only for record details |
+| R-6 (B2.1) | **R-6 again, in a whole reader.** In one stage, native `visible` called `wm_visible` once per record: 430 ms for 78 records. With a second `match` stage: 21 ms. Every part alone was at most 16 ms | Optimisation opportunity (planner) | `b2.1.md` | *Established* by the measurement; the plan itself was not inspected | One costly call per stage, record details in a later stage |
+| R-4 (B2.1) | **Large identity groups, native `identity`.** `nx-identity-10`: canonical p50 664 ms, max 1.8 s; shared p50 189 ms, max 379 ms; production p50 11 ms | Observed limitation (as R-4) | `native/b2/results/b21-b2.1-*.json` | *Established:* repeated evaluation of `wm_link_state` (TL-P-9) | Registered under the amended experimental gate; does not block |
+
 ## Earlier findings, still open
 
 | Id | Finding | Class | Explanation | How B1 avoids it |

@@ -1,0 +1,22 @@
+{
+ "mode": "kill",
+ "fixtures": [
+  "nx-identity-10",
+  "e2-m-length-1",
+  "id-3",
+  "x-identity"
+ ],
+ "container": "wm-e3-dev",
+ "build": "canonical",
+ "state_before": "running oom=false exit=0",
+ "started": "2026-12-18T17:19:31Z",
+ "calls_planned": 272,
+ "kills": 10,
+ "interrupted": 10,
+ "wrong_before": 0,
+ "wrong_after": 0,
+ "checked_after": 454,
+ "state": "running oom=false exit=0",
+ "finished": "2026-12-18T17:21:15Z",
+ "state_after": "running oom=false exit=0"
+}

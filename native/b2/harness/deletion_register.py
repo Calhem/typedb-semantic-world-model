@@ -14,6 +14,12 @@ SRC = ROOT / "src/worldmodel"
 
 # function -> (group, the stage after which it can be deleted, why), from the B2 proposal §5
 REGISTER = {}
+# The listed functions whose work a finished native reader already does in TypeDB, and which increment did it.
+# A function listed here still cannot be deleted while it has callers.
+NATIVE = {"visible": "B2.1 (native visible)", "identity": "B2.1 (native identity)",
+          "Identity": "B2.1 (TypeDB functions wm_link_state, wm_reach, wm_members, wm_identity_conflicts)",
+          "_world_chain": "B2.1 (wm_chain)", "_filters": "B2.1 (wm_visible)", "_level": "B2.1 (wm_visible)",
+          "_supersessions": "B2.1 (wm_listed_replacements)", "decide": "B2.1 for identity links (wm_link_state)"}
 for names, group, stage in [
     (["holds", "judgement", "value_at", "value_of", "_value", "_question", "_answer", "_combined", "_judge", "_class",
       "_conflicts", "_alternatives", "_constraint_support", "facts_about", "_contents", "_slot_rivals", "history"],
@@ -21,7 +27,7 @@ for names, group, stage in [
     (["without_attested", "attested_conflict", "collection_status"], "judgement.py rules",
      "B2 integration approved, switch on for one evaluation cycle"),
     (["_load", "_level", "_filters", "_world_chain", "_supersessions", "_anchored", "_absent", "_view", "visible",
-      "identity", "_identity_links", "_linked_ids", "_selective_identity", "_role_maps"], "the loader",
+      "identity", "_identity_links", "_linked_ids", "_selective_identity", "_role_maps", "Identity"], "the loader",
      "the last caller moved: B3-B5 readers, move, destroy, exists"),
     (["acceptance_state", "superseded", "usable", "in_interval", "verdict", "applicability", "decide", "answer_status"],
      "semantics.py rules", "the last caller moved (B3-B5); temporal ordering stays until B4 is native"),
@@ -62,11 +68,12 @@ def main():
     for name, (group, stage) in REGISTER.items():
         callers = sorted(calls.get(name, ()))
         out.append({"function": name, "group": group, "defined": defs.get(name, ["not found"]),
-                    "callers": callers, "caller_count": len(callers), "removable_after": stage})
+                    "callers": callers, "caller_count": len(callers), "removable_after": stage,
+                    "native_replacement": NATIVE.get(name)})
     (ROOT / "native/b2/results").mkdir(exist_ok=True)
     (ROOT / "native/b2/results/deletion-register.json").write_text(json.dumps(out, indent=1) + "\n")
     for e in out:
-        print(f'{e["function"]:22} {e["caller_count"]:3} callers  {e["group"]}')
+        print(f'{e["function"]:22} {e["caller_count"]:3} callers  {e["group"]:45} {e["native_replacement"] or ""}')
 
 
 if __name__ == "__main__":

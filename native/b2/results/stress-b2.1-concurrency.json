@@ -1,0 +1,60 @@
+{
+ "mode": "concurrency",
+ "fixtures": [
+  "nx-identity-10",
+  "e2-m-length-1",
+  "id-3",
+  "x-identity"
+ ],
+ "container": "wm-e3-dev",
+ "build": "canonical",
+ "state_before": "running oom=false exit=0",
+ "started": "2026-12-18T17:17:56Z",
+ "calls_planned": 272,
+ "1 clients": {
+  "calls": 400,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 13.91,
+  "p50_ms": 17.6,
+  "p95_ms": 132.0,
+  "max_ms": 1657.7,
+  "peak_mb": 317,
+  "state": "running oom=false exit=0"
+ },
+ "2 clients": {
+  "calls": 400,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 24.54,
+  "p50_ms": 22.3,
+  "p95_ms": 121.0,
+  "max_ms": 1672.7,
+  "peak_mb": 325,
+  "state": "running oom=false exit=0"
+ },
+ "4 clients": {
+  "calls": 400,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 35.74,
+  "p50_ms": 22.8,
+  "p95_ms": 111.3,
+  "max_ms": 1601.3,
+  "peak_mb": 361,
+  "state": "running oom=false exit=0"
+ },
+ "8 clients": {
+  "calls": 400,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 40.18,
+  "p50_ms": 27.6,
+  "p95_ms": 175.8,
+  "max_ms": 1851.5,
+  "peak_mb": 543,
+  "state": "running oom=false exit=0"
+ },
+ "finished": "2026-12-18T17:19:31Z",
+ "state_after": "running oom=false exit=0"
+}

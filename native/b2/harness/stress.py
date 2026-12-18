@@ -1,0 +1,221 @@
+"""B2 stress gates (G5 concurrency and memory, G6 recovery, G8 first runs) for the native readers finished so far, on an
+experimental server inside the memory budget. Every native answer is compared with production's answer to the same
+call, computed live on the same database before the run (whole answers, as in the differential harnesses).
+
+    WM_TYPEDB_ADDRESS=127.0.0.1:<port> CONTAINER=<experimental container> PYTHONPATH=. \\
+        uv run --offline python native/b2/harness/stress.py MODE --out NAME [--n N] [--minutes M] FIXTURE ...
+
+MODE  concurrency  1, 2, 4 and 8 clients (threads, one driver each), N native calls in all per level; the server is
+                   restarted before each level; peak resident memory sampled every 0.5 s
+      soak         one client, M minutes; resident memory sampled every 10 s
+      kill         the server is killed N times while answering, started again, and must give the same answers
+      first        the server restarted N times; the first call of each reader timed, then 5 warm repeats
+Refuses the retained server and its container. Writes native/b2/results/stress-NAME.json."""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+
+from common import RESULTS, databases, guard, pct
+
+import b21_differential as D
+from native.b2.readers import NativeReaders
+from worldmodel import WorldModel, connect
+
+DOCKER = os.path.expanduser("~/.docker/bin/docker")
+BOX = os.environ.get("CONTAINER", "")
+if not BOX.startswith(("wm-e3-", "wm-b2-")):
+    raise SystemExit("set CONTAINER to an experimental container (wm-e3-* or wm-b2-*); never the retained server")
+
+
+def docker(*a):
+    return subprocess.run([DOCKER, *a], capture_output=True, text=True).stdout.strip()
+
+
+def state():
+    return docker("inspect", BOX, "--format", "{{.State.Status}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}}")
+
+
+def memory():
+    """Resident (anonymous) memory of the server's container in MB; None when it is down."""
+    m = re.search(r"^anon (\d+)", docker("exec", BOX, "cat", "/sys/fs/cgroup/memory.stat"), re.M)
+    return round(int(m[1]) / 1e6) if m else None
+
+
+def wait_ready(address):
+    for _ in range(240):
+        time.sleep(0.5)
+        try:
+            d = connect(address)
+            d.databases.all()
+            return d
+        except Exception:      # noqa: BLE001 - not ready yet
+            pass
+    raise SystemExit("server did not come back")
+
+
+# The readers with a native version, and how a call is made and compared. Later increments add theirs here.
+READERS = {
+    "visible": (lambda m, c: m.visible(c["world"], c["as_of"], c["perspective"]), D.norm_visible),
+    "identity": (lambda m, c: m.identity(c["world"], c["as_of"], c["perspective"]),
+                 lambda i, c: D.norm_identity(i, c["names"])),
+}
+
+
+def plan(fixtures, address, max_asof=3):
+    """Every (fixture, reader, context) call with production's normalised answer."""
+    from datetime import datetime
+    dbs, out = databases(), []
+    drv = connect(address)
+    for fx in fixtures:
+        db = dbs[fx]["database"]
+        prod = WorldModel(drv, db)
+        worlds, persp, times = D.contexts(drv, db, max_asof)
+        from typedb.driver import TransactionType
+        with drv.transaction(db, TransactionType.READ) as tx:
+            names = sorted({r.get("i").get_value() for r in tx.query(
+                "match $c isa same-as (same: $x); $x has wm-id $i;").resolve().as_concept_rows()})
+        for w in worlds:
+            for p in persp:
+                for k in times:
+                    c = {"fixture": fx, "db": db, "world": w, "perspective": p, "as_of": k, "names": names}
+                    for r, (call, norm) in READERS.items():
+                        out.append((r, c, json.dumps(norm(call(prod, c), c) if r == "identity" else norm(call(prod, c)),
+                                                     sort_keys=True, default=str)))
+    return out
+
+
+def native_call(nats, r, c):
+    call, norm = READERS[r]
+    got = call(nats[c["db"]], c)
+    return json.dumps(norm(got, c) if r == "identity" else norm(got), sort_keys=True, default=str)
+
+
+def natives(driver, todo):
+    return {db: NativeReaders(WorldModel(driver, db)) for db in {c["db"] for _, c, _ in todo}}
+
+
+def concurrency(a, todo, address, rec):
+    for clients in (1, 2, 4, 8):
+        docker("restart", BOX)
+        wait_ready(address)
+        out, peak, stop, lock = [], [0], threading.Event(), threading.Lock()
+
+        def work(k):
+            nats = natives(connect(address), todo)
+            for j in range(a.n // clients):
+                r, c, want = todo[(k * 37 + j) % len(todo)]
+                s = time.perf_counter()
+                try:
+                    bad = native_call(nats, r, c) != want
+                    with lock:
+                        out.append((bad, (time.perf_counter() - s) * 1000, r))
+                except Exception as e:      # noqa: BLE001 - recorded, never hidden
+                    with lock:
+                        out.append((f"{type(e).__name__}: {str(e)[:120]}", None, r))
+                    return
+
+        def watch():
+            while not stop.is_set():
+                peak[0] = max(peak[0], memory() or 0)
+                time.sleep(0.5)
+        w = threading.Thread(target=watch)
+        w.start()
+        s = time.time()
+        ts = [threading.Thread(target=work, args=(k,)) for k in range(clients)]
+        [t.start() for t in ts]
+        [t.join() for t in ts]
+        took = time.time() - s
+        stop.set()
+        w.join()
+        ms = [m for _, m, _ in out if m is not None]
+        r = {"calls": len(out), "wrong": sum(x is True for x, _, _ in out), "failed": [x for x, m, _ in out if m is None],
+             "per_second": round(len(ms) / took, 2), "p50_ms": pct(ms, .5), "p95_ms": pct(ms, .95), "max_ms": pct(ms, 1),
+             "peak_mb": peak[0], "state": state()}
+        rec[f"{clients} clients"] = r
+        print(clients, "clients", r, flush=True)
+
+
+def soak(a, todo, address, rec):
+    nats = natives(connect(address), todo)
+    mem, n, bad, ms = [], 0, 0, []
+    end, nxt = time.time() + a.minutes * 60, 0
+    while time.time() < end:
+        if time.time() >= nxt:
+            mem.append([round(a.minutes * 60 - (end - time.time())), memory()])
+            nxt = time.time() + 10
+        r, c, want = todo[n % len(todo)]
+        s = time.perf_counter()
+        bad += native_call(nats, r, c) != want
+        ms.append((time.perf_counter() - s) * 1000)
+        n += 1
+    rec.update(calls=n, wrong=bad, p50_ms=pct(ms, .5), p95_ms=pct(ms, .95), memory=mem, state=state())
+    print({k: v for k, v in rec.items() if k != "memory"}, mem[:3], mem[-3:], flush=True)
+
+
+def kill(a, todo, address, rec):
+    rec.update(kills=0, interrupted=0, wrong_before=0, wrong_after=0, checked_after=0)
+    for k in range(a.n):
+        nats = natives(connect(address), todo)
+        threading.Timer(1.5 + k % 3 * 0.4, lambda: docker("kill", BOX)).start()
+        try:
+            for j in range(10 ** 6):
+                r, c, want = todo[(k * 101 + j) % len(todo)]
+                rec["wrong_before"] += native_call(nats, r, c) != want
+        except Exception:      # noqa: BLE001 - the kill interrupts the call
+            rec["interrupted"] += 1
+        rec["kills"] += 1
+        time.sleep(1)
+        docker("start", BOX)
+        nats = natives(wait_ready(address), todo)
+        for r, c, want in todo[k % 5::max(1, len(todo) // 40)]:
+            rec["wrong_after"] += native_call(nats, r, c) != want
+            rec["checked_after"] += 1
+        print(rec, state(), flush=True)
+    rec["state"] = state()
+
+
+def first(a, todo, address, rec):
+    rows = rec["runs"] = []
+    for run in range(a.n):
+        docker("restart", BOX)
+        nats = natives(wait_ready(address), todo)
+        for reader in READERS:
+            r, c, want = max((x for x in todo if x[0] == reader), key=lambda x: len(x[2]))      # the largest answer
+            times, bad = [], 0
+            for _ in range(6):
+                s = time.perf_counter()
+                bad += native_call(nats, r, c) != want
+                times.append(round((time.perf_counter() - s) * 1000, 1))
+            rows.append({"run": run, "reader": reader, "fixture": c["fixture"], "first_ms": times[0], "warm_ms": times[1:],
+                         "wrong": bad})
+            print(rows[-1], flush=True)
+    rec["state"] = state()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("mode", choices=("concurrency", "soak", "kill", "first"))
+    ap.add_argument("fixtures", nargs="+")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--n", type=int, default=400)
+    ap.add_argument("--minutes", type=float, default=60)
+    a = ap.parse_args()
+    address = guard()
+    rec = {"mode": a.mode, "fixtures": a.fixtures, "container": BOX, "build": os.environ.get("WM_NATIVE_BUILD", "canonical"),
+           "state_before": state(), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    todo = plan(a.fixtures, address)
+    rec["calls_planned"] = len(todo)
+    {"concurrency": concurrency, "soak": soak, "kill": kill, "first": first}[a.mode](a, todo, address, rec)
+    rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    rec["state_after"] = state()
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / f"stress-{a.out}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

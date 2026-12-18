@@ -12,7 +12,8 @@
    "organisation._constraint"
   ],
   "caller_count": 3,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "judgement",
@@ -24,7 +25,8 @@
    "dynamics.DynamicsMixin._event_roles"
   ],
   "caller_count": 1,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "value_at",
@@ -36,7 +38,8 @@
    "physical.PhysicalMixin.contents"
   ],
   "caller_count": 1,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "value_of",
@@ -48,7 +51,8 @@
    "laboratory.provenance"
   ],
   "caller_count": 1,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_value",
@@ -62,7 +66,8 @@
    "model.WorldModel.value_of"
   ],
   "caller_count": 3,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_question",
@@ -75,7 +80,8 @@
    "model.WorldModel.judgement"
   ],
   "caller_count": 2,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_answer",
@@ -87,7 +93,8 @@
    "model.WorldModel.holds"
   ],
   "caller_count": 1,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_combined",
@@ -99,7 +106,8 @@
    "model.WorldModel._question"
   ],
   "caller_count": 1,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_judge",
@@ -115,7 +123,8 @@
    "model.WorldModel.exists"
   ],
   "caller_count": 5,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_class",
@@ -132,7 +141,8 @@
    "qualities.QualitiesMixin.compare_measurements"
   ],
   "caller_count": 6,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_conflicts",
@@ -146,7 +156,8 @@
    "model.WorldModel._value"
   ],
   "caller_count": 3,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_alternatives",
@@ -161,7 +172,8 @@
    "physical.PhysicalMixin.where"
   ],
   "caller_count": 4,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_constraint_support",
@@ -174,7 +186,8 @@
    "model.WorldModel.facts_about"
   ],
   "caller_count": 2,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "facts_about",
@@ -189,7 +202,8 @@
    "physical.PhysicalMixin.frame_info"
   ],
   "caller_count": 4,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_contents",
@@ -217,7 +231,8 @@
    "qualities.QualitiesMixin._measurement_entries"
   ],
   "caller_count": 17,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_slot_rivals",
@@ -231,7 +246,8 @@
    "model.WorldModel.facts_about"
   ],
   "caller_count": 3,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "history",
@@ -245,7 +261,8 @@
    "laboratory.provenance"
   ],
   "caller_count": 3,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "without_attested",
@@ -258,7 +275,8 @@
    "organisation.offices_of"
   ],
   "caller_count": 2,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "attested_conflict",
@@ -270,7 +288,8 @@
    "organisation._appointments"
   ],
   "caller_count": 1,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "collection_status",
@@ -282,7 +301,8 @@
    "organisation.office_holders"
   ],
   "caller_count": 1,
-  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": null
  },
  {
   "function": "_load",
@@ -314,7 +334,8 @@
    "physical.PhysicalMixin._with_visible_records"
   ],
   "caller_count": 21,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": null
  },
  {
   "function": "_level",
@@ -326,7 +347,8 @@
    "model.WorldModel._load"
   ],
   "caller_count": 1,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": "B2.1 (wm_visible)"
  },
  {
   "function": "_filters",
@@ -338,7 +360,8 @@
    "model.WorldModel._level"
   ],
   "caller_count": 1,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": "B2.1 (wm_visible)"
  },
  {
   "function": "_world_chain",
@@ -350,7 +373,8 @@
    "model.WorldModel._load"
   ],
   "caller_count": 1,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": "B2.1 (wm_chain)"
  },
  {
   "function": "_supersessions",
@@ -362,7 +386,8 @@
    "model.WorldModel._level"
   ],
   "caller_count": 1,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": "B2.1 (wm_listed_replacements)"
  },
  {
   "function": "_anchored",
@@ -374,7 +399,8 @@
    "model.WorldModel._level"
   ],
   "caller_count": 1,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": null
  },
  {
   "function": "_absent",
@@ -386,7 +412,8 @@
    "model.WorldModel._load"
   ],
   "caller_count": 1,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": null
  },
  {
   "function": "_view",
@@ -411,7 +438,8 @@
    "qualities.QualitiesMixin._measurement_entries"
   ],
   "caller_count": 14,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": null
  },
  {
   "function": "visible",
@@ -428,7 +456,8 @@
    "physical.PhysicalMixin._with_visible_records"
   ],
   "caller_count": 6,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": "B2.1 (native visible)"
  },
  {
   "function": "identity",
@@ -445,7 +474,8 @@
    "physical.PhysicalMixin.poses"
   ],
   "caller_count": 6,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": "B2.1 (native identity)"
  },
  {
   "function": "_identity_links",
@@ -460,7 +490,8 @@
    "model.WorldModel.identity"
   ],
   "caller_count": 4,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": null
  },
  {
   "function": "_linked_ids",
@@ -472,7 +503,8 @@
    "model.WorldModel._selective_identity"
   ],
   "caller_count": 1,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": null
  },
  {
   "function": "_selective_identity",
@@ -485,7 +517,8 @@
    "model.WorldModel._view"
   ],
   "caller_count": 2,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": null
  },
  {
   "function": "_role_maps",
@@ -498,7 +531,26 @@
    "model.WorldModel.content"
   ],
   "caller_count": 2,
-  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": null
+ },
+ {
+  "function": "Identity",
+  "group": "the loader",
+  "defined": [
+   "not found"
+  ],
+  "callers": [
+   "model.WorldModel._identity_links",
+   "model.WorldModel._question",
+   "model.WorldModel._selective_identity",
+   "model.WorldModel._view",
+   "model.WorldModel.identity",
+   "physical.PhysicalMixin._frame_edges"
+  ],
+  "caller_count": 6,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists",
+  "native_replacement": "B2.1 (TypeDB functions wm_link_state, wm_reach, wm_members, wm_identity_conflicts)"
  },
  {
   "function": "acceptance_state",
@@ -519,7 +571,8 @@
    "semantics.usable"
   ],
   "caller_count": 10,
-  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native",
+  "native_replacement": null
  },
  {
   "function": "superseded",
@@ -538,7 +591,8 @@
    "semantics.usable"
   ],
   "caller_count": 8,
-  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native",
+  "native_replacement": null
  },
  {
   "function": "usable",
@@ -563,7 +617,8 @@
    "semantics.Identity.__init__"
   ],
   "caller_count": 14,
-  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native",
+  "native_replacement": null
  },
  {
   "function": "in_interval",
@@ -577,7 +632,8 @@
    "semantics.verdict"
   ],
   "caller_count": 3,
-  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native",
+  "native_replacement": null
  },
  {
   "function": "verdict",
@@ -594,7 +650,8 @@
    "model.WorldModel.move"
   ],
   "caller_count": 6,
-  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native",
+  "native_replacement": null
  },
  {
   "function": "applicability",
@@ -604,7 +661,8 @@
   ],
   "callers": [],
   "caller_count": 0,
-  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native",
+  "native_replacement": null
  },
  {
   "function": "decide",
@@ -617,7 +675,8 @@
    "semantics.Identity.__init__"
   ],
   "caller_count": 2,
-  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native",
+  "native_replacement": "B2.1 for identity links (wm_link_state)"
  },
  {
   "function": "answer_status",
@@ -638,6 +697,7 @@
    "qualities.QualitiesMixin.compare_measurements"
   ],
   "caller_count": 10,
-  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native",
+  "native_replacement": null
  }
 ]

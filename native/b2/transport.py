@@ -6,8 +6,9 @@ Values, as the native client expects them:
 - a type: its label (a role type: its scoped label, e.g. "has-quality:value");
 - an entity or relation: its iid (the client never compares instances by iid; it asks for their wm-id).
 """
+import re
 import time
-from datetime import timezone
+from datetime import datetime, timezone
 
 from typedb.common.datetime import Datetime
 from typedb.driver import TransactionType
@@ -40,3 +41,24 @@ class DriverTransport:
                 if answer.is_concept_rows() else []
         self.ms.append((time.perf_counter() - t0) * 1000)
         return out
+
+    def documents(self, text):
+        """The answers of a `fetch` query, as Python dicts and lists (times as ISO text: see parse_datetime)."""
+        t0 = time.perf_counter()
+        self.requests += 1
+        with self.driver.transaction(self.database, TransactionType.READ) as tx:
+            out = list(tx.query(text).resolve().as_concept_documents())
+        self.ms.append((time.perf_counter() - t0) * 1000)
+        return out
+
+
+def parse_datetime(text):
+    """A datetime-tz as `fetch` gives it, to microseconds in UTC (the same as production's typeql.parse_datetime)."""
+    if text is None:
+        return None
+    m = re.match(r"^(.*T\d\d:\d\d:\d\d)(?:\.(\d+))?(Z|[+-]\d\d:\d\d)$", text)
+    if not m:
+        raise ValueError(f"unexpected datetime format: {text!r}")
+    base, fraction, zone = m.groups()
+    micro = (fraction or "0")[:6].ljust(6, "0")
+    return datetime.fromisoformat(f"{base}.{micro}{'+00:00' if zone == 'Z' else zone}").astimezone(timezone.utc)

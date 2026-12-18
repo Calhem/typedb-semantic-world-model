@@ -1,0 +1,10740 @@
+{
+ "summary": {
+  "calls": 472,
+  "different": 0,
+  "errors": 0,
+  "visible": {
+   "production": {
+    "ms": {
+     "p50": 10.9,
+     "p95": 40.4,
+     "max": 148.1
+    },
+    "requests": {
+     "p50": 7,
+     "p95": 14,
+     "max": 23
+    },
+    "sent": {
+     "p50": 3172,
+     "p95": 7394,
+     "max": 18553
+    },
+    "received": {
+     "p50": 4025,
+     "p95": 35346,
+     "max": 106074
+    }
+   },
+   "native": {
+    "ms": {
+     "p50": 7.0,
+     "p95": 27.7,
+     "max": 57.0
+    },
+    "requests": {
+     "p50": 1,
+     "p95": 1,
+     "max": 1
+    },
+    "sent": {
+     "p50": 1757,
+     "p95": 1778,
+     "max": 1837
+    },
+    "received": {
+     "p50": 3106,
+     "p95": 30091,
+     "max": 88480
+    }
+   },
+   "calls": 236
+  },
+  "identity": {
+   "production": {
+    "ms": {
+     "p50": 6.4,
+     "p95": 15.7,
+     "max": 36.8
+    },
+    "requests": {
+     "p50": 4,
+     "p95": 8,
+     "max": 9
+    },
+    "sent": {
+     "p50": 2004,
+     "p95": 3900,
+     "max": 5226
+    },
+    "received": {
+     "p50": 1588,
+     "p95": 15809,
+     "max": 32328
+    }
+   },
+   "native": {
+    "ms": {
+     "p50": 43.9,
+     "p95": 277.3,
+     "max": 1782.8
+    },
+    "requests": {
+     "p50": 3,
+     "p95": 3,
+     "max": 3
+    },
+    "sent": {
+     "p50": 1996,
+     "p95": 2067,
+     "max": 2473
+    },
+    "received": {
+     "p50": 3085,
+     "p95": 11647,
+     "max": 38658
+    }
+   },
+   "calls": 236
+  }
+ },
+ "fixtures": [
+  "nx-lineage",
+  "e2-x-slot-1",
+  "e2-m-length-1",
+  "id-1",
+  "id-2",
+  "id-3",
+  "id-4",
+  "x-identity",
+  "e2-sup-a-alias",
+  "e2-sup-identity-yard",
+  "nx-identity-10"
+ ],
+ "build": "canonical",
+ "max_asof": 3,
+ "different": [],
+ "errors": [],
+ "calls": [
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "auditor",
+   "as_of": null,
+   "reader": "visible",
+   "size": 16,
+   "production": {
+    "ms": 107.17,
+    "requests": 16,
+    "sent": 9589,
+    "received": 25791
+   },
+   "native": {
+    "ms": 35.55,
+    "requests": 1,
+    "sent": 1761,
+    "received": 16912
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "auditor",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 20.25,
+    "requests": 2,
+    "sent": 2262,
+    "received": 805
+   },
+   "native": {
+    "ms": 57.38,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 14.73,
+    "requests": 1,
+    "sent": 1234,
+    "received": 613
+   },
+   "native": {
+    "ms": 5.93,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.12,
+    "requests": 1,
+    "sent": 1209,
+    "received": 613
+   },
+   "native": {
+    "ms": 8.88,
+    "requests": 3,
+    "sent": 1996,
+    "received": 420
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.72,
+    "requests": 1,
+    "sent": 1234,
+    "received": 613
+   },
+   "native": {
+    "ms": 3.5,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.51,
+    "requests": 1,
+    "sent": 1209,
+    "received": 613
+   },
+   "native": {
+    "ms": 8.53,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.15,
+    "requests": 1,
+    "sent": 1234,
+    "received": 613
+   },
+   "native": {
+    "ms": 4.64,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.34,
+    "requests": 1,
+    "sent": 1209,
+    "received": 613
+   },
+   "native": {
+    "ms": 9.78,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 16,
+   "production": {
+    "ms": 26.16,
+    "requests": 16,
+    "sent": 8114,
+    "received": 20636
+   },
+   "native": {
+    "ms": 14.97,
+    "requests": 1,
+    "sent": 1757,
+    "received": 17112
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.76,
+    "requests": 2,
+    "sent": 2262,
+    "received": 805
+   },
+   "native": {
+    "ms": 6.58,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.29,
+    "requests": 1,
+    "sent": 1234,
+    "received": 613
+   },
+   "native": {
+    "ms": 4.57,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.61,
+    "requests": 1,
+    "sent": 1209,
+    "received": 613
+   },
+   "native": {
+    "ms": 7.94,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.46,
+    "requests": 1,
+    "sent": 1234,
+    "received": 613
+   },
+   "native": {
+    "ms": 3.47,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.79,
+    "requests": 1,
+    "sent": 1209,
+    "received": 613
+   },
+   "native": {
+    "ms": 10.14,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.01,
+    "requests": 1,
+    "sent": 1234,
+    "received": 613
+   },
+   "native": {
+    "ms": 4.01,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v1",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.32,
+    "requests": 1,
+    "sent": 1209,
+    "received": 613
+   },
+   "native": {
+    "ms": 8.59,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "auditor",
+   "as_of": null,
+   "reader": "visible",
+   "size": 17,
+   "production": {
+    "ms": 30.65,
+    "requests": 23,
+    "sent": 11051,
+    "received": 21869
+   },
+   "native": {
+    "ms": 16.71,
+    "requests": 1,
+    "sent": 1759,
+    "received": 17960
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "auditor",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.35,
+    "requests": 3,
+    "sent": 3374,
+    "received": 1361
+   },
+   "native": {
+    "ms": 7.83,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.14,
+    "requests": 1,
+    "sent": 1234,
+    "received": 614
+   },
+   "native": {
+    "ms": 3.73,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.17,
+    "requests": 1,
+    "sent": 1209,
+    "received": 614
+   },
+   "native": {
+    "ms": 8.42,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.42,
+    "requests": 1,
+    "sent": 1234,
+    "received": 614
+   },
+   "native": {
+    "ms": 4.11,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.27,
+    "requests": 1,
+    "sent": 1209,
+    "received": 614
+   },
+   "native": {
+    "ms": 7.33,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 2.6,
+    "requests": 1,
+    "sent": 1234,
+    "received": 614
+   },
+   "native": {
+    "ms": 2.96,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.61,
+    "requests": 1,
+    "sent": 1209,
+    "received": 614
+   },
+   "native": {
+    "ms": 7.82,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 17,
+   "production": {
+    "ms": 31.95,
+    "requests": 23,
+    "sent": 11020,
+    "received": 22895
+   },
+   "native": {
+    "ms": 16.05,
+    "requests": 1,
+    "sent": 1757,
+    "received": 18183
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.0,
+    "requests": 3,
+    "sent": 3374,
+    "received": 1384
+   },
+   "native": {
+    "ms": 7.76,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.25,
+    "requests": 1,
+    "sent": 1234,
+    "received": 614
+   },
+   "native": {
+    "ms": 3.97,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.16,
+    "requests": 1,
+    "sent": 1209,
+    "received": 614
+   },
+   "native": {
+    "ms": 6.91,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.01,
+    "requests": 1,
+    "sent": 1234,
+    "received": 614
+   },
+   "native": {
+    "ms": 4.38,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.03,
+    "requests": 1,
+    "sent": 1209,
+    "received": 614
+   },
+   "native": {
+    "ms": 9.32,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.44,
+    "requests": 1,
+    "sent": 1234,
+    "received": 614
+   },
+   "native": {
+    "ms": 3.34,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "v2",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.18,
+    "requests": 1,
+    "sent": 1209,
+    "received": 614
+   },
+   "native": {
+    "ms": 7.05,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": null,
+   "reader": "visible",
+   "size": 16,
+   "production": {
+    "ms": 16.87,
+    "requests": 9,
+    "sent": 5436,
+    "received": 18720
+   },
+   "native": {
+    "ms": 12.09,
+    "requests": 1,
+    "sent": 1758,
+    "received": 17036
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.19,
+    "requests": 1,
+    "sent": 1150,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.75,
+    "requests": 3,
+    "sent": 1993,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.3,
+    "requests": 7,
+    "sent": 3008,
+    "received": 2019
+   },
+   "native": {
+    "ms": 4.32,
+    "requests": 1,
+    "sent": 1758,
+    "received": 1277
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.03,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.53,
+    "requests": 3,
+    "sent": 1993,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "visible",
+   "size": 7,
+   "production": {
+    "ms": 13.72,
+    "requests": 9,
+    "sent": 4497,
+    "received": 9298
+   },
+   "native": {
+    "ms": 7.81,
+    "requests": 1,
+    "sent": 1758,
+    "received": 7756
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 2.7,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.91,
+    "requests": 3,
+    "sent": 1993,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "visible",
+   "size": 13,
+   "production": {
+    "ms": 17.1,
+    "requests": 9,
+    "sent": 5134,
+    "received": 15556
+   },
+   "native": {
+    "ms": 10.21,
+    "requests": 1,
+    "sent": 1758,
+    "received": 13933
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.65,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.11,
+    "requests": 3,
+    "sent": 1993,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 16,
+   "production": {
+    "ms": 15.65,
+    "requests": 9,
+    "sent": 5404,
+    "received": 19755
+   },
+   "native": {
+    "ms": 12.25,
+    "requests": 1,
+    "sent": 1756,
+    "received": 17339
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.29,
+    "requests": 1,
+    "sent": 1150,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.81,
+    "requests": 3,
+    "sent": 1987,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.71,
+    "requests": 7,
+    "sent": 3007,
+    "received": 2019
+   },
+   "native": {
+    "ms": 5.21,
+    "requests": 1,
+    "sent": 1756,
+    "received": 1277
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.52,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.66,
+    "requests": 3,
+    "sent": 1987,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "visible",
+   "size": 7,
+   "production": {
+    "ms": 12.39,
+    "requests": 9,
+    "sent": 4483,
+    "received": 9998
+   },
+   "native": {
+    "ms": 7.58,
+    "requests": 1,
+    "sent": 1756,
+    "received": 7756
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:07+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.66,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.04,
+    "requests": 3,
+    "sent": 1987,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "visible",
+   "size": 13,
+   "production": {
+    "ms": 21.04,
+    "requests": 9,
+    "sent": 5108,
+    "received": 16256
+   },
+   "native": {
+    "ms": 11.2,
+    "requests": 1,
+    "sent": 1756,
+    "received": 14033
+   }
+  },
+  {
+   "fixture": "nx-lineage",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.58,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.03,
+    "requests": 3,
+    "sent": 1987,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "scan-drone",
+   "as_of": null,
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 55.75,
+    "requests": 7,
+    "sent": 4541,
+    "received": 10206
+   },
+   "native": {
+    "ms": 25.34,
+    "requests": 1,
+    "sent": 1765,
+    "received": 3293
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "scan-drone",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.44,
+    "requests": 1,
+    "sent": 1151,
+    "received": 250
+   },
+   "native": {
+    "ms": 60.36,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "scan-drone",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 19.98,
+    "requests": 7,
+    "sent": 3000,
+    "received": 1960
+   },
+   "native": {
+    "ms": 5.16,
+    "requests": 1,
+    "sent": 1765,
+    "received": 1208
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "scan-drone",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.77,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.05,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "scan-drone",
+   "as_of": "2030-01-01T00:00:02+00:00",
+   "reader": "visible",
+   "size": 2,
+   "production": {
+    "ms": 8.7,
+    "requests": 7,
+    "sent": 3076,
+    "received": 2980
+   },
+   "native": {
+    "ms": 5.11,
+    "requests": 1,
+    "sent": 1765,
+    "received": 2249
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "scan-drone",
+   "as_of": "2030-01-01T00:00:02+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.0,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.24,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "scan-drone",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 10.95,
+    "requests": 7,
+    "sent": 3152,
+    "received": 4025
+   },
+   "native": {
+    "ms": 5.64,
+    "requests": 1,
+    "sent": 1765,
+    "received": 3293
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "scan-drone",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.27,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.96,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 10.99,
+    "requests": 7,
+    "sent": 3083,
+    "received": 4382
+   },
+   "native": {
+    "ms": 5.96,
+    "requests": 1,
+    "sent": 1757,
+    "received": 3393
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.13,
+    "requests": 1,
+    "sent": 1151,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.1,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 31.32,
+    "requests": 7,
+    "sent": 2996,
+    "received": 1937
+   },
+   "native": {
+    "ms": 7.5,
+    "requests": 1,
+    "sent": 1757,
+    "received": 1208
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.67,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.45,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:02+00:00",
+   "reader": "visible",
+   "size": 2,
+   "production": {
+    "ms": 9.39,
+    "requests": 7,
+    "sent": 3068,
+    "received": 3337
+   },
+   "native": {
+    "ms": 5.49,
+    "requests": 1,
+    "sent": 1757,
+    "received": 2249
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:02+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.09,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.62,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 8.47,
+    "requests": 7,
+    "sent": 3140,
+    "received": 4382
+   },
+   "native": {
+    "ms": 6.12,
+    "requests": 1,
+    "sent": 1757,
+    "received": 3393
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.37,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.71,
+    "requests": 3,
+    "sent": 1990,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "yard-clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 8.26,
+    "requests": 7,
+    "sent": 3095,
+    "received": 4025
+   },
+   "native": {
+    "ms": 5.5,
+    "requests": 1,
+    "sent": 1765,
+    "received": 3293
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "yard-clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 2.9,
+    "requests": 1,
+    "sent": 1151,
+    "received": 250
+   },
+   "native": {
+    "ms": 9.22,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "yard-clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.33,
+    "requests": 7,
+    "sent": 3000,
+    "received": 1937
+   },
+   "native": {
+    "ms": 4.7,
+    "requests": 1,
+    "sent": 1765,
+    "received": 1208
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "yard-clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.09,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 17.4,
+    "requests": 3,
+    "sent": 2016,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "yard-clerk",
+   "as_of": "2030-01-01T00:00:02+00:00",
+   "reader": "visible",
+   "size": 2,
+   "production": {
+    "ms": 9.12,
+    "requests": 7,
+    "sent": 3076,
+    "received": 2980
+   },
+   "native": {
+    "ms": 5.02,
+    "requests": 1,
+    "sent": 1767,
+    "received": 2249
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "yard-clerk",
+   "as_of": "2030-01-01T00:00:02+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.19,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.6,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "yard-clerk",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 8.68,
+    "requests": 7,
+    "sent": 3152,
+    "received": 4025
+   },
+   "native": {
+    "ms": 5.93,
+    "requests": 1,
+    "sent": 1765,
+    "received": 3293
+   }
+  },
+  {
+   "fixture": "e2-x-slot-1",
+   "world": "w",
+   "perspective": "yard-clerk",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.16,
+    "requests": 1,
+    "sent": 1208,
+    "received": 250
+   },
+   "native": {
+    "ms": 6.47,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "insp-hale",
+   "as_of": null,
+   "reader": "visible",
+   "size": 78,
+   "production": {
+    "ms": 96.69,
+    "requests": 7,
+    "sent": 18553,
+    "received": 106074
+   },
+   "native": {
+    "ms": 56.98,
+    "requests": 1,
+    "sent": 1837,
+    "received": 88403
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "insp-hale",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 23.68,
+    "requests": 1,
+    "sent": 1153,
+    "received": 273
+   },
+   "native": {
+    "ms": 62.22,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "insp-hale",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 23.33,
+    "requests": 7,
+    "sent": 3013,
+    "received": 2394
+   },
+   "native": {
+    "ms": 7.27,
+    "requests": 1,
+    "sent": 1765,
+    "received": 1395
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "insp-hale",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 10.32,
+    "requests": 1,
+    "sent": 1210,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.64,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "insp-hale",
+   "as_of": "2030-01-01T00:00:08+00:00",
+   "reader": "visible",
+   "size": 23,
+   "production": {
+    "ms": 19.38,
+    "requests": 7,
+    "sent": 6877,
+    "received": 30054
+   },
+   "native": {
+    "ms": 18.15,
+    "requests": 1,
+    "sent": 1765,
+    "received": 26450
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "insp-hale",
+   "as_of": "2030-01-01T00:00:08+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.19,
+    "requests": 1,
+    "sent": 1210,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.62,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "insp-hale",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "visible",
+   "size": 53,
+   "production": {
+    "ms": 30.17,
+    "requests": 7,
+    "sent": 12475,
+    "received": 67152
+   },
+   "native": {
+    "ms": 28.88,
+    "requests": 1,
+    "sent": 1801,
+    "received": 60060
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "insp-hale",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.62,
+    "requests": 1,
+    "sent": 1210,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.04,
+    "requests": 3,
+    "sent": 2014,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 78,
+   "production": {
+    "ms": 41.58,
+    "requests": 7,
+    "sent": 16867,
+    "received": 98743
+   },
+   "native": {
+    "ms": 37.24,
+    "requests": 1,
+    "sent": 1831,
+    "received": 88480
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.99,
+    "requests": 1,
+    "sent": 1153,
+    "received": 250
+   },
+   "native": {
+    "ms": 8.04,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 9.12,
+    "requests": 7,
+    "sent": 3010,
+    "received": 2394
+   },
+   "native": {
+    "ms": 4.71,
+    "requests": 1,
+    "sent": 1759,
+    "received": 1395
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 2.88,
+    "requests": 1,
+    "sent": 1210,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.6,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:08+00:00",
+   "reader": "visible",
+   "size": 23,
+   "production": {
+    "ms": 19.73,
+    "requests": 7,
+    "sent": 6808,
+    "received": 30416
+   },
+   "native": {
+    "ms": 14.36,
+    "requests": 1,
+    "sent": 1759,
+    "received": 26550
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:08+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.13,
+    "requests": 1,
+    "sent": 1210,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.91,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "visible",
+   "size": 53,
+   "production": {
+    "ms": 33.24,
+    "requests": 7,
+    "sent": 12316,
+    "received": 67514
+   },
+   "native": {
+    "ms": 27.96,
+    "requests": 1,
+    "sent": 1795,
+    "received": 60160
+   }
+  },
+  {
+   "fixture": "e2-m-length-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:14+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.81,
+    "requests": 1,
+    "sent": 1210,
+    "received": 250
+   },
+   "native": {
+    "ms": 7.84,
+    "requests": 3,
+    "sent": 1996,
+    "received": 429
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "audit",
+   "as_of": null,
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 46.09,
+    "requests": 7,
+    "sent": 4956,
+    "received": 14993
+   },
+   "native": {
+    "ms": 29.03,
+    "requests": 1,
+    "sent": 1748,
+    "received": 7583
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "audit",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 5,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 12.77,
+    "requests": 4,
+    "sent": 2280,
+    "received": 8601
+   },
+   "native": {
+    "ms": 113.37,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3815
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "audit",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 21.09,
+    "requests": 7,
+    "sent": 3000,
+    "received": 1841
+   },
+   "native": {
+    "ms": 5.11,
+    "requests": 1,
+    "sent": 1748,
+    "received": 1096
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "audit",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 11.16,
+    "requests": 4,
+    "sent": 2004,
+    "received": 1607
+   },
+   "native": {
+    "ms": 36.71,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3135
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "audit",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 9.53,
+    "requests": 7,
+    "sent": 3166,
+    "received": 3722
+   },
+   "native": {
+    "ms": 6.47,
+    "requests": 1,
+    "sent": 1748,
+    "received": 2913
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "audit",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.38,
+    "requests": 4,
+    "sent": 2098,
+    "received": 3488
+   },
+   "native": {
+    "ms": 50.02,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3235
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "audit",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 11.75,
+    "requests": 7,
+    "sent": 3333,
+    "received": 5976
+   },
+   "native": {
+    "ms": 7.98,
+    "requests": 1,
+    "sent": 1748,
+    "received": 4841
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "audit",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 4,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.33,
+    "requests": 4,
+    "sent": 2193,
+    "received": 5742
+   },
+   "native": {
+    "ms": 45.32,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3377
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 12.61,
+    "requests": 7,
+    "sent": 3531,
+    "received": 8455
+   },
+   "native": {
+    "ms": 9.15,
+    "requests": 1,
+    "sent": 1748,
+    "received": 7483
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 6,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.64,
+    "requests": 4,
+    "sent": 2280,
+    "received": 8221
+   },
+   "native": {
+    "ms": 63.22,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3567
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.83,
+    "requests": 7,
+    "sent": 3000,
+    "received": 1841
+   },
+   "native": {
+    "ms": 5.73,
+    "requests": 1,
+    "sent": 1748,
+    "received": 1083
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.2,
+    "requests": 4,
+    "sent": 2004,
+    "received": 1607
+   },
+   "native": {
+    "ms": 40.17,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3135
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 10.68,
+    "requests": 7,
+    "sent": 3166,
+    "received": 3731
+   },
+   "native": {
+    "ms": 6.09,
+    "requests": 1,
+    "sent": 1748,
+    "received": 2913
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.33,
+    "requests": 4,
+    "sent": 2098,
+    "received": 3497
+   },
+   "native": {
+    "ms": 44.11,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3235
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 11.55,
+    "requests": 7,
+    "sent": 3333,
+    "received": 5619
+   },
+   "native": {
+    "ms": 7.38,
+    "requests": 1,
+    "sent": 1748,
+    "received": 4741
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 4,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.89,
+    "requests": 4,
+    "sent": 2193,
+    "received": 5385
+   },
+   "native": {
+    "ms": 44.41,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3377
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 12.84,
+    "requests": 7,
+    "sent": 3539,
+    "received": 11097
+   },
+   "native": {
+    "ms": 10.52,
+    "requests": 1,
+    "sent": 1750,
+    "received": 8286
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 9.73,
+    "requests": 4,
+    "sent": 2288,
+    "received": 10863
+   },
+   "native": {
+    "ms": 83.24,
+    "requests": 3,
+    "sent": 1969,
+    "received": 4107
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.53,
+    "requests": 7,
+    "sent": 3001,
+    "received": 2199
+   },
+   "native": {
+    "ms": 5.33,
+    "requests": 1,
+    "sent": 1750,
+    "received": 1083
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.53,
+    "requests": 4,
+    "sent": 2005,
+    "received": 1965
+   },
+   "native": {
+    "ms": 40.11,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3135
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 9.9,
+    "requests": 7,
+    "sent": 3169,
+    "received": 4415
+   },
+   "native": {
+    "ms": 6.23,
+    "requests": 1,
+    "sent": 1750,
+    "received": 3013
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 2,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 7.76,
+    "requests": 4,
+    "sent": 2101,
+    "received": 4181
+   },
+   "native": {
+    "ms": 51.85,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3552
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 14.91,
+    "requests": 7,
+    "sent": 3338,
+    "received": 7281
+   },
+   "native": {
+    "ms": 9.15,
+    "requests": 1,
+    "sent": 1750,
+    "received": 5041
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 2,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 7.09,
+    "requests": 4,
+    "sent": 2198,
+    "received": 7047
+   },
+   "native": {
+    "ms": 57.88,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3704
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 11.39,
+    "requests": 7,
+    "sent": 3547,
+    "received": 8455
+   },
+   "native": {
+    "ms": 9.63,
+    "requests": 1,
+    "sent": 1752,
+    "received": 7483
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 5,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 10
+   },
+   "production": {
+    "ms": 8.12,
+    "requests": 4,
+    "sent": 2296,
+    "received": 8221
+   },
+   "native": {
+    "ms": 83.17,
+    "requests": 3,
+    "sent": 2011,
+    "received": 5038
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 9.46,
+    "requests": 7,
+    "sent": 3002,
+    "received": 1841
+   },
+   "native": {
+    "ms": 5.31,
+    "requests": 1,
+    "sent": 1752,
+    "received": 1083
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 6.08,
+    "requests": 4,
+    "sent": 2006,
+    "received": 1607
+   },
+   "native": {
+    "ms": 45.54,
+    "requests": 3,
+    "sent": 1975,
+    "received": 3452
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 11.27,
+    "requests": 7,
+    "sent": 3172,
+    "received": 3731
+   },
+   "native": {
+    "ms": 5.96,
+    "requests": 1,
+    "sent": 1752,
+    "received": 2913
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:04+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 6
+   },
+   "production": {
+    "ms": 6.79,
+    "requests": 4,
+    "sent": 2104,
+    "received": 3497
+   },
+   "native": {
+    "ms": 58.73,
+    "requests": 3,
+    "sent": 2011,
+    "received": 4276
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.25,
+    "requests": 7,
+    "sent": 3343,
+    "received": 5642
+   },
+   "native": {
+    "ms": 7.16,
+    "requests": 1,
+    "sent": 1752,
+    "received": 4741
+   }
+  },
+  {
+   "fixture": "id-1",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 4,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 8
+   },
+   "production": {
+    "ms": 6.16,
+    "requests": 4,
+    "sent": 2203,
+    "received": 5385
+   },
+   "native": {
+    "ms": 68.99,
+    "requests": 3,
+    "sent": 2011,
+    "received": 4623
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 21,
+   "production": {
+    "ms": 53.6,
+    "requests": 7,
+    "sent": 6334,
+    "received": 27195
+   },
+   "native": {
+    "ms": 34.93,
+    "requests": 1,
+    "sent": 1748,
+    "received": 19432
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 5,
+    "conflicts": 0,
+    "proposed": 16,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 16.04,
+    "requests": 4,
+    "sent": 3058,
+    "received": 20789
+   },
+   "native": {
+    "ms": 191.28,
+    "requests": 3,
+    "sent": 1999,
+    "received": 8974
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 24.52,
+    "requests": 7,
+    "sent": 3014,
+    "received": 1851
+   },
+   "native": {
+    "ms": 10.15,
+    "requests": 1,
+    "sent": 1748,
+    "received": 1108
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 15.67,
+    "requests": 4,
+    "sent": 2010,
+    "received": 1617
+   },
+   "native": {
+    "ms": 126.21,
+    "requests": 3,
+    "sent": 1999,
+    "received": 7441
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:15+00:00",
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 12.73,
+    "requests": 7,
+    "sent": 3690,
+    "received": 8544
+   },
+   "native": {
+    "ms": 9.67,
+    "requests": 1,
+    "sent": 1748,
+    "received": 7505
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:15+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 6,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 8.0,
+    "requests": 4,
+    "sent": 2388,
+    "received": 8310
+   },
+   "native": {
+    "ms": 179.28,
+    "requests": 3,
+    "sent": 1999,
+    "received": 8169
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:28+00:00",
+   "reader": "visible",
+   "size": 15,
+   "production": {
+    "ms": 31.47,
+    "requests": 7,
+    "sent": 4360,
+    "received": 15227
+   },
+   "native": {
+    "ms": 16.44,
+    "requests": 1,
+    "sent": 1748,
+    "received": 13922
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:28+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 12,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 11.74,
+    "requests": 4,
+    "sent": 2761,
+    "received": 14993
+   },
+   "native": {
+    "ms": 141.93,
+    "requests": 3,
+    "sent": 2005,
+    "received": 8616
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 21,
+   "production": {
+    "ms": 19.22,
+    "requests": 7,
+    "sent": 4932,
+    "received": 27320
+   },
+   "native": {
+    "ms": 16.72,
+    "requests": 1,
+    "sent": 1752,
+    "received": 21332
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 17,
+    "conflicts": 2,
+    "proposed": 1,
+    "merged_names": 15
+   },
+   "production": {
+    "ms": 13.85,
+    "requests": 4,
+    "sent": 3079,
+    "received": 27095
+   },
+   "native": {
+    "ms": 374.63,
+    "requests": 3,
+    "sent": 2077,
+    "received": 13455
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 10.1,
+    "requests": 7,
+    "sent": 3013,
+    "received": 2213
+   },
+   "native": {
+    "ms": 5.59,
+    "requests": 1,
+    "sent": 1750,
+    "received": 1108
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.25,
+    "requests": 4,
+    "sent": 2011,
+    "received": 1979
+   },
+   "native": {
+    "ms": 85.77,
+    "requests": 3,
+    "sent": 2005,
+    "received": 7441
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:15+00:00",
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 12.77,
+    "requests": 7,
+    "sent": 3698,
+    "received": 10890
+   },
+   "native": {
+    "ms": 8.49,
+    "requests": 1,
+    "sent": 1750,
+    "received": 8205
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:15+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 7,
+    "conflicts": 1,
+    "proposed": 1,
+    "merged_names": 7
+   },
+   "production": {
+    "ms": 9.94,
+    "requests": 4,
+    "sent": 2396,
+    "received": 10656
+   },
+   "native": {
+    "ms": 182.42,
+    "requests": 3,
+    "sent": 2041,
+    "received": 9962
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:28+00:00",
+   "reader": "visible",
+   "size": 15,
+   "production": {
+    "ms": 17.92,
+    "requests": 7,
+    "sent": 4375,
+    "received": 19883
+   },
+   "native": {
+    "ms": 12.48,
+    "requests": 1,
+    "sent": 1750,
+    "received": 15222
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:28+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 12,
+    "conflicts": 1,
+    "proposed": 2,
+    "merged_names": 12
+   },
+   "production": {
+    "ms": 10.59,
+    "requests": 4,
+    "sent": 2776,
+    "received": 19649
+   },
+   "native": {
+    "ms": 279.14,
+    "requests": 3,
+    "sent": 2041,
+    "received": 11647
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 21,
+   "production": {
+    "ms": 16.52,
+    "requests": 7,
+    "sent": 4951,
+    "received": 21023
+   },
+   "native": {
+    "ms": 14.02,
+    "requests": 1,
+    "sent": 1752,
+    "received": 19432
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 16,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 22
+   },
+   "production": {
+    "ms": 10.5,
+    "requests": 4,
+    "sent": 3100,
+    "received": 20789
+   },
+   "native": {
+    "ms": 277.29,
+    "requests": 3,
+    "sent": 2083,
+    "received": 14611
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 9.63,
+    "requests": 7,
+    "sent": 3014,
+    "received": 1851
+   },
+   "native": {
+    "ms": 10.05,
+    "requests": 1,
+    "sent": 1752,
+    "received": 1108
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 6.91,
+    "requests": 4,
+    "sent": 2012,
+    "received": 1617
+   },
+   "native": {
+    "ms": 117.89,
+    "requests": 3,
+    "sent": 2011,
+    "received": 7758
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:15+00:00",
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 12.25,
+    "requests": 7,
+    "sent": 3706,
+    "received": 8544
+   },
+   "native": {
+    "ms": 9.01,
+    "requests": 1,
+    "sent": 1752,
+    "received": 7505
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:15+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 6,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 10
+   },
+   "production": {
+    "ms": 7.16,
+    "requests": 4,
+    "sent": 2404,
+    "received": 8310
+   },
+   "native": {
+    "ms": 156.9,
+    "requests": 3,
+    "sent": 2047,
+    "received": 10291
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:28+00:00",
+   "reader": "visible",
+   "size": 15,
+   "production": {
+    "ms": 23.48,
+    "requests": 7,
+    "sent": 4390,
+    "received": 15227
+   },
+   "native": {
+    "ms": 23.54,
+    "requests": 1,
+    "sent": 1752,
+    "received": 13922
+   }
+  },
+  {
+   "fixture": "id-2",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:28+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 12,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 18
+   },
+   "production": {
+    "ms": 16.84,
+    "requests": 4,
+    "sent": 2804,
+    "received": 14984
+   },
+   "native": {
+    "ms": 277.97,
+    "requests": 3,
+    "sent": 2083,
+    "received": 12855
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 148.09,
+    "requests": 14,
+    "sent": 7632,
+    "received": 13951
+   },
+   "native": {
+    "ms": 48.36,
+    "requests": 1,
+    "sent": 1757,
+    "received": 5662
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 4,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 36.75,
+    "requests": 8,
+    "sent": 4065,
+    "received": 7302
+   },
+   "native": {
+    "ms": 177.27,
+    "requests": 3,
+    "sent": 1984,
+    "received": 3744
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 11.95,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 5.23,
+    "requests": 1,
+    "sent": 1755,
+    "received": 159
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 10.74,
+    "requests": 1,
+    "sent": 1215,
+    "received": 642
+   },
+   "native": {
+    "ms": 72.84,
+    "requests": 3,
+    "sent": 1988,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 7.66,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 5.17,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.62,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 51.21,
+    "requests": 3,
+    "sent": 1986,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.48,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 3.89,
+    "requests": 1,
+    "sent": 1755,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.22,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 39.66,
+    "requests": 3,
+    "sent": 1984,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 40.37,
+    "requests": 14,
+    "sent": 6180,
+    "received": 7761
+   },
+   "native": {
+    "ms": 20.2,
+    "requests": 1,
+    "sent": 1749,
+    "received": 5662
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 16.13,
+    "requests": 8,
+    "sent": 4044,
+    "received": 7302
+   },
+   "native": {
+    "ms": 82.9,
+    "requests": 3,
+    "sent": 1972,
+    "received": 3969
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 6.73,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 5.25,
+    "requests": 1,
+    "sent": 1749,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.76,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 59.37,
+    "requests": 3,
+    "sent": 1966,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 13.26,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 4.29,
+    "requests": 1,
+    "sent": 1749,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.79,
+    "requests": 1,
+    "sent": 1217,
+    "received": 619
+   },
+   "native": {
+    "ms": 43.22,
+    "requests": 3,
+    "sent": 1966,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 5.73,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 4.25,
+    "requests": 1,
+    "sent": 1749,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.42,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 39.45,
+    "requests": 3,
+    "sent": 1966,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 24.8,
+    "requests": 14,
+    "sent": 6205,
+    "received": 9432
+   },
+   "native": {
+    "ms": 8.81,
+    "requests": 1,
+    "sent": 1757,
+    "received": 6162
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 5,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 8
+   },
+   "production": {
+    "ms": 13.95,
+    "requests": 8,
+    "sent": 4069,
+    "received": 8964
+   },
+   "native": {
+    "ms": 121.87,
+    "requests": 3,
+    "sent": 2026,
+    "received": 4775
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.08,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 4.79,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.12,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 43.99,
+    "requests": 3,
+    "sent": 1990,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.94,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 4.52,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.68,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 58.39,
+    "requests": 3,
+    "sent": 1990,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.62,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 4.55,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.56,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 44.42,
+    "requests": 3,
+    "sent": 1990,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 19.08,
+    "requests": 14,
+    "sent": 6211,
+    "received": 7770
+   },
+   "native": {
+    "ms": 16.84,
+    "requests": 1,
+    "sent": 1759,
+    "received": 5662
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 4,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 8
+   },
+   "production": {
+    "ms": 14.1,
+    "requests": 8,
+    "sent": 4075,
+    "received": 7302
+   },
+   "native": {
+    "ms": 95.43,
+    "requests": 3,
+    "sent": 2032,
+    "received": 4673
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.33,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 5.01,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.52,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 48.7,
+    "requests": 3,
+    "sent": 1996,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.1,
+    "requests": 1,
+    "sent": 1240,
+    "received": 642
+   },
+   "native": {
+    "ms": 3.63,
+    "requests": 1,
+    "sent": 1759,
+    "received": 159
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.05,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 37.36,
+    "requests": 3,
+    "sent": 1996,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.92,
+    "requests": 1,
+    "sent": 1240,
+    "received": 619
+   },
+   "native": {
+    "ms": 5.41,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-add",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.74,
+    "requests": 1,
+    "sent": 1215,
+    "received": 619
+   },
+   "native": {
+    "ms": 39.88,
+    "requests": 3,
+    "sent": 1996,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 19.36,
+    "requests": 14,
+    "sent": 6219,
+    "received": 7786
+   },
+   "native": {
+    "ms": 10.92,
+    "requests": 1,
+    "sent": 1756,
+    "received": 5666
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 4,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 12.01,
+    "requests": 8,
+    "sent": 4074,
+    "received": 7318
+   },
+   "native": {
+    "ms": 64.92,
+    "requests": 3,
+    "sent": 1987,
+    "received": 3472
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.99,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 5.09,
+    "requests": 1,
+    "sent": 1756,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.31,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 40.47,
+    "requests": 3,
+    "sent": 1987,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.14,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 4.79,
+    "requests": 1,
+    "sent": 1756,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.1,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 42.22,
+    "requests": 3,
+    "sent": 1987,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.36,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 7.37,
+    "requests": 1,
+    "sent": 1756,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.26,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 44.51,
+    "requests": 3,
+    "sent": 1989,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 19.7,
+    "requests": 14,
+    "sent": 6200,
+    "received": 7786
+   },
+   "native": {
+    "ms": 10.52,
+    "requests": 1,
+    "sent": 1750,
+    "received": 5666
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 12.68,
+    "requests": 8,
+    "sent": 4055,
+    "received": 7318
+   },
+   "native": {
+    "ms": 69.16,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3697
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.21,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 4.09,
+    "requests": 1,
+    "sent": 1750,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.5,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 53.72,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.66,
+    "requests": 1,
+    "sent": 1242,
+    "received": 611
+   },
+   "native": {
+    "ms": 4.25,
+    "requests": 1,
+    "sent": 1750,
+    "received": 159
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.15,
+    "requests": 1,
+    "sent": 1217,
+    "received": 643
+   },
+   "native": {
+    "ms": 39.61,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.09,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 5.78,
+    "requests": 1,
+    "sent": 1750,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.51,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 36.94,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 17.68,
+    "requests": 14,
+    "sent": 6225,
+    "received": 9448
+   },
+   "native": {
+    "ms": 10.25,
+    "requests": 1,
+    "sent": 1758,
+    "received": 6166
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 4,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 14.49,
+    "requests": 8,
+    "sent": 4080,
+    "received": 8980
+   },
+   "native": {
+    "ms": 88.63,
+    "requests": 3,
+    "sent": 1993,
+    "received": 4069
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.83,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 4.19,
+    "requests": 1,
+    "sent": 1758,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.5,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 38.67,
+    "requests": 3,
+    "sent": 1993,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.27,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 4.2,
+    "requests": 1,
+    "sent": 1758,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.2,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 43.86,
+    "requests": 3,
+    "sent": 1993,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 5.54,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 3.59,
+    "requests": 1,
+    "sent": 1758,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.31,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 49.68,
+    "requests": 3,
+    "sent": 1993,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 22.1,
+    "requests": 14,
+    "sent": 6231,
+    "received": 7786
+   },
+   "native": {
+    "ms": 17.63,
+    "requests": 1,
+    "sent": 1760,
+    "received": 5666
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 16.36,
+    "requests": 8,
+    "sent": 4086,
+    "received": 7318
+   },
+   "native": {
+    "ms": 75.06,
+    "requests": 3,
+    "sent": 1999,
+    "received": 3967
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 2.83,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 3.34,
+    "requests": 1,
+    "sent": 1760,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 2.99,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 39.65,
+    "requests": 3,
+    "sent": 1999,
+    "received": 3108
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.56,
+    "requests": 1,
+    "sent": 1242,
+    "received": 643
+   },
+   "native": {
+    "ms": 4.51,
+    "requests": 1,
+    "sent": 1760,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.89,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 37.17,
+    "requests": 3,
+    "sent": 1999,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.39,
+    "requests": 1,
+    "sent": 1242,
+    "received": 620
+   },
+   "native": {
+    "ms": 4.09,
+    "requests": 1,
+    "sent": 1760,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.7,
+    "requests": 1,
+    "sent": 1217,
+    "received": 620
+   },
+   "native": {
+    "ms": 41.97,
+    "requests": 3,
+    "sent": 1999,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 21.87,
+    "requests": 15,
+    "sent": 7382,
+    "received": 8362
+   },
+   "native": {
+    "ms": 8.48,
+    "requests": 1,
+    "sent": 1762,
+    "received": 5666
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 4,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 15.71,
+    "requests": 9,
+    "sent": 5212,
+    "received": 7894
+   },
+   "native": {
+    "ms": 83.93,
+    "requests": 3,
+    "sent": 2005,
+    "received": 3472
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.44,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 4.62,
+    "requests": 1,
+    "sent": 1762,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.92,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 40.34,
+    "requests": 3,
+    "sent": 2005,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.24,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 3.76,
+    "requests": 1,
+    "sent": 1762,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.36,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 36.88,
+    "requests": 3,
+    "sent": 2005,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.24,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 5.47,
+    "requests": 1,
+    "sent": 1762,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.2,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 37.14,
+    "requests": 3,
+    "sent": 2005,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 21.25,
+    "requests": 15,
+    "sent": 7363,
+    "received": 8362
+   },
+   "native": {
+    "ms": 10.02,
+    "requests": 1,
+    "sent": 1758,
+    "received": 5666
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 14.29,
+    "requests": 9,
+    "sent": 5193,
+    "received": 7894
+   },
+   "native": {
+    "ms": 72.21,
+    "requests": 3,
+    "sent": 1989,
+    "received": 3697
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.03,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 3.8,
+    "requests": 1,
+    "sent": 1756,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.18,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 40.06,
+    "requests": 3,
+    "sent": 1987,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.26,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 6.49,
+    "requests": 1,
+    "sent": 1756,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.61,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 45.38,
+    "requests": 3,
+    "sent": 1989,
+    "received": 3108
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.49,
+    "requests": 1,
+    "sent": 1254,
+    "received": 657
+   },
+   "native": {
+    "ms": 3.93,
+    "requests": 1,
+    "sent": 1756,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.22,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 40.05,
+    "requests": 3,
+    "sent": 1987,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 31.8,
+    "requests": 15,
+    "sent": 7388,
+    "received": 10024
+   },
+   "native": {
+    "ms": 16.24,
+    "requests": 1,
+    "sent": 1764,
+    "received": 6166
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 4,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 26.64,
+    "requests": 9,
+    "sent": 5218,
+    "received": 9556
+   },
+   "native": {
+    "ms": 102.36,
+    "requests": 3,
+    "sent": 2011,
+    "received": 4069
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.23,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 3.87,
+    "requests": 1,
+    "sent": 1764,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.59,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 38.78,
+    "requests": 3,
+    "sent": 2011,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.33,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 4.51,
+    "requests": 1,
+    "sent": 1764,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.52,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 36.39,
+    "requests": 3,
+    "sent": 2011,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.28,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 3.72,
+    "requests": 1,
+    "sent": 1764,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.29,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 56.61,
+    "requests": 3,
+    "sent": 2015,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 30.39,
+    "requests": 15,
+    "sent": 7394,
+    "received": 8362
+   },
+   "native": {
+    "ms": 8.99,
+    "requests": 1,
+    "sent": 1768,
+    "received": 5666
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 13.94,
+    "requests": 9,
+    "sent": 5226,
+    "received": 7894
+   },
+   "native": {
+    "ms": 83.33,
+    "requests": 3,
+    "sent": 2017,
+    "received": 3967
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.51,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 3.95,
+    "requests": 1,
+    "sent": 1766,
+    "received": 159
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.63,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 37.43,
+    "requests": 3,
+    "sent": 2017,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.29,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 3.79,
+    "requests": 1,
+    "sent": 1766,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.1,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 37.23,
+    "requests": 3,
+    "sent": 2017,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.4,
+    "requests": 1,
+    "sent": 1254,
+    "received": 634
+   },
+   "native": {
+    "ms": 3.13,
+    "requests": 1,
+    "sent": 1766,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-deny-child",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.13,
+    "requests": 1,
+    "sent": 1229,
+    "received": 634
+   },
+   "native": {
+    "ms": 37.11,
+    "requests": 3,
+    "sent": 2017,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 4,
+   "production": {
+    "ms": 15.36,
+    "requests": 8,
+    "sent": 4345,
+    "received": 5223
+   },
+   "native": {
+    "ms": 7.25,
+    "requests": 1,
+    "sent": 1757,
+    "received": 3821
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.89,
+    "requests": 5,
+    "sent": 3216,
+    "received": 4998
+   },
+   "native": {
+    "ms": 49.14,
+    "requests": 3,
+    "sent": 1990,
+    "received": 3327
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.08,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 3.41,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.01,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 41.7,
+    "requests": 3,
+    "sent": 1990,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.75,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 3.59,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.71,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 37.24,
+    "requests": 3,
+    "sent": 1990,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.74,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 3.46,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.39,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 40.26,
+    "requests": 3,
+    "sent": 1990,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "visible",
+   "size": 4,
+   "production": {
+    "ms": 12.42,
+    "requests": 8,
+    "sent": 4333,
+    "received": 5232
+   },
+   "native": {
+    "ms": 7.48,
+    "requests": 1,
+    "sent": 1751,
+    "received": 3821
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 2,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 8.76,
+    "requests": 5,
+    "sent": 3204,
+    "received": 4998
+   },
+   "native": {
+    "ms": 58.37,
+    "requests": 3,
+    "sent": 1972,
+    "received": 3552
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.14,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 5.68,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.66,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 37.19,
+    "requests": 3,
+    "sent": 1972,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.76,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 3.65,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.14,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 35.2,
+    "requests": 3,
+    "sent": 1972,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.11,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 4.01,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.34,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 46.39,
+    "requests": 3,
+    "sent": 1972,
+    "received": 3108
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 4,
+   "production": {
+    "ms": 13.77,
+    "requests": 8,
+    "sent": 4349,
+    "received": 6591
+   },
+   "native": {
+    "ms": 9.23,
+    "requests": 1,
+    "sent": 1759,
+    "received": 4221
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 9.29,
+    "requests": 5,
+    "sent": 3220,
+    "received": 6325
+   },
+   "native": {
+    "ms": 73.9,
+    "requests": 3,
+    "sent": 1996,
+    "received": 3971
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 2.96,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 3.7,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.71,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 38.07,
+    "requests": 3,
+    "sent": 1996,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.18,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 3.76,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.48,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 42.77,
+    "requests": 3,
+    "sent": 1996,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.53,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 6.36,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.95,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 36.7,
+    "requests": 3,
+    "sent": 1996,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 4,
+   "production": {
+    "ms": 13.04,
+    "requests": 8,
+    "sent": 4353,
+    "received": 5245
+   },
+   "native": {
+    "ms": 6.88,
+    "requests": 1,
+    "sent": 1761,
+    "received": 3821
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 10.16,
+    "requests": 5,
+    "sent": 3224,
+    "received": 4998
+   },
+   "native": {
+    "ms": 64.27,
+    "requests": 3,
+    "sent": 2002,
+    "received": 3869
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.13,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 3.29,
+    "requests": 1,
+    "sent": 1761,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.11,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 41.93,
+    "requests": 3,
+    "sent": 2002,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.96,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 3.41,
+    "requests": 1,
+    "sent": 1761,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.98,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 36.39,
+    "requests": 3,
+    "sent": 2002,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 5.46,
+    "requests": 1,
+    "sent": 1244,
+    "received": 621
+   },
+   "native": {
+    "ms": 5.42,
+    "requests": 1,
+    "sent": 1761,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "plan-early",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.91,
+    "requests": 1,
+    "sent": 1219,
+    "received": 621
+   },
+   "native": {
+    "ms": 34.57,
+    "requests": 3,
+    "sent": 2002,
+    "received": 3085
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.24,
+    "requests": 7,
+    "sent": 3276,
+    "received": 5614
+   },
+   "native": {
+    "ms": 6.99,
+    "requests": 1,
+    "sent": 1748,
+    "received": 4736
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 4,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.91,
+    "requests": 4,
+    "sent": 2136,
+    "received": 5380
+   },
+   "native": {
+    "ms": 45.61,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3377
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.31,
+    "requests": 7,
+    "sent": 3000,
+    "received": 1841
+   },
+   "native": {
+    "ms": 5.04,
+    "requests": 1,
+    "sent": 1748,
+    "received": 1083
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.77,
+    "requests": 4,
+    "sent": 2004,
+    "received": 1607
+   },
+   "native": {
+    "ms": 36.35,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3135
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 9.38,
+    "requests": 7,
+    "sent": 3166,
+    "received": 3724
+   },
+   "native": {
+    "ms": 5.26,
+    "requests": 1,
+    "sent": 1748,
+    "received": 2906
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 2,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.96,
+    "requests": 4,
+    "sent": 2098,
+    "received": 3490
+   },
+   "native": {
+    "ms": 38.71,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3277
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.42,
+    "requests": 7,
+    "sent": 3333,
+    "received": 5614
+   },
+   "native": {
+    "ms": 7.97,
+    "requests": 1,
+    "sent": 1748,
+    "received": 4736
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 4,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.99,
+    "requests": 4,
+    "sent": 2193,
+    "received": 5380
+   },
+   "native": {
+    "ms": 44.31,
+    "requests": 3,
+    "sent": 1963,
+    "received": 3377
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.49,
+    "requests": 7,
+    "sent": 3260,
+    "received": 5614
+   },
+   "native": {
+    "ms": 6.49,
+    "requests": 1,
+    "sent": 1742,
+    "received": 4736
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 6.53,
+    "requests": 4,
+    "sent": 2120,
+    "received": 5371
+   },
+   "native": {
+    "ms": 50.22,
+    "requests": 3,
+    "sent": 1945,
+    "received": 3602
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 12.88,
+    "requests": 7,
+    "sent": 2997,
+    "received": 1823
+   },
+   "native": {
+    "ms": 6.3,
+    "requests": 1,
+    "sent": 1742,
+    "received": 1083
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.36,
+    "requests": 4,
+    "sent": 2001,
+    "received": 1598
+   },
+   "native": {
+    "ms": 54.6,
+    "requests": 3,
+    "sent": 1945,
+    "received": 3135
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 11.08,
+    "requests": 7,
+    "sent": 3157,
+    "received": 3724
+   },
+   "native": {
+    "ms": 5.91,
+    "requests": 1,
+    "sent": 1742,
+    "received": 2906
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 7.94,
+    "requests": 4,
+    "sent": 2089,
+    "received": 3490
+   },
+   "native": {
+    "ms": 49.7,
+    "requests": 3,
+    "sent": 1945,
+    "received": 3502
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 11.79,
+    "requests": 7,
+    "sent": 3317,
+    "received": 5614
+   },
+   "native": {
+    "ms": 7.76,
+    "requests": 1,
+    "sent": 1742,
+    "received": 4736
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 7.48,
+    "requests": 4,
+    "sent": 2177,
+    "received": 5380
+   },
+   "native": {
+    "ms": 51.56,
+    "requests": 3,
+    "sent": 1945,
+    "received": 3602
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 13.12,
+    "requests": 7,
+    "sent": 3281,
+    "received": 7276
+   },
+   "native": {
+    "ms": 7.66,
+    "requests": 1,
+    "sent": 1750,
+    "received": 5236
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 4,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 6
+   },
+   "production": {
+    "ms": 7.02,
+    "requests": 4,
+    "sent": 2141,
+    "received": 7042
+   },
+   "native": {
+    "ms": 74.44,
+    "requests": 3,
+    "sent": 2005,
+    "received": 4405
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.36,
+    "requests": 7,
+    "sent": 3001,
+    "received": 2199
+   },
+   "native": {
+    "ms": 5.08,
+    "requests": 1,
+    "sent": 1750,
+    "received": 1106
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.12,
+    "requests": 4,
+    "sent": 2005,
+    "received": 1965
+   },
+   "native": {
+    "ms": 38.03,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3135
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 11.17,
+    "requests": 7,
+    "sent": 3169,
+    "received": 4734
+   },
+   "native": {
+    "ms": 5.58,
+    "requests": 1,
+    "sent": 1750,
+    "received": 3106
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 6.4,
+    "requests": 4,
+    "sent": 2101,
+    "received": 4500
+   },
+   "native": {
+    "ms": 58.42,
+    "requests": 3,
+    "sent": 1969,
+    "received": 3819
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.93,
+    "requests": 7,
+    "sent": 3338,
+    "received": 7276
+   },
+   "native": {
+    "ms": 8.78,
+    "requests": 1,
+    "sent": 1750,
+    "received": 5136
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 7.82,
+    "requests": 4,
+    "sent": 2198,
+    "received": 7042
+   },
+   "native": {
+    "ms": 77.39,
+    "requests": 3,
+    "sent": 1971,
+    "received": 4021
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 11.05,
+    "requests": 7,
+    "sent": 3286,
+    "received": 5614
+   },
+   "native": {
+    "ms": 7.36,
+    "requests": 1,
+    "sent": 1752,
+    "received": 4736
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 6
+   },
+   "production": {
+    "ms": 6.93,
+    "requests": 4,
+    "sent": 2146,
+    "received": 5380
+   },
+   "native": {
+    "ms": 62.96,
+    "requests": 3,
+    "sent": 2011,
+    "received": 4303
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 9.72,
+    "requests": 7,
+    "sent": 3002,
+    "received": 1841
+   },
+   "native": {
+    "ms": 6.17,
+    "requests": 1,
+    "sent": 1752,
+    "received": 1083
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 6.41,
+    "requests": 4,
+    "sent": 2008,
+    "received": 1607
+   },
+   "native": {
+    "ms": 52.65,
+    "requests": 3,
+    "sent": 1975,
+    "received": 3452
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 10.56,
+    "requests": 7,
+    "sent": 3172,
+    "received": 3724
+   },
+   "native": {
+    "ms": 7.0,
+    "requests": 1,
+    "sent": 1752,
+    "received": 2906
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 8.52,
+    "requests": 4,
+    "sent": 2104,
+    "received": 3490
+   },
+   "native": {
+    "ms": 46.86,
+    "requests": 3,
+    "sent": 1975,
+    "received": 3502
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 11.01,
+    "requests": 7,
+    "sent": 3343,
+    "received": 5614
+   },
+   "native": {
+    "ms": 8.67,
+    "requests": 1,
+    "sent": 1765,
+    "received": 4736
+   }
+  },
+  {
+   "fixture": "id-3",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:09+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 6
+   },
+   "production": {
+    "ms": 6.92,
+    "requests": 4,
+    "sent": 2203,
+    "received": 5380
+   },
+   "native": {
+    "ms": 64.37,
+    "requests": 3,
+    "sent": 2011,
+    "received": 4303
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 30,
+   "production": {
+    "ms": 57.78,
+    "requests": 7,
+    "sent": 8677,
+    "received": 42380
+   },
+   "native": {
+    "ms": 39.36,
+    "requests": 1,
+    "sent": 1748,
+    "received": 30091
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 8,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 13.74,
+    "requests": 4,
+    "sent": 2392,
+    "received": 9290
+   },
+   "native": {
+    "ms": 142.4,
+    "requests": 3,
+    "sent": 1999,
+    "received": 5538
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 21.19,
+    "requests": 7,
+    "sent": 3036,
+    "received": 1983
+   },
+   "native": {
+    "ms": 8.11,
+    "requests": 1,
+    "sent": 1748,
+    "received": 1225
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.58,
+    "requests": 1,
+    "sent": 1201,
+    "received": 250
+   },
+   "native": {
+    "ms": 51.13,
+    "requests": 3,
+    "sent": 1999,
+    "received": 5024
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:10+00:00",
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 12.76,
+    "requests": 7,
+    "sent": 3815,
+    "received": 9246
+   },
+   "native": {
+    "ms": 8.49,
+    "requests": 1,
+    "sent": 1748,
+    "received": 8289
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:10+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.33,
+    "requests": 4,
+    "sent": 2134,
+    "received": 3628
+   },
+   "native": {
+    "ms": 57.61,
+    "requests": 3,
+    "sent": 1999,
+    "received": 5186
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:26+00:00",
+   "reader": "visible",
+   "size": 19,
+   "production": {
+    "ms": 15.46,
+    "requests": 7,
+    "sent": 5556,
+    "received": 22062
+   },
+   "native": {
+    "ms": 13.92,
+    "requests": 1,
+    "sent": 1748,
+    "received": 19156
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:26+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 6,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.23,
+    "requests": 4,
+    "sent": 2288,
+    "received": 6461
+   },
+   "native": {
+    "ms": 57.68,
+    "requests": 3,
+    "sent": 1999,
+    "received": 5340
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "visible",
+   "size": 30,
+   "production": {
+    "ms": 20.2,
+    "requests": 7,
+    "sent": 7162,
+    "received": 35346
+   },
+   "native": {
+    "ms": 18.73,
+    "requests": 1,
+    "sent": 1742,
+    "received": 30091
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 5,
+    "merged_names": 6
+   },
+   "production": {
+    "ms": 6.93,
+    "requests": 4,
+    "sent": 2365,
+    "received": 9290
+   },
+   "native": {
+    "ms": 84.75,
+    "requests": 3,
+    "sent": 1981,
+    "received": 6462
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 7.99,
+    "requests": 7,
+    "sent": 3033,
+    "received": 1983
+   },
+   "native": {
+    "ms": 4.36,
+    "requests": 1,
+    "sent": 1742,
+    "received": 1225
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.32,
+    "requests": 1,
+    "sent": 1201,
+    "received": 263
+   },
+   "native": {
+    "ms": 51.74,
+    "requests": 3,
+    "sent": 1981,
+    "received": 5024
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:10+00:00",
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 12.05,
+    "requests": 7,
+    "sent": 3791,
+    "received": 9246
+   },
+   "native": {
+    "ms": 9.58,
+    "requests": 1,
+    "sent": 1742,
+    "received": 8266
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:10+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.27,
+    "requests": 4,
+    "sent": 2125,
+    "received": 3605
+   },
+   "native": {
+    "ms": 52.9,
+    "requests": 3,
+    "sent": 1981,
+    "received": 5186
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:26+00:00",
+   "reader": "visible",
+   "size": 19,
+   "production": {
+    "ms": 17.18,
+    "requests": 7,
+    "sent": 5499,
+    "received": 22062
+   },
+   "native": {
+    "ms": 13.01,
+    "requests": 1,
+    "sent": 1742,
+    "received": 19156
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:26+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 5,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 7.28,
+    "requests": 4,
+    "sent": 2270,
+    "received": 6461
+   },
+   "native": {
+    "ms": 65.59,
+    "requests": 3,
+    "sent": 1981,
+    "received": 5684
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 30,
+   "production": {
+    "ms": 21.72,
+    "requests": 7,
+    "sent": 7282,
+    "received": 43146
+   },
+   "native": {
+    "ms": 19.15,
+    "requests": 1,
+    "sent": 1750,
+    "received": 32291
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 5,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 8
+   },
+   "production": {
+    "ms": 8.28,
+    "requests": 4,
+    "sent": 2401,
+    "received": 11306
+   },
+   "native": {
+    "ms": 100.82,
+    "requests": 3,
+    "sent": 2005,
+    "received": 6940
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.3,
+    "requests": 7,
+    "sent": 3037,
+    "received": 1983
+   },
+   "native": {
+    "ms": 6.05,
+    "requests": 1,
+    "sent": 1750,
+    "received": 1225
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.55,
+    "requests": 1,
+    "sent": 1201,
+    "received": 250
+   },
+   "native": {
+    "ms": 52.25,
+    "requests": 3,
+    "sent": 2005,
+    "received": 5024
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:10+00:00",
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 11.81,
+    "requests": 7,
+    "sent": 3823,
+    "received": 9944
+   },
+   "native": {
+    "ms": 8.62,
+    "requests": 1,
+    "sent": 1750,
+    "received": 8466
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:10+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 7.16,
+    "requests": 4,
+    "sent": 2137,
+    "received": 4303
+   },
+   "native": {
+    "ms": 73.02,
+    "requests": 3,
+    "sent": 2005,
+    "received": 5887
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:26+00:00",
+   "reader": "visible",
+   "size": 19,
+   "production": {
+    "ms": 18.69,
+    "requests": 7,
+    "sent": 5575,
+    "received": 26310
+   },
+   "native": {
+    "ms": 14.45,
+    "requests": 1,
+    "sent": 1750,
+    "received": 20256
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:26+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 6
+   },
+   "production": {
+    "ms": 10.14,
+    "requests": 4,
+    "sent": 2294,
+    "received": 7817
+   },
+   "native": {
+    "ms": 117.42,
+    "requests": 3,
+    "sent": 2005,
+    "received": 6390
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 30,
+   "production": {
+    "ms": 29.61,
+    "requests": 7,
+    "sent": 7312,
+    "received": 35346
+   },
+   "native": {
+    "ms": 27.7,
+    "requests": 1,
+    "sent": 1752,
+    "received": 30091
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 5,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 10
+   },
+   "production": {
+    "ms": 9.03,
+    "requests": 4,
+    "sent": 2410,
+    "received": 9290
+   },
+   "native": {
+    "ms": 102.02,
+    "requests": 3,
+    "sent": 2011,
+    "received": 7192
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 9.15,
+    "requests": 7,
+    "sent": 3038,
+    "received": 1983
+   },
+   "native": {
+    "ms": 5.09,
+    "requests": 1,
+    "sent": 1752,
+    "received": 1248
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.6,
+    "requests": 1,
+    "sent": 1201,
+    "received": 273
+   },
+   "native": {
+    "ms": 48.55,
+    "requests": 3,
+    "sent": 2011,
+    "received": 5024
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:10+00:00",
+   "reader": "visible",
+   "size": 8,
+   "production": {
+    "ms": 11.83,
+    "requests": 7,
+    "sent": 3831,
+    "received": 9246
+   },
+   "native": {
+    "ms": 7.52,
+    "requests": 1,
+    "sent": 1752,
+    "received": 8266
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:10+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 6
+   },
+   "production": {
+    "ms": 6.82,
+    "requests": 4,
+    "sent": 2140,
+    "received": 3605
+   },
+   "native": {
+    "ms": 73.72,
+    "requests": 3,
+    "sent": 2011,
+    "received": 6236
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:26+00:00",
+   "reader": "visible",
+   "size": 19,
+   "production": {
+    "ms": 16.53,
+    "requests": 7,
+    "sent": 5594,
+    "received": 22062
+   },
+   "native": {
+    "ms": 14.91,
+    "requests": 1,
+    "sent": 1752,
+    "received": 19156
+   }
+  },
+  {
+   "fixture": "id-4",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:26+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 5,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 10
+   },
+   "production": {
+    "ms": 7.81,
+    "requests": 4,
+    "sent": 2300,
+    "received": 6461
+   },
+   "native": {
+    "ms": 93.72,
+    "requests": 3,
+    "sent": 2011,
+    "received": 7088
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 74.4,
+    "requests": 14,
+    "sent": 8071,
+    "received": 15951
+   },
+   "native": {
+    "ms": 27.34,
+    "requests": 1,
+    "sent": 1757,
+    "received": 6032
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 27.97,
+    "requests": 8,
+    "sent": 3893,
+    "received": 3525
+   },
+   "native": {
+    "ms": 75.49,
+    "requests": 3,
+    "sent": 1990,
+    "received": 1243
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 13.33,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 5.18,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.84,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 15.82,
+    "requests": 3,
+    "sent": 1990,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.02,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.86,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.61,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 16.59,
+    "requests": 3,
+    "sent": 1990,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.48,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.75,
+    "requests": 1,
+    "sent": 1757,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.09,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 16.09,
+    "requests": 3,
+    "sent": 1990,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 19.01,
+    "requests": 14,
+    "sent": 6610,
+    "received": 8917
+   },
+   "native": {
+    "ms": 9.21,
+    "requests": 1,
+    "sent": 1751,
+    "received": 6032
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 10.67,
+    "requests": 8,
+    "sent": 3887,
+    "received": 3525
+   },
+   "native": {
+    "ms": 24.93,
+    "requests": 3,
+    "sent": 1972,
+    "received": 1171
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.47,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.84,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.37,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 15.51,
+    "requests": 3,
+    "sent": 1972,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.77,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.77,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.0,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 16.77,
+    "requests": 3,
+    "sent": 1972,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.62,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.52,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.68,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 18.44,
+    "requests": 3,
+    "sent": 1972,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "qa",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 19.71,
+    "requests": 14,
+    "sent": 6610,
+    "received": 10384
+   },
+   "native": {
+    "ms": 10.16,
+    "requests": 1,
+    "sent": 1751,
+    "received": 6432
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "qa",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 10.29,
+    "requests": 8,
+    "sent": 3900,
+    "received": 3525
+   },
+   "native": {
+    "ms": 25.82,
+    "requests": 3,
+    "sent": 1972,
+    "received": 1220
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 4.04,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 4.64,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.66,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 15.98,
+    "requests": 3,
+    "sent": 1972,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.28,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.45,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.29,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 16.0,
+    "requests": 3,
+    "sent": 1972,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.72,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.56,
+    "requests": 1,
+    "sent": 1751,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.55,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 17.48,
+    "requests": 3,
+    "sent": 1972,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 17.84,
+    "requests": 14,
+    "sent": 6634,
+    "received": 10725
+   },
+   "native": {
+    "ms": 8.28,
+    "requests": 1,
+    "sent": 1759,
+    "received": 6532
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 11.86,
+    "requests": 8,
+    "sent": 3895,
+    "received": 3887
+   },
+   "native": {
+    "ms": 26.22,
+    "requests": 3,
+    "sent": 1996,
+    "received": 1171
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.1,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.71,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.62,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 14.97,
+    "requests": 3,
+    "sent": 1996,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.43,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.61,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.13,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 15.28,
+    "requests": 3,
+    "sent": 1996,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 0,
+   "production": {
+    "ms": 3.58,
+    "requests": 1,
+    "sent": 1238,
+    "received": 615
+   },
+   "native": {
+    "ms": 3.58,
+    "requests": 1,
+    "sent": 1759,
+    "received": 136
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "plan",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.23,
+    "requests": 1,
+    "sent": 1213,
+    "received": 615
+   },
+   "native": {
+    "ms": 14.31,
+    "requests": 3,
+    "sent": 1996,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 12.9,
+    "requests": 7,
+    "sent": 3683,
+    "received": 6764
+   },
+   "native": {
+    "ms": 9.61,
+    "requests": 1,
+    "sent": 1754,
+    "received": 5096
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.95,
+    "requests": 4,
+    "sent": 1959,
+    "received": 1588
+   },
+   "native": {
+    "ms": 24.85,
+    "requests": 3,
+    "sent": 1981,
+    "received": 1123
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 2,
+   "production": {
+    "ms": 10.23,
+    "requests": 7,
+    "sent": 3281,
+    "received": 3353
+   },
+   "native": {
+    "ms": 9.77,
+    "requests": 1,
+    "sent": 1754,
+    "received": 2159
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.15,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 18.39,
+    "requests": 3,
+    "sent": 1981,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 4,
+   "production": {
+    "ms": 12.09,
+    "requests": 7,
+    "sent": 3640,
+    "received": 5829
+   },
+   "native": {
+    "ms": 10.1,
+    "requests": 1,
+    "sent": 1754,
+    "received": 4175
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.71,
+    "requests": 1,
+    "sent": 1207,
+    "received": 241
+   },
+   "native": {
+    "ms": 37.48,
+    "requests": 3,
+    "sent": 1983,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 20.88,
+    "requests": 7,
+    "sent": 3740,
+    "received": 6755
+   },
+   "native": {
+    "ms": 10.2,
+    "requests": 1,
+    "sent": 1754,
+    "received": 5119
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.95,
+    "requests": 4,
+    "sent": 2016,
+    "received": 1620
+   },
+   "native": {
+    "ms": 18.55,
+    "requests": 3,
+    "sent": 1981,
+    "received": 1123
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.41,
+    "requests": 7,
+    "sent": 3668,
+    "received": 6764
+   },
+   "native": {
+    "ms": 7.42,
+    "requests": 1,
+    "sent": 1748,
+    "received": 5096
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 7.42,
+    "requests": 4,
+    "sent": 1956,
+    "received": 1597
+   },
+   "native": {
+    "ms": 24.72,
+    "requests": 3,
+    "sent": 1963,
+    "received": 1464
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 2,
+   "production": {
+    "ms": 8.72,
+    "requests": 7,
+    "sent": 3275,
+    "received": 3344
+   },
+   "native": {
+    "ms": 5.17,
+    "requests": 1,
+    "sent": 1748,
+    "received": 2159
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.14,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 15.9,
+    "requests": 3,
+    "sent": 1963,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 4,
+   "production": {
+    "ms": 9.43,
+    "requests": 7,
+    "sent": 3628,
+    "received": 5829
+   },
+   "native": {
+    "ms": 14.17,
+    "requests": 1,
+    "sent": 1748,
+    "received": 4175
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.29,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 28.86,
+    "requests": 3,
+    "sent": 1969,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 14.26,
+    "requests": 7,
+    "sent": 3725,
+    "received": 6746
+   },
+   "native": {
+    "ms": 8.02,
+    "requests": 1,
+    "sent": 1750,
+    "received": 5096
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "hr",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 8.03,
+    "requests": 4,
+    "sent": 2013,
+    "received": 1597
+   },
+   "native": {
+    "ms": 26.13,
+    "requests": 3,
+    "sent": 1963,
+    "received": 1464
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "qa",
+   "as_of": null,
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 13.52,
+    "requests": 7,
+    "sent": 3668,
+    "received": 8222
+   },
+   "native": {
+    "ms": 7.55,
+    "requests": 1,
+    "sent": 1748,
+    "received": 5496
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "qa",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 5.73,
+    "requests": 4,
+    "sent": 1956,
+    "received": 1597
+   },
+   "native": {
+    "ms": 16.93,
+    "requests": 3,
+    "sent": 1963,
+    "received": 1123
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 2,
+   "production": {
+    "ms": 8.9,
+    "requests": 7,
+    "sent": 3275,
+    "received": 4098
+   },
+   "native": {
+    "ms": 5.4,
+    "requests": 1,
+    "sent": 1748,
+    "received": 2159
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.04,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 16.61,
+    "requests": 3,
+    "sent": 1963,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 4,
+   "production": {
+    "ms": 18.43,
+    "requests": 7,
+    "sent": 3628,
+    "received": 7287
+   },
+   "native": {
+    "ms": 8.61,
+    "requests": 1,
+    "sent": 1748,
+    "received": 4375
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.49,
+    "requests": 1,
+    "sent": 1209,
+    "received": 250
+   },
+   "native": {
+    "ms": 17.89,
+    "requests": 3,
+    "sent": 1963,
+    "received": 1083
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 12.17,
+    "requests": 7,
+    "sent": 3727,
+    "received": 8222
+   },
+   "native": {
+    "ms": 7.86,
+    "requests": 1,
+    "sent": 1748,
+    "received": 5496
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "qa",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.73,
+    "requests": 4,
+    "sent": 2015,
+    "received": 1597
+   },
+   "native": {
+    "ms": 18.67,
+    "requests": 3,
+    "sent": 1963,
+    "received": 1123
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 11.12,
+    "requests": 7,
+    "sent": 3688,
+    "received": 8572
+   },
+   "native": {
+    "ms": 6.9,
+    "requests": 1,
+    "sent": 1756,
+    "received": 5596
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 5.95,
+    "requests": 4,
+    "sent": 1960,
+    "received": 1959
+   },
+   "native": {
+    "ms": 26.19,
+    "requests": 3,
+    "sent": 1987,
+    "received": 1464
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 2,
+   "production": {
+    "ms": 10.05,
+    "requests": 7,
+    "sent": 3283,
+    "received": 4108
+   },
+   "native": {
+    "ms": 7.99,
+    "requests": 1,
+    "sent": 1756,
+    "received": 2159
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 4.19,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 16.93,
+    "requests": 3,
+    "sent": 1989,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 4,
+   "production": {
+    "ms": 10.59,
+    "requests": 7,
+    "sent": 3644,
+    "received": 7307
+   },
+   "native": {
+    "ms": 7.74,
+    "requests": 1,
+    "sent": 1756,
+    "received": 4375
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 3.93,
+    "requests": 1,
+    "sent": 1207,
+    "received": 250
+   },
+   "native": {
+    "ms": 14.68,
+    "requests": 3,
+    "sent": 1987,
+    "received": 1070
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.48,
+    "requests": 7,
+    "sent": 3745,
+    "received": 8572
+   },
+   "native": {
+    "ms": 6.69,
+    "requests": 1,
+    "sent": 1756,
+    "received": 5496
+   }
+  },
+  {
+   "fixture": "x-identity",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.77,
+    "requests": 4,
+    "sent": 2017,
+    "received": 1959
+   },
+   "native": {
+    "ms": 16.62,
+    "requests": 3,
+    "sent": 1987,
+    "received": 1123
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "asset-registry",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 44.8,
+    "requests": 7,
+    "sent": 4968,
+    "received": 13143
+   },
+   "native": {
+    "ms": 27.3,
+    "requests": 1,
+    "sent": 1776,
+    "received": 6120
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "asset-registry",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 22.78,
+    "requests": 4,
+    "sent": 2168,
+    "received": 4575
+   },
+   "native": {
+    "ms": 106.43,
+    "requests": 3,
+    "sent": 2049,
+    "received": 2466
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "asset-registry",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 20.86,
+    "requests": 7,
+    "sent": 3025,
+    "received": 1862
+   },
+   "native": {
+    "ms": 5.0,
+    "requests": 1,
+    "sent": 1776,
+    "received": 1113
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "asset-registry",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 11.26,
+    "requests": 4,
+    "sent": 2026,
+    "received": 1628
+   },
+   "native": {
+    "ms": 27.35,
+    "requests": 3,
+    "sent": 2047,
+    "received": 2268
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "asset-registry",
+   "as_of": "2030-01-01T00:00:03+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 10.85,
+    "requests": 7,
+    "sent": 3239,
+    "received": 3910
+   },
+   "native": {
+    "ms": 5.98,
+    "requests": 1,
+    "sent": 1776,
+    "received": 3134
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "asset-registry",
+   "as_of": "2030-01-01T00:00:03+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 2,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.06,
+    "requests": 4,
+    "sent": 2091,
+    "received": 2604
+   },
+   "native": {
+    "ms": 28.8,
+    "requests": 3,
+    "sent": 2047,
+    "received": 2319
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "asset-registry",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.32,
+    "requests": 7,
+    "sent": 3466,
+    "received": 5890
+   },
+   "native": {
+    "ms": 8.67,
+    "requests": 1,
+    "sent": 1776,
+    "received": 5046
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "asset-registry",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.02,
+    "requests": 4,
+    "sent": 2225,
+    "received": 4566
+   },
+   "native": {
+    "ms": 32.57,
+    "requests": 3,
+    "sent": 2047,
+    "received": 2466
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 6,
+   "production": {
+    "ms": 11.2,
+    "requests": 7,
+    "sent": 3465,
+    "received": 7337
+   },
+   "native": {
+    "ms": 7.66,
+    "requests": 1,
+    "sent": 1760,
+    "received": 6220
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 4,
+    "conflicts": 1,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 7.0,
+    "requests": 4,
+    "sent": 2135,
+    "received": 4941
+   },
+   "native": {
+    "ms": 70.85,
+    "requests": 3,
+    "sent": 1999,
+    "received": 3407
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 7.61,
+    "requests": 7,
+    "sent": 3017,
+    "received": 1862
+   },
+   "native": {
+    "ms": 4.84,
+    "requests": 1,
+    "sent": 1760,
+    "received": 1113
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 6.4,
+    "requests": 4,
+    "sent": 2018,
+    "received": 1628
+   },
+   "native": {
+    "ms": 32.87,
+    "requests": 3,
+    "sent": 1999,
+    "received": 2637
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:03+00:00",
+   "reader": "visible",
+   "size": 3,
+   "production": {
+    "ms": 10.95,
+    "requests": 7,
+    "sent": 3215,
+    "received": 3919
+   },
+   "native": {
+    "ms": 6.47,
+    "requests": 1,
+    "sent": 1760,
+    "received": 3134
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:03+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 4
+   },
+   "production": {
+    "ms": 6.81,
+    "requests": 4,
+    "sent": 2075,
+    "received": 2604
+   },
+   "native": {
+    "ms": 41.56,
+    "requests": 3,
+    "sent": 1999,
+    "received": 3057
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 20.05,
+    "requests": 7,
+    "sent": 3426,
+    "received": 6238
+   },
+   "native": {
+    "ms": 6.97,
+    "requests": 1,
+    "sent": 1760,
+    "received": 5046
+   }
+  },
+  {
+   "fixture": "e2-sup-a-alias",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:05+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 5
+   },
+   "production": {
+    "ms": 7.92,
+    "requests": 4,
+    "sent": 2192,
+    "received": 4941
+   },
+   "native": {
+    "ms": 63.35,
+    "requests": 3,
+    "sent": 1999,
+    "received": 3843
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "records-office",
+   "as_of": null,
+   "reader": "visible",
+   "size": 13,
+   "production": {
+    "ms": 46.72,
+    "requests": 7,
+    "sent": 5755,
+    "received": 20572
+   },
+   "native": {
+    "ms": 33.89,
+    "requests": 1,
+    "sent": 1782,
+    "received": 12740
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "records-office",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 3,
+    "conflicts": 0,
+    "proposed": 6,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 12.36,
+    "requests": 4,
+    "sent": 2513,
+    "received": 9239
+   },
+   "native": {
+    "ms": 109.07,
+    "requests": 3,
+    "sent": 2065,
+    "received": 4215
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "records-office",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 24.7,
+    "requests": 7,
+    "sent": 3037,
+    "received": 1839
+   },
+   "native": {
+    "ms": 5.98,
+    "requests": 1,
+    "sent": 1782,
+    "received": 1099
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "records-office",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 11.23,
+    "requests": 4,
+    "sent": 2037,
+    "received": 1605
+   },
+   "native": {
+    "ms": 44.05,
+    "requests": 3,
+    "sent": 2065,
+    "received": 3675
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "records-office",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 11.88,
+    "requests": 7,
+    "sent": 3466,
+    "received": 5777
+   },
+   "native": {
+    "ms": 8.19,
+    "requests": 1,
+    "sent": 1782,
+    "received": 4950
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "records-office",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.68,
+    "requests": 4,
+    "sent": 2234,
+    "received": 4466
+   },
+   "native": {
+    "ms": 48.0,
+    "requests": 3,
+    "sent": 2065,
+    "received": 3857
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "records-office",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 9,
+   "production": {
+    "ms": 11.85,
+    "requests": 7,
+    "sent": 3893,
+    "received": 9479
+   },
+   "native": {
+    "ms": 10.88,
+    "requests": 1,
+    "sent": 1782,
+    "received": 8747
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "records-office",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 5,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 9.07,
+    "requests": 4,
+    "sent": 2429,
+    "received": 7324
+   },
+   "native": {
+    "ms": 59.87,
+    "requests": 3,
+    "sent": 2067,
+    "received": 4061
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 13,
+   "production": {
+    "ms": 14.91,
+    "requests": 7,
+    "sent": 4178,
+    "received": 14921
+   },
+   "native": {
+    "ms": 14.0,
+    "requests": 1,
+    "sent": 1766,
+    "received": 13140
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 9,
+    "conflicts": 3,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.51,
+    "requests": 4,
+    "sent": 2441,
+    "received": 10289
+   },
+   "native": {
+    "ms": 157.03,
+    "requests": 3,
+    "sent": 2053,
+    "received": 5881
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.41,
+    "requests": 7,
+    "sent": 3029,
+    "received": 1839
+   },
+   "native": {
+    "ms": 5.11,
+    "requests": 1,
+    "sent": 1766,
+    "received": 1099
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 6.24,
+    "requests": 4,
+    "sent": 2027,
+    "received": 1605
+   },
+   "native": {
+    "ms": 52.71,
+    "requests": 3,
+    "sent": 2017,
+    "received": 4001
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.78,
+    "requests": 7,
+    "sent": 3426,
+    "received": 6126
+   },
+   "native": {
+    "ms": 9.23,
+    "requests": 1,
+    "sent": 1766,
+    "received": 5050
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 4,
+    "conflicts": 1,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 9.02,
+    "requests": 4,
+    "sent": 2201,
+    "received": 4838
+   },
+   "native": {
+    "ms": 100.7,
+    "requests": 3,
+    "sent": 2017,
+    "received": 4734
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 9,
+   "production": {
+    "ms": 12.63,
+    "requests": 7,
+    "sent": 3821,
+    "received": 10212
+   },
+   "native": {
+    "ms": 11.86,
+    "requests": 1,
+    "sent": 1766,
+    "received": 8970
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 7,
+    "conflicts": 2,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 8.32,
+    "requests": 4,
+    "sent": 2373,
+    "received": 8034
+   },
+   "native": {
+    "ms": 128.03,
+    "requests": 3,
+    "sent": 2053,
+    "received": 5540
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "yard-scanner",
+   "as_of": null,
+   "reader": "visible",
+   "size": 13,
+   "production": {
+    "ms": 12.55,
+    "requests": 7,
+    "sent": 4256,
+    "received": 13538
+   },
+   "native": {
+    "ms": 13.91,
+    "requests": 1,
+    "sent": 1778,
+    "received": 12740
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "yard-scanner",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 6,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.5,
+    "requests": 4,
+    "sent": 2495,
+    "received": 9239
+   },
+   "native": {
+    "ms": 50.04,
+    "requests": 3,
+    "sent": 2053,
+    "received": 3910
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "yard-scanner",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.29,
+    "requests": 7,
+    "sent": 3035,
+    "received": 1839
+   },
+   "native": {
+    "ms": 4.5,
+    "requests": 1,
+    "sent": 1778,
+    "received": 1099
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "yard-scanner",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 6.08,
+    "requests": 4,
+    "sent": 2033,
+    "received": 1596
+   },
+   "native": {
+    "ms": 47.76,
+    "requests": 3,
+    "sent": 2053,
+    "received": 3652
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "yard-scanner",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "visible",
+   "size": 5,
+   "production": {
+    "ms": 10.78,
+    "requests": 7,
+    "sent": 3456,
+    "received": 5754
+   },
+   "native": {
+    "ms": 7.59,
+    "requests": 1,
+    "sent": 1778,
+    "received": 4950
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "yard-scanner",
+   "as_of": "2030-01-01T00:00:06+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 3,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.35,
+    "requests": 4,
+    "sent": 2226,
+    "received": 4466
+   },
+   "native": {
+    "ms": 49.25,
+    "requests": 3,
+    "sent": 2053,
+    "received": 3755
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "yard-scanner",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "visible",
+   "size": 9,
+   "production": {
+    "ms": 11.59,
+    "requests": 7,
+    "sent": 3875,
+    "received": 9479
+   },
+   "native": {
+    "ms": 12.02,
+    "requests": 1,
+    "sent": 1778,
+    "received": 8747
+   }
+  },
+  {
+   "fixture": "e2-sup-identity-yard",
+   "world": "w",
+   "perspective": "yard-scanner",
+   "as_of": "2030-01-01T00:00:11+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 5,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.14,
+    "requests": 4,
+    "sent": 2415,
+    "received": 7324
+   },
+   "native": {
+    "ms": 51.62,
+    "requests": 3,
+    "sent": 2053,
+    "received": 3858
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": null,
+   "reader": "visible",
+   "size": 44,
+   "production": {
+    "ms": 81.4,
+    "requests": 7,
+    "sent": 7897,
+    "received": 64328
+   },
+   "native": {
+    "ms": 51.19,
+    "requests": 1,
+    "sent": 1798,
+    "received": 46888
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 25,
+    "conflicts": 2,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 17.99,
+    "requests": 4,
+    "sent": 3072,
+    "received": 32328
+   },
+   "native": {
+    "ms": 1782.8,
+    "requests": 3,
+    "sent": 2257,
+    "received": 24189
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 32.88,
+    "requests": 7,
+    "sent": 3000,
+    "received": 2199
+   },
+   "native": {
+    "ms": 13.52,
+    "requests": 1,
+    "sent": 1762,
+    "received": 1104
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 13.41,
+    "requests": 4,
+    "sent": 2010,
+    "received": 1952
+   },
+   "native": {
+    "ms": 139.75,
+    "requests": 3,
+    "sent": 2041,
+    "received": 7800
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:42+00:00",
+   "reader": "visible",
+   "size": 15,
+   "production": {
+    "ms": 17.17,
+    "requests": 7,
+    "sent": 4064,
+    "received": 20169
+   },
+   "native": {
+    "ms": 24.14,
+    "requests": 1,
+    "sent": 1762,
+    "received": 15620
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:00:42+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 12,
+    "conflicts": 1,
+    "proposed": 0,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 21.29,
+    "requests": 4,
+    "sent": 2495,
+    "received": 15809
+   },
+   "native": {
+    "ms": 727.12,
+    "requests": 3,
+    "sent": 2149,
+    "received": 15180
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:01:22+00:00",
+   "reader": "visible",
+   "size": 29,
+   "production": {
+    "ms": 24.58,
+    "requests": 7,
+    "sent": 5206,
+    "received": 38229
+   },
+   "native": {
+    "ms": 23.33,
+    "requests": 1,
+    "sent": 1762,
+    "received": 30423
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "auditor",
+   "as_of": "2030-01-01T00:01:22+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 19,
+    "conflicts": 1,
+    "proposed": 1,
+    "merged_names": 8
+   },
+   "production": {
+    "ms": 13.3,
+    "requests": 4,
+    "sent": 2899,
+    "received": 25999
+   },
+   "native": {
+    "ms": 998.95,
+    "requests": 3,
+    "sent": 2257,
+    "received": 23904
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "visible",
+   "size": 44,
+   "production": {
+    "ms": 28.67,
+    "requests": 7,
+    "sent": 6331,
+    "received": 44383
+   },
+   "native": {
+    "ms": 24.16,
+    "requests": 1,
+    "sent": 1794,
+    "received": 42665
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 2,
+    "conflicts": 0,
+    "proposed": 23,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 11.16,
+    "requests": 4,
+    "sent": 3022,
+    "received": 24189
+   },
+   "native": {
+    "ms": 203.99,
+    "requests": 3,
+    "sent": 2029,
+    "received": 9058
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 25.24,
+    "requests": 7,
+    "sent": 3000,
+    "received": 1822
+   },
+   "native": {
+    "ms": 14.98,
+    "requests": 1,
+    "sent": 1760,
+    "received": 1083
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.34,
+    "requests": 4,
+    "sent": 2010,
+    "received": 1597
+   },
+   "native": {
+    "ms": 96.77,
+    "requests": 3,
+    "sent": 2035,
+    "received": 7818
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:42+00:00",
+   "reader": "visible",
+   "size": 15,
+   "production": {
+    "ms": 15.54,
+    "requests": 7,
+    "sent": 4036,
+    "received": 15239
+   },
+   "native": {
+    "ms": 11.04,
+    "requests": 1,
+    "sent": 1758,
+    "received": 14220
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:00:42+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 11,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 8.89,
+    "requests": 4,
+    "sent": 2471,
+    "received": 11895
+   },
+   "native": {
+    "ms": 112.51,
+    "requests": 3,
+    "sent": 2029,
+    "received": 8353
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:01:22+00:00",
+   "reader": "visible",
+   "size": 29,
+   "production": {
+    "ms": 26.95,
+    "requests": 7,
+    "sent": 5148,
+    "received": 29100
+   },
+   "native": {
+    "ms": 22.58,
+    "requests": 1,
+    "sent": 1758,
+    "received": 27723
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "clerk",
+   "as_of": "2030-01-01T00:01:22+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 19,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 11.71,
+    "requests": 4,
+    "sent": 2859,
+    "received": 19485
+   },
+   "native": {
+    "ms": 149.51,
+    "requests": 3,
+    "sent": 2029,
+    "received": 8768
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "visible",
+   "size": 44,
+   "production": {
+    "ms": 36.48,
+    "requests": 7,
+    "sent": 6398,
+    "received": 57781
+   },
+   "native": {
+    "ms": 27.98,
+    "requests": 1,
+    "sent": 1796,
+    "received": 46765
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "system",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 24,
+    "conflicts": 1,
+    "proposed": 0,
+    "merged_names": 11
+   },
+   "production": {
+    "ms": 13.37,
+    "requests": 4,
+    "sent": 3047,
+    "received": 31979
+   },
+   "native": {
+    "ms": 1437.28,
+    "requests": 3,
+    "sent": 2395,
+    "received": 32219
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 10.58,
+    "requests": 7,
+    "sent": 2999,
+    "received": 2185
+   },
+   "native": {
+    "ms": 11.93,
+    "requests": 1,
+    "sent": 1760,
+    "received": 1104
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 0,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 0
+   },
+   "production": {
+    "ms": 7.43,
+    "requests": 4,
+    "sent": 2009,
+    "received": 1951
+   },
+   "native": {
+    "ms": 116.39,
+    "requests": 3,
+    "sent": 2035,
+    "received": 7777
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:42+00:00",
+   "reader": "visible",
+   "size": 15,
+   "production": {
+    "ms": 14.85,
+    "requests": 7,
+    "sent": 4049,
+    "received": 19807
+   },
+   "native": {
+    "ms": 12.29,
+    "requests": 1,
+    "sent": 1760,
+    "received": 15520
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:00:42+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 11,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 10
+   },
+   "production": {
+    "ms": 9.9,
+    "requests": 4,
+    "sent": 2483,
+    "received": 15473
+   },
+   "native": {
+    "ms": 663.83,
+    "requests": 3,
+    "sent": 2215,
+    "received": 21639
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:01:22+00:00",
+   "reader": "visible",
+   "size": 29,
+   "production": {
+    "ms": 24.12,
+    "requests": 7,
+    "sent": 5177,
+    "received": 37900
+   },
+   "native": {
+    "ms": 24.67,
+    "requests": 1,
+    "sent": 1760,
+    "received": 30323
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "system",
+   "as_of": "2030-01-01T00:01:22+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 18,
+    "conflicts": 0,
+    "proposed": 1,
+    "merged_names": 18
+   },
+   "production": {
+    "ms": 12.59,
+    "requests": 4,
+    "sent": 2879,
+    "received": 25655
+   },
+   "native": {
+    "ms": 899.24,
+    "requests": 3,
+    "sent": 2359,
+    "received": 30387
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "visible",
+   "size": 44,
+   "production": {
+    "ms": 26.91,
+    "requests": 7,
+    "sent": 6406,
+    "received": 44383
+   },
+   "native": {
+    "ms": 25.83,
+    "requests": 1,
+    "sent": 1798,
+    "received": 42688
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": null,
+   "reader": "identity",
+   "size": {
+    "judged": 23,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 21
+   },
+   "production": {
+    "ms": 11.21,
+    "requests": 4,
+    "sent": 3072,
+    "received": 24189
+   },
+   "native": {
+    "ms": 1012.86,
+    "requests": 3,
+    "sent": 2473,
+    "received": 38658
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "visible",
+   "size": 1,
+   "production": {
+    "ms": 8.9,
+    "requests": 7,
+    "sent": 3000,
+    "received": 1831
+   },
+   "native": {
+    "ms": 5.0,
+    "requests": 1,
+    "sent": 1762,
+    "received": 1104
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:01+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 1,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 2
+   },
+   "production": {
+    "ms": 8.33,
+    "requests": 4,
+    "sent": 2010,
+    "received": 1588
+   },
+   "native": {
+    "ms": 115.48,
+    "requests": 3,
+    "sent": 2041,
+    "received": 8094
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:42+00:00",
+   "reader": "visible",
+   "size": 15,
+   "production": {
+    "ms": 14.12,
+    "requests": 7,
+    "sent": 4064,
+    "received": 15248
+   },
+   "native": {
+    "ms": 14.98,
+    "requests": 1,
+    "sent": 1762,
+    "received": 14220
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:00:42+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 11,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 10
+   },
+   "production": {
+    "ms": 10.66,
+    "requests": 4,
+    "sent": 2495,
+    "received": 11895
+   },
+   "native": {
+    "ms": 508.23,
+    "requests": 3,
+    "sent": 2221,
+    "received": 21616
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:01:22+00:00",
+   "reader": "visible",
+   "size": 29,
+   "production": {
+    "ms": 24.0,
+    "requests": 7,
+    "sent": 5206,
+    "received": 29100
+   },
+   "native": {
+    "ms": 19.18,
+    "requests": 1,
+    "sent": 1762,
+    "received": 27723
+   }
+  },
+  {
+   "fixture": "nx-identity-10",
+   "world": "w",
+   "perspective": "tracker",
+   "as_of": "2030-01-01T00:01:22+00:00",
+   "reader": "identity",
+   "size": {
+    "judged": 19,
+    "conflicts": 0,
+    "proposed": 0,
+    "merged_names": 18
+   },
+   "production": {
+    "ms": 10.24,
+    "requests": 4,
+    "sent": 2899,
+    "received": 19485
+   },
+   "native": {
+    "ms": 757.85,
+    "requests": 3,
+    "sent": 2365,
+    "received": 30447
+   }
+  }
+ ]
+}
