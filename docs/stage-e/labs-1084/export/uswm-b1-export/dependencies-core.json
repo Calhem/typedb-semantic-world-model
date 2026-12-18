@@ -1,0 +1,329 @@
+{
+ "calls": {
+  "wm_acceptance": [
+   "wm_accepted",
+   "wm_unreviewed"
+  ],
+  "wm_accepted": [],
+  "wm_alternatives": [
+   "wm_seen",
+   "wm_superseded",
+   "wm_unreviewed",
+   "wm_verdict"
+  ],
+  "wm_answer": [
+   "wm_cited",
+   "wm_judged",
+   "wm_status"
+  ],
+  "wm_applicability": [
+   "wm_inside",
+   "wm_inside_rows"
+  ],
+  "wm_chain": [
+   "wm_chain",
+   "wm_tmin"
+  ],
+  "wm_cited": [
+   "wm_rivals",
+   "wm_support"
+  ],
+  "wm_class_of": [
+   "wm_restatements"
+  ],
+  "wm_combined": [
+   "wm_status"
+  ],
+  "wm_combined_cites": [
+   "wm_cited",
+   "wm_contradicted",
+   "wm_judged"
+  ],
+  "wm_considered": [
+   "wm_class_of",
+   "wm_restarts",
+   "wm_usable",
+   "wm_verdict"
+  ],
+  "wm_constrained": [
+   "wm_slot_anchored_to_state",
+   "wm_slot_frame_transform_state",
+   "wm_slot_located_at_state",
+   "wm_slot_positioned_in_state"
+  ],
+  "wm_contradicted": [
+   "wm_judged",
+   "wm_members",
+   "wm_unmatched"
+  ],
+  "wm_contribution": [
+   "wm_contradicted",
+   "wm_judged"
+  ],
+  "wm_decides": [
+   "wm_judged",
+   "wm_statement",
+   "wm_status"
+  ],
+  "wm_decision": [
+   "wm_considered"
+  ],
+  "wm_identity_conflicts": [
+   "wm_link_state",
+   "wm_reach"
+  ],
+  "wm_inside": [],
+  "wm_inside_rows": [
+   "wm_inside"
+  ],
+  "wm_judged": [
+   "wm_constrained",
+   "wm_decision"
+  ],
+  "wm_link_state": [
+   "wm_usable"
+  ],
+  "wm_members": [
+   "wm_identity_conflicts",
+   "wm_reach"
+  ],
+  "wm_outcome": [
+   "wm_status"
+  ],
+  "wm_reach": [
+   "wm_reach",
+   "wm_same_established"
+  ],
+  "wm_recorded": [
+   "wm_seen"
+  ],
+  "wm_replacements": [
+   "wm_seen"
+  ],
+  "wm_restarts": [
+   "wm_class_of",
+   "wm_usable",
+   "wm_verdict"
+  ],
+  "wm_restatements": [
+   "wm_members",
+   "wm_unmatched",
+   "wm_unmatched_back"
+  ],
+  "wm_rivals": [
+   "wm_slot_anchored_to_rivals",
+   "wm_slot_frame_transform_rivals",
+   "wm_slot_located_at_rivals",
+   "wm_slot_positioned_in_rivals"
+  ],
+  "wm_same_established": [
+   "wm_link_state"
+  ],
+  "wm_seen": [
+   "wm_chain"
+  ],
+  "wm_slot_anchored_to_agree": [
+   "wm_members"
+  ],
+  "wm_slot_anchored_to_asked": [
+   "wm_judged",
+   "wm_statement"
+  ],
+  "wm_slot_anchored_to_excluded": [
+   "wm_slot_anchored_to_excluding"
+  ],
+  "wm_slot_anchored_to_excluding": [
+   "wm_slot_anchored_to_asked",
+   "wm_slot_anchored_to_is",
+   "wm_slot_anchored_to_unsettled"
+  ],
+  "wm_slot_anchored_to_fillers": [],
+  "wm_slot_anchored_to_is": [
+   "wm_members"
+  ],
+  "wm_slot_anchored_to_rivals": [
+   "wm_decision",
+   "wm_slot_anchored_to_agree",
+   "wm_slot_anchored_to_fillers"
+  ],
+  "wm_slot_anchored_to_state": [
+   "wm_decision",
+   "wm_slot_anchored_to_agree",
+   "wm_slot_anchored_to_fillers"
+  ],
+  "wm_slot_anchored_to_unsettled": [
+   "wm_slot_anchored_to_asked"
+  ],
+  "wm_slot_frame_transform_agree": [
+   "wm_slot_frame_transform_turned"
+  ],
+  "wm_slot_frame_transform_fillers": [],
+  "wm_slot_frame_transform_rivals": [
+   "wm_decision",
+   "wm_slot_frame_transform_agree",
+   "wm_slot_frame_transform_fillers"
+  ],
+  "wm_slot_frame_transform_state": [
+   "wm_decision",
+   "wm_slot_frame_transform_agree",
+   "wm_slot_frame_transform_fillers"
+  ],
+  "wm_slot_frame_transform_turned": [],
+  "wm_slot_located_at_agree": [
+   "wm_members"
+  ],
+  "wm_slot_located_at_asked": [
+   "wm_judged",
+   "wm_members",
+   "wm_statement"
+  ],
+  "wm_slot_located_at_excluded": [
+   "wm_slot_located_at_excluding"
+  ],
+  "wm_slot_located_at_excluding": [
+   "wm_slot_located_at_asked",
+   "wm_slot_located_at_is",
+   "wm_slot_located_at_unsettled"
+  ],
+  "wm_slot_located_at_fillers": [
+   "wm_members"
+  ],
+  "wm_slot_located_at_is": [
+   "wm_members"
+  ],
+  "wm_slot_located_at_rivals": [
+   "wm_decision",
+   "wm_slot_located_at_agree",
+   "wm_slot_located_at_fillers"
+  ],
+  "wm_slot_located_at_state": [
+   "wm_decision",
+   "wm_slot_located_at_agree",
+   "wm_slot_located_at_fillers"
+  ],
+  "wm_slot_located_at_unsettled": [
+   "wm_slot_located_at_asked"
+  ],
+  "wm_slot_positioned_in_agree": [
+   "wm_slot_positioned_in_turned"
+  ],
+  "wm_slot_positioned_in_fillers": [
+   "wm_members"
+  ],
+  "wm_slot_positioned_in_rivals": [
+   "wm_decision",
+   "wm_slot_positioned_in_agree",
+   "wm_slot_positioned_in_fillers"
+  ],
+  "wm_slot_positioned_in_state": [
+   "wm_decision",
+   "wm_slot_positioned_in_agree",
+   "wm_slot_positioned_in_fillers"
+  ],
+  "wm_slot_positioned_in_turned": [],
+  "wm_statement": [
+   "wm_class_of"
+  ],
+  "wm_status": [],
+  "wm_superseded": [
+   "wm_accepted",
+   "wm_seen"
+  ],
+  "wm_support": [
+   "wm_considered"
+  ],
+  "wm_tmin": [],
+  "wm_unmatched": [
+   "wm_members"
+  ],
+  "wm_unmatched_back": [
+   "wm_members"
+  ],
+  "wm_unreviewed": [],
+  "wm_usable": [
+   "wm_accepted",
+   "wm_seen",
+   "wm_superseded"
+  ],
+  "wm_verdict": [
+   "wm_inside"
+  ]
+ },
+ "functions": 69,
+ "library": "library/canonical/uswm-b1-canonical-core.tql",
+ "not_called_by_another_function": [
+  "wm_acceptance",
+  "wm_accepted",
+  "wm_alternatives",
+  "wm_answer",
+  "wm_applicability",
+  "wm_chain",
+  "wm_cited",
+  "wm_class_of",
+  "wm_combined",
+  "wm_combined_cites",
+  "wm_considered",
+  "wm_constrained",
+  "wm_contradicted",
+  "wm_contribution",
+  "wm_decides",
+  "wm_decision",
+  "wm_identity_conflicts",
+  "wm_inside",
+  "wm_inside_rows",
+  "wm_judged",
+  "wm_link_state",
+  "wm_members",
+  "wm_outcome",
+  "wm_reach",
+  "wm_recorded",
+  "wm_replacements",
+  "wm_restarts",
+  "wm_restatements",
+  "wm_rivals",
+  "wm_same_established",
+  "wm_seen",
+  "wm_slot_anchored_to_agree",
+  "wm_slot_anchored_to_asked",
+  "wm_slot_anchored_to_excluded",
+  "wm_slot_anchored_to_excluding",
+  "wm_slot_anchored_to_fillers",
+  "wm_slot_anchored_to_is",
+  "wm_slot_anchored_to_rivals",
+  "wm_slot_anchored_to_state",
+  "wm_slot_anchored_to_unsettled",
+  "wm_slot_frame_transform_agree",
+  "wm_slot_frame_transform_fillers",
+  "wm_slot_frame_transform_rivals",
+  "wm_slot_frame_transform_state",
+  "wm_slot_frame_transform_turned",
+  "wm_slot_located_at_agree",
+  "wm_slot_located_at_asked",
+  "wm_slot_located_at_excluded",
+  "wm_slot_located_at_excluding",
+  "wm_slot_located_at_fillers",
+  "wm_slot_located_at_is",
+  "wm_slot_located_at_rivals",
+  "wm_slot_located_at_state",
+  "wm_slot_located_at_unsettled",
+  "wm_slot_positioned_in_agree",
+  "wm_slot_positioned_in_fillers",
+  "wm_slot_positioned_in_rivals",
+  "wm_slot_positioned_in_state",
+  "wm_slot_positioned_in_turned",
+  "wm_statement",
+  "wm_status",
+  "wm_superseded",
+  "wm_support",
+  "wm_tmin",
+  "wm_unmatched",
+  "wm_unmatched_back",
+  "wm_unreviewed",
+  "wm_usable",
+  "wm_verdict"
+ ],
+ "recursive": [
+  "wm_chain",
+  "wm_reach"
+ ]
+}

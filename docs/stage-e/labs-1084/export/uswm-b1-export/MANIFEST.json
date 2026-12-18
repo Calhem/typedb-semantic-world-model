@@ -1,0 +1,511 @@
+{
+ "export": "USWM schema and native B1 function library (LABS-1.084)",
+ "experimental": "The B1 library is experimental. It is not part of the production schema, and no production reader uses it.",
+ "made": "2026-12-18T11:01:53Z",
+ "typedb": {
+  "server": "typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680",
+  "edition": "TypeDB CE 3.14.1",
+  "python_driver_used_to_build": "typedb-driver 3.14.0"
+ },
+ "repository": {
+  "name": "typedb-semantic-world-model",
+  "commit": "1faf46357dfe8c3d68c1e19518309f23802e7984",
+  "validated_b1_revision": "1faf463 (branch feature/e3-b1-core)"
+ },
+ "core_modules": [
+  "core",
+  "core-0.4-a0",
+  "core-0.4-a",
+  "core-0.4-a2",
+  "core-0.4-b",
+  "core-0.4-c",
+  "core-0.4-d",
+  "core-0.4-event-roles",
+  "core-0.4-event-multiplicity",
+  "core-0.4-e-instant"
+ ],
+ "profiles": [
+  "laboratory",
+  "mechanical",
+  "organisation"
+ ],
+ "functions": {
+  "canonical-core": 69,
+  "shared-core": 74,
+  "canonical-complete": 77,
+  "shared-complete": 82
+ },
+ "validation": {
+  "validations": [
+   {
+    "variant": "core-canonical",
+    "functions": 69,
+    "schema_and_library_defined": true,
+    "functions_listed": true,
+    "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}"
+   },
+   {
+    "variant": "core-shared",
+    "functions": 74,
+    "schema_and_library_defined": true,
+    "functions_listed": true,
+    "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}"
+   },
+   {
+    "variant": "complete-canonical",
+    "functions": 77,
+    "schema_and_library_defined": true,
+    "functions_listed": true,
+    "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}"
+   },
+   {
+    "variant": "complete-shared",
+    "functions": 82,
+    "schema_and_library_defined": true,
+    "functions_listed": true,
+    "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}"
+   }
+  ],
+  "samples": [
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "sub-1"
+      ],
+      "whole": [
+       "assy-1"
+      ]
+     },
+     "t": "2026-11-01T09:00:00+00:00",
+     "as_of": "2030-01-01T00:00:19+00:00",
+     "perspective": "system",
+     "world": "v1"
+    },
+    "status": "NOT_YET_KNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "bolt-1"
+      ],
+      "whole": [
+       "sub-1"
+      ]
+     },
+     "t": "2026-11-01T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "auditor",
+     "world": "v1"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "bolt-3"
+      ],
+      "whole": [
+       "sub-1"
+      ]
+     },
+     "t": "2026-11-01T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "auditor",
+     "world": "v2"
+    },
+    "status": "ASSERTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "bolt-2"
+      ],
+      "whole": [
+       "sub-2"
+      ]
+     },
+     "t": "2026-11-01T08:59:59+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "v1"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "classified-as",
+     "roles": {
+      "class": [
+       "cat-cold"
+      ],
+      "classified": [
+       "pump-9"
+      ]
+     },
+     "t": "2026-11-02T09:00:01+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "v2"
+    },
+    "status": "ASSERTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "bolt-3"
+      ],
+      "whole": [
+       "sub-1"
+      ]
+     },
+     "t": "2026-11-01T09:00:01+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "v1"
+    },
+    "status": "DISPUTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "exclusive-office",
+     "roles": {
+      "context": [
+       "acme"
+      ],
+      "office": [
+       "site-manager"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "ASSERTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "exclusive-office",
+     "roles": {
+      "context": [
+       "acme"
+      ],
+      "office": [
+       "treasurer"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "NOT_YET_KNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "exclusive-office",
+     "roles": {
+      "context": [
+       "acme"
+      ],
+      "office": [
+       "safety-officer"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "office-holding",
+     "roles": {
+      "class": [
+       "site-manager"
+      ],
+      "classified": [
+       "cal"
+      ],
+      "context": [
+       "acme"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "office-holding",
+     "roles": {
+      "class": [
+       "site-manager"
+      ],
+      "classified": [
+       "bea"
+      ],
+      "context": [
+       "acme"
+      ]
+     },
+     "t": "2026-11-10T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "DISPUTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "office-holding",
+     "roles": {
+      "class": [
+       "deputy"
+      ],
+      "classified": [
+       "cal"
+      ],
+      "context": [
+       "depot7"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "DISPUTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "dock-a"
+      ]
+     },
+     "t": "2026-11-06T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "DISPUTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "gate-2"
+      ]
+     },
+     "t": "2026-11-06T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "dock-a"
+      ]
+     },
+     "t": "2026-11-02T09:00:01+00:00",
+     "as_of": "2030-01-01T00:00:02+00:00",
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "ASSERTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "bay-3"
+      ]
+     },
+     "t": "2026-11-04T09:00:01+00:00",
+     "as_of": "2030-01-01T00:00:02+00:00",
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "INFERRED",
+    "queries": 4,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "gate-2"
+      ]
+     },
+     "t": "2026-11-05T08:59:59+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "gate-2"
+      ]
+     },
+     "t": "2026-11-05T08:59:59+00:00",
+     "as_of": "2030-01-01T00:00:02+00:00",
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "INFERRED",
+    "queries": 4,
+    "equal_to_production": true
+   }
+  ],
+  "sample_library_identical_to_export": {
+   "nx-lineage-canonical": true,
+   "nx-lineage-shared": true,
+   "org-offices-canonical": true,
+   "org-offices-shared": true,
+   "e2-x-slot-1-canonical": true,
+   "e2-x-slot-1-shared": true
+  },
+  "shared_build_equal_on_samples": true
+ },
+ "files": {
+  "README.md": "5ff9ceaf85783d2df1fd008374c673a34003ab140a4fd5cf27aa86e22d54ce8b",
+  "b1-functions.md": "5edf9ff6f81e725547ca07a85d440841a8d5af84734283cd99f6893b604fbf5c",
+  "dependencies-complete.json": "b3347c40dd1dc9ea460c65047f81b58cbc49e0b4f99adfa15abd52f1e82f8ccc",
+  "dependencies-core.json": "99de64f5e4addec84dcb4461379e89e8c0e73d92e1ba2535fcd7260c3f2c9aa8",
+  "library/canonical/layers/1-lineage.tql": "db02be32eed18d4c2489b20218a35e648be5c206ef150fc6c62d23fef8172dd1",
+  "library/canonical/layers/2-acceptance.tql": "213484cab93201239b8b86531e8aace7c1e014338dc7b4ebeb37262cb7f9f8c6",
+  "library/canonical/layers/3-time.tql": "e74730d37a3c7dca1fd9f97b46d848d0d1b03a2dbd563bb90ae846931d9938e3",
+  "library/canonical/layers/4-identity.tql": "d29bdfcb5d1f7fb823e4392fda1f5766ca304a490efe7069bf9d1e2cfda65db9",
+  "library/canonical/layers/5-decision.tql": "b855c71747507731740a808ece294096d389487568199b62a922ded5b4ac5158",
+  "library/canonical/layers/6-constraints.tql": "5be5057296fdee3214be8cb848ba9b1dd831c41e034a4f23274c238b30e6bf06",
+  "library/canonical/layers/7-answer.tql": "b163f9311a52e44ce4afa4f2b85931933c44ca1d3c0d27121c3ceeae03eac32b",
+  "library/canonical/uswm-b1-canonical-complete.tql": "0728edec38fba11c26db141c4cf82bd572bb142948e8f83eac3cb4cdb2b96ab3",
+  "library/canonical/uswm-b1-canonical-core.tql": "d1e619372eeffa1c310cff9bc6b7e850c89e9cef3ed45336c61e5ee36c68a1ab",
+  "library/shared/uswm-b1-shared-complete.tql": "c7a6413e4565db87acd84ef2e57fd3b66f736a79c750bf2bda84c619d7ae8496",
+  "library/shared/uswm-b1-shared-core.tql": "5574a40498134117adbb83c04ccfa61d7d9eeb5208091e868533f0b0774e5e3b",
+  "queries/01-nx-lineage-not_yet_known.tql": "d0481703729802d012de7a882cb4f99a024afc2281f4cedf8de1ea33e20f2046",
+  "queries/02-nx-lineage-unknown.tql": "847478a0c303561c1b0b507e335f50fdae7406b2d8773407dc91b091d5f8682b",
+  "queries/03-nx-lineage-asserted.tql": "a9bc95b3080d6ff4b82a2616bbb2266c35ceb53c5d187a82d84de07e515981c8",
+  "queries/04-nx-lineage-unknown.tql": "42ab67adc1d38927318036cb09ef8f23a5dda74a07435a7599f1fe68146b61d8",
+  "queries/05-nx-lineage-asserted.tql": "117b1375df47097e794c262e3e2f25b9d683a8fae27db50a72f7352bb5f1b998",
+  "queries/06-nx-lineage-disputed.tql": "cc9c22954a766bf2d6aa63abfeb7f3e18224355d3f0ed3ba7ede1b8ec1dee373",
+  "queries/07-org-offices-asserted.tql": "573f36fa6b6e6e95a6cab4aae355e4858264e621c247d0d77d04e9d6ae12413f",
+  "queries/08-org-offices-not_yet_known.tql": "515ca993468531c9fa9d4b1c0ce07ce122ff6fb9c431d1427a9b1ea499cd5ce6",
+  "queries/09-org-offices-unknown.tql": "3a4bde329cb7735e066e69353c488513a665173875281b593af03d9fefb9046a",
+  "queries/10-org-offices-unknown.tql": "3428a88e4c0e17cf6924356d18ce609e5d71dd762b056a61f66e871e05575531",
+  "queries/11-org-offices-disputed.tql": "47cd157d9b252ead0a6aa9a283ef118d6126193fcc7be625d06ebec294b662b1",
+  "queries/12-org-offices-disputed.tql": "14a983ee01ebb8d0a1992ad08aac6983eb82b61c54fafb7901446f02256914cd",
+  "queries/13-e2-x-slot-1-disputed.tql": "4e13bfb1b66cac969f464851fdc09a72c345d3b65429cc7f6154b4178dc7873c",
+  "queries/14-e2-x-slot-1-unknown.tql": "9b2e2ec63d91720d5cbbcb091442c6ba9e689ed264463c238b89a2bd40f9862a",
+  "queries/15-e2-x-slot-1-asserted.tql": "f86751ace7a907a3c7fcfeaf5a83deb7572ca4376f4af4b81e6c1eee324a8cd2",
+  "queries/16-e2-x-slot-1-inferred.tql": "d7b827413683e17eef3d5366460705163404a011f00042b245dff8238dd0e9ab",
+  "queries/17-e2-x-slot-1-unknown.tql": "fad36bce422ccf433499add2f4c50996d82798a4d2e538484a1cea03d3f0c85b",
+  "queries/18-e2-x-slot-1-inferred.tql": "7a253b7fdac979eb1f9f5626dd01124766e64c36eea1e325453b00e407e8316d",
+  "samples/e2-x-slot-1.schema.tql": "34385aab028c26e9447155ffe08e5f6fcaab04e01ac7c1a8eebf11a5e072b8f7",
+  "samples/e2-x-slot-1.typedb": "f02e875d1b4b2cb1b7896b1a3deac27ffa6087528a316d896bbe6fc9b48de9fb",
+  "samples/nx-lineage.schema.tql": "34385aab028c26e9447155ffe08e5f6fcaab04e01ac7c1a8eebf11a5e072b8f7",
+  "samples/nx-lineage.typedb": "9b781b8703f1fd9df8edb44d59ce148e0585326f6e2093315f1d4986d7f6745c",
+  "samples/org-offices.schema.tql": "eef57b89261fa7853b02a9613f074f39183dda95f96313ff828707432bb88351",
+  "samples/org-offices.typedb": "ab975f5c993cd2dc81addeb46d75415cf87ad3d9f3cbbeacef631714230125c5",
+  "schema/uswm-complete.tql": "3b95ac9ecb92cf71fbf666fbb68a159f9940927d14327f04736b13f82f2256df",
+  "schema/uswm-core.tql": "94e30b790764009b83fd44f47d87fa07c66d981f7c5a08179fd49fd9003625df"
+ }
+}

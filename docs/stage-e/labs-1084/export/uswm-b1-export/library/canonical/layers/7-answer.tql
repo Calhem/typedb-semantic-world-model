@@ -1,0 +1,141 @@
+# LAYER 7, ANSWER. What the question text calls on the contents that match a question.
+define
+
+# The final judgement of one statement, constraints included: "holds", "does-not-hold", "disputed", "conflict" (another
+# value is held for the same single-value slot) or "overridden" (a nearer world gives the slot another value); the world
+# depth that decided it; and the basis rank of its support (see wm_decision). No row when nothing decides. Every reader
+# of judged content starts here. Mirrors model.py _judge and _conflicts, judgement.py _records.
+fun wm_judged($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string, integer, integer }:
+  match let $j0, $d, $r in wm_decision($c, $w, $p, $k, $t);
+  match
+    { $j0 != "holds"; let $j = $j0; } or
+    { $j0 == "holds"; let $s in wm_constrained($c, $d, $w, $p, $k, $t); let $j = $s; };
+  return { $j, $d, $r };
+
+# The status and truth value that a judgement gives. No row for "overridden": the statement itself decides nothing.
+fun wm_status($j: string, $r: integer) -> { string, string }:
+  match
+    { { $j == "disputed"; } or { $j == "conflict"; }; let $s = "DISPUTED"; let $h = "null"; } or
+    { { $j == "holds"; let $h = "true"; } or { $j == "does-not-hold"; let $h = "false"; };
+      { $r == 2; let $s = "STIPULATED"; } or { $r == 1; let $s = "ASSERTED"; } or { $r == 0; let $s = "INFERRED"; }; };
+  return { $s, $h };
+
+# The answer one statement gives: status, truth value, and each attestation it cites, as "support" or "conflict". The
+# whole answer when one statement matches the question, which is the ordinary case.
+fun wm_answer($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { string, string, attestation, string }:
+  match let $j, $d, $r in wm_judged($c, $w, $p, $k, $t);
+  match let $s, $h in wm_status($j, $r);
+  match let $a, $role in wm_cited($c, $j, $d, $w, $p, $k, $t);
+  return { $s, $h, $a, $role };
+
+# The attestations a judged statement cites: its support and, in a conflict, the support of its rivals.
+fun wm_cited($c: proposition, $j: string, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, string }:
+  match
+    { let $a in wm_support($c, $d, $w, $p, $k, $t); let $role = "support"; } or
+    { $j == "conflict"; let $r, $rd in wm_rivals($c, $d, $w, $p, $k, $t); let $a in wm_support($r, $rd, $w, $p, $k, $t);
+      let $role = "conflict"; };
+  return { $a, $role };
+
+# Alternatives: visible, unreviewed for $p, not superseded, with something to say at $t. Mirrors _alternatives.
+fun wm_alternatives($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match
+    $a isa attestation (content: $c);
+    let $d, $kl in wm_seen($a, $w, $k);
+    let $u = wm_unreviewed($a, $p, $kl); $u == true;
+    let $s = wm_superseded($a, $w, $p, $k); $s == false;
+    let $v in wm_verdict($a, $t);
+  return { $a };
+
+# Visible attestations of exactly this content, whatever they say: above 0, "unknown" rather than "not yet known".
+fun wm_recorded($c: proposition, $w: world, $k: datetime-tz) -> integer:
+  match $a isa attestation (content: $c); let $d, $kl in wm_seen($a, $w, $k);
+  return count($a);
+
+# 1 or more when the statement $c belongs to decides something itself, else 0.
+fun wm_decides($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $st in wm_statement($c, $w, $p, $k);
+  match let $j, $d, $r in wm_judged($st, $w, $p, $k, $t);
+  match let $s, $h in wm_status($j, $r);
+  return count($s);
+
+# What a question's answer rests on, from three counts over everything that matches it: statements that decide, contents
+# that give the slot another value, visible records. The first that applies wins: "statement" (see wm_answer and
+# wm_combined), "excluded" (the slot holds another value, so "no"), "open" (recorded, undecided), "nothing" (no record).
+# Mirrors the order of the cases in model.py holds and _question.
+fun wm_outcome($decided: integer, $excluded: integer, $recorded: integer) -> { string, string, string }:
+  match
+    { $decided > 0; let $o = "statement"; let $s = "-"; let $h = "-"; } or
+    { $decided == 0; $excluded > 0; let $o = "excluded"; let $s1, $h1 in wm_status("does-not-hold", 0);
+      let $s = $s1; let $h = $h1; } or
+    { $decided == 0; $excluded == 0; $recorded > 0; let $o = "open"; let $s = "UNKNOWN"; let $h = "null"; } or
+    { $decided == 0; $excluded == 0; $recorded == 0; let $o = "nothing"; let $s = "NOT_YET_KNOWN"; let $h = "null"; };
+  return { $o, $s, $h };
+
+# Visible replacements of $a, accepted or not (evidence only). Mirrors AttestationRecord.superseded_by.
+fun wm_replacements($a: attestation, $w: world, $k: datetime-tz) -> { attestation }:
+  match
+    $s isa supersession (old: $a, new: $n), has recorded-at $sr;
+    let $d, $kl in wm_seen($n, $w, $k); $sr <= $kl;
+  return { $n };
+
+# ---- several statements matching one question --------------------------------------------------------------------------
+# A question can match more than one decided statement: the asked type and a more special one, or the same players with
+# other parameters. They are combined, never picked by order. Mirrors model.py _combined.
+
+# Holding statements that a "does not hold" for $c contradicts: the same players and parameters, the same or a more
+# special type.
+fun wm_contradicted($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match
+    $c isa! $T; $c links ($r: $x);
+    { $y has wm-id $i; $x has wm-id $i; } or { $x isa particular; let $m in wm_members($x, $w, $p, $k); $y is $m; };
+    $h isa $T, links ($r: $y); $h isa proposition; not { $h is $c; };
+    not { $c has $v1; not { $v1 isa wm-id; }; not { $v1 isa proposition-key; }; not { $h has $v1; }; };
+    not { $h has $v2; not { $v2 isa wm-id; }; not { $v2 isa proposition-key; }; not { $c has $v2; }; };
+  select $c, $h, $w, $p, $k, $t; distinct;
+  match
+    let $n1 = wm_unmatched($c, $h, $w, $p, $k); $n1 == 0;
+    let $n2 = wm_unmatched($h, $c, $w, $p, $k); $n2 == 0;
+  match let $j, $d, $r in wm_judged($h, $w, $p, $k, $t); $j == "holds";
+  return count($h);
+
+# One statement's contribution, as counts to add up over every matching statement: disputed, holding, not holding, not
+# holding but contradicted, and the basis rank of the holding and of the not-holding support (-1: none).
+fun wm_contribution($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { integer, integer, integer, integer, integer, integer }:
+  match
+    let $j, $d, $r in wm_judged($c, $w, $p, $k, $t);
+  match
+    { { $j == "disputed"; } or { $j == "conflict"; };
+      let $nd = 1; let $nh = 0; let $nn = 0; let $nx = 0; let $rh = -1; let $rn = -1; } or
+    { $j == "holds"; let $nd = 0; let $nh = 1; let $nn = 0; let $nx = 0; let $rh = $r; let $rn = -1; } or
+    { $j == "does-not-hold"; let $x = wm_contradicted($c, $w, $p, $k, $t);
+      let $nd = 0; let $nh = 0; let $nn = 1; let $nx = $x; let $rh = -1; let $rn = $r; };
+  return { $nd, $nh, $nn, $nx, $rh, $rn };
+
+# The combined answer from the added-up contributions, and which statements it rests on ("disputed", "split",
+# "holding" or "not-holding"; see wm_combined_cites).
+fun wm_combined($nd: integer, $nh: integer, $nn: integer, $nx: integer, $rh: integer, $rn: integer)
+    -> { string, string, string }:
+  match
+    { $nd > 0; let $o = "disputed"; let $s1, $h1 in wm_status("disputed", 0); let $s = $s1; let $h = $h1; } or
+    { $nd == 0; $nh > 0; $nx > 0; let $o = "split"; let $s2, $h2 in wm_status("disputed", 0); let $s = $s2; let $h = $h2; } or
+    { $nd == 0; $nh > 0; $nx == 0; let $o = "holding"; let $s3, $h3 in wm_status("holds", $rh); let $s = $s3; let $h = $h3; } or
+    { $nd == 0; $nh == 0; $nn > 0; let $o = "not-holding"; let $s4, $h4 in wm_status("does-not-hold", $rn);
+      let $s = $s4; let $h = $h4; };
+  return { $s, $h, $o };
+
+# The attestations one matching statement adds to a combined answer that rests on $o.
+fun wm_combined_cites($c: proposition, $o: string, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, string }:
+  match
+    let $j, $d, $r in wm_judged($c, $w, $p, $k, $t);
+  match
+    { $o == "disputed"; { $j == "disputed"; } or { $j == "conflict"; } or { $j == "holds"; }; } or
+    { $o == "split"; $j == "holds"; } or
+    { $o == "split"; $j == "does-not-hold"; let $x = wm_contradicted($c, $w, $p, $k, $t); $x > 0; } or
+    { $o == "holding"; $j == "holds"; } or { $o == "not-holding"; $j == "does-not-hold"; };
+  select $c, $j, $d, $w, $p, $k, $t;
+  match let $a, $role in wm_cited($c, $j, $d, $w, $p, $k, $t);
+  return { $a, $role };

@@ -1,0 +1,64 @@
+# LAYER 2, ACCEPTANCE AND SUPERSESSION. Which visible attestations count for a perspective.
+# $kl is always the knowledge limit of the attestation's own level (wm_seen), never the question's $k.
+define
+
+# acceptance_state == "accepted": a stipulation; else the perspective's latest decision is an acceptance (a rejection
+# or retraction wins a tie); else its own attestation. Mirrors semantics.py acceptance_state.
+fun wm_accepted($a: attestation, $p: string, $kl: datetime-tz) -> boolean:
+  match
+    { $a has stance "stipulates"; } or
+    { not { $a has stance "stipulates"; };
+      $acc isa acceptance (holder: $h, accepted: $a), has verdict "accepted", has recorded-at $r;
+      $h has wm-id == $p; $r <= $kl;
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $kl; $r2 > $r; };
+      not { $acc3 isa acceptance (holder: $h3, accepted: $a), has recorded-at $r3, has verdict $v3;
+            $h3 has wm-id == $p; $r3 == $r; $v3 != "accepted"; }; } or
+    { not { $a has stance "stipulates"; };
+      $a links (attester: $who); $who has wm-id == $p;
+      not { $acc4 isa acceptance (holder: $h4, accepted: $a), has recorded-at $r4; $h4 has wm-id == $p;
+            $r4 <= $kl; }; };
+  return check;
+
+# acceptance_state == "unreviewed": someone else's attestation, not a stipulation, with no decision by $p yet.
+fun wm_unreviewed($a: attestation, $p: string, $kl: datetime-tz) -> boolean:
+  match
+    $a has stance $st; $st != "stipulates";
+    $a links (attester: $who); $who has wm-id $wid; $wid != $p;
+    not { $acc isa acceptance (holder: $h, accepted: $a), has recorded-at $r; $h has wm-id == $p; $r <= $kl; };
+  return check;
+
+# Superseded for $p: a visible replacement that $p accepts. Mirrors semantics.py superseded, model.py _load.
+fun wm_superseded($a: attestation, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $s isa supersession (old: $a, new: $n), has recorded-at $sr;
+    let $d, $kl in wm_seen($n, $w, $k);
+    $sr <= $kl;
+    let $ok = wm_accepted($n, $p, $kl); $ok == true;
+  return check;
+
+# Usable: a supporting stance, accepted, not superseded. Returns its world depth. Mirrors semantics.py usable.
+fun wm_usable($a: attestation, $w: world, $p: string, $k: datetime-tz) -> { integer }:
+  match
+    let $d, $kl in wm_seen($a, $w, $k);
+    $a has stance $st; { $st == "asserts"; } or { $st == "believes"; } or { $st == "stipulates"; };
+    let $acc = wm_accepted($a, $p, $kl); $acc == true;
+    let $sup = wm_superseded($a, $w, $p, $k); $sup == false;
+  return { $d };
+
+# The perspective's decision by name: "accepted", "rejected", "retracted" or "unreviewed" (a retraction wins over a
+# rejection at the same instant). Exactly one row for every attestation. Judging needs only wm_accepted; readers that
+# explain why a claim does not count need the name. Mirrors semantics.py acceptance_state.
+fun wm_acceptance($a: attestation, $p: string, $kl: datetime-tz) -> { string }:
+  match
+    { let $ok = wm_accepted($a, $p, $kl); $ok == true; let $s = "accepted"; } or
+    { let $un = wm_unreviewed($a, $p, $kl); $un == true; let $s = "unreviewed"; } or
+    { $a has stance $st; $st != "stipulates";
+      $acc isa acceptance (holder: $h, accepted: $a), has verdict $v, has recorded-at $r; $h has wm-id == $p; $r <= $kl;
+      $v != "accepted";
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $kl; $r2 > $r; };
+      not { $v == "rejected"; $acc3 isa acceptance (holder: $h3, accepted: $a), has recorded-at $r3,
+            has verdict "retracted"; $h3 has wm-id == $p; $r3 == $r; };
+      let $s = $v; };
+  return { $s };

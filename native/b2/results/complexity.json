@@ -1,0 +1,1135 @@
+{
+ "dependencies": {
+  "pyproject": "\"typedb-driver==3.14.0\"",
+  "third_party_imports_in_src": [
+   "typedb"
+  ]
+ },
+ "duplicated_rules": [
+  {
+   "function": "wm_tmin",
+   "layer": "1-lineage.tql",
+   "mirrors": "min() in model.py _world_chain"
+  },
+  {
+   "function": "wm_chain",
+   "layer": "1-lineage.tql",
+   "mirrors": "model.py _world_chain"
+  },
+  {
+   "function": "wm_seen",
+   "layer": "1-lineage.tql",
+   "mirrors": "model.py _filters and _load"
+  },
+  {
+   "function": "wm_accepted",
+   "layer": "2-acceptance.tql",
+   "mirrors": "semantics.py acceptance_state"
+  },
+  {
+   "function": "wm_superseded",
+   "layer": "2-acceptance.tql",
+   "mirrors": "semantics.py superseded, model.py _load"
+  },
+  {
+   "function": "wm_usable",
+   "layer": "2-acceptance.tql",
+   "mirrors": "semantics.py usable"
+  },
+  {
+   "function": "wm_acceptance",
+   "layer": "2-acceptance.tql",
+   "mirrors": "semantics.py acceptance_state"
+  },
+  {
+   "function": "wm_inside",
+   "layer": "3-time.tql",
+   "mirrors": "semantics.py in_interval"
+  },
+  {
+   "function": "wm_verdict",
+   "layer": "3-time.tql",
+   "mirrors": "semantics.py verdict"
+  },
+  {
+   "function": "wm_applicability",
+   "layer": "3-time.tql",
+   "mirrors": "semantics.py applicability"
+  },
+  {
+   "function": "wm_link_state",
+   "layer": "4-identity.tql",
+   "mirrors": "semantics.py Identity (decide per pair)"
+  },
+  {
+   "function": "wm_reach",
+   "layer": "4-identity.tql",
+   "mirrors": "Identity.reach"
+  },
+  {
+   "function": "wm_members",
+   "layer": "4-identity.tql",
+   "mirrors": "Identity.members"
+  },
+  {
+   "function": "wm_restatements",
+   "layer": "5-decision.tql",
+   "mirrors": "model.py _class"
+  },
+  {
+   "function": "wm_statement",
+   "layer": "5-decision.tql",
+   "mirrors": "the class key of model.py _class"
+  },
+  {
+   "function": "wm_restarts",
+   "layer": "5-decision.tql",
+   "mirrors": "semantics.py decide"
+  },
+  {
+   "function": "wm_decision",
+   "layer": "5-decision.tql",
+   "mirrors": "semantics.py decide and answer_status"
+  },
+  {
+   "function": "wm_support",
+   "layer": "5-decision.tql",
+   "mirrors": "the second value of semantics.py decide"
+  },
+  {
+   "function": "wm_judged",
+   "layer": "7-answer.tql",
+   "mirrors": "model.py _judge and _conflicts, judgement.py _records"
+  },
+  {
+   "function": "wm_alternatives",
+   "layer": "7-answer.tql",
+   "mirrors": "_alternatives"
+  },
+  {
+   "function": "wm_outcome",
+   "layer": "7-answer.tql",
+   "mirrors": "the order of the cases in model.py holds and _question"
+  },
+  {
+   "function": "wm_replacements",
+   "layer": "7-answer.tql",
+   "mirrors": "AttestationRecord.superseded_by"
+  }
+ ],
+ "notes": "Static over-approximation of reachability; see the module docstring.",
+ "python_by_role": {
+  "domain readers and writers": {
+   "classes": 6,
+   "code_lines": 1628,
+   "functions": 111,
+   "modules": 5
+  },
+  "examples (demo worlds)": {
+   "classes": 0,
+   "code_lines": 633,
+   "functions": 16,
+   "modules": 5
+  },
+  "facade: loader, readers, writers, schema": {
+   "classes": 6,
+   "code_lines": 1533,
+   "functions": 112,
+   "modules": 1
+  },
+  "profile (readers, vocabulary)": {
+   "classes": 0,
+   "code_lines": 514,
+   "functions": 39,
+   "modules": 3
+  },
+  "query helpers and keys": {
+   "classes": 0,
+   "code_lines": 103,
+   "functions": 15,
+   "modules": 3
+  },
+  "schema, profiles, compatibility": {
+   "classes": 17,
+   "code_lines": 939,
+   "functions": 65,
+   "modules": 4
+  },
+  "semantic rules (pure Python)": {
+   "classes": 12,
+   "code_lines": 615,
+   "functions": 60,
+   "modules": 2
+  },
+  "tooling (schema export)": {
+   "classes": 13,
+   "code_lines": 1301,
+   "functions": 73,
+   "modules": 10
+  }
+ },
+ "python_modules": {
+  "__init__": {
+   "classes": 0,
+   "code_lines": 8,
+   "file": "src/worldmodel/__init__.py",
+   "functions": 0,
+   "role": "query helpers and keys"
+  },
+  "agency": {
+   "classes": 1,
+   "code_lines": 93,
+   "file": "src/worldmodel/agency.py",
+   "functions": 9,
+   "role": "domain readers and writers"
+  },
+  "compatibility": {
+   "classes": 7,
+   "code_lines": 306,
+   "file": "src/worldmodel/compatibility.py",
+   "functions": 16,
+   "role": "schema, profiles, compatibility"
+  },
+  "dynamics": {
+   "classes": 2,
+   "code_lines": 801,
+   "file": "src/worldmodel/dynamics.py",
+   "functions": 45,
+   "role": "domain readers and writers"
+  },
+  "examples.__init__": {
+   "classes": 0,
+   "code_lines": 0,
+   "file": "src/worldmodel/examples/__init__.py",
+   "functions": 0,
+   "role": "examples (demo worlds)"
+  },
+  "examples.gearbox": {
+   "classes": 0,
+   "code_lines": 401,
+   "file": "src/worldmodel/examples/gearbox.py",
+   "functions": 7,
+   "role": "examples (demo worlds)"
+  },
+  "examples.lab": {
+   "classes": 0,
+   "code_lines": 80,
+   "file": "src/worldmodel/examples/lab.py",
+   "functions": 4,
+   "role": "examples (demo worlds)"
+  },
+  "examples.laboratory": {
+   "classes": 0,
+   "code_lines": 86,
+   "file": "src/worldmodel/examples/laboratory.py",
+   "functions": 3,
+   "role": "examples (demo worlds)"
+  },
+  "examples.organisation": {
+   "classes": 0,
+   "code_lines": 66,
+   "file": "src/worldmodel/examples/organisation.py",
+   "functions": 2,
+   "role": "examples (demo worlds)"
+  },
+  "judgement": {
+   "classes": 5,
+   "code_lines": 338,
+   "file": "src/worldmodel/judgement.py",
+   "functions": 29,
+   "role": "semantic rules (pure Python)"
+  },
+  "keys": {
+   "classes": 0,
+   "code_lines": 28,
+   "file": "src/worldmodel/keys.py",
+   "functions": 6,
+   "role": "query helpers and keys"
+  },
+  "laboratory": {
+   "classes": 0,
+   "code_lines": 261,
+   "file": "src/worldmodel/laboratory.py",
+   "functions": 17,
+   "role": "profile (readers, vocabulary)"
+  },
+  "mechanical": {
+   "classes": 0,
+   "code_lines": 77,
+   "file": "src/worldmodel/mechanical.py",
+   "functions": 5,
+   "role": "profile (readers, vocabulary)"
+  },
+  "migration": {
+   "classes": 3,
+   "code_lines": 239,
+   "file": "src/worldmodel/migration.py",
+   "functions": 22,
+   "role": "schema, profiles, compatibility"
+  },
+  "model": {
+   "classes": 6,
+   "code_lines": 1533,
+   "file": "src/worldmodel/model.py",
+   "functions": 112,
+   "role": "facade: loader, readers, writers, schema"
+  },
+  "operations": {
+   "classes": 3,
+   "code_lines": 36,
+   "file": "src/worldmodel/operations.py",
+   "functions": 6,
+   "role": "schema, profiles, compatibility"
+  },
+  "organisation": {
+   "classes": 0,
+   "code_lines": 176,
+   "file": "src/worldmodel/organisation.py",
+   "functions": 17,
+   "role": "profile (readers, vocabulary)"
+  },
+  "physical": {
+   "classes": 1,
+   "code_lines": 411,
+   "file": "src/worldmodel/physical.py",
+   "functions": 24,
+   "role": "domain readers and writers"
+  },
+  "profiles": {
+   "classes": 4,
+   "code_lines": 358,
+   "file": "src/worldmodel/profiles.py",
+   "functions": 21,
+   "role": "schema, profiles, compatibility"
+  },
+  "qualities": {
+   "classes": 1,
+   "code_lines": 262,
+   "file": "src/worldmodel/qualities.py",
+   "functions": 18,
+   "role": "domain readers and writers"
+  },
+  "schema_export.__init__": {
+   "classes": 0,
+   "code_lines": 2,
+   "file": "src/worldmodel/schema_export/__init__.py",
+   "functions": 0,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.attribution": {
+   "classes": 3,
+   "code_lines": 206,
+   "file": "src/worldmodel/schema_export/attribution.py",
+   "functions": 11,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.crosscheck": {
+   "classes": 1,
+   "code_lines": 114,
+   "file": "src/worldmodel/schema_export/crosscheck.py",
+   "functions": 11,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.docs": {
+   "classes": 0,
+   "code_lines": 83,
+   "file": "src/worldmodel/schema_export/docs.py",
+   "functions": 3,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.explorer": {
+   "classes": 0,
+   "code_lines": 15,
+   "file": "src/worldmodel/schema_export/explorer.py",
+   "functions": 3,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.export": {
+   "classes": 0,
+   "code_lines": 335,
+   "file": "src/worldmodel/schema_export/export.py",
+   "functions": 14,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.introspect": {
+   "classes": 1,
+   "code_lines": 100,
+   "file": "src/worldmodel/schema_export/introspect.py",
+   "functions": 8,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.parse": {
+   "classes": 6,
+   "code_lines": 170,
+   "file": "src/worldmodel/schema_export/parse.py",
+   "functions": 9,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.sourcescan": {
+   "classes": 2,
+   "code_lines": 178,
+   "file": "src/worldmodel/schema_export/sourcescan.py",
+   "functions": 8,
+   "role": "tooling (schema export)"
+  },
+  "schema_export.validate": {
+   "classes": 0,
+   "code_lines": 98,
+   "file": "src/worldmodel/schema_export/validate.py",
+   "functions": 6,
+   "role": "tooling (schema export)"
+  },
+  "semantics": {
+   "classes": 7,
+   "code_lines": 277,
+   "file": "src/worldmodel/semantics.py",
+   "functions": 31,
+   "role": "semantic rules (pure Python)"
+  },
+  "spatial": {
+   "classes": 1,
+   "code_lines": 61,
+   "file": "src/worldmodel/spatial.py",
+   "functions": 15,
+   "role": "domain readers and writers"
+  },
+  "typeql": {
+   "classes": 0,
+   "code_lines": 67,
+   "file": "src/worldmodel/typeql.py",
+   "functions": 9,
+   "role": "query helpers and keys"
+  }
+ },
+ "python_total": {
+  "classes": 54,
+  "code_lines": 7266,
+  "functions": 491
+ },
+ "readers": {
+  "before": {
+   "entry": [
+    "dynamics.DynamicsMixin.before"
+   ],
+   "python_semantic": [
+    "semantics.acceptance_state",
+    "semantics.endpoint_before",
+    "semantics.occurrence_precedes",
+    "semantics.precedes_across",
+    "semantics.superseded",
+    "semantics.temporal_kind",
+    "semantics.usable"
+   ],
+   "python_semantic_functions": 7,
+   "query_sites": 12,
+   "reachable_functions": 44,
+   "uses_python_loader": true
+  },
+  "calibration_status": {
+   "entry": [
+    "laboratory.calibration_status"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.combine",
+    "judgement.decided",
+    "judgement.holding_label",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 19,
+   "query_sites": 16,
+   "reachable_functions": 74,
+   "uses_python_loader": true
+  },
+  "causes_of": {
+   "entry": [
+    "dynamics.DynamicsMixin.causes_of"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 17,
+   "query_sites": 16,
+   "reachable_functions": 80,
+   "uses_python_loader": true
+  },
+  "changes": {
+   "entry": [
+    "dynamics.DynamicsMixin.changes"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.b_time",
+    "semantics.b_time_across",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.occurrence_start",
+    "semantics.superseded",
+    "semantics.temporal_kind",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 21,
+   "query_sites": 16,
+   "reachable_functions": 88,
+   "uses_python_loader": true
+  },
+  "compare_measurements": {
+   "entry": [
+    "qualities.QualitiesMixin.compare_measurements"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 17,
+   "query_sites": 23,
+   "reachable_functions": 88,
+   "uses_python_loader": true
+  },
+  "convert": {
+   "entry": [
+    "qualities.QualitiesMixin.convert"
+   ],
+   "python_semantic": [],
+   "python_semantic_functions": 0,
+   "query_sites": 6,
+   "reachable_functions": 20,
+   "uses_python_loader": false
+  },
+  "effects_of": {
+   "entry": [
+    "dynamics.DynamicsMixin.effects_of"
+   ],
+   "python_semantic": [
+    "judgement.ContentJudgement.holds",
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.b_time",
+    "semantics.b_time_across",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.occurrence_start",
+    "semantics.superseded",
+    "semantics.temporal_kind",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 22,
+   "query_sites": 21,
+   "reachable_functions": 107,
+   "uses_python_loader": true
+  },
+  "explain": {
+   "entry": [
+    "dynamics.DynamicsMixin.explain"
+   ],
+   "python_semantic": [
+    "judgement.ContentJudgement.holds",
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.b_time",
+    "semantics.b_time_across",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.occurrence_start",
+    "semantics.superseded",
+    "semantics.temporal_kind",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 22,
+   "query_sites": 18,
+   "reachable_functions": 104,
+   "uses_python_loader": true
+  },
+  "facts_about": {
+   "entry": [
+    "model.WorldModel.facts_about"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 16,
+   "query_sites": 15,
+   "reachable_functions": 67,
+   "uses_python_loader": true
+  },
+  "frame_info": {
+   "entry": [
+    "physical.PhysicalMixin.frame_info"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 16,
+   "query_sites": 16,
+   "reachable_functions": 70,
+   "uses_python_loader": true
+  },
+  "history": {
+   "entry": [
+    "model.WorldModel.history"
+   ],
+   "python_semantic": [
+    "semantics.acceptance_state",
+    "semantics.superseded"
+   ],
+   "python_semantic_functions": 2,
+   "query_sites": 13,
+   "reachable_functions": 43,
+   "uses_python_loader": true
+  },
+  "holds": {
+   "entry": [
+    "judgement.ContentJudgement.holds",
+    "model.WorldModel.holds"
+   ],
+   "python_semantic": [
+    "judgement.ContentJudgement.holds",
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 17,
+   "query_sites": 16,
+   "reachable_functions": 76,
+   "uses_python_loader": true
+  },
+  "identity": {
+   "entry": [
+    "model.WorldModel.identity"
+   ],
+   "python_semantic": [],
+   "python_semantic_functions": 0,
+   "query_sites": 12,
+   "reachable_functions": 37,
+   "uses_python_loader": true
+  },
+  "interval": {
+   "entry": [
+    "dynamics.DynamicsMixin.interval"
+   ],
+   "python_semantic": [
+    "semantics.acceptance_state",
+    "semantics.superseded",
+    "semantics.usable"
+   ],
+   "python_semantic_functions": 3,
+   "query_sites": 12,
+   "reachable_functions": 41,
+   "uses_python_loader": true
+  },
+  "judgement": {
+   "entry": [
+    "model.WorldModel.judgement"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 16,
+   "query_sites": 16,
+   "reachable_functions": 74,
+   "uses_python_loader": true
+  },
+  "measurement_calibration": {
+   "entry": [
+    "laboratory.measurement_calibration"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.combine",
+    "judgement.decided",
+    "judgement.holding_label",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 19,
+   "query_sites": 24,
+   "reachable_functions": 98,
+   "uses_python_loader": true
+  },
+  "measurements": {
+   "entry": [
+    "qualities.QualitiesMixin.measurements"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 17,
+   "query_sites": 23,
+   "reachable_functions": 86,
+   "uses_python_loader": true
+  },
+  "occurrence": {
+   "entry": [
+    "model.WorldModel.occurrence"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 17,
+   "query_sites": 18,
+   "reachable_functions": 85,
+   "uses_python_loader": true
+  },
+  "occurrence_status": {
+   "entry": [
+    "dynamics.DynamicsMixin.occurrence_status"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 17,
+   "query_sites": 16,
+   "reachable_functions": 72,
+   "uses_python_loader": true
+  },
+  "office_holders": {
+   "entry": [
+    "organisation.office_holders"
+   ],
+   "python_semantic": [
+    "judgement.ContentJudgement.holds",
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.attested_conflict",
+    "judgement.claim_label",
+    "judgement.collection_status",
+    "judgement.combine",
+    "judgement.decided",
+    "judgement.holding_label",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "judgement.without_attested",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 23,
+   "query_sites": 16,
+   "reachable_functions": 91,
+   "uses_python_loader": true
+  },
+  "parts": {
+   "entry": [
+    "model.WorldModel.parts"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 15,
+   "query_sites": 14,
+   "reachable_functions": 63,
+   "uses_python_loader": true
+  },
+  "poses": {
+   "entry": [
+    "physical.PhysicalMixin.poses"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 16,
+   "query_sites": 15,
+   "reachable_functions": 70,
+   "uses_python_loader": true
+  },
+  "process_steps": {
+   "entry": [
+    "dynamics.DynamicsMixin.process_steps"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.claim_label",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 17,
+   "query_sites": 15,
+   "reachable_functions": 80,
+   "uses_python_loader": true
+  },
+  "transform_between": {
+   "entry": [
+    "physical.PhysicalMixin.transform_between"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 15,
+   "query_sites": 15,
+   "reachable_functions": 69,
+   "uses_python_loader": true
+  },
+  "value_at": {
+   "entry": [
+    "model.WorldModel.value_at"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.parse_scopes",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 9,
+   "query_sites": 16,
+   "reachable_functions": 62,
+   "uses_python_loader": true
+  },
+  "value_of": {
+   "entry": [
+    "model.WorldModel.value_of"
+   ],
+   "python_semantic": [
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 7,
+   "query_sites": 16,
+   "reachable_functions": 59,
+   "uses_python_loader": true
+  },
+  "visible": {
+   "entry": [
+    "model.WorldModel.visible"
+   ],
+   "python_semantic": [],
+   "python_semantic_functions": 0,
+   "query_sites": 12,
+   "reachable_functions": 36,
+   "uses_python_loader": true
+  },
+  "where": {
+   "entry": [
+    "physical.PhysicalMixin.where"
+   ],
+   "python_semantic": [
+    "judgement.JudgementMixin._attested_conflicts",
+    "judgement.JudgementMixin._attested_scopes",
+    "judgement.JudgementMixin._judge_constraints",
+    "judgement.JudgementMixin._records",
+    "judgement.JudgementMixin._scope_rivals",
+    "judgement.decided",
+    "judgement.parse_scopes",
+    "judgement.state_of",
+    "judgement.undecided",
+    "semantics.acceptance_state",
+    "semantics.answer_status",
+    "semantics.decide",
+    "semantics.in_interval",
+    "semantics.superseded",
+    "semantics.usable",
+    "semantics.verdict"
+   ],
+   "python_semantic_functions": 16,
+   "query_sites": 15,
+   "reachable_functions": 83,
+   "uses_python_loader": true
+  }
+ },
+ "typeql": {
+  "b0_experimental_functions": {
+   "functions": 66,
+   "lines": 484
+  },
+  "b1_canonical_organisation": {
+   "functions": 77,
+   "lines": 609
+  },
+  "b1_generated_layer6_core_slots": {
+   "functions": 30,
+   "lines": 233
+  },
+  "b1_generated_layer6_organisation": {
+   "functions": 38,
+   "lines": 281
+  },
+  "b1_hand_written_layers": {
+   "functions": 39,
+   "lines": 334
+  },
+  "b1_shared_adds": {
+   "functions": 5,
+   "lines": 34
+  },
+  "b1_shared_organisation": {
+   "functions": 82,
+   "lines": 643
+  },
+  "production_schema_files": {
+   "files": 19,
+   "functions": 2,
+   "lines": 238
+  }
+ }
+}

@@ -1,0 +1,927 @@
+{
+ "made": "2026-12-18T11:04:23+00:00",
+ "questions": {
+  "BR-01": {
+   "area": "branching: inheritance",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 11042,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 14,
+    "rows_to_python": 7,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "BR-02": {
+   "area": "branching: nearest-world precedence",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 11045,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 14,
+    "rows_to_python": 7,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "BR-03": {
+   "area": "branching: variant does not leak into base",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 11040,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 8,
+    "rows_to_python": 3,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "BR-04": {
+   "area": "branching: knowledge-at limit (NOT_YET_KNOWN)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 22116,
+    "queries": 3,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 13,
+    "rows_to_python": 9,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "BR-05": {
+   "area": "branching: same content in the base",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14402,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 10,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "BR-06": {
+   "area": "branching: branch-at limit (NOT_YET_KNOWN)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 23294,
+    "queries": 3,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 25,
+    "rows_to_python": 9,
+    "transactions": 6
+   },
+   "reader": "holds"
+  },
+  "BR-07": {
+   "area": "branching: acceptances limited by knowledge-at",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 15470,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 15,
+    "rows_to_python": 13,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "BR-08": {
+   "area": "branching: two-level chain, nearest depth",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14406,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 18,
+    "rows_to_python": 14,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "BR-09": {
+   "area": "branching: restart rule on inherited content",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14407,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 12,
+    "rows_to_python": 9,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "BR-10": {
+   "area": "branching: slot value overridden by the nearer world",
+   "b0_native_round_trips": 3,
+   "production": {
+    "queries": 15,
+    "rows_to_python": 9,
+    "transactions": 3
+   },
+   "reader": "value_at"
+  },
+  "BR-11": {
+   "area": "branching: slot value in the base",
+   "b0_native_round_trips": 3,
+   "production": {
+    "queries": 9,
+    "rows_to_python": 4,
+    "transactions": 3
+   },
+   "reader": "value_at"
+  },
+  "BR-12": {
+   "area": "branching: stipulated denial in a variant",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 11068,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 14,
+    "rows_to_python": 7,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "BR-13": {
+   "area": "branching: record lookup across the lineage",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 26,
+    "rows_to_python": 56,
+    "transactions": 1
+   },
+   "reader": "visible"
+  },
+  "CA-01": {
+   "area": "causal: lifting at an earlier knowledge time",
+   "b0_native_round_trips": 4,
+   "production": {
+    "queries": 139,
+    "rows_to_python": 93,
+    "transactions": 43
+   },
+   "reader": "causes_of"
+  },
+  "CA-02": {
+   "area": "causal: occurrence-level causes",
+   "b0_native_round_trips": 4,
+   "production": {
+    "queries": 83,
+    "rows_to_python": 96,
+    "transactions": 27
+   },
+   "reader": "causes_of"
+  },
+  "CI-01": {
+   "area": "contextual identity: conflict blocks the class",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 5,
+    "rows_to_python": 45,
+    "transactions": 1
+   },
+   "reader": "identity_members"
+  },
+  "CI-02": {
+   "area": "contextual identity: per perspective",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 5,
+    "rows_to_python": 44,
+    "transactions": 1
+   },
+   "reader": "identity_members"
+  },
+  "CI-03": {
+   "area": "contextual identity: after the denial is rejected",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 5,
+    "rows_to_python": 45,
+    "transactions": 1
+   },
+   "reader": "identity_members"
+  },
+  "CI-04": {
+   "area": "contextual identity: tree with an unreviewed link",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 5,
+    "rows_to_python": 45,
+    "transactions": 1
+   },
+   "reader": "identity_members"
+  },
+  "EV-01": {
+   "area": "evidence: supporting and conflicting",
+   "b0_native_round_trips": 4,
+   "production": {
+    "queries": 9,
+    "rows_to_python": 8,
+    "transactions": 2
+   },
+   "reader": "evidence"
+  },
+  "EV-02": {
+   "area": "evidence through identity",
+   "b0_native_round_trips": 4,
+   "production": {
+    "queries": 24,
+    "rows_to_python": 31,
+    "transactions": 3
+   },
+   "reader": "evidence"
+  },
+  "PI-01": {
+   "area": "record lookup",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 8,
+    "rows_to_python": 10,
+    "transactions": 1
+   },
+   "reader": "visible"
+  },
+  "PI-02a": {
+   "area": "judgement at t",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 15497,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 8,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "PI-02b": {
+   "area": "judgement, exact content (context role)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 18178,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 11,
+    "rows_to_python": 8,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "PI-02c": {
+   "area": "judgement, no content (NOT_YET_KNOWN)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 23750,
+    "queries": 3,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 8,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "PI-02d": {
+   "area": "half-open validity, polarity",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 11044,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 8,
+    "rows_to_python": 3,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "PI-03a": {
+   "area": "knowledge time (as_of)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 15737,
+    "queries": 2,
+    "rows_to_python": 3
+   },
+   "production": {
+    "queries": 31,
+    "rows_to_python": 33,
+    "transactions": 5
+   },
+   "reader": "holds"
+  },
+  "PI-03b": {
+   "area": "knowledge time (now)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14404,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 31,
+    "rows_to_python": 41,
+    "transactions": 5
+   },
+   "reader": "holds"
+  },
+  "PI-04a": {
+   "area": "perspectives",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 15307,
+    "queries": 2,
+    "rows_to_python": 3
+   },
+   "production": {
+    "queries": 31,
+    "rows_to_python": 46,
+    "transactions": 5
+   },
+   "reader": "holds"
+  },
+  "PI-04b": {
+   "area": "perspectives",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 12928,
+    "queries": 2,
+    "rows_to_python": 2
+   },
+   "production": {
+    "queries": 9,
+    "rows_to_python": 7,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "PI-05a": {
+   "area": "identity link (same-as)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 12558,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 33,
+    "rows_to_python": 46,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "PI-05b": {
+   "area": "identity closure (ID-5 conflict)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14402,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 30,
+    "rows_to_python": 41,
+    "transactions": 4
+   },
+   "reader": "holds"
+  },
+  "PI-06a": {
+   "area": "functional-slot conflict",
+   "b0_native_round_trips": 3,
+   "production": {
+    "queries": 9,
+    "rows_to_python": 11,
+    "transactions": 3
+   },
+   "reader": "value_at"
+  },
+  "PI-06b": {
+   "area": "functional slot",
+   "b0_native_round_trips": 3,
+   "production": {
+    "queries": 9,
+    "rows_to_python": 4,
+    "transactions": 3
+   },
+   "reader": "value_at"
+  },
+  "PI-07a": {
+   "area": "temporal ordering",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 10,
+    "rows_to_python": 86,
+    "transactions": 2
+   },
+   "reader": "before"
+  },
+  "PI-07b": {
+   "area": "temporal ordering",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 10,
+    "rows_to_python": 86,
+    "transactions": 2
+   },
+   "reader": "before"
+  },
+  "PI-07c": {
+   "area": "temporal ordering at as_of",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 10,
+    "rows_to_python": 56,
+    "transactions": 2
+   },
+   "reader": "before"
+  },
+  "PI-07d": {
+   "area": "temporal ordering now",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 10,
+    "rows_to_python": 86,
+    "transactions": 2
+   },
+   "reader": "before"
+  },
+  "PI-08": {
+   "area": "causal lifting",
+   "b0_native_round_trips": 4,
+   "production": {
+    "queries": 128,
+    "rows_to_python": 90,
+    "transactions": 40
+   },
+   "reader": "causes_of"
+  },
+  "PI-09": {
+   "area": "spatial frame chain",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 8,
+    "rows_to_python": 35,
+    "transactions": 1
+   },
+   "reader": "transform_between"
+  },
+  "PI-10": {
+   "area": "measurement comparison",
+   "b0_native_round_trips": 2,
+   "production": {
+    "queries": 124,
+    "rows_to_python": 235,
+    "transactions": 39
+   },
+   "reader": "compare_measurements"
+  },
+  "SR-01": {
+   "area": "structural: epistemic parts",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 7,
+    "rows_to_python": 19,
+    "transactions": 2
+   },
+   "reader": "parts"
+  },
+  "SR-02": {
+   "area": "structural: parts in a variant",
+   "b0_native_round_trips": 1,
+   "production": {
+    "queries": 14,
+    "rows_to_python": 24,
+    "transactions": 2
+   },
+   "reader": "parts"
+  },
+  "ST-01": {
+   "area": "state: ended then restarted",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14405,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 10,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-02": {
+   "area": "state: ended, not yet restarted",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14403,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 10,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-03": {
+   "area": "state: NOT_YET_KNOWN (corpus)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 23021,
+    "queries": 3,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 12,
+    "rows_to_python": 82,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-04": {
+   "area": "state: UNKNOWN (only an unreviewed claim)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 22342,
+    "queries": 3,
+    "rows_to_python": 2
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 7,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-05": {
+   "area": "state: acceptance rejected",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 23695,
+    "queries": 3,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 12,
+    "rows_to_python": 11,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-06": {
+   "area": "state: before the rejection (as_of)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 15468,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 12,
+    "rows_to_python": 11,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-07": {
+   "area": "state: superseded",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 23692,
+    "queries": 3,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 12,
+    "rows_to_python": 11,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-08": {
+   "area": "state: before the correction (as_of)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 15466,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 11,
+    "rows_to_python": 6,
+    "transactions": 2
+   },
+   "reader": "holds"
+  },
+  "ST-09": {
+   "area": "state: uncertain validity (inside the start window)",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 22100,
+    "queries": 3,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 7,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-10": {
+   "area": "state: uncertain start, after the window",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14400,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 7,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-11": {
+   "area": "state: disputed identity link",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 13225,
+    "queries": 2,
+    "rows_to_python": 2
+   },
+   "production": {
+    "queries": 28,
+    "rows_to_python": 59,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-12": {
+   "area": "state: the denial rejected",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 12557,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 33,
+    "rows_to_python": 66,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-13": {
+   "area": "state: declared-slot dispute in holds",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 15066,
+    "queries": 2,
+    "rows_to_python": 2
+   },
+   "production": {
+    "queries": 10,
+    "rows_to_python": 11,
+    "transactions": 3
+   },
+   "reader": "holds"
+  },
+  "ST-14": {
+   "area": "state: identity closure membership",
+   "b0_native_round_trips": 4,
+   "b1_native": {
+    "bytes": 14393,
+    "queries": 2,
+    "rows_to_python": 1
+   },
+   "production": {
+    "queries": 43,
+    "rows_to_python": 44,
+    "transactions": 7
+   },
+   "reader": "holds"
+  },
+  "TV-01": {
+   "area": "temporal validity: uncertain start",
+   "b0_native_round_trips": 2,
+   "production": {
+    "queries": 10,
+    "rows_to_python": 52,
+    "transactions": 1
+   },
+   "reader": "applicability"
+  },
+  "TV-02": {
+   "area": "temporal validity: half-open end",
+   "b0_native_round_trips": 2,
+   "production": {
+    "queries": 10,
+    "rows_to_python": 52,
+    "transactions": 1
+   },
+   "reader": "applicability"
+  },
+  "TV-03": {
+   "area": "temporal validity: restarted interval",
+   "b0_native_round_trips": 2,
+   "production": {
+    "queries": 10,
+    "rows_to_python": 52,
+    "transactions": 1
+   },
+   "reader": "applicability"
+  }
+ },
+ "summary": {
+  "applicability": {
+   "b0_native_round_trips": [
+    2
+   ],
+   "production_queries": [
+    10,
+    10,
+    10
+   ],
+   "production_rows_median": 52,
+   "production_transactions_median": 1,
+   "questions": 3
+  },
+  "before": {
+   "b0_native_round_trips": [
+    1
+   ],
+   "production_queries": [
+    10,
+    10.0,
+    10
+   ],
+   "production_rows_median": 86.0,
+   "production_transactions_median": 2.0,
+   "questions": 4
+  },
+  "causes_of": {
+   "b0_native_round_trips": [
+    4
+   ],
+   "production_queries": [
+    83,
+    128,
+    139
+   ],
+   "production_rows_median": 93,
+   "production_transactions_median": 40,
+   "questions": 3
+  },
+  "compare_measurements": {
+   "b0_native_round_trips": [
+    2
+   ],
+   "production_queries": [
+    124,
+    124,
+    124
+   ],
+   "production_rows_median": 235,
+   "production_transactions_median": 39,
+   "questions": 1
+  },
+  "evidence": {
+   "b0_native_round_trips": [
+    4
+   ],
+   "production_queries": [
+    9,
+    16.5,
+    24
+   ],
+   "production_rows_median": 19.5,
+   "production_transactions_median": 2.5,
+   "questions": 2
+  },
+  "holds": {
+   "b0_native_round_trips": [
+    4
+   ],
+   "b1_native_bytes_median": 14406.5,
+   "b1_native_queries": [
+    2,
+    2.0,
+    3
+   ],
+   "b1_native_rows_median": 1.0,
+   "production_queries": [
+    8,
+    12.0,
+    43
+   ],
+   "production_rows_median": 10.0,
+   "production_transactions_median": 3.0,
+   "questions": 34
+  },
+  "identity_members": {
+   "b0_native_round_trips": [
+    1
+   ],
+   "production_queries": [
+    5,
+    5.0,
+    5
+   ],
+   "production_rows_median": 45.0,
+   "production_transactions_median": 1.0,
+   "questions": 4
+  },
+  "parts": {
+   "b0_native_round_trips": [
+    1
+   ],
+   "production_queries": [
+    7,
+    10.5,
+    14
+   ],
+   "production_rows_median": 21.5,
+   "production_transactions_median": 2.0,
+   "questions": 2
+  },
+  "transform_between": {
+   "b0_native_round_trips": [
+    1
+   ],
+   "production_queries": [
+    8,
+    8,
+    8
+   ],
+   "production_rows_median": 35,
+   "production_transactions_median": 1,
+   "questions": 1
+  },
+  "value_at": {
+   "b0_native_round_trips": [
+    3
+   ],
+   "production_queries": [
+    9,
+    9.0,
+    15
+   ],
+   "production_rows_median": 6.5,
+   "production_transactions_median": 3.0,
+   "questions": 4
+  },
+  "visible": {
+   "b0_native_round_trips": [
+    1
+   ],
+   "production_queries": [
+    8,
+    17.0,
+    26
+   ],
+   "production_rows_median": 33.0,
+   "production_transactions_median": 1.0,
+   "questions": 2
+  }
+ }
+}

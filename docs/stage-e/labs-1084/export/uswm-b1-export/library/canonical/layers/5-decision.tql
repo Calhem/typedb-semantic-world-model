@@ -1,0 +1,114 @@
+# LAYER 5, DECISION. What the usable attestations of one statement decide at a time.
+define
+
+# Player bindings of $c with no counterpart in the same role of $c2: the same player, or another of its names. 0 both
+# ways means the same players. Only particulars have identity; every other player type must reach the last branch (a
+# body that narrowed the argument would silently drop the caller's other rows, TL-P-10).
+fun wm_unmatched($c: proposition, $c2: proposition, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    $c links ($r: $x);
+    { $c2 links ($r: $x); let $e = 1; } or
+    { $x isa particular; $c2 links ($r: $y); let $m in wm_members($x, $w, $p, $k); $m is $y; let $e = 1; } or
+    { let $e = 0; };
+  reduce $m1 = max($e) groupby $r, $x;
+  match $m1 == 0;
+  return count($x);
+
+# The same check the other way round: player bindings of $c2 with no counterpart in $c. Identity is symmetric, so it
+# asks only for the other names of $c's players, which wm_unmatched already needed.
+fun wm_unmatched_back($c2: proposition, $c: proposition, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    $c2 links ($r: $x);
+    { $c links ($r: $x); let $e = 1; } or
+    { $c links ($r: $y); $y isa particular; $x isa particular; let $m in wm_members($y, $w, $p, $k); $m is $x; let $e = 1; } or
+    { let $e = 0; };
+  reduce $m1 = max($e) groupby $r, $x;
+  match $m1 == 0;
+  return count($x);
+
+# The other contents that state the same thing as $c under $p's identity: the same type, the same players by any of
+# their names, the same parameters. A content without co-named players has none. An identity link is keyed by its
+# stated names (ID-1), so it never has any. Mirrors model.py _class.
+fun wm_restatements($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match
+    not { $c isa same-as; };
+    $c links ($r: $x); $x isa particular;
+    let $y in wm_members($x, $w, $p, $k); not { $y is $x; };
+  match
+    $c isa! $T; $c2 isa! $T, links ($r: $y); $c2 isa proposition;
+  select $c, $c2, $w, $p, $k; distinct;
+  match
+    not { $c has $v1; not { $v1 isa wm-id; }; not { $v1 isa proposition-key; }; not { $c2 has $v1; }; };
+    not { $c2 has $v2; not { $v2 isa wm-id; }; not { $v2 isa proposition-key; }; not { $c has $v2; }; };
+    let $n1 = wm_unmatched($c, $c2, $w, $p, $k); $n1 == 0;
+    let $n2 = wm_unmatched_back($c2, $c, $w, $p, $k); $n2 == 0;
+  return { $c2 };
+
+# The statement's contents: $c and its restatements.
+fun wm_class_of($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match
+    { $c2 isa proposition, has proposition-key $key; $c has proposition-key $key; } or
+    { let $c2 in wm_restatements($c, $w, $p, $k); };
+  select $c2; distinct;
+  return { $c2 };
+
+# One content to stand for the statement: the smallest key among its contents. Every content of a statement gives the
+# same answer, so a question judges each statement once. Mirrors the class key of model.py _class.
+fun wm_statement($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $c2 has proposition-key $key;
+  sort $key asc; limit 1;
+  return { $c2 };
+
+# Restarts after an ended attestation: usable positive attestations of the same statement that say something at $t,
+# begun after its end and by $t (C03 D5). Above 0, its "no longer holds" is dropped. Mirrors semantics.py decide.
+fun wm_restarts($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match $a isa attestation (content: $c), has valid-to-latest $el; $c isa proposition;
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $b isa attestation (content: $c2), has polarity true, has valid-from-earliest $se, has valid-from-latest $sl;
+    $se >= $el; $sl <= $t;
+  select $b, $w, $p, $k, $t; distinct;
+  match let $d in wm_usable($b, $w, $p, $k);
+  match let $v in wm_verdict($b, $t);
+  return count($b);
+
+# Every attestation the decision considers: usable, with something to say at $t, restarts applied. Returns the
+# attestation, its verdict and its world depth.
+# One costly call per stage: in a single stage TypeDB 3.14.1 chose orders that cost about three times as much.
+fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $a isa attestation (content: $c2);
+  select $a, $w, $p, $k, $t; distinct;
+  match let $d in wm_usable($a, $w, $p, $k);
+  match let $v in wm_verdict($a, $t);
+  match
+    $a has polarity $pol;
+    { $v == true; } or { $v == false; $pol == false; } or
+    { $v == false; $pol == true; let $n = wm_restarts($a, $w, $p, $k, $t); $n == 0; };
+  return { $a, $v, $d };
+
+# The decision at the nearest world that says anything: "holds", "does-not-hold" or "disputed"; that world's depth; and
+# the most direct basis among the deciding attestations (2 stipulation, 1 testimony or observation, 0 anything else).
+# No row when nothing decides. Each attestation is judged once. Mirrors semantics.py decide and answer_status.
+fun wm_decision($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { string, integer, integer }:
+  match let $a, $v, $d in wm_considered($c, $w, $p, $k, $t);
+  match
+    { $v == true; let $pos = 1; let $neg = 0; } or { $v == false; let $pos = 0; let $neg = 1; };
+    $a has basis $b;
+    { $b == "stipulation"; let $rank = 2; } or { $b == "testimony"; let $rank = 1; } or
+    { $b == "observation"; let $rank = 1; } or
+    { $b != "stipulation"; $b != "testimony"; $b != "observation"; let $rank = 0; };
+  reduce $np = sum($pos), $nn = sum($neg), $r = max($rank) groupby $d;
+  sort $d asc; limit 1;
+  match
+    { $np > 0; $nn == 0; let $j = "holds"; } or { $np == 0; $nn > 0; let $j = "does-not-hold"; } or
+    { $np > 0; $nn > 0; let $j = "disputed"; };
+  return { $j, $d, $r };
+
+# The attestations that make the decision (its support), given the depth wm_decision returned. Passing the depth in
+# keeps the statement from being judged twice. Mirrors the second value of semantics.py decide.
+fun wm_support($c: proposition, $n: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match let $a, $v, $d in wm_considered($c, $w, $p, $k, $t); $d == $n;
+  return { $a };

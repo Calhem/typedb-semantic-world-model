@@ -1,0 +1,51 @@
+# Sample world: org-offices (samples/org-offices.*). Question: is office-holding {"class": ["site-manager"], "classified": ["cal"], "context": ["acme"]} the case
+# in world 'w' at valid time 2026-11-05T09:00:00+00:00, for perspective 'system', known as of now?
+# Production answer (the comparison baseline): {"status": "UNKNOWN", "holds": null, "support": [], "conflicts": [], "alternatives": []}
+# The native library gives the same. The client sends these 3 queries in turn; each is one TypeDB read.
+
+# --- query 1 of 3
+match
+  $w isa world, has wm-id "w";
+  $m0 has wm-id "site-manager";
+  $x1 has wm-id "cal";
+  { $m1 has wm-id $i1; $x1 has wm-id $i1; } or { $x1 isa particular; let $y1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z); $m1 is $y1; };
+  $x2 isa particular, has wm-id "acme"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa office-holding, links (class: $m0, classified: $m1, context: $m2);
+select $c, $w; distinct;
+match let $st in wm_statement($c, $w, "system", 2999-01-01T00:00:00Z);
+select $st, $w; distinct;
+match let $s, $h, $a, $role in wm_answer($st, $w, "system", 2999-01-01T00:00:00Z, 2026-11-05T09:00:00Z);
+match $a has wm-id $id; $st has wm-id $cid;
+select $s, $h, $role, $id, $cid; distinct;
+
+
+# --- query 2 of 3
+match
+  $w isa world, has wm-id "w";
+  $m0 has wm-id "site-manager";
+  $x1 has wm-id "cal";
+  { $m1 has wm-id $i1; $x1 has wm-id $i1; } or { $x1 isa particular; let $y1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z); $m1 is $y1; };
+  $x2 isa particular, has wm-id "acme"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa office-holding, links (class: $m0, classified: $m1, context: $m2);
+select $c, $w; distinct;
+match let $a in wm_alternatives($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-05T09:00:00Z);
+match $a has wm-id $id;
+select $id; distinct;
+
+
+# --- query 3 of 3
+match
+  $w isa world, has wm-id "w";
+  $m0 has wm-id "site-manager";
+  $x1 has wm-id "cal";
+  { $m1 has wm-id $i1; $x1 has wm-id $i1; } or { $x1 isa particular; let $y1 in wm_members($x1, $w, "system", 2999-01-01T00:00:00Z); $m1 is $y1; };
+  $x2 isa particular, has wm-id "acme"; let $m2 in wm_members($x2, $w, "system", 2999-01-01T00:00:00Z);
+  $c isa office-holding, links (class: $m0, classified: $m1, context: $m2);
+select $c, $w; distinct;
+match let $n = wm_recorded($c, $w, 2999-01-01T00:00:00Z);
+match let $m = wm_decides($c, $w, "system", 2999-01-01T00:00:00Z, 2026-11-05T09:00:00Z);
+reduce $recorded = sum($n), $decided = sum($m);
+match $w0 isa world, has wm-id "w";
+match let $e = 0;
+match let $o, $s, $h in wm_outcome($decided, $e, $recorded);
+select $o, $s, $h;
