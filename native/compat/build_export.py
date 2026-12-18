@@ -233,7 +233,7 @@ def main():
         if d.name.startswith(PREFIX):
             d.delete()
     m = manifest
-    m["export"] = "USWM schema and native B1 function library, compatibility revision (has-quality:measured-value)"
+    m["export"] = "USWM schema and native B1 function library, compatibility variant (has-quality:measured-value); not the production schema"
     m["made"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     m["compatibility"] = {
         "change": "has-quality's role `value` is exported as `measured-value`: `relates measured-value` and "

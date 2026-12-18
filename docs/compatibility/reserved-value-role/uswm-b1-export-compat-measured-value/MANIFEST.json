@@ -1,5 +1,5 @@
 {
- "export": "USWM schema and native B1 function library, compatibility revision (has-quality:measured-value)",
+ "export": "USWM schema and native B1 function library, compatibility variant (has-quality:measured-value); not the production schema",
  "experimental": "The B1 library is experimental. It is not part of the production schema, and no production reader uses it.",
  "made": "2026-12-18T15:04:48Z",
  "typedb": {
@@ -466,7 +466,7 @@
   "shared_build_equal_on_samples": true
  },
  "files": {
-  "README.md": "9abeb4063ed88f76dd75568d8ffb3732501e6d9ed1d5fee01607723b284acb96",
+  "README.md": "cd6fc235215265b44f51447af1a00ad5b348c4baae520c1a9223614d1cb70adc",
   "b1-functions.md": "5edf9ff6f81e725547ca07a85d440841a8d5af84734283cd99f6893b604fbf5c",
   "dependencies-complete.json": "b3347c40dd1dc9ea460c65047f81b58cbc49e0b4f99adfa15abd52f1e82f8ccc",
   "dependencies-core.json": "99de64f5e4addec84dcb4461379e89e8c0e73d92e1ba2535fcd7260c3f2c9aa8",
@@ -1099,6 +1099,102 @@
    "samples/org-offices.schema.tql",
    "schema/uswm-complete.tql",
    "schema/uswm-core.tql"
-  ]
- }
+  ],
+  "test_typedb_3_8_3": {
+   "image": "typedb/typedb:3.8.3@sha256:6494f28a2a830002eb0b3c4afd5740b8416b1fb62a737d6fb3aefab829916af2",
+   "schemas": [
+    {
+     "schema": "core",
+     "form": "original",
+     "ok": false,
+     "error": "[SYR16] The reserved keyword 'value' cannot be used as an identifier. [DEX3] Failed to find symbol. [QEX2] Failed to execute define query. Near 311:11 ----- relates quality, relates unit, --> relates value, ^ owns coverage-level, owns lower, ----- [TSV10] Aborting transaction due to failed schema query. [HSR16] Transaction error."
+    },
+    {
+     "schema": "core",
+     "form": "corrected",
+     "ok": true,
+     "error": null
+    },
+    {
+     "schema": "complete",
+     "form": "original",
+     "ok": false,
+     "error": "[SYR16] The reserved keyword 'value' cannot be used as an identifier. [DEX3] Failed to find symbol. [QEX2] Failed to execute define query. Near 337:11 ----- relates quality, relates unit, --> relates value, ^ owns coverage-level, owns lower, ----- [TSV10] Aborting transaction due to failed schema query. [HSR16] Transaction error."
+    },
+    {
+     "schema": "complete",
+     "form": "corrected",
+     "ok": true,
+     "error": null
+    }
+   ],
+   "libraries": [
+    {
+     "schema": "core",
+     "build": "canonical",
+     "ok": true,
+     "error": null,
+     "smoke_query": [
+      {
+       "h": "true",
+       "s": "INFERRED"
+      }
+     ]
+    },
+    {
+     "schema": "core",
+     "build": "shared",
+     "ok": true,
+     "error": null,
+     "smoke_query": [
+      {
+       "h": "true",
+       "s": "INFERRED"
+      }
+     ]
+    },
+    {
+     "schema": "complete",
+     "build": "canonical",
+     "ok": true,
+     "error": null,
+     "smoke_query": [
+      {
+       "h": "true",
+       "s": "INFERRED"
+      }
+     ]
+    },
+    {
+     "schema": "complete",
+     "build": "shared",
+     "ok": true,
+     "error": null,
+     "smoke_query": [
+      {
+       "s": "INFERRED",
+       "h": "true"
+      }
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "world": "e2-x-slot-1",
+     "import": "not attempted: no driver connection"
+    },
+    {
+     "world": "nx-lineage",
+     "import": "not attempted: no driver connection"
+    },
+    {
+     "world": "org-offices",
+     "import": "not attempted: no driver connection"
+    }
+   ],
+   "driver": "the Python driver (3.14.0) could not connect: Incompatible driver version. This 'python' driver version '0.0.0' implements protocol version 8, while the server supports network protocol version 7. Please use an older driver that is compatible with this server."
+  },
+  "decision": "Owner, 2026-12-18: option C. Production keeps the role `value`; this variant is kept separately labelled; no role translation layer."
+ },
+ "validated_typedb_version": "TypeDB CE 3.14.1 in full. TypeDB CE 3.8.3: schemas and the four libraries define; samples, queries and answers not tested (driver protocol mismatch)."
 }

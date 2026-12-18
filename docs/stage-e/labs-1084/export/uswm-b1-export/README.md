@@ -8,6 +8,16 @@ correctness. The schemas in `schema/` are the production schemas, read back from
 - Source: repository `typedb-semantic-world-model`, commit `1faf463` (the accepted B1 revision, tag `e3-b1-accepted`)
 - Built and checked by `native/b2/export.py` in that repository; checksums of every file in `MANIFEST.json`
 
+## Validated TypeDB version
+**TypeDB CE 3.14.1, the USWM development baseline.** No other version is claimed.
+- **TypeDB 3.0 to 3.8 refuse this schema:** `[SYR16] The reserved keyword 'value' cannot be used as an identifier`, at
+  `relates value` in `relation has-quality` (reproduced on 3.8.3, 2026-12-18). Those versions reserve `value`.
+- **TypeDB 3.10.1 and later:** according to the TypeQL source their parser accepts the schema, but USWM has not been
+  validated on them.
+- **Production keeps the role name `value`** (owner's decision). A separately labelled compatibility variant that
+  renames the role to `measured-value` is in the repository, `docs/compatibility/reserved-value-role/`. The production
+  code cannot use it.
+
 ## Contents
 
 | Path | What it is |

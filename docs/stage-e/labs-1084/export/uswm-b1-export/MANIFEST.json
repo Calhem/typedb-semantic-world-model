@@ -466,7 +466,7 @@
   "shared_build_equal_on_samples": true
  },
  "files": {
-  "README.md": "5ff9ceaf85783d2df1fd008374c673a34003ab140a4fd5cf27aa86e22d54ce8b",
+  "README.md": "ca18446b0cf18295da75032abb229a7f01d79a4a0fb41d045973a96a78e3a4fd",
   "b1-functions.md": "5edf9ff6f81e725547ca07a85d440841a8d5af84734283cd99f6893b604fbf5c",
   "dependencies-complete.json": "b3347c40dd1dc9ea460c65047f81b58cbc49e0b4f99adfa15abd52f1e82f8ccc",
   "dependencies-core.json": "99de64f5e4addec84dcb4461379e89e8c0e73d92e1ba2535fcd7260c3f2c9aa8",
@@ -507,5 +507,6 @@
   "samples/org-offices.typedb": "ab975f5c993cd2dc81addeb46d75415cf87ad3d9f3cbbeacef631714230125c5",
   "schema/uswm-complete.tql": "3b95ac9ecb92cf71fbf666fbb68a159f9940927d14327f04736b13f82f2256df",
   "schema/uswm-core.tql": "94e30b790764009b83fd44f47d87fa07c66d981f7c5a08179fd49fd9003625df"
- }
+ },
+ "validated_typedb_version": "TypeDB CE 3.14.1 only. TypeDB 3.0-3.8 refuse the schema (SYR16 on the role name `value`, reproduced on 3.8.3)."
 }

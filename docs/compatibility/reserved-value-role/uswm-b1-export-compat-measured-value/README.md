@@ -1,6 +1,9 @@
-# USWM schema and native function library: export, compatibility revision 2
+# USWM schema and native function library: compatibility variant (`has-quality:measured-value`)
 
-**What changed from the LABS-1.084 export.** One name: the `has-quality` role `value` is exported as
+**A separately labelled variant, not a replacement.** The production export (LABS-1.084) stays the reference, and USWM
+keeps the role name `value` (owner's decision, option C). This variant exists only for a server that refuses that name.
+
+**What differs from the LABS-1.084 export.** One name: the `has-quality` role `value` is exported as
 **`measured-value`** (`relates measured-value` in `relation has-quality`, and `plays has-quality:measured-value` on
 `concept`). TypeDB 3.0.0 to 3.8.x reserve the word `value` and refuse the old schema with SYR16 ("The reserved keyword
 'value' cannot be used as an identifier"). Everything else is unchanged, byte for byte: the function libraries, the
@@ -11,8 +14,19 @@ inventory, the dependency maps, the queries and the sample data files.
 not work on a database that uses these texts. See `docs/compatibility/reserved-value-role/README.md` in the repository.
 
 **Checked:** every TypeQL file in this package has no identifier that any TypeDB 3.x release reserves (both reserved-word
-lists are in `MANIFEST.json`, `compatibility.reserved_words_checked`). Validated on TypeDB CE 3.14.1 only (details at the
-end). **Not yet run on an affected TypeDB version (3.0 to 3.8)**: only 3.14.1 was available.
+lists are in `MANIFEST.json`, `compatibility.reserved_words_checked`).
+
+## Validated TypeDB versions
+**USWM's validated development baseline is TypeDB CE 3.14.1.** No other version is claimed: a server that accepts the
+schema text has not, for that reason alone, been shown to give the same answers.
+
+| TypeDB | Production export (LABS-1.084, role `value`) | This compatibility variant (role `measured-value`) |
+|---|---|---|
+| **3.14.1** (baseline) | validated in full (LABS-1.084) | validated: schemas, libraries, samples, queries and native answers |
+| 3.8.3 (one narrow test, 2026-12-18) | **refused**: `SYR16` at line 337 (complete) and 311 (core) | the schemas and all four libraries define; the check query is answered. **Not tested:** the samples, the queries and the answers, because the Python driver 3.14.0 cannot connect (network protocol 8 against the server's 7) |
+| any other | not tested | not tested |
+
+From the TypeQL source, 3.0.0 to 3.8.x reserve `value` and 3.10.1 onwards do not. That describes the parser only.
 
 ---
 
@@ -96,7 +110,7 @@ On a throwaway TypeDB 3.14.1 server (`native/b2/export.py`):
 The full validation of B1 (8,477 judgements, 60 questions, 21 gold answers, every rule over every record) is in the B1
 review of the repository, `docs/stage-e/stage-e3-b1-review.md` on branch `feature/e3-b1-core`.
 
-## How the compatibility revision was validated
+## How the compatibility variant was validated on TypeDB 3.14.1
 On a throwaway TypeDB CE 3.14.1 server (`native/compat/build_export.py`):
 1. TypeDB itself renamed the role (`redefine has-quality:value label measured-value;`) in fresh databases made from the
    five schema texts, and the texts were read back. They hold the same lines as a plain textual rename; TypeDB lists a
@@ -111,4 +125,15 @@ On a throwaway TypeDB CE 3.14.1 server (`native/compat/build_export.py`):
    its exported data is **refused** by the renamed schema (`DBI17`: role `has-quality:value` does not exist), and the
    in-place rename keeps every one of its 697 instances, moves both players to the new role and leaves every stored
    proposition key unchanged.
+
+## The test on TypeDB 3.8.3
+A disposable TypeDB CE 3.8.3 server (image `typedb/typedb:3.8.3@sha256:6494f28a2a830002eb0b3c4afd5740b8416b1fb62a737d6fb3aefab829916af2`,
+1 GB limit, deleted afterwards), `native/compat/check_version.py`; record in `check-typedb-3.8.3.json` beside this folder:
+- the production export's core and complete schemas: refused, `[SYR16] The reserved keyword 'value' cannot be used as an
+  identifier` (the reported failure, reproduced);
+- this variant's core and complete schemas: defined; each with the canonical and the shared library: defined, and
+  `wm_status("holds", 0)` answers `INFERRED`, `true`;
+- the samples: not imported. The Python driver 3.14.0 that the tools use speaks network protocol 8, and the 3.8.3 server
+  speaks 7 ("Incompatible driver version"). So nothing was asked of sample data on 3.8.3, and whether 3.8.3 reads a data
+  file written by 3.14.1 is not known. No further compatibility work was done (owner's instruction).
 

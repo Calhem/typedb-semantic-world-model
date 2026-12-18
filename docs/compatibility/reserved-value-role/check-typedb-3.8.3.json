@@ -1,0 +1,98 @@
+{
+ "server": {
+  "distribution": "TypeDB CE",
+  "version": "3.8.3"
+ },
+ "when": "2026-12-18T15:53:10Z",
+ "schemas": [
+  {
+   "schema": "core",
+   "form": "original",
+   "ok": false,
+   "error": "[SYR16] The reserved keyword 'value' cannot be used as an identifier. [DEX3] Failed to find symbol. [QEX2] Failed to execute define query. Near 311:11 ----- relates quality, relates unit, --> relates value, ^ owns coverage-level, owns lower, ----- [TSV10] Aborting transaction due to failed schema query. [HSR16] Transaction error."
+  },
+  {
+   "schema": "core",
+   "form": "corrected",
+   "ok": true,
+   "error": null
+  },
+  {
+   "schema": "complete",
+   "form": "original",
+   "ok": false,
+   "error": "[SYR16] The reserved keyword 'value' cannot be used as an identifier. [DEX3] Failed to find symbol. [QEX2] Failed to execute define query. Near 337:11 ----- relates quality, relates unit, --> relates value, ^ owns coverage-level, owns lower, ----- [TSV10] Aborting transaction due to failed schema query. [HSR16] Transaction error."
+  },
+  {
+   "schema": "complete",
+   "form": "corrected",
+   "ok": true,
+   "error": null
+  }
+ ],
+ "libraries": [
+  {
+   "schema": "core",
+   "build": "canonical",
+   "ok": true,
+   "error": null,
+   "smoke_query": [
+    {
+     "h": "true",
+     "s": "INFERRED"
+    }
+   ]
+  },
+  {
+   "schema": "core",
+   "build": "shared",
+   "ok": true,
+   "error": null,
+   "smoke_query": [
+    {
+     "h": "true",
+     "s": "INFERRED"
+    }
+   ]
+  },
+  {
+   "schema": "complete",
+   "build": "canonical",
+   "ok": true,
+   "error": null,
+   "smoke_query": [
+    {
+     "h": "true",
+     "s": "INFERRED"
+    }
+   ]
+  },
+  {
+   "schema": "complete",
+   "build": "shared",
+   "ok": true,
+   "error": null,
+   "smoke_query": [
+    {
+     "s": "INFERRED",
+     "h": "true"
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "world": "e2-x-slot-1",
+   "import": "not attempted: no driver connection"
+  },
+  {
+   "world": "nx-lineage",
+   "import": "not attempted: no driver connection"
+  },
+  {
+   "world": "org-offices",
+   "import": "not attempted: no driver connection"
+  }
+ ],
+ "driver": "the Python driver (3.14.0) could not connect: Incompatible driver version. This 'python' driver version '0.0.0' implements protocol version 8, while the server supports network protocol version 7. Please use an older driver that is compatible with this server."
+}
