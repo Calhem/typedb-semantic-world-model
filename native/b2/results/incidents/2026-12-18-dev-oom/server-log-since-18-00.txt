@@ -1,0 +1,238 @@
+
+Received SIGTERM. Initiating shutdown...
+2026-12-18T18:00:03.508157Z  INFO ThreadId(01) main.rs:75: Exited.
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-18T18:00:03.928973Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-18T18:00:03.931401Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (5 GB free), data directory: 452 GB (388 GB free)
+
+Received SIGTERM. Initiating shutdown...
+2026-12-18T18:02:26.729816Z  INFO ThreadId(01) main.rs:75: Exited.
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+2026-12-18T18:02:27.166894Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-18T18:02:27.170193Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (5 GB free), data directory: 452 GB (388 GB free)
+
+Received SIGTERM. Initiating shutdown...
+2026-12-18T18:05:10.231960Z  INFO ThreadId(01) main.rs:75: Exited.
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-18T18:05:10.711832Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+2026-12-18T18:05:10.713938Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (5 GB free), data directory: 452 GB (388 GB free)
+
+Received SIGTERM. Initiating shutdown...
+2026-12-18T18:06:29.981942Z  INFO ThreadId(01) main.rs:75: Exited.
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+2026-12-18T18:06:31.666517Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-18T18:06:31.669234Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (5 GB free), data directory: 452 GB (388 GB free)
+
+Received SIGTERM. Initiating shutdown...
+2026-12-18T18:07:26.393147Z  INFO ThreadId(01) main.rs:75: Exited.
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+2026-12-18T18:07:28.128731Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-18T18:07:28.132497Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (5 GB free), data directory: 452 GB (388 GB free)
+
+Received SIGTERM. Initiating shutdown...
+2026-12-18T18:07:59.366529Z  INFO ThreadId(01) main.rs:75: Exited.
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+2026-12-18T18:08:01.420542Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-18T18:08:01.424562Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (5 GB free), data directory: 452 GB (388 GB free)
+
+Received SIGTERM. Initiating shutdown...
+2026-12-18T18:08:24.853879Z  INFO ThreadId(01) main.rs:75: Exited.
+=====================================================================================
+     ________ __      __ _____    _______  _____    _____       _______  _______
+    |__    __|\  \  /  /|   _  \ |   _   ||   _  \ |   _  \    |   _   ||   _   |
+       |  |    \  \/  / |  | |  ||  | |__||  | |  ||  | |  |   |  | |  ||  | |__|
+       |  |     \    /  |  |/  / |  |___  |  | |  ||  |/  /    |  | |__||  |___
+       |  |      |  |   |   __/  |   ___| |  | |  ||   _  \    |  |  __ |   ___|
+       |  |      |  |   |  |     |  |  __ |  | |  ||  | |  |   |  | |  ||  |  __
+       |  |      |  |   |  |     |  |_|  ||  |/  / |  |/  /    |  |_|  ||  |_|  |
+       |__|      |__|   |__|     |_______||_____/  |_____/     |_______||_______|
+2026-12-18T18:08:26.739075Z  INFO ThreadId(01) server/lib.rs:498: 
+Ready!
+
+
+=====================================================================================
+
+Running TypeDB CE 3.14.1.
+Serving:
+  gRPC:       0.0.0.0:1729
+  HTTP:       0.0.0.0:8000
+  Admin:      disabled
+  Monitoring: http://127.0.0.1:4104/diagnostics (Prometheus scrape)
+              http://127.0.0.1:4104/diagnostics?format=json (JSON)
+TLS: disabled
+  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.
+  Drivers must be configured to connect *without TLS*.
+
+To connect:
+  Studio:  https://studio.typedb.com/connect?address=http://127.0.0.1:8000&username=admin
+  Console: typedb console --address 127.0.0.1:1729 --tls-disabled --username admin
+
+2026-12-18T18:08:26.742030Z  INFO ThreadId(01) server/lib.rs:503: Hardware info - cpu: 10, memory: 7 GB (5 GB free), data directory: 452 GB (388 GB free)

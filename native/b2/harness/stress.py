@@ -20,7 +20,9 @@ import sys
 import threading
 import time
 
-from common import RESULTS, databases, guard, pct
+import dataclasses
+
+from common import RESULTS, databases, guard, params, pct, questions
 
 import b21_differential as D
 from native.b2.readers import NativeReaders
@@ -58,41 +60,53 @@ def wait_ready(address):
     raise SystemExit("server did not come back")
 
 
-# The readers with a native version, and how a call is made and compared. Later increments add theirs here.
+# The readers with a native version: how production and native are called for one planned call, and how an answer is
+# normalised for comparison. Later increments add theirs here.
+def _holds_norm(x, c):
+    return json.loads(json.dumps(dataclasses.asdict(x), default=repr))
+
+
 READERS = {
-    "visible": (lambda m, c: m.visible(c["world"], c["as_of"], c["perspective"]), D.norm_visible),
+    "visible": (lambda m, c: m.visible(c["world"], c["as_of"], c["perspective"]),
+                lambda m, c: m.visible(c["world"], c["as_of"], c["perspective"]), lambda x, c: D.norm_visible(x)),
     "identity": (lambda m, c: m.identity(c["world"], c["as_of"], c["perspective"]),
+                 lambda m, c: m.identity(c["world"], c["as_of"], c["perspective"]),
                  lambda i, c: D.norm_identity(i, c["names"])),
+    "holds": (lambda m, c: m.holds(*params(c["q"], production=True)), lambda m, c: m.holds(*params(c["q"])), _holds_norm),
 }
+PER_FIXTURE = {"holds": 60}       # recorded questions per fixture for question-based readers
 
 
 def plan(fixtures, address, max_asof=3):
-    """Every (fixture, reader, context) call with production's normalised answer."""
-    from datetime import datetime
+    """Every (reader, call, production's normalised answer) to replay."""
     dbs, out = databases(), []
     drv = connect(address)
+    from typedb.driver import TransactionType
     for fx in fixtures:
         db = dbs[fx]["database"]
         prod = WorldModel(drv, db)
         worlds, persp, times = D.contexts(drv, db, max_asof)
-        from typedb.driver import TransactionType
         with drv.transaction(db, TransactionType.READ) as tx:
             names = sorted({r.get("i").get_value() for r in tx.query(
                 "match $c isa same-as (same: $x); $x has wm-id $i;").resolve().as_concept_rows()})
-        for w in worlds:
-            for p in persp:
-                for k in times:
-                    c = {"fixture": fx, "db": db, "world": w, "perspective": p, "as_of": k, "names": names}
-                    for r, (call, norm) in READERS.items():
-                        out.append((r, c, json.dumps(norm(call(prod, c), c) if r == "identity" else norm(call(prod, c)),
-                                                     sort_keys=True, default=str)))
+        calls = [("visible", {"world": w, "perspective": p, "as_of": k}) for w in worlds for p in persp for k in times]
+        calls += [("identity", {"world": w, "perspective": p, "as_of": k, "names": names})
+                  for w in worlds for p in persp for k in times]
+        qs = questions(fx)
+        step = max(1, len(qs) // PER_FIXTURE["holds"])
+        calls += [("holds", {"q": q}) for q in qs[::step][:PER_FIXTURE["holds"]]]
+        for r, c in calls:
+            c = {**c, "fixture": fx, "db": db}
+            if r not in READERS:
+                continue
+            prod_call, _, norm = READERS[r]
+            out.append((r, c, json.dumps(norm(prod_call(prod, c), c), sort_keys=True, default=str)))
     return out
 
 
 def native_call(nats, r, c):
-    call, norm = READERS[r]
-    got = call(nats[c["db"]], c)
-    return json.dumps(norm(got, c) if r == "identity" else norm(got), sort_keys=True, default=str)
+    _, call, norm = READERS[r]
+    return json.dumps(norm(call(nats[c["db"]], c), c), sort_keys=True, default=str)
 
 
 def natives(driver, todo):
@@ -184,7 +198,7 @@ def first(a, todo, address, rec):
     for run in range(a.n):
         docker("restart", BOX)
         nats = natives(wait_ready(address), todo)
-        for reader in READERS:
+        for reader in sorted({x[0] for x in todo}):
             r, c, want = max((x for x in todo if x[0] == reader), key=lambda x: len(x[2]))      # the largest answer
             times, bad = [], 0
             for _ in range(6):
@@ -203,12 +217,14 @@ def main():
     ap.add_argument("fixtures", nargs="+")
     ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=400)
+    ap.add_argument("--readers", default=",".join(READERS), help="comma-separated subset of the native readers")
     ap.add_argument("--minutes", type=float, default=60)
     a = ap.parse_args()
     address = guard()
     rec = {"mode": a.mode, "fixtures": a.fixtures, "container": BOX, "build": os.environ.get("WM_NATIVE_BUILD", "canonical"),
            "state_before": state(), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    todo = plan(a.fixtures, address)
+    keep = set(a.readers.split(","))
+    todo = [x for x in plan(a.fixtures, address) if x[0] in keep]
     rec["calls_planned"] = len(todo)
     {"concurrency": concurrency, "soak": soak, "kill": kill, "first": first}[a.mode](a, todo, address, rec)
     rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())

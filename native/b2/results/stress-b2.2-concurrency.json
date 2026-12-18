@@ -1,0 +1,70 @@
+{
+ "mode": "concurrency",
+ "fixtures": [
+  "nx-constraints",
+  "e2-f-disputes",
+  "nx-random-8",
+  "e2-x-lab-1",
+  "nx-identity-10"
+ ],
+ "container": "wm-e3-dev",
+ "build": "canonical",
+ "state_before": "running oom=false exit=0",
+ "started": "2026-12-18T18:06:16Z",
+ "calls_planned": 300,
+ "1 clients": {
+  "calls": 400,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 7.43,
+  "p50_ms": 85.6,
+  "p95_ms": 374.2,
+  "max_ms": 2450.8,
+  "peak_mb": 628,
+  "state": "running oom=false exit=0"
+ },
+ "2 clients": {
+  "calls": 400,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 13.07,
+  "p50_ms": 90.1,
+  "p95_ms": 405.6,
+  "max_ms": 2535.4,
+  "peak_mb": 827,
+  "state": "running oom=false exit=0"
+ },
+ "4 clients": {
+  "calls": 400,
+  "wrong": 0,
+  "failed": [],
+  "per_second": 17.7,
+  "p50_ms": 105.7,
+  "p95_ms": 486.9,
+  "max_ms": 3451.8,
+  "peak_mb": 1333,
+  "state": "running oom=false exit=0"
+ },
+ "8 clients": {
+  "calls": 20,
+  "wrong": 0,
+  "failed": [
+   "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed."
+  ],
+  "per_second": 3.56,
+  "p50_ms": 1898.4,
+  "p95_ms": 2974.8,
+  "max_ms": 3039.6,
+  "peak_mb": 1582,
+  "state": "exited oom=true exit=137"
+ },
+ "finished": "2026-12-18T18:08:30Z",
+ "state_after": "exited oom=true exit=137"
+}

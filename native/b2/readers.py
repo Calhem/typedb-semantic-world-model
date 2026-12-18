@@ -18,7 +18,7 @@ import native_holds  # noqa: E402
 from native.b2.transport import DriverTransport, parse_datetime  # noqa: E402
 
 from worldmodel.model import CORE_LABELS, PARAMS, SYSTEM  # noqa: E402  (vocabulary constants)
-from worldmodel.semantics import AttestationRecord, Replacement, Window  # noqa: E402  (answer types)
+from worldmodel.semantics import Answer, AttestationRecord, Replacement, Status, Window  # noqa: E402  (answer types)
 
 RETAINED = "127.0.0.1:1735"           # the retained server: the library is never installed there
 
@@ -201,6 +201,36 @@ select $xi, $kind, $yi;""")
   let $n = wm_identity_conflicts($x, $w, {p}, {k});
 select $xi, $n;""")
         return NativeIdentity(links, groups, conflicts)
+
+    # ---- holds (B2.2) --------------------------------------------------------------------------------------------
+    # Steps: input check with production's own checks (role names and mandatory roles: validation, raised before any
+    # query, so the refusals are identical); then B1's client: TypeDB decides the status, the polarity, the support,
+    # the conflicts, the alternatives (wm_statement, wm_answer, wm_combined, wm_outcome, wm_alternatives), the cited
+    # attestations' stored fields and replacements, and the applied attested constraints with their support. Python
+    # only arranges them into production's Answer: ids sorted, evidence in id order, times as Windows.
+    def holds(self, world, type, roles, t, as_of=None, perspective=SYSTEM):
+        self.wm.check_roles(type, roles)
+        self.wm.check_complete(type, roles)
+        n = self.client()
+        got = n.holds(world, type, roles, t, as_of, perspective)
+        cited = got["support"] + got.get("conflicts", [])
+        ev = {e["attestation"]: e for e in n.evidence(world, cited, as_of)}
+        # Production lists the evidence of support and conflicts together, in id order; an attestation on both sides
+        # (two disputing contents citing each other) appears twice, as there.
+        order = sorted(got["support"] + got["conflicts"]) if got["conflicts"] else sorted(got["support"])
+        evidence = tuple(self._evidence(ev[i]) for i in order)
+        cs = tuple({"constraint": c["constraint"], "key": {r: tuple(v) for r, v in c["key"].items()},
+                    "value_role": c["value_role"], "support": tuple(c["support"]),
+                    "evidence": tuple(self._evidence(x) for x in n.evidence(world, c["support"], as_of))}
+                   for c in (n.constraint_support(world, type, roles, t, as_of, perspective) if got["support"] else []))
+        return Answer(Status(got["status"]), got["holds"], support=tuple(got["support"]),
+                      alternatives=tuple(got["alternatives"]), evidence=evidence, conflicts=tuple(got["conflicts"]),
+                      constraint_support=cs)
+
+    @staticmethod
+    def _evidence(e):
+        win = lambda w: None if w is None else Window(*w)      # noqa: E731
+        return {**e, "start": win(e["start"]), "end": win(e["end"])}
 
 LABELS = {"holds": "established", "does-not-hold": "denied", "disputed": "disputed"}     # production's names
 

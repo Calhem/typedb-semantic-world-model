@@ -19,7 +19,10 @@ REGISTER = {}
 NATIVE = {"visible": "B2.1 (native visible)", "identity": "B2.1 (native identity)",
           "Identity": "B2.1 (TypeDB functions wm_link_state, wm_reach, wm_members, wm_identity_conflicts)",
           "_world_chain": "B2.1 (wm_chain)", "_filters": "B2.1 (wm_visible)", "_level": "B2.1 (wm_visible)",
-          "_supersessions": "B2.1 (wm_listed_replacements)", "decide": "B2.1 for identity links (wm_link_state)"}
+          "_supersessions": "B2.1 (wm_listed_replacements)", "decide": "B2.1 for identity links (wm_link_state)",
+          "holds": "B2.2a (native holds)", "_answer": "B2.2a (wm_answer, wm_status)",
+          "_alternatives": "B2.2a (wm_alternatives)", "_constraint_support": "B2.2a (wm_scope_*_cited, _key)",
+          "_combined": "B2.2a for holds (wm_contribution, wm_combined, wm_combined_cites)"}
 for names, group, stage in [
     (["holds", "judgement", "value_at", "value_of", "_value", "_question", "_answer", "_combined", "_judge", "_class",
       "_conflicts", "_alternatives", "_constraint_support", "facts_about", "_contents", "_slot_rivals", "history"],

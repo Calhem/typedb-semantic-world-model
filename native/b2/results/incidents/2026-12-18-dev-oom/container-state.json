@@ -1,0 +1,18 @@
+{
+ "name": "/wm-e3-dev",
+ "state": {
+  "Status": "exited",
+  "Running": false,
+  "Paused": false,
+  "Restarting": false,
+  "OOMKilled": true,
+  "Dead": false,
+  "Pid": 0,
+  "ExitCode": 137,
+  "Error": "",
+  "StartedAt": "2026-12-18T18:08:25.111376669Z",
+  "FinishedAt": "2026-12-18T18:08:30.65339713Z"
+ },
+ "memory_limit": 1610612736,
+ "image": "typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680"
+}

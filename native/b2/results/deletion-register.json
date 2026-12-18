@@ -13,7 +13,7 @@
   ],
   "caller_count": 3,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2a (native holds)"
  },
  {
   "function": "judgement",
@@ -94,7 +94,7 @@
   ],
   "caller_count": 1,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2a (wm_answer, wm_status)"
  },
  {
   "function": "_combined",
@@ -107,7 +107,7 @@
   ],
   "caller_count": 1,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2a for holds (wm_contribution, wm_combined, wm_combined_cites)"
  },
  {
   "function": "_judge",
@@ -173,7 +173,7 @@
   ],
   "caller_count": 4,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2a (wm_alternatives)"
  },
  {
   "function": "_constraint_support",
@@ -187,7 +187,7 @@
   ],
   "caller_count": 2,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2a (wm_scope_*_cited, _key)"
  },
  {
   "function": "facts_about",
