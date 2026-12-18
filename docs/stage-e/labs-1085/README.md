@@ -1,0 +1,15 @@
+# LABS-1.085: B2, native readers (experimental)
+
+Branch `feature/e3-b2-native`, from the approved B2 plan (`feature/e3-b2-plan`, f826a18). Not for merging into `main`.
+The experimental readers are disabled by default. Production code, schema and frozen evaluations are unchanged.
+
+| Record | What it is |
+|---|---|
+| [incident-2026-12-17-oom.md](incident-2026-12-17-oom.md) | the retained server's out-of-memory kill, its restart, the read-only verification of its 15 databases, how it relates to R-1, and the **memory budget** for all later experiments |
+| [retained-verification/](retained-verification/) | the verification scripts' outputs, and `retained_verify.py` |
+| `native/b2/membudget.py` | checks the memory budget before an experiment container starts |
+| `docs/stage-e/labs-1084/typedb-findings-register.md` | the findings register: R-1 updated, I-1 added |
+
+**Schema compatibility (SYR16): closed.** The owner chose option C: production keeps the role name `value`, and TypeDB
+3.14.1 is the validated version. The separately labelled compatibility variant and the TypeDB 3.8.3 test are on
+`feature/compat-reserved-value-role` (72a4e06), which is not merged into production.
