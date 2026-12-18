@@ -1,0 +1,37 @@
+# LAYER 1, LINEAGE AND VISIBILITY. Which worlds an answer may draw on, and which attestations can be seen from them.
+# Conventions for the whole library:
+#   $w  the world asked about            $p  the perspective's wm-id
+#   $k  knowledge time ("now" is 2999-01-01T00:00:00Z)
+#   $t  valid time (0001-01-01T00:00:00Z is the timeless marker, SD-CAU-7)
+# "Mirrors" names the Python reference. The Python stays the reference for every comparison.
+define
+
+# The earlier of two times. Exists only because min() rejects datetimes (TL-1). Mirrors min() in model.py _world_chain.
+fun wm_tmin($a: datetime-tz, $b: datetime-tz) -> { datetime-tz }:
+  match { $a <= $b; let $m = $a; } or { $a > $b; let $m = $b; };
+  return { $m };
+
+# The world lineage: each world with its depth, valid-time limit and knowledge limit (tightest limits apply).
+# A branching recorded after the running knowledge limit is not followed. Mirrors model.py _world_chain.
+fun wm_chain($w: world, $k: datetime-tz) -> { world, integer, datetime-tz, datetime-tz }:
+  match
+    { $x isa world, has wm-id $xid; $w has wm-id $xid;
+      let $d = 0; let $vl = 2999-01-01T00:00:00Z; let $kl = $k; } or
+    { $br isa branching (base: $b, variant: $w), has branch-at $at, has knowledge-at $kat, has recorded-at $rec;
+      $rec <= $k;
+      let $katv = $kat; let $atv = $at;
+      let $k1 in wm_tmin($k, $katv);
+      let $x, $d1, $vl1, $kl1 in wm_chain($b, $k1);
+      let $vl2 in wm_tmin($vl1, $atv);
+      let $d = $d1 + 1; let $vl = $vl2; let $kl = $kl1; };
+  return { $x, $d, $vl, $kl };
+
+# Visible: recorded by its level's knowledge limit and, when inherited, started before the branch point.
+# Returns depth and the level's knowledge limit. Mirrors model.py _filters and _load.
+fun wm_seen($a: attestation, $w: world, $k: datetime-tz) -> { integer, datetime-tz }:
+  match
+    let $x, $d, $vl, $kl in wm_chain($w, $k);
+    $a isa attestation (context: $x), has recorded-at $r;
+    $r <= $kl;
+    { not { $a has valid-from-earliest $s0; }; } or { $a has valid-from-earliest $s1; $s1 < $vl; };
+  return { $d, $kl };

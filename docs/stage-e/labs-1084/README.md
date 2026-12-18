@@ -18,6 +18,7 @@ unchanged, and nothing is merged into `main`.
 | [Complexity assessment](complexity.md) | the measured baseline (Python, TypeQL, where decisions are made, requests and rows per reader, duplicated rules, dependencies) and the projection after B2 |
 | [TypeDB findings register](typedb-findings-register.md) | every engine finding, classed as confirmed defect, suspected defect, observed limitation, language limitation or optimisation opportunity, with established and suspected explanations kept apart |
 | [Schema and function export](export/uswm-b1-export/README.md), ZIP: [`uswm-b1-export.zip`](uswm-b1-export.zip) | the core and complete schemas, the canonical and generated optimised libraries, the inventory, the dependency map, the version manifest, installation and representative queries; validated on fresh databases |
+| **Compatibility:** this export needs TypeDB 3.10.1 or later; 3.0 to 3.8 refuse its role name `value` (SYR16). A corrected export is in [docs/compatibility/reserved-value-role](../../compatibility/reserved-value-role/README.md) | |
 | [Stage F register: UFO alignment](../../stage-f/ufo-alignment-register.md) | the future foundational review, registered only |
 
 ## Measurement and export tools (committed)

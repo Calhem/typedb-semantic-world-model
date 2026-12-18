@@ -1,0 +1,52 @@
+# LAYER 4, IDENTITY (ID-1 to ID-9). Which names stand for one thing, and which contents are one statement.
+define
+
+# One identity link, judged by its stated names, timelessly, nearest world first: "holds", "does-not-hold" or
+# "disputed"; no row when nothing usable bears on it. Mirrors semantics.py Identity (decide per pair).
+fun wm_link_state($c: same-as, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match
+    $a isa attestation (content: $c), has polarity $pol;
+  match let $d in wm_usable($a, $w, $p, $k);
+  match
+    { $pol == true; let $pos = 1; let $neg = 0; } or { $pol == false; let $pos = 0; let $neg = 1; };
+  select $a, $d, $pos, $neg; distinct;
+  reduce $np = sum($pos), $nn = sum($neg) groupby $d;
+  sort $d asc; limit 1;
+  match
+    { $np > 0; $nn == 0; let $j = "holds"; } or { $np == 0; $nn > 0; let $j = "does-not-hold"; } or
+    { $np > 0; $nn > 0; let $j = "disputed"; };
+  return { $j };
+
+# Names joined to $x by one established link.
+fun wm_same_established($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    $c isa same-as (same: $x, same: $y); not { $x is $y; };
+  match let $j in wm_link_state($c, $w, $p, $k); $j == "holds";
+  return { $y };
+
+# Every name reachable from $x through established links, $x included, whether or not the group merges. Grows from the
+# known group, so each name is expanded once. Mirrors Identity.reach.
+fun wm_reach($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular, has wm-id $xid; $x has wm-id $xid; } or
+    { let $m in wm_reach($x, $w, $p, $k); let $y in wm_same_established($m, $w, $p, $k); };
+  return { $y };
+
+# ID-5: how many links inside $x's group are denied or disputed. Above 0, the group does not merge.
+fun wm_identity_conflicts($x: particular, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    let $y in wm_reach($x, $w, $p, $k);
+  match $c isa same-as (same: $y);
+  select $c, $y, $w, $p, $k; distinct;
+  reduce $n = count($y) groupby $c, $w, $p, $k;
+  match
+    $n == 2;
+  match let $j in wm_link_state($c, $w, $p, $k); $j != "holds";
+  return count($c);
+
+# The names that count as $x: itself, and its group unless the group is in conflict. Mirrors Identity.members.
+fun wm_members($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular, has wm-id $xid; $x has wm-id $xid; } or
+    { let $n = wm_identity_conflicts($x, $w, $p, $k); $n == 0; let $y in wm_reach($x, $w, $p, $k); };
+  return { $y };

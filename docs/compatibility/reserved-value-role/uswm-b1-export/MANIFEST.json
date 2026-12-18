@@ -1,0 +1,1104 @@
+{
+ "export": "USWM schema and native B1 function library, compatibility revision (has-quality:measured-value)",
+ "experimental": "The B1 library is experimental. It is not part of the production schema, and no production reader uses it.",
+ "made": "2026-12-18T15:04:48Z",
+ "typedb": {
+  "server": "typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680",
+  "edition": "TypeDB CE 3.14.1",
+  "python_driver_used_to_build": "typedb-driver 3.14.0"
+ },
+ "repository": {
+  "name": "typedb-semantic-world-model",
+  "commit": "1faf46357dfe8c3d68c1e19518309f23802e7984",
+  "validated_b1_revision": "1faf463 (branch feature/e3-b1-core)"
+ },
+ "core_modules": [
+  "core",
+  "core-0.4-a0",
+  "core-0.4-a",
+  "core-0.4-a2",
+  "core-0.4-b",
+  "core-0.4-c",
+  "core-0.4-d",
+  "core-0.4-event-roles",
+  "core-0.4-event-multiplicity",
+  "core-0.4-e-instant"
+ ],
+ "profiles": [
+  "laboratory",
+  "mechanical",
+  "organisation"
+ ],
+ "functions": {
+  "canonical-core": 69,
+  "shared-core": 74,
+  "canonical-complete": 77,
+  "shared-complete": 82
+ },
+ "validation": {
+  "validations": [
+   {
+    "variant": "core-canonical",
+    "functions": 69,
+    "schema_and_library_defined": true,
+    "functions_listed": true,
+    "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}"
+   },
+   {
+    "variant": "core-shared",
+    "functions": 74,
+    "schema_and_library_defined": true,
+    "functions_listed": true,
+    "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}"
+   },
+   {
+    "variant": "complete-canonical",
+    "functions": 77,
+    "schema_and_library_defined": true,
+    "functions_listed": true,
+    "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}"
+   },
+   {
+    "variant": "complete-shared",
+    "functions": 82,
+    "schema_and_library_defined": true,
+    "functions_listed": true,
+    "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}"
+   }
+  ],
+  "samples": [
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "sub-1"
+      ],
+      "whole": [
+       "assy-1"
+      ]
+     },
+     "t": "2026-11-01T09:00:00+00:00",
+     "as_of": "2030-01-01T00:00:19+00:00",
+     "perspective": "system",
+     "world": "v1"
+    },
+    "status": "NOT_YET_KNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "bolt-1"
+      ],
+      "whole": [
+       "sub-1"
+      ]
+     },
+     "t": "2026-11-01T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "auditor",
+     "world": "v1"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "bolt-3"
+      ],
+      "whole": [
+       "sub-1"
+      ]
+     },
+     "t": "2026-11-01T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "auditor",
+     "world": "v2"
+    },
+    "status": "ASSERTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "bolt-2"
+      ],
+      "whole": [
+       "sub-2"
+      ]
+     },
+     "t": "2026-11-01T08:59:59+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "v1"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "classified-as",
+     "roles": {
+      "class": [
+       "cat-cold"
+      ],
+      "classified": [
+       "pump-9"
+      ]
+     },
+     "t": "2026-11-02T09:00:01+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "v2"
+    },
+    "status": "ASSERTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "nx-lineage",
+    "question": {
+     "type": "part-of",
+     "roles": {
+      "part": [
+       "bolt-3"
+      ],
+      "whole": [
+       "sub-1"
+      ]
+     },
+     "t": "2026-11-01T09:00:01+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "v1"
+    },
+    "status": "DISPUTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "exclusive-office",
+     "roles": {
+      "context": [
+       "acme"
+      ],
+      "office": [
+       "site-manager"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "ASSERTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "exclusive-office",
+     "roles": {
+      "context": [
+       "acme"
+      ],
+      "office": [
+       "treasurer"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "NOT_YET_KNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "exclusive-office",
+     "roles": {
+      "context": [
+       "acme"
+      ],
+      "office": [
+       "safety-officer"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "office-holding",
+     "roles": {
+      "class": [
+       "site-manager"
+      ],
+      "classified": [
+       "cal"
+      ],
+      "context": [
+       "acme"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "office-holding",
+     "roles": {
+      "class": [
+       "site-manager"
+      ],
+      "classified": [
+       "bea"
+      ],
+      "context": [
+       "acme"
+      ]
+     },
+     "t": "2026-11-10T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "DISPUTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "org-offices",
+    "question": {
+     "type": "office-holding",
+     "roles": {
+      "class": [
+       "deputy"
+      ],
+      "classified": [
+       "cal"
+      ],
+      "context": [
+       "depot7"
+      ]
+     },
+     "t": "2026-11-05T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "DISPUTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "dock-a"
+      ]
+     },
+     "t": "2026-11-06T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "DISPUTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "gate-2"
+      ]
+     },
+     "t": "2026-11-06T09:00:00+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "dock-a"
+      ]
+     },
+     "t": "2026-11-02T09:00:01+00:00",
+     "as_of": "2030-01-01T00:00:02+00:00",
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "ASSERTED",
+    "queries": 2,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "bay-3"
+      ]
+     },
+     "t": "2026-11-04T09:00:01+00:00",
+     "as_of": "2030-01-01T00:00:02+00:00",
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "INFERRED",
+    "queries": 4,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "gate-2"
+      ]
+     },
+     "t": "2026-11-05T08:59:59+00:00",
+     "as_of": null,
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "UNKNOWN",
+    "queries": 3,
+    "equal_to_production": true
+   },
+   {
+    "world": "e2-x-slot-1",
+    "question": {
+     "type": "located-at",
+     "roles": {
+      "located": [
+       "c-7"
+      ],
+      "place": [
+       "gate-2"
+      ]
+     },
+     "t": "2026-11-05T08:59:59+00:00",
+     "as_of": "2030-01-01T00:00:02+00:00",
+     "perspective": "system",
+     "world": "w"
+    },
+    "status": "INFERRED",
+    "queries": 4,
+    "equal_to_production": true
+   }
+  ],
+  "sample_library_identical_to_export": {
+   "nx-lineage-canonical": true,
+   "nx-lineage-shared": true,
+   "org-offices-canonical": true,
+   "org-offices-shared": true,
+   "e2-x-slot-1-canonical": true,
+   "e2-x-slot-1-shared": true
+  },
+  "shared_build_equal_on_samples": true
+ },
+ "files": {
+  "README.md": "9abeb4063ed88f76dd75568d8ffb3732501e6d9ed1d5fee01607723b284acb96",
+  "b1-functions.md": "5edf9ff6f81e725547ca07a85d440841a8d5af84734283cd99f6893b604fbf5c",
+  "dependencies-complete.json": "b3347c40dd1dc9ea460c65047f81b58cbc49e0b4f99adfa15abd52f1e82f8ccc",
+  "dependencies-core.json": "99de64f5e4addec84dcb4461379e89e8c0e73d92e1ba2535fcd7260c3f2c9aa8",
+  "library/canonical/layers/1-lineage.tql": "db02be32eed18d4c2489b20218a35e648be5c206ef150fc6c62d23fef8172dd1",
+  "library/canonical/layers/2-acceptance.tql": "213484cab93201239b8b86531e8aace7c1e014338dc7b4ebeb37262cb7f9f8c6",
+  "library/canonical/layers/3-time.tql": "e74730d37a3c7dca1fd9f97b46d848d0d1b03a2dbd563bb90ae846931d9938e3",
+  "library/canonical/layers/4-identity.tql": "d29bdfcb5d1f7fb823e4392fda1f5766ca304a490efe7069bf9d1e2cfda65db9",
+  "library/canonical/layers/5-decision.tql": "b855c71747507731740a808ece294096d389487568199b62a922ded5b4ac5158",
+  "library/canonical/layers/6-constraints.tql": "5be5057296fdee3214be8cb848ba9b1dd831c41e034a4f23274c238b30e6bf06",
+  "library/canonical/layers/7-answer.tql": "b163f9311a52e44ce4afa4f2b85931933c44ca1d3c0d27121c3ceeae03eac32b",
+  "library/canonical/uswm-b1-canonical-complete.tql": "0728edec38fba11c26db141c4cf82bd572bb142948e8f83eac3cb4cdb2b96ab3",
+  "library/canonical/uswm-b1-canonical-core.tql": "d1e619372eeffa1c310cff9bc6b7e850c89e9cef3ed45336c61e5ee36c68a1ab",
+  "library/shared/uswm-b1-shared-complete.tql": "c7a6413e4565db87acd84ef2e57fd3b66f736a79c750bf2bda84c619d7ae8496",
+  "library/shared/uswm-b1-shared-core.tql": "5574a40498134117adbb83c04ccfa61d7d9eeb5208091e868533f0b0774e5e3b",
+  "queries/01-nx-lineage-not_yet_known.tql": "d0481703729802d012de7a882cb4f99a024afc2281f4cedf8de1ea33e20f2046",
+  "queries/02-nx-lineage-unknown.tql": "847478a0c303561c1b0b507e335f50fdae7406b2d8773407dc91b091d5f8682b",
+  "queries/03-nx-lineage-asserted.tql": "a9bc95b3080d6ff4b82a2616bbb2266c35ceb53c5d187a82d84de07e515981c8",
+  "queries/04-nx-lineage-unknown.tql": "42ab67adc1d38927318036cb09ef8f23a5dda74a07435a7599f1fe68146b61d8",
+  "queries/05-nx-lineage-asserted.tql": "117b1375df47097e794c262e3e2f25b9d683a8fae27db50a72f7352bb5f1b998",
+  "queries/06-nx-lineage-disputed.tql": "cc9c22954a766bf2d6aa63abfeb7f3e18224355d3f0ed3ba7ede1b8ec1dee373",
+  "queries/07-org-offices-asserted.tql": "573f36fa6b6e6e95a6cab4aae355e4858264e621c247d0d77d04e9d6ae12413f",
+  "queries/08-org-offices-not_yet_known.tql": "515ca993468531c9fa9d4b1c0ce07ce122ff6fb9c431d1427a9b1ea499cd5ce6",
+  "queries/09-org-offices-unknown.tql": "3a4bde329cb7735e066e69353c488513a665173875281b593af03d9fefb9046a",
+  "queries/10-org-offices-unknown.tql": "3428a88e4c0e17cf6924356d18ce609e5d71dd762b056a61f66e871e05575531",
+  "queries/11-org-offices-disputed.tql": "47cd157d9b252ead0a6aa9a283ef118d6126193fcc7be625d06ebec294b662b1",
+  "queries/12-org-offices-disputed.tql": "14a983ee01ebb8d0a1992ad08aac6983eb82b61c54fafb7901446f02256914cd",
+  "queries/13-e2-x-slot-1-disputed.tql": "4e13bfb1b66cac969f464851fdc09a72c345d3b65429cc7f6154b4178dc7873c",
+  "queries/14-e2-x-slot-1-unknown.tql": "9b2e2ec63d91720d5cbbcb091442c6ba9e689ed264463c238b89a2bd40f9862a",
+  "queries/15-e2-x-slot-1-asserted.tql": "f86751ace7a907a3c7fcfeaf5a83deb7572ca4376f4af4b81e6c1eee324a8cd2",
+  "queries/16-e2-x-slot-1-inferred.tql": "d7b827413683e17eef3d5366460705163404a011f00042b245dff8238dd0e9ab",
+  "queries/17-e2-x-slot-1-unknown.tql": "fad36bce422ccf433499add2f4c50996d82798a4d2e538484a1cea03d3f0c85b",
+  "queries/18-e2-x-slot-1-inferred.tql": "7a253b7fdac979eb1f9f5626dd01124766e64c36eea1e325453b00e407e8316d",
+  "samples/e2-x-slot-1.schema.tql": "d32222d714768cab053480c75a4da168386148b37a57a58cd26f82b4cd17be83",
+  "samples/e2-x-slot-1.typedb": "f02e875d1b4b2cb1b7896b1a3deac27ffa6087528a316d896bbe6fc9b48de9fb",
+  "samples/nx-lineage.schema.tql": "d32222d714768cab053480c75a4da168386148b37a57a58cd26f82b4cd17be83",
+  "samples/nx-lineage.typedb": "9b781b8703f1fd9df8edb44d59ce148e0585326f6e2093315f1d4986d7f6745c",
+  "samples/org-offices.schema.tql": "806c1af4298e6bca48f31f479129bc03abc09d7437d279ece51bcff29861b688",
+  "samples/org-offices.typedb": "ab975f5c993cd2dc81addeb46d75415cf87ad3d9f3cbbeacef631714230125c5",
+  "schema/uswm-complete.tql": "07a73d711e06d90aec7edc456a295b95add72778c56c2c6c8efb57ab3e116fce",
+  "schema/uswm-core.tql": "d32222d714768cab053480c75a4da168386148b37a57a58cd26f82b4cd17be83"
+ },
+ "compatibility": {
+  "change": "has-quality's role `value` is exported as `measured-value`: `relates measured-value` and `plays has-quality:measured-value`. Nothing else differs from the LABS-1.084 export.",
+  "why": "TypeDB 3.0.0 to 3.8.x reserve `value` and reject it as a role name (SYR16). 3.10.0-rc2 onwards accept it.",
+  "production_source": "unchanged: the production schema, code, fixtures and databases still name the role `value`. A database made by the production code is not compatible with this schema text.",
+  "reserved_words_checked": {
+   "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": [
+    "abstract",
+    "alias",
+    "as",
+    "asc",
+    "attribute",
+    "check",
+    "desc",
+    "entity",
+    "false",
+    "first",
+    "from",
+    "fun",
+    "groupby",
+    "has",
+    "iid",
+    "in",
+    "is",
+    "isa",
+    "label",
+    "last",
+    "let",
+    "links",
+    "not",
+    "of",
+    "or",
+    "owns",
+    "plays",
+    "relates",
+    "relation",
+    "return",
+    "role",
+    "struct",
+    "sub",
+    "true",
+    "try",
+    "value"
+   ],
+   "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": [
+    "alias",
+    "as",
+    "asc",
+    "attribute",
+    "define",
+    "delete",
+    "desc",
+    "end",
+    "entity",
+    "false",
+    "fetch",
+    "first",
+    "from",
+    "fun",
+    "given",
+    "has",
+    "iid",
+    "in",
+    "insert",
+    "is",
+    "isa",
+    "last",
+    "links",
+    "match",
+    "not",
+    "of",
+    "or",
+    "owns",
+    "plays",
+    "put",
+    "redefine",
+    "relates",
+    "relation",
+    "return",
+    "role",
+    "struct",
+    "sub",
+    "true",
+    "try",
+    "undefine",
+    "update",
+    "with"
+   ]
+  },
+  "validated_on": "typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680",
+  "built_from": {
+   "export_manifest_made": "2026-12-18T11:01:53Z"
+  },
+  "validation": {
+   "renamed": {
+    "samples/e2-x-slot-1.schema.tql": [
+     "plays has-quality:value; -> plays has-quality:measured-value;",
+     "relates value, -> relates measured-value,"
+    ],
+    "samples/nx-lineage.schema.tql": [
+     "plays has-quality:value; -> plays has-quality:measured-value;",
+     "relates value, -> relates measured-value,"
+    ],
+    "samples/org-offices.schema.tql": [
+     "plays has-quality:value; -> plays has-quality:measured-value;",
+     "relates value, -> relates measured-value,"
+    ],
+    "schema/uswm-complete.tql": [
+     "plays has-quality:value; -> plays has-quality:measured-value;",
+     "relates value, -> relates measured-value,"
+    ],
+    "schema/uswm-core.tql": [
+     "plays has-quality:value; -> plays has-quality:measured-value;",
+     "relates value, -> relates measured-value,"
+    ]
+   },
+   "reserved_check": {
+    "library/canonical/layers/1-lineage.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/canonical/layers/2-acceptance.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/canonical/layers/3-time.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/canonical/layers/4-identity.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/canonical/layers/5-decision.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/canonical/layers/6-constraints.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/canonical/layers/7-answer.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/canonical/uswm-b1-canonical-complete.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/canonical/uswm-b1-canonical-core.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/shared/uswm-b1-shared-complete.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "library/shared/uswm-b1-shared-core.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/01-nx-lineage-not_yet_known.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/02-nx-lineage-unknown.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/03-nx-lineage-asserted.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/04-nx-lineage-unknown.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/05-nx-lineage-asserted.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/06-nx-lineage-disputed.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/07-org-offices-asserted.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/08-org-offices-not_yet_known.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/09-org-offices-unknown.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/10-org-offices-unknown.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/11-org-offices-disputed.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/12-org-offices-disputed.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/13-e2-x-slot-1-disputed.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/14-e2-x-slot-1-unknown.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/15-e2-x-slot-1-asserted.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/16-e2-x-slot-1-inferred.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/17-e2-x-slot-1-unknown.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "queries/18-e2-x-slot-1-inferred.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "samples/e2-x-slot-1.schema.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "samples/nx-lineage.schema.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "samples/org-offices.schema.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "schema/uswm-complete.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    },
+    "schema/uswm-core.tql": {
+     "TypeDB 3.0.0-3.8.x (TypeQL <= 3.8.2)": "none",
+     "TypeDB 3.10.0-rc2 onwards (TypeQL >= 3.8.4-rc0)": "none"
+    }
+   },
+   "definitions": [
+    {
+     "variant": "core-original-canonical",
+     "functions": 69,
+     "schema_and_library_defined": true,
+     "functions_listed": true,
+     "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}",
+     "schema": "original"
+    },
+    {
+     "variant": "core-original-shared",
+     "functions": 74,
+     "schema_and_library_defined": true,
+     "functions_listed": true,
+     "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}",
+     "schema": "original"
+    },
+    {
+     "variant": "core-renamed-canonical",
+     "functions": 69,
+     "schema_and_library_defined": true,
+     "functions_listed": true,
+     "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}",
+     "schema": "renamed"
+    },
+    {
+     "variant": "core-renamed-shared",
+     "functions": 74,
+     "schema_and_library_defined": true,
+     "functions_listed": true,
+     "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}",
+     "schema": "renamed"
+    },
+    {
+     "variant": "complete-original-canonical",
+     "functions": 77,
+     "schema_and_library_defined": true,
+     "functions_listed": true,
+     "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}",
+     "schema": "original"
+    },
+    {
+     "variant": "complete-original-shared",
+     "functions": 82,
+     "schema_and_library_defined": true,
+     "functions_listed": true,
+     "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}",
+     "schema": "original"
+    },
+    {
+     "variant": "complete-renamed-canonical",
+     "functions": 77,
+     "schema_and_library_defined": true,
+     "functions_listed": true,
+     "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}",
+     "schema": "renamed"
+    },
+    {
+     "variant": "complete-renamed-shared",
+     "functions": 82,
+     "schema_and_library_defined": true,
+     "functions_listed": true,
+     "smoke_query": "wm_status(\"holds\", 0) gives one row: {\"h\": \"true\", \"s\": \"INFERRED\"}",
+     "schema": "renamed"
+    }
+   ],
+   "samples": [
+    {
+     "world": "e2-x-slot-1",
+     "instances": 119,
+     "types": 28,
+     "role_bindings": 17,
+     "has_quality_value_players": 0,
+     "census_equal": true,
+     "queries": [
+      {
+       "file": "13-e2-x-slot-1-disputed.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "14-e2-x-slot-1-unknown.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "15-e2-x-slot-1-asserted.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "16-e2-x-slot-1-inferred.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "17-e2-x-slot-1-unknown.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "18-e2-x-slot-1-inferred.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "13-e2-x-slot-1-disputed.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "14-e2-x-slot-1-unknown.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "15-e2-x-slot-1-asserted.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "16-e2-x-slot-1-inferred.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "17-e2-x-slot-1-unknown.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "18-e2-x-slot-1-inferred.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      }
+     ]
+    },
+    {
+     "world": "nx-lineage",
+     "instances": 263,
+     "types": 38,
+     "role_bindings": 96,
+     "has_quality_value_players": 0,
+     "census_equal": true,
+     "queries": [
+      {
+       "file": "01-nx-lineage-not_yet_known.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "02-nx-lineage-unknown.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "03-nx-lineage-asserted.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "04-nx-lineage-unknown.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "05-nx-lineage-asserted.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "06-nx-lineage-disputed.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "01-nx-lineage-not_yet_known.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "02-nx-lineage-unknown.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "03-nx-lineage-asserted.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "04-nx-lineage-unknown.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "05-nx-lineage-asserted.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "06-nx-lineage-disputed.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      }
+     ]
+    },
+    {
+     "world": "org-offices",
+     "instances": 243,
+     "types": 37,
+     "role_bindings": 81,
+     "has_quality_value_players": 0,
+     "census_equal": true,
+     "queries": [
+      {
+       "file": "07-org-offices-asserted.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "08-org-offices-not_yet_known.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "09-org-offices-unknown.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "10-org-offices-unknown.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "11-org-offices-disputed.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "12-org-offices-disputed.tql",
+       "build": "canonical",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "07-org-offices-asserted.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "08-org-offices-not_yet_known.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "09-org-offices-unknown.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "10-org-offices-unknown.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "11-org-offices-disputed.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      },
+      {
+       "file": "12-org-offices-disputed.tql",
+       "build": "shared",
+       "rows_equal_to_original_schema": true,
+       "native_answer_equal_to_production": true
+      }
+     ]
+    }
+   ],
+   "migration": {
+    "fixture": "benchmark/e2/fixtures/e2-m-length-1.json (read only)",
+    "import_into_renamed_schema": "refused: [DBI17] Cannot process a role player: role type 'has-quality:value' does not exist in the schema. Caused: [DIS1] Error while importing the database's schema and data. Caused: [SRV17] Database import e",
+    "rename_in_place": {
+     "query": "redefine has-quality:value label measured-value;",
+     "instances": 697,
+     "instances_equal": true,
+     "value_players_moved": 2,
+     "role_players_equal": true,
+     "proposition_keys_unchanged": true,
+     "players_by_new_name": [
+      "finish-anodised",
+      "finish-galvanised"
+     ]
+    }
+   }
+  },
+  "files_changed_from_labs_1084_export": [
+   "README.md",
+   "samples/e2-x-slot-1.schema.tql",
+   "samples/nx-lineage.schema.tql",
+   "samples/org-offices.schema.tql",
+   "schema/uswm-complete.tql",
+   "schema/uswm-core.tql"
+  ]
+ }
+}

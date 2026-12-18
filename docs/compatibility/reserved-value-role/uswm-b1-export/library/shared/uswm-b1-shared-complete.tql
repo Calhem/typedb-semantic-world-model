@@ -1,0 +1,859 @@
+define
+
+# The earlier of two times. Exists only because min() rejects datetimes (TL-1). Mirrors min() in model.py _world_chain.
+fun wm_tmin($a: datetime-tz, $b: datetime-tz) -> { datetime-tz }:
+  match { $a <= $b; let $m = $a; } or { $a > $b; let $m = $b; };
+  return { $m };
+
+# The world lineage: each world with its depth, valid-time limit and knowledge limit (tightest limits apply).
+# A branching recorded after the running knowledge limit is not followed. Mirrors model.py _world_chain.
+fun wm_chain($w: world, $k: datetime-tz) -> { world, integer, datetime-tz, datetime-tz }:
+  match
+    { $x isa world, has wm-id $xid; $w has wm-id $xid;
+      let $d = 0; let $vl = 2999-01-01T00:00:00Z; let $kl = $k; } or
+    { $br isa branching (base: $b, variant: $w), has branch-at $at, has knowledge-at $kat, has recorded-at $rec;
+      $rec <= $k;
+      let $katv = $kat; let $atv = $at;
+      let $k1 in wm_tmin($k, $katv);
+      let $x, $d1, $vl1, $kl1 in wm_chain($b, $k1);
+      let $vl2 in wm_tmin($vl1, $atv);
+      let $d = $d1 + 1; let $vl = $vl2; let $kl = $kl1; };
+  return { $x, $d, $vl, $kl };
+
+# Visible: recorded by its level's knowledge limit and, when inherited, started before the branch point.
+# Returns depth and the level's knowledge limit. Mirrors model.py _filters and _load.
+fun wm_seen($a: attestation, $w: world, $k: datetime-tz) -> { integer, datetime-tz }:
+  match
+    let $x, $d, $vl, $kl in wm_chain($w, $k);
+    $a isa attestation (context: $x), has recorded-at $r;
+    $r <= $kl;
+    { not { $a has valid-from-earliest $s0; }; } or { $a has valid-from-earliest $s1; $s1 < $vl; };
+  return { $d, $kl };
+
+
+# acceptance_state == "accepted": a stipulation; else the perspective's latest decision is an acceptance (a rejection
+# or retraction wins a tie); else its own attestation. Mirrors semantics.py acceptance_state.
+fun wm_accepted($a: attestation, $p: string, $kl: datetime-tz) -> boolean:
+  match
+    { $a has stance "stipulates"; } or
+    { not { $a has stance "stipulates"; };
+      $acc isa acceptance (holder: $h, accepted: $a), has verdict "accepted", has recorded-at $r;
+      $h has wm-id == $p; $r <= $kl;
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $kl; $r2 > $r; };
+      not { $acc3 isa acceptance (holder: $h3, accepted: $a), has recorded-at $r3, has verdict $v3;
+            $h3 has wm-id == $p; $r3 == $r; $v3 != "accepted"; }; } or
+    { not { $a has stance "stipulates"; };
+      $a links (attester: $who); $who has wm-id == $p;
+      not { $acc4 isa acceptance (holder: $h4, accepted: $a), has recorded-at $r4; $h4 has wm-id == $p;
+            $r4 <= $kl; }; };
+  return check;
+
+# acceptance_state == "unreviewed": someone else's attestation, not a stipulation, with no decision by $p yet.
+fun wm_unreviewed($a: attestation, $p: string, $kl: datetime-tz) -> boolean:
+  match
+    $a has stance $st; $st != "stipulates";
+    $a links (attester: $who); $who has wm-id $wid; $wid != $p;
+    not { $acc isa acceptance (holder: $h, accepted: $a), has recorded-at $r; $h has wm-id == $p; $r <= $kl; };
+  return check;
+
+# Superseded for $p: a visible replacement that $p accepts. Mirrors semantics.py superseded, model.py _load.
+fun wm_superseded($a: attestation, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match
+    $s isa supersession (old: $a, new: $n), has recorded-at $sr;
+    let $d, $kl in wm_seen($n, $w, $k);
+    $sr <= $kl;
+    let $ok = wm_accepted($n, $p, $kl); $ok == true;
+  return check;
+
+# Usable: a supporting stance, accepted, not superseded. Returns its world depth. Mirrors semantics.py usable.
+fun wm_usable($a: attestation, $w: world, $p: string, $k: datetime-tz) -> { integer }:
+  match
+    let $d, $kl in wm_seen($a, $w, $k);
+    $a has stance $st; { $st == "asserts"; } or { $st == "believes"; } or { $st == "stipulates"; };
+    let $acc = wm_accepted($a, $p, $kl); $acc == true;
+    let $sup = wm_superseded($a, $w, $p, $k); $sup == false;
+  return { $d };
+
+# The perspective's decision by name: "accepted", "rejected", "retracted" or "unreviewed" (a retraction wins over a
+# rejection at the same instant). Exactly one row for every attestation. Judging needs only wm_accepted; readers that
+# explain why a claim does not count need the name. Mirrors semantics.py acceptance_state.
+fun wm_acceptance($a: attestation, $p: string, $kl: datetime-tz) -> { string }:
+  match
+    { let $ok = wm_accepted($a, $p, $kl); $ok == true; let $s = "accepted"; } or
+    { let $un = wm_unreviewed($a, $p, $kl); $un == true; let $s = "unreviewed"; } or
+    { $a has stance $st; $st != "stipulates";
+      $acc isa acceptance (holder: $h, accepted: $a), has verdict $v, has recorded-at $r; $h has wm-id == $p; $r <= $kl;
+      $v != "accepted";
+      not { $acc2 isa acceptance (holder: $h2, accepted: $a), has recorded-at $r2; $h2 has wm-id == $p;
+            $r2 <= $kl; $r2 > $r; };
+      not { $v == "rejected"; $acc3 isa acceptance (holder: $h3, accepted: $a), has recorded-at $r3,
+            has verdict "retracted"; $h3 has wm-id == $p; $r3 == $r; };
+      let $s = $v; };
+  return { $s };
+
+
+# in_interval: true (certainly inside), false (certainly after the end; for a positive existence, before creation),
+# no row (silent). Intervals are half-open [start, end). Mirrors semantics.py in_interval.
+fun wm_inside($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a has end-basis $eb;
+    { $eb == "instant"; $a has valid-from-earliest $se, has valid-from-latest $sl; $se == $t; $sl == $t;
+      let $v = true; } or
+    { $a isa attestation (content: $c), has polarity true; $c isa existence;
+      $a has valid-from-earliest $se2; $t < $se2; let $v = false; } or
+    { $eb != "instant";
+      { not { $a has valid-from-latest $x0; }; } or { $a has valid-from-latest $x1; $x1 <= $t; };
+      { $a has valid-to-earliest $te; $t < $te; let $v = true; } or
+      { $a has valid-to-earliest $te2, has valid-to-latest $tl; $te2 <= $t; $tl <= $t; let $v = false; } or
+      { not { $a has valid-to-earliest $te3; }; $eb == "until-superseded"; let $v = true; }; };
+  return { $v };
+
+# verdict: a positive attestation says what its interval says; a denial says "no" inside its interval and nothing
+# outside it; identity and timeless questions say the polarity. Mirrors semantics.py verdict.
+fun wm_verdict($a: attestation, $t: datetime-tz) -> { boolean }:
+  match
+    $a isa attestation (content: $c), has polarity $pol;
+    { $t == 0001-01-01T00:00:00Z; $pol == true; let $v = true; } or
+    { $t == 0001-01-01T00:00:00Z; $pol == false; let $v = false; } or
+    { $t != 0001-01-01T00:00:00Z; $c isa same-as; $pol == true; let $v = true; } or
+    { $t != 0001-01-01T00:00:00Z; $c isa same-as; $pol == false; let $v = false; } or
+    { $t != 0001-01-01T00:00:00Z; not { $c isa same-as; }; $pol == true; let $i1 in wm_inside($a, $t);
+      let $v = $i1; } or
+    { $t != 0001-01-01T00:00:00Z; not { $c isa same-as; }; $pol == false; let $i in wm_inside($a, $t); $i == true;
+      let $v = false; };
+  return { $v };
+
+# applicability: "established" ($t is certainly inside the interval), "possible" ($t may be inside, given an uncertain
+# start, end or instant), "excluded" (certainly outside), or no row (nothing is said about $t). An uncertain time never
+# decides an answer, so judging uses wm_inside; readers that show the uncertainty use this. Mirrors semantics.py
+# applicability.
+fun wm_applicability($a: attestation, $t: datetime-tz) -> { string }:
+  match
+    { let $i in wm_inside($a, $t); { $i == true; let $s = "established"; } or { $i == false; let $s = "excluded"; }; } or
+    { let $n = wm_inside_rows($a, $t); $n == 0; $a has end-basis $eb;
+      { $eb == "instant"; $a has valid-from-earliest $ie, has valid-from-latest $il; $ie <= $t; $t <= $il;
+        let $s = "possible"; } or
+      { $eb != "instant"; not { $a has valid-from-earliest $q; $q > $t; };
+        { $eb == "stated"; not { $a has valid-to-latest $el; $el <= $t; }; let $s = "possible"; } or
+        { $eb == "until-superseded"; let $s = "possible"; } or
+        { $eb == "unknown"; $a has valid-from-latest $ul; $t < $ul; let $s = "possible"; }; }; };
+  return { $s };
+
+fun wm_inside_rows($a: attestation, $t: datetime-tz) -> integer:
+  match let $i in wm_inside($a, $t);
+  return count($i);
+
+
+# One identity link, judged by its stated names, timelessly, nearest world first: "holds", "does-not-hold" or
+# "disputed"; no row when nothing usable bears on it. Mirrors semantics.py Identity (decide per pair).
+fun wm_link_state($c: same-as, $w: world, $p: string, $k: datetime-tz)
+    -> { string }:
+  match
+    { let $p0 in wm_link_state_once($c, $w, $p, $k); let $o0 = $p0; } or
+    { let $q0 in wm_link_state($c, $w, $p, $k); let $o0 = $q0; };
+  return { $o0 };
+
+fun wm_link_state_once($c: same-as, $w: world, $p: string, $k: datetime-tz)
+    -> { string }:
+  match
+    $a isa attestation (content: $c), has polarity $pol;
+  match let $d in wm_usable($a, $w, $p, $k);
+  match
+    { $pol == true; let $pos = 1; let $neg = 0; } or { $pol == false; let $pos = 0; let $neg = 1; };
+  select $a, $d, $pos, $neg; distinct;
+  reduce $np = sum($pos), $nn = sum($neg) groupby $d;
+  sort $d asc; limit 1;
+  match
+    { $np > 0; $nn == 0; let $j = "holds"; } or { $np == 0; $nn > 0; let $j = "does-not-hold"; } or
+    { $np > 0; $nn > 0; let $j = "disputed"; };
+  return { $j };
+
+# Names joined to $x by one established link.
+fun wm_same_established($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    $c isa same-as (same: $x, same: $y); not { $x is $y; };
+  match let $j in wm_link_state($c, $w, $p, $k); $j == "holds";
+  return { $y };
+
+# Every name reachable from $x through established links, $x included, whether or not the group merges. Grows from the
+# known group, so each name is expanded once. Mirrors Identity.reach.
+fun wm_reach($x: particular, $w: world, $p: string, $k: datetime-tz) -> { particular }:
+  match
+    { $y isa particular, has wm-id $xid; $x has wm-id $xid; } or
+    { let $m in wm_reach($x, $w, $p, $k); let $y in wm_same_established($m, $w, $p, $k); };
+  return { $y };
+
+# ID-5: how many links inside $x's group are denied or disputed. Above 0, the group does not merge.
+fun wm_identity_conflicts($x: particular, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    let $y in wm_reach($x, $w, $p, $k);
+  match $c isa same-as (same: $y);
+  select $c, $y, $w, $p, $k; distinct;
+  reduce $n = count($y) groupby $c, $w, $p, $k;
+  match
+    $n == 2;
+  match let $j in wm_link_state($c, $w, $p, $k); $j != "holds";
+  return count($c);
+
+# The names that count as $x: itself, and its group unless the group is in conflict. Mirrors Identity.members.
+fun wm_members($x: particular, $w: world, $p: string, $k: datetime-tz)
+    -> { particular }:
+  match
+    { let $o0 in wm_members_once($x, $w, $p, $k); } or
+    { let $o0 in wm_members($x, $w, $p, $k); };
+  return { $o0 };
+
+fun wm_members_once($x: particular, $w: world, $p: string, $k: datetime-tz)
+    -> { particular }:
+  match
+    { $y isa particular, has wm-id $xid; $x has wm-id $xid; } or
+    { let $n = wm_identity_conflicts($x, $w, $p, $k); $n == 0; let $y in wm_reach($x, $w, $p, $k); };
+  return { $y };
+
+
+# Player bindings of $c with no counterpart in the same role of $c2: the same player, or another of its names. 0 both
+# ways means the same players. Only particulars have identity; every other player type must reach the last branch (a
+# body that narrowed the argument would silently drop the caller's other rows, TL-P-10).
+fun wm_unmatched($c: proposition, $c2: proposition, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    $c links ($r: $x);
+    { $c2 links ($r: $x); let $e = 1; } or
+    { $x isa particular; $c2 links ($r: $y); let $m in wm_members($x, $w, $p, $k); $m is $y; let $e = 1; } or
+    { let $e = 0; };
+  reduce $m1 = max($e) groupby $r, $x;
+  match $m1 == 0;
+  return count($x);
+
+# The same check the other way round: player bindings of $c2 with no counterpart in $c. Identity is symmetric, so it
+# asks only for the other names of $c's players, which wm_unmatched already needed.
+fun wm_unmatched_back($c2: proposition, $c: proposition, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    $c2 links ($r: $x);
+    { $c links ($r: $x); let $e = 1; } or
+    { $c links ($r: $y); $y isa particular; $x isa particular; let $m in wm_members($y, $w, $p, $k); $m is $x; let $e = 1; } or
+    { let $e = 0; };
+  reduce $m1 = max($e) groupby $r, $x;
+  match $m1 == 0;
+  return count($x);
+
+# The other contents that state the same thing as $c under $p's identity: the same type, the same players by any of
+# their names, the same parameters. A content without co-named players has none. An identity link is keyed by its
+# stated names (ID-1), so it never has any. Mirrors model.py _class.
+fun wm_restatements($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match
+    not { $c isa same-as; };
+    $c links ($r: $x); $x isa particular;
+    let $y in wm_members($x, $w, $p, $k); not { $y is $x; };
+  match
+    $c isa! $T; $c2 isa! $T, links ($r: $y); $c2 isa proposition;
+  select $c, $c2, $w, $p, $k; distinct;
+  match
+    not { $c has $v1; not { $v1 isa wm-id; }; not { $v1 isa proposition-key; }; not { $c2 has $v1; }; };
+    not { $c2 has $v2; not { $v2 isa wm-id; }; not { $v2 isa proposition-key; }; not { $c has $v2; }; };
+    let $n1 = wm_unmatched($c, $c2, $w, $p, $k); $n1 == 0;
+    let $n2 = wm_unmatched_back($c2, $c, $w, $p, $k); $n2 == 0;
+  return { $c2 };
+
+# The statement's contents: $c and its restatements.
+fun wm_class_of($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match
+    { $c2 isa proposition, has proposition-key $key; $c has proposition-key $key; } or
+    { let $c2 in wm_restatements($c, $w, $p, $k); };
+  select $c2; distinct;
+  return { $c2 };
+
+# One content to stand for the statement: the smallest key among its contents. Every content of a statement gives the
+# same answer, so a question judges each statement once. Mirrors the class key of model.py _class.
+fun wm_statement($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { proposition }:
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $c2 has proposition-key $key;
+  sort $key asc; limit 1;
+  return { $c2 };
+
+# Restarts after an ended attestation: usable positive attestations of the same statement that say something at $t,
+# begun after its end and by $t (C03 D5). Above 0, its "no longer holds" is dropped. Mirrors semantics.py decide.
+fun wm_restarts($a: attestation, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match $a isa attestation (content: $c), has valid-to-latest $el; $c isa proposition;
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $b isa attestation (content: $c2), has polarity true, has valid-from-earliest $se, has valid-from-latest $sl;
+    $se >= $el; $sl <= $t;
+  select $b, $w, $p, $k, $t; distinct;
+  match let $d in wm_usable($b, $w, $p, $k);
+  match let $v in wm_verdict($b, $t);
+  return count($b);
+
+# Every attestation the decision considers: usable, with something to say at $t, restarts applied. Returns the
+# attestation, its verdict and its world depth.
+# One costly call per stage: in a single stage TypeDB 3.14.1 chose orders that cost about three times as much.
+fun wm_considered($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match
+    { let $o0, $p1, $p2 in wm_considered_once($c, $w, $p, $k, $t); let $o1 = $p1; let $o2 = $p2; } or
+    { let $o0, $q1, $q2 in wm_considered($c, $w, $p, $k, $t); let $o1 = $q1; let $o2 = $q2; };
+  return { $o0, $o1, $o2 };
+
+fun wm_considered_once($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean, integer }:
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $a isa attestation (content: $c2);
+  select $a, $w, $p, $k, $t; distinct;
+  match let $d in wm_usable($a, $w, $p, $k);
+  match let $v in wm_verdict($a, $t);
+  match
+    $a has polarity $pol;
+    { $v == true; } or { $v == false; $pol == false; } or
+    { $v == false; $pol == true; let $n = wm_restarts($a, $w, $p, $k, $t); $n == 0; };
+  return { $a, $v, $d };
+
+# The decision at the nearest world that says anything: "holds", "does-not-hold" or "disputed"; that world's depth; and
+# the most direct basis among the deciding attestations (2 stipulation, 1 testimony or observation, 0 anything else).
+# No row when nothing decides. Each attestation is judged once. Mirrors semantics.py decide and answer_status.
+fun wm_decision($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { string, integer, integer }:
+  match let $a, $v, $d in wm_considered($c, $w, $p, $k, $t);
+  match
+    { $v == true; let $pos = 1; let $neg = 0; } or { $v == false; let $pos = 0; let $neg = 1; };
+    $a has basis $b;
+    { $b == "stipulation"; let $rank = 2; } or { $b == "testimony"; let $rank = 1; } or
+    { $b == "observation"; let $rank = 1; } or
+    { $b != "stipulation"; $b != "testimony"; $b != "observation"; let $rank = 0; };
+  reduce $np = sum($pos), $nn = sum($neg), $r = max($rank) groupby $d;
+  sort $d asc; limit 1;
+  match
+    { $np > 0; $nn == 0; let $j = "holds"; } or { $np == 0; $nn > 0; let $j = "does-not-hold"; } or
+    { $np > 0; $nn > 0; let $j = "disputed"; };
+  return { $j, $d, $r };
+
+# The attestations that make the decision (its support), given the depth wm_decision returned. Passing the depth in
+# keeps the statement from being judged twice. Mirrors the second value of semantics.py decide.
+fun wm_support($c: proposition, $n: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match let $a, $v, $d in wm_considered($c, $w, $p, $k, $t); $d == $n;
+  return { $a };
+
+
+# ---- slot: anchored-to (frame -> anchor) ----------------------------------------------------------------------
+
+# The contents that fill the same slot as $c, $c included.
+fun wm_slot_anchored_to_fillers($c: anchored-to) -> { anchored-to }:
+  match
+    $c links (frame: $x0);
+    $m0 isa spatial-frame; $m0 is $x0;
+  match $c2 isa anchored-to, links (frame: $m0);
+  select $c2; distinct;
+  return { $c2 };
+
+# What the slot makes of a content that holds at depth $d: "overridden" when a nearer world fills the slot, "conflict"
+# when another value holds at the same depth, else "holds". Mirrors model.py _judge (exclusivity) and _conflicts.
+fun wm_slot_anchored_to_state($c: anchored-to, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    let $c2 in wm_slot_anchored_to_fillers($c);
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds";
+  match
+    { $d2 < $d; let $near = 1; let $riv = 0; } or { $d2 > $d; let $near = 0; let $riv = 0; } or
+    { $d2 == $d; let $near = 0; let $same = wm_slot_anchored_to_agree($c, $c2, $w, $p, $k); let $riv = 1 - $same; };
+  reduce $sn = sum($near), $sr = sum($riv);
+  match
+    { $sn > 0; let $s = "overridden"; } or { $sn == 0; $sr > 0; let $s = "conflict"; } or
+    { $sn == 0; $sr == 0; let $s = "holds"; };
+  return { $s };
+
+# The contents $c, which holds at depth $d, conflicts with; each with its depth.
+fun wm_slot_anchored_to_rivals($c: anchored-to, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { anchored-to, integer }:
+  match
+    let $c2 in wm_slot_anchored_to_fillers($c);
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds"; $d2 == $d;
+  match let $same = wm_slot_anchored_to_agree($c, $c2, $w, $p, $k); $same == 0;
+  return { $c2, $d2 };
+
+# 1 when the values of two contents of this slot agree for $p, else 0. Mirrors model.py _conflicts.
+fun wm_slot_anchored_to_agree($c: anchored-to, $c2: anchored-to, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    $c links (anchor: $v1); $c2 links (anchor: $v2);
+    { $v1 is $v2; let $e = 1; } or { let $m in wm_members($v1, $w, $p, $k); $m is $v2; let $e = 1; } or { let $e = 0; };
+  return max($e);
+
+# The slot's statements for named players, each once, with its final judgement.
+fun wm_slot_anchored_to_asked($x0: spatial-frame, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { proposition, string, integer }:
+  match
+    { let $o0, $p1, $p2 in wm_slot_anchored_to_asked_once($x0, $w, $p, $k, $t); let $o1 = $p1; let $o2 = $p2; } or
+    { let $o0, $q1, $q2 in wm_slot_anchored_to_asked($x0, $w, $p, $k, $t); let $o1 = $q1; let $o2 = $q2; };
+  return { $o0, $o1, $o2 };
+
+fun wm_slot_anchored_to_asked_once($x0: spatial-frame, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { proposition, string, integer }:
+  match
+    $m0 isa spatial-frame; $m0 is $x0;
+  match $c isa anchored-to, links (frame: $m0);
+  select $c, $w, $p, $k, $t; distinct;
+  match let $s in wm_statement($c, $w, $p, $k);
+  select $s, $w, $p, $k, $t; distinct;
+  match let $j, $d, $r in wm_judged($s, $w, $p, $k, $t);
+  return { $s, $j, $d };
+
+# How many of them are in dispute.
+fun wm_slot_anchored_to_unsettled($x0: spatial-frame, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $c, $j, $d in wm_slot_anchored_to_asked($x0, $w, $p, $k, $t); { $j == "disputed"; } or { $j == "conflict"; };
+  return count($c);
+
+# The contents that give the slot one undisputed value other than the thing named $v: they make "the value is $v" false,
+# also when nothing named $v is stored. Mirrors model.py _question (the value_of fallback).
+fun wm_slot_anchored_to_excluding($x0: spatial-frame, $v: string, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { proposition, integer }:
+  match
+    let $u = wm_slot_anchored_to_unsettled($x0, $w, $p, $k, $t); $u == 0;
+  match let $c, $j, $d in wm_slot_anchored_to_asked($x0, $w, $p, $k, $t); $j == "holds";
+  match
+    $c isa anchored-to, links (anchor: $v2);
+    let $n = wm_slot_anchored_to_is($v, $v2, $w, $p, $k); $n == 0;
+  return { $c, $d };
+
+fun wm_slot_anchored_to_is($v: string, $v2: particular, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match $x isa particular, has wm-id == $v;
+  match let $m in wm_members($x, $w, $p, $k); $m is $v2;
+  return count($m);
+
+# How many there are, for key players given by name: 0 when the slot leaves the question open.
+fun wm_slot_anchored_to_excluded($i0: string, $v: string, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match $x0 isa spatial-frame, has wm-id == $i0;
+  match let $c, $d in wm_slot_anchored_to_excluding($x0, $v, $w, $p, $k, $t);
+  return count($c);
+
+# ---- slot: frame-transform (child, parent -> @params) ----------------------------------------------------------------------
+
+# The contents that fill the same slot as $c, $c included.
+fun wm_slot_frame_transform_fillers($c: frame-transform) -> { frame-transform }:
+  match
+    $c links (child: $x0, parent: $x1);
+    $m0 isa spatial-frame; $m0 is $x0;
+    $m1 isa spatial-frame; $m1 is $x1;
+  match $c2 isa frame-transform, links (child: $m0, parent: $m1);
+  select $c2; distinct;
+  return { $c2 };
+
+# What the slot makes of a content that holds at depth $d: "overridden" when a nearer world fills the slot, "conflict"
+# when another value holds at the same depth, else "holds". Mirrors model.py _judge (exclusivity) and _conflicts.
+fun wm_slot_frame_transform_state($c: frame-transform, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    let $c2 in wm_slot_frame_transform_fillers($c);
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds";
+  match
+    { $d2 < $d; let $near = 1; let $riv = 0; } or { $d2 > $d; let $near = 0; let $riv = 0; } or
+    { $d2 == $d; let $near = 0; let $same = wm_slot_frame_transform_agree($c, $c2); let $riv = 1 - $same; };
+  reduce $sn = sum($near), $sr = sum($riv);
+  match
+    { $sn > 0; let $s = "overridden"; } or { $sn == 0; $sr > 0; let $s = "conflict"; } or
+    { $sn == 0; $sr == 0; let $s = "holds"; };
+  return { $s };
+
+# The contents $c, which holds at depth $d, conflicts with; each with its depth.
+fun wm_slot_frame_transform_rivals($c: frame-transform, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { frame-transform, integer }:
+  match
+    let $c2 in wm_slot_frame_transform_fillers($c);
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds"; $d2 == $d;
+  match let $same = wm_slot_frame_transform_agree($c, $c2); $same == 0;
+  return { $c2, $d2 };
+
+# 1 when the values of two contents of this slot agree for $p, else 0. Mirrors model.py _conflicts.
+fun wm_slot_frame_transform_agree($c: frame-transform, $c2: frame-transform) -> integer:
+  match
+    $c isa frame-transform; $c2 isa frame-transform;
+    { $c has tx $t1x; $c2 has tx $t2x; let $gx = abs($t1x - $t2x); $gx > 0.000000001;
+      let $bad = 1; } or
+    { $c has ty $t1y; $c2 has ty $t2y; let $gy = abs($t1y - $t2y); $gy > 0.000000001;
+      let $bad = 1; } or
+    { $c has tz $t1z; $c2 has tz $t2z; let $gz = abs($t1z - $t2z); $gz > 0.000000001;
+      let $bad = 1; } or
+    { let $turn = wm_slot_frame_transform_turned($c, $c2); $turn > 0; let $bad = 1; } or
+    { let $bad = 0; };
+  reduce $b = max($bad);
+  match let $e = 1 - $b;
+  return first $e;
+
+# 1 when both give an orientation and the rotation between them is above 1e-9 rad. The angle is 2 atan2(|v|, |s|) of
+# conj(q1) q2, so "above 2a" is |v| > |s| tan(a), compared squared. Mirrors spatial.py same_rotation.
+fun wm_slot_frame_transform_turned($c: frame-transform, $c2: frame-transform) -> integer:
+  match
+    $c has qw $a0, has qx $a1, has qy $a2, has qz $a3; $c2 has qw $b0, has qx $b1, has qy $b2, has qz $b3;
+    let $s = $a0 * $b0 + $a1 * $b1 + $a2 * $b2 + $a3 * $b3;
+    let $x = $a0 * $b1 - $a1 * $b0 - $a2 * $b3 + $a3 * $b2;
+    let $y = $a0 * $b2 + $a1 * $b3 - $a2 * $b0 - $a3 * $b1;
+    let $z = $a0 * $b3 - $a1 * $b2 + $a2 * $b1 - $a3 * $b0;
+    let $v2 = $x * $x + $y * $y + $z * $z; let $lim = $s * $s * 0.00000000000000000025; $v2 > $lim;
+  return count($s);
+
+# ---- slot: located-at (located -> place) ----------------------------------------------------------------------
+
+# The contents that fill the same slot as $c, $c included.
+fun wm_slot_located_at_fillers($c: located-at, $w: world, $p: string, $k: datetime-tz) -> { located-at }:
+  match
+    $c links (located: $x0);
+    let $m0 in wm_members($x0, $w, $p, $k);
+  match $c2 isa located-at, links (located: $m0);
+  select $c2; distinct;
+  return { $c2 };
+
+# What the slot makes of a content that holds at depth $d: "overridden" when a nearer world fills the slot, "conflict"
+# when another value holds at the same depth, else "holds". Mirrors model.py _judge (exclusivity) and _conflicts.
+fun wm_slot_located_at_state($c: located-at, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    let $c2 in wm_slot_located_at_fillers($c, $w, $p, $k);
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds";
+  match
+    { $d2 < $d; let $near = 1; let $riv = 0; } or { $d2 > $d; let $near = 0; let $riv = 0; } or
+    { $d2 == $d; let $near = 0; let $same = wm_slot_located_at_agree($c, $c2, $w, $p, $k); let $riv = 1 - $same; };
+  reduce $sn = sum($near), $sr = sum($riv);
+  match
+    { $sn > 0; let $s = "overridden"; } or { $sn == 0; $sr > 0; let $s = "conflict"; } or
+    { $sn == 0; $sr == 0; let $s = "holds"; };
+  return { $s };
+
+# The contents $c, which holds at depth $d, conflicts with; each with its depth.
+fun wm_slot_located_at_rivals($c: located-at, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { located-at, integer }:
+  match
+    let $c2 in wm_slot_located_at_fillers($c, $w, $p, $k);
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds"; $d2 == $d;
+  match let $same = wm_slot_located_at_agree($c, $c2, $w, $p, $k); $same == 0;
+  return { $c2, $d2 };
+
+# 1 when the values of two contents of this slot agree for $p, else 0. Mirrors model.py _conflicts.
+fun wm_slot_located_at_agree($c: located-at, $c2: located-at, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match
+    $c links (place: $v1); $c2 links (place: $v2);
+    { $v1 is $v2; let $e = 1; } or { let $m in wm_members($v1, $w, $p, $k); $m is $v2; let $e = 1; } or { let $e = 0; };
+  return max($e);
+
+# The slot's statements for named players, each once, with its final judgement.
+fun wm_slot_located_at_asked($x0: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { proposition, string, integer }:
+  match
+    { let $o0, $p1, $p2 in wm_slot_located_at_asked_once($x0, $w, $p, $k, $t); let $o1 = $p1; let $o2 = $p2; } or
+    { let $o0, $q1, $q2 in wm_slot_located_at_asked($x0, $w, $p, $k, $t); let $o1 = $q1; let $o2 = $q2; };
+  return { $o0, $o1, $o2 };
+
+fun wm_slot_located_at_asked_once($x0: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { proposition, string, integer }:
+  match
+    let $m0 in wm_members($x0, $w, $p, $k);
+  match $c isa located-at, links (located: $m0);
+  select $c, $w, $p, $k, $t; distinct;
+  match let $s in wm_statement($c, $w, $p, $k);
+  select $s, $w, $p, $k, $t; distinct;
+  match let $j, $d, $r in wm_judged($s, $w, $p, $k, $t);
+  return { $s, $j, $d };
+
+# How many of them are in dispute.
+fun wm_slot_located_at_unsettled($x0: particular, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $c, $j, $d in wm_slot_located_at_asked($x0, $w, $p, $k, $t); { $j == "disputed"; } or { $j == "conflict"; };
+  return count($c);
+
+# The contents that give the slot one undisputed value other than the thing named $v: they make "the value is $v" false,
+# also when nothing named $v is stored. Mirrors model.py _question (the value_of fallback).
+fun wm_slot_located_at_excluding($x0: particular, $v: string, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { proposition, integer }:
+  match
+    let $u = wm_slot_located_at_unsettled($x0, $w, $p, $k, $t); $u == 0;
+  match let $c, $j, $d in wm_slot_located_at_asked($x0, $w, $p, $k, $t); $j == "holds";
+  match
+    $c isa located-at, links (place: $v2);
+    let $n = wm_slot_located_at_is($v, $v2, $w, $p, $k); $n == 0;
+  return { $c, $d };
+
+fun wm_slot_located_at_is($v: string, $v2: particular, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match $x isa particular, has wm-id == $v;
+  match let $m in wm_members($x, $w, $p, $k); $m is $v2;
+  return count($m);
+
+# How many there are, for key players given by name: 0 when the slot leaves the question open.
+fun wm_slot_located_at_excluded($i0: string, $v: string, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match $x0 isa particular, has wm-id == $i0;
+  match let $c, $d in wm_slot_located_at_excluding($x0, $v, $w, $p, $k, $t);
+  return count($c);
+
+# ---- slot: positioned-in (frame, positioned -> @params) ----------------------------------------------------------------------
+
+# The contents that fill the same slot as $c, $c included.
+fun wm_slot_positioned_in_fillers($c: positioned-in, $w: world, $p: string, $k: datetime-tz) -> { positioned-in }:
+  match
+    $c links (frame: $x0, positioned: $x1);
+    $m0 isa spatial-frame; $m0 is $x0;
+    let $m1 in wm_members($x1, $w, $p, $k);
+  match $c2 isa positioned-in, links (frame: $m0, positioned: $m1);
+  select $c2; distinct;
+  return { $c2 };
+
+# What the slot makes of a content that holds at depth $d: "overridden" when a nearer world fills the slot, "conflict"
+# when another value holds at the same depth, else "holds". Mirrors model.py _judge (exclusivity) and _conflicts.
+fun wm_slot_positioned_in_state($c: positioned-in, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    let $c2 in wm_slot_positioned_in_fillers($c, $w, $p, $k);
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds";
+  match
+    { $d2 < $d; let $near = 1; let $riv = 0; } or { $d2 > $d; let $near = 0; let $riv = 0; } or
+    { $d2 == $d; let $near = 0; let $same = wm_slot_positioned_in_agree($c, $c2); let $riv = 1 - $same; };
+  reduce $sn = sum($near), $sr = sum($riv);
+  match
+    { $sn > 0; let $s = "overridden"; } or { $sn == 0; $sr > 0; let $s = "conflict"; } or
+    { $sn == 0; $sr == 0; let $s = "holds"; };
+  return { $s };
+
+# The contents $c, which holds at depth $d, conflicts with; each with its depth.
+fun wm_slot_positioned_in_rivals($c: positioned-in, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { positioned-in, integer }:
+  match
+    let $c2 in wm_slot_positioned_in_fillers($c, $w, $p, $k);
+  match let $j2, $d2, $r2 in wm_decision($c2, $w, $p, $k, $t); $j2 == "holds"; $d2 == $d;
+  match let $same = wm_slot_positioned_in_agree($c, $c2); $same == 0;
+  return { $c2, $d2 };
+
+# 1 when the values of two contents of this slot agree for $p, else 0. Mirrors model.py _conflicts.
+fun wm_slot_positioned_in_agree($c: positioned-in, $c2: positioned-in) -> integer:
+  match
+    $c isa positioned-in; $c2 isa positioned-in;
+    { $c has x-min $n1x, has x-max $x1x; $c2 has x-min $n2x, has x-max $x2x;
+      let $gx = $n1x - $x2x; let $hx = $n2x - $x1x; { $gx > 0.000000001; } or { $hx > 0.000000001; };
+      let $bad = 1; } or
+    { $c has y-min $n1y, has y-max $x1y; $c2 has y-min $n2y, has y-max $x2y;
+      let $gy = $n1y - $x2y; let $hy = $n2y - $x1y; { $gy > 0.000000001; } or { $hy > 0.000000001; };
+      let $bad = 1; } or
+    { $c has z-min $n1z, has z-max $x1z; $c2 has z-min $n2z, has z-max $x2z;
+      let $gz = $n1z - $x2z; let $hz = $n2z - $x1z; { $gz > 0.000000001; } or { $hz > 0.000000001; };
+      let $bad = 1; } or
+    { let $turn = wm_slot_positioned_in_turned($c, $c2); $turn > 0; let $bad = 1; } or
+    { let $bad = 0; };
+  reduce $b = max($bad);
+  match let $e = 1 - $b;
+  return first $e;
+
+# 1 when both give an orientation and the rotation between them is above 1e-9 rad. The angle is 2 atan2(|v|, |s|) of
+# conj(q1) q2, so "above 2a" is |v| > |s| tan(a), compared squared. Mirrors spatial.py same_rotation.
+fun wm_slot_positioned_in_turned($c: positioned-in, $c2: positioned-in) -> integer:
+  match
+    $c has qw $a0, has qx $a1, has qy $a2, has qz $a3; $c2 has qw $b0, has qx $b1, has qy $b2, has qz $b3;
+    let $s = $a0 * $b0 + $a1 * $b1 + $a2 * $b2 + $a3 * $b3;
+    let $x = $a0 * $b1 - $a1 * $b0 - $a2 * $b3 + $a3 * $b2;
+    let $y = $a0 * $b2 + $a1 * $b3 - $a2 * $b0 - $a3 * $b1;
+    let $z = $a0 * $b3 - $a1 * $b2 + $a2 * $b1 - $a3 * $b0;
+    let $v2 = $x * $x + $y * $y + $z * $z; let $lim = $s * $s * 0.00000000000000000025; $v2 > $lim;
+  return count($s);
+
+# ---- attested constraint: exclusive-office gives office-holding (class, context) one classified ------------------------------------------
+
+# The contents under the same key as $c with another classified.
+fun wm_scope_exclusive_office_others($c: office-holding, $w: world, $p: string, $k: datetime-tz) -> { office-holding }:
+  match
+    $c links (class: $x0, context: $x1, classified: $v1);
+    $m0 isa concept; $m0 is $x0;
+    let $m1 in wm_members($x1, $w, $p, $k);
+  match $c2 isa office-holding, links (class: $m0, context: $m1, classified: $v2);
+  match let $same = wm_scope_exclusive_office_is($v1, $v2, $w, $p, $k); $same == 0;
+  select $c2; distinct;
+  return { $c2 };
+
+fun wm_scope_exclusive_office_is($v: particular, $v2: particular, $w: world, $p: string, $k: datetime-tz) -> integer:
+  match let $m in wm_members($v, $w, $p, $k); $m is $v2;
+  return count($m);
+
+# The constraint statements that bind $c and are themselves established at $t (judged without attested constraints).
+fun wm_scope_exclusive_office_applying($c: office-holding, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { exclusive-office }:
+  match
+    $c links (class: $x0, context: $x1);
+    $m0 isa concept; $m0 is $x0;
+    let $m1 in wm_members($x1, $w, $p, $k);
+  match $s isa exclusive-office, links (office: $m0, context: $m1);
+  select $s, $w, $p, $k, $t; distinct;
+  match let $j, $d, $r in wm_decision($s, $w, $p, $k, $t); $j == "holds";
+  return { $s };
+
+fun wm_scope_exclusive_office_rivals($c: office-holding, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { office-holding, integer }:
+  match let $c2 in wm_scope_exclusive_office_others($c, $w, $p, $k);
+  match let $s in wm_scope_exclusive_office_applying($c, $w, $p, $k, $t);
+  match let $j, $d, $r in wm_decision($c2, $w, $p, $k, $t); $j == "holds";
+  return { $c2, $d };
+
+fun wm_scope_exclusive_office_state($c: office-holding, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match let $n = wm_scope_exclusive_office_count($c, $w, $p, $k, $t);
+    { $n > 0; let $s = "conflict"; } or { $n == 0; let $s = "holds"; };
+  return { $s };
+
+fun wm_scope_exclusive_office_count($c: office-holding, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $r, $rd in wm_scope_exclusive_office_rivals($c, $w, $p, $k, $t);
+  return count($r);
+
+# When $c holds and the constraint puts it in conflict: the attestations that establish the constraint, and the key
+# players that $c gives it, each by the smallest of its names. Mirrors model.py _constraint_support (DI-19).
+fun wm_scope_exclusive_office_cited($c: office-holding, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match let $j, $d, $r in wm_decision($c, $w, $p, $k, $t); $j == "holds";
+  match let $n = wm_scope_exclusive_office_count($c, $w, $p, $k, $t); $n > 0;
+  match let $s in wm_scope_exclusive_office_applying($c, $w, $p, $k, $t);
+  match let $js, $ds, $rs in wm_decision($s, $w, $p, $k, $t);
+  match let $a in wm_support($s, $ds, $w, $p, $k, $t);
+  return { $a };
+
+fun wm_scope_exclusive_office_key($c: office-holding, $w: world, $p: string, $k: datetime-tz) -> { string, string }:
+  match
+    { $c links (class: $x); let $role = "office"; $x has wm-id $id; } or
+    { $c links (context: $x); let $role = "context"; $x isa particular; let $m in wm_members($x, $w, $p, $k); $m has wm-id $id; };
+  reduce $first = min($id) groupby $role, $x;
+  return { $role, $first };
+
+# ---- for any content ---------------------------------------------------------------------------------------------------
+
+# What the single-value constraints make of a content that holds at depth $d.
+fun wm_constrained($c: proposition, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match
+    { $c isa anchored-to; let $s0 in wm_slot_anchored_to_state($c, $d, $w, $p, $k, $t); let $s = $s0; } or
+    { $c isa frame-transform; let $s1 in wm_slot_frame_transform_state($c, $d, $w, $p, $k, $t); let $s = $s1; } or
+    { $c isa located-at; let $s2 in wm_slot_located_at_state($c, $d, $w, $p, $k, $t); let $s = $s2; } or
+    { $c isa positioned-in; let $s3 in wm_slot_positioned_in_state($c, $d, $w, $p, $k, $t); let $s = $s3; } or
+    { $c isa office-holding; let $s4 in wm_scope_exclusive_office_state($c, $w, $p, $k, $t); let $s = $s4; } or
+    { not { $c isa anchored-to; }; not { $c isa frame-transform; }; not { $c isa located-at; }; not { $c isa positioned-in; }; not { $c isa office-holding; }; let $s = "holds"; };
+  return { $s };
+
+# The contents that a content holding at depth $d conflicts with, each with its own depth.
+fun wm_rivals($c: proposition, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { proposition, integer }:
+  match
+    { $c isa anchored-to; let $r, $rd0 in wm_slot_anchored_to_rivals($c, $d, $w, $p, $k, $t); let $rd = $rd0; } or
+    { $c isa frame-transform; let $r, $rd1 in wm_slot_frame_transform_rivals($c, $d, $w, $p, $k, $t); let $rd = $rd1; } or
+    { $c isa located-at; let $r, $rd2 in wm_slot_located_at_rivals($c, $d, $w, $p, $k, $t); let $rd = $rd2; } or
+    { $c isa positioned-in; let $r, $rd3 in wm_slot_positioned_in_rivals($c, $d, $w, $p, $k, $t); let $rd = $rd3; } or
+    { $c isa office-holding; let $r, $rd4 in wm_scope_exclusive_office_rivals($c, $w, $p, $k, $t); let $rd = $rd4; };
+  return { $r, $rd };
+
+
+# The final judgement of one statement, constraints included: "holds", "does-not-hold", "disputed", "conflict" (another
+# value is held for the same single-value slot) or "overridden" (a nearer world gives the slot another value); the world
+# depth that decided it; and the basis rank of its support (see wm_decision). No row when nothing decides. Every reader
+# of judged content starts here. Mirrors model.py _judge and _conflicts, judgement.py _records.
+fun wm_judged($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string, integer, integer }:
+  match let $j0, $d, $r in wm_decision($c, $w, $p, $k, $t);
+  match
+    { $j0 != "holds"; let $j = $j0; } or
+    { $j0 == "holds"; let $s in wm_constrained($c, $d, $w, $p, $k, $t); let $j = $s; };
+  return { $j, $d, $r };
+
+# The status and truth value that a judgement gives. No row for "overridden": the statement itself decides nothing.
+fun wm_status($j: string, $r: integer) -> { string, string }:
+  match
+    { { $j == "disputed"; } or { $j == "conflict"; }; let $s = "DISPUTED"; let $h = "null"; } or
+    { { $j == "holds"; let $h = "true"; } or { $j == "does-not-hold"; let $h = "false"; };
+      { $r == 2; let $s = "STIPULATED"; } or { $r == 1; let $s = "ASSERTED"; } or { $r == 0; let $s = "INFERRED"; }; };
+  return { $s, $h };
+
+# The answer one statement gives: status, truth value, and each attestation it cites, as "support" or "conflict". The
+# whole answer when one statement matches the question, which is the ordinary case.
+fun wm_answer($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { string, string, attestation, string }:
+  match let $j, $d, $r in wm_judged($c, $w, $p, $k, $t);
+  match let $s, $h in wm_status($j, $r);
+  match let $a, $role in wm_cited($c, $j, $d, $w, $p, $k, $t);
+  return { $s, $h, $a, $role };
+
+# The attestations a judged statement cites: its support and, in a conflict, the support of its rivals.
+fun wm_cited($c: proposition, $j: string, $d: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, string }:
+  match
+    { let $a in wm_support($c, $d, $w, $p, $k, $t); let $role = "support"; } or
+    { $j == "conflict"; let $r, $rd in wm_rivals($c, $d, $w, $p, $k, $t); let $a in wm_support($r, $rd, $w, $p, $k, $t);
+      let $role = "conflict"; };
+  return { $a, $role };
+
+# Alternatives: visible, unreviewed for $p, not superseded, with something to say at $t. Mirrors _alternatives.
+fun wm_alternatives($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match
+    $a isa attestation (content: $c);
+    let $d, $kl in wm_seen($a, $w, $k);
+    let $u = wm_unreviewed($a, $p, $kl); $u == true;
+    let $s = wm_superseded($a, $w, $p, $k); $s == false;
+    let $v in wm_verdict($a, $t);
+  return { $a };
+
+# Visible attestations of exactly this content, whatever they say: above 0, "unknown" rather than "not yet known".
+fun wm_recorded($c: proposition, $w: world, $k: datetime-tz) -> integer:
+  match $a isa attestation (content: $c); let $d, $kl in wm_seen($a, $w, $k);
+  return count($a);
+
+# 1 or more when the statement $c belongs to decides something itself, else 0.
+fun wm_decides($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match let $st in wm_statement($c, $w, $p, $k);
+  match let $j, $d, $r in wm_judged($st, $w, $p, $k, $t);
+  match let $s, $h in wm_status($j, $r);
+  return count($s);
+
+# What a question's answer rests on, from three counts over everything that matches it: statements that decide, contents
+# that give the slot another value, visible records. The first that applies wins: "statement" (see wm_answer and
+# wm_combined), "excluded" (the slot holds another value, so "no"), "open" (recorded, undecided), "nothing" (no record).
+# Mirrors the order of the cases in model.py holds and _question.
+fun wm_outcome($decided: integer, $excluded: integer, $recorded: integer) -> { string, string, string }:
+  match
+    { $decided > 0; let $o = "statement"; let $s = "-"; let $h = "-"; } or
+    { $decided == 0; $excluded > 0; let $o = "excluded"; let $s1, $h1 in wm_status("does-not-hold", 0);
+      let $s = $s1; let $h = $h1; } or
+    { $decided == 0; $excluded == 0; $recorded > 0; let $o = "open"; let $s = "UNKNOWN"; let $h = "null"; } or
+    { $decided == 0; $excluded == 0; $recorded == 0; let $o = "nothing"; let $s = "NOT_YET_KNOWN"; let $h = "null"; };
+  return { $o, $s, $h };
+
+# Visible replacements of $a, accepted or not (evidence only). Mirrors AttestationRecord.superseded_by.
+fun wm_replacements($a: attestation, $w: world, $k: datetime-tz) -> { attestation }:
+  match
+    $s isa supersession (old: $a, new: $n), has recorded-at $sr;
+    let $d, $kl in wm_seen($n, $w, $k); $sr <= $kl;
+  return { $n };
+
+# ---- several statements matching one question --------------------------------------------------------------------------
+# A question can match more than one decided statement: the asked type and a more special one, or the same players with
+# other parameters. They are combined, never picked by order. Mirrors model.py _combined.
+
+# Holding statements that a "does not hold" for $c contradicts: the same players and parameters, the same or a more
+# special type.
+fun wm_contradicted($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> integer:
+  match
+    $c isa! $T; $c links ($r: $x);
+    { $y has wm-id $i; $x has wm-id $i; } or { $x isa particular; let $m in wm_members($x, $w, $p, $k); $y is $m; };
+    $h isa $T, links ($r: $y); $h isa proposition; not { $h is $c; };
+    not { $c has $v1; not { $v1 isa wm-id; }; not { $v1 isa proposition-key; }; not { $h has $v1; }; };
+    not { $h has $v2; not { $v2 isa wm-id; }; not { $v2 isa proposition-key; }; not { $c has $v2; }; };
+  select $c, $h, $w, $p, $k, $t; distinct;
+  match
+    let $n1 = wm_unmatched($c, $h, $w, $p, $k); $n1 == 0;
+    let $n2 = wm_unmatched($h, $c, $w, $p, $k); $n2 == 0;
+  match let $j, $d, $r in wm_judged($h, $w, $p, $k, $t); $j == "holds";
+  return count($h);
+
+# One statement's contribution, as counts to add up over every matching statement: disputed, holding, not holding, not
+# holding but contradicted, and the basis rank of the holding and of the not-holding support (-1: none).
+fun wm_contribution($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { integer, integer, integer, integer, integer, integer }:
+  match
+    let $j, $d, $r in wm_judged($c, $w, $p, $k, $t);
+  match
+    { { $j == "disputed"; } or { $j == "conflict"; };
+      let $nd = 1; let $nh = 0; let $nn = 0; let $nx = 0; let $rh = -1; let $rn = -1; } or
+    { $j == "holds"; let $nd = 0; let $nh = 1; let $nn = 0; let $nx = 0; let $rh = $r; let $rn = -1; } or
+    { $j == "does-not-hold"; let $x = wm_contradicted($c, $w, $p, $k, $t);
+      let $nd = 0; let $nh = 0; let $nn = 1; let $nx = $x; let $rh = -1; let $rn = $r; };
+  return { $nd, $nh, $nn, $nx, $rh, $rn };
+
+# The combined answer from the added-up contributions, and which statements it rests on ("disputed", "split",
+# "holding" or "not-holding"; see wm_combined_cites).
+fun wm_combined($nd: integer, $nh: integer, $nn: integer, $nx: integer, $rh: integer, $rn: integer)
+    -> { string, string, string }:
+  match
+    { $nd > 0; let $o = "disputed"; let $s1, $h1 in wm_status("disputed", 0); let $s = $s1; let $h = $h1; } or
+    { $nd == 0; $nh > 0; $nx > 0; let $o = "split"; let $s2, $h2 in wm_status("disputed", 0); let $s = $s2; let $h = $h2; } or
+    { $nd == 0; $nh > 0; $nx == 0; let $o = "holding"; let $s3, $h3 in wm_status("holds", $rh); let $s = $s3; let $h = $h3; } or
+    { $nd == 0; $nh == 0; $nn > 0; let $o = "not-holding"; let $s4, $h4 in wm_status("does-not-hold", $rn);
+      let $s = $s4; let $h = $h4; };
+  return { $s, $h, $o };
+
+# The attestations one matching statement adds to a combined answer that rests on $o.
+fun wm_combined_cites($c: proposition, $o: string, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, string }:
+  match
+    let $j, $d, $r in wm_judged($c, $w, $p, $k, $t);
+  match
+    { $o == "disputed"; { $j == "disputed"; } or { $j == "conflict"; } or { $j == "holds"; }; } or
+    { $o == "split"; $j == "holds"; } or
+    { $o == "split"; $j == "does-not-hold"; let $x = wm_contradicted($c, $w, $p, $k, $t); $x > 0; } or
+    { $o == "holding"; $j == "holds"; } or { $o == "not-holding"; $j == "does-not-hold"; };
+  select $c, $j, $d, $w, $p, $k, $t;
+  match let $a, $role in wm_cited($c, $j, $d, $w, $p, $k, $t);
+  return { $a, $role };
