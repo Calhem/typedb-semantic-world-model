@@ -8,6 +8,7 @@ The experimental readers are disabled by default. Production code, schema and fr
 | [incident-2026-12-17-oom.md](incident-2026-12-17-oom.md) | the retained server's out-of-memory kill, its restart, the read-only verification of its 15 databases, how it relates to R-1, and the **memory budget** for all later experiments |
 | [retained-verification/](retained-verification/) | the verification scripts' outputs, and `retained_verify.py` |
 | `native/b2/membudget.py` | checks the memory budget before an experiment container starts |
+| [b2.0.md](b2.0.md) | B2.0: the native reader module, the driver transport checked against production, and the deletion register |
 | `docs/stage-e/labs-1084/typedb-findings-register.md` | the findings register: R-1 updated, I-1 added |
 
 **Schema compatibility (SYR16): closed.** The owner chose option C: production keeps the role name `value`, and TypeDB

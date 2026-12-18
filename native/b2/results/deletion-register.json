@@ -1,0 +1,643 @@
+[
+ {
+  "function": "holds",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/judgement.py:127 (judgement.ContentJudgement.holds)",
+   "src/worldmodel/model.py:1540 (model.WorldModel.holds)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.effects_of",
+   "dynamics.DynamicsMixin.explain",
+   "organisation._constraint"
+  ],
+  "caller_count": 3,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "judgement",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1557 (model.WorldModel.judgement)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin._event_roles"
+  ],
+  "caller_count": 1,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "value_at",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1463 (model.WorldModel.value_at)"
+  ],
+  "callers": [
+   "physical.PhysicalMixin.contents"
+  ],
+  "caller_count": 1,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "value_of",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1486 (model.WorldModel.value_of)"
+  ],
+  "callers": [
+   "laboratory.provenance"
+  ],
+  "caller_count": 1,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_value",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1499 (model.WorldModel._value)"
+  ],
+  "callers": [
+   "model.WorldModel._question",
+   "model.WorldModel.value_at",
+   "model.WorldModel.value_of"
+  ],
+  "caller_count": 3,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_question",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1608 (model.WorldModel._question)"
+  ],
+  "callers": [
+   "model.WorldModel.holds",
+   "model.WorldModel.judgement"
+  ],
+  "caller_count": 2,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_answer",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1589 (model.WorldModel._answer)"
+  ],
+  "callers": [
+   "model.WorldModel.holds"
+  ],
+  "caller_count": 1,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_combined",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:124 (model._combined)"
+  ],
+  "callers": [
+   "model.WorldModel._question"
+  ],
+  "caller_count": 1,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_judge",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1401 (model.WorldModel._judge)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.changes",
+   "judgement.JudgementMixin._records",
+   "model.WorldModel._value",
+   "model.WorldModel.destroy",
+   "model.WorldModel.exists"
+  ],
+  "caller_count": 5,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_class",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1392 (model.WorldModel._class)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.changes",
+   "judgement.JudgementMixin._records",
+   "model.WorldModel._contents",
+   "model.WorldModel._judge",
+   "model.WorldModel.facts_about",
+   "qualities.QualitiesMixin.compare_measurements"
+  ],
+  "caller_count": 6,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_conflicts",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1435 (model.WorldModel._conflicts)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.changes",
+   "judgement.JudgementMixin._records",
+   "model.WorldModel._value"
+  ],
+  "caller_count": 3,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_alternatives",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1459 (model.WorldModel._alternatives)"
+  ],
+  "callers": [
+   "model.WorldModel._value",
+   "model.WorldModel.holds",
+   "physical.PhysicalMixin.transform_between",
+   "physical.PhysicalMixin.where"
+  ],
+  "caller_count": 4,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_constraint_support",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1574 (model.WorldModel._constraint_support)"
+  ],
+  "callers": [
+   "model.WorldModel._answer",
+   "model.WorldModel.facts_about"
+  ],
+  "caller_count": 2,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "facts_about",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1909 (model.WorldModel.facts_about)"
+  ],
+  "callers": [
+   "agency.AgencyMixin.roles_of",
+   "dynamics.DynamicsMixin.process_steps",
+   "physical.PhysicalMixin._facts",
+   "physical.PhysicalMixin.frame_info"
+  ],
+  "caller_count": 4,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_contents",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1940 (model.WorldModel._contents)"
+  ],
+  "callers": [
+   "agency.AgencyMixin._holdings",
+   "dynamics.DynamicsMixin._event_roles",
+   "dynamics.DynamicsMixin._events_claiming",
+   "dynamics.DynamicsMixin._links",
+   "dynamics.DynamicsMixin.causes_of",
+   "dynamics.DynamicsMixin.effects_of",
+   "dynamics.DynamicsMixin.occurrence_status",
+   "laboratory.calibration_status",
+   "laboratory.interpretations",
+   "laboratory.provenance",
+   "mechanical.connections",
+   "model.WorldModel.direct_dependencies",
+   "organisation._appointments",
+   "organisation.authorised",
+   "organisation.employment",
+   "organisation.offices_of",
+   "qualities.QualitiesMixin._measurement_entries"
+  ],
+  "caller_count": 17,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_slot_rivals",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1965 (model.WorldModel._slot_rivals)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.changes",
+   "model.WorldModel._contents",
+   "model.WorldModel.facts_about"
+  ],
+  "caller_count": 3,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "history",
+  "group": "core reader paths (model.py, judgement.py mixin)",
+  "defined": [
+   "src/worldmodel/model.py:1669 (model.WorldModel.history)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.account_attestations",
+   "gearbox.extend_spatial",
+   "laboratory.provenance"
+  ],
+  "caller_count": 3,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "without_attested",
+  "group": "judgement.py rules",
+  "defined": [
+   "src/worldmodel/judgement.py:463 (judgement.without_attested)"
+  ],
+  "callers": [
+   "organisation._appointments",
+   "organisation.offices_of"
+  ],
+  "caller_count": 2,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "attested_conflict",
+  "group": "judgement.py rules",
+  "defined": [
+   "src/worldmodel/judgement.py:476 (judgement.attested_conflict)"
+  ],
+  "callers": [
+   "organisation._appointments"
+  ],
+  "caller_count": 1,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "collection_status",
+  "group": "judgement.py rules",
+  "defined": [
+   "src/worldmodel/judgement.py:264 (judgement.collection_status)"
+  ],
+  "callers": [
+   "organisation.office_holders"
+  ],
+  "caller_count": 1,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle"
+ },
+ {
+  "function": "_load",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1246 (model.WorldModel._load)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin._admissible_accounts",
+   "dynamics.DynamicsMixin._event_roles",
+   "dynamics.DynamicsMixin.account_attestations",
+   "dynamics.DynamicsMixin.occurrences_of",
+   "dynamics._Memo.events",
+   "dynamics._Memo.occurrences",
+   "judgement.JudgementMixin._judge_constraints",
+   "judgement.JudgementMixin._scope_rivals",
+   "model.WorldModel._closure",
+   "model.WorldModel._identity_links",
+   "model.WorldModel._question",
+   "model.WorldModel._selective_identity",
+   "model.WorldModel._slot_rivals",
+   "model.WorldModel._view",
+   "model.WorldModel.descriptions",
+   "model.WorldModel.events",
+   "model.WorldModel.identity",
+   "model.WorldModel.occurrence",
+   "model.WorldModel.visible",
+   "physical.PhysicalMixin._frame_edges",
+   "physical.PhysicalMixin._with_visible_records"
+  ],
+  "caller_count": 21,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_level",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1111 (model.WorldModel._level)"
+  ],
+  "callers": [
+   "model.WorldModel._load"
+  ],
+  "caller_count": 1,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_filters",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1083 (model.WorldModel._filters)"
+  ],
+  "callers": [
+   "model.WorldModel._level"
+  ],
+  "caller_count": 1,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_world_chain",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1067 (model.WorldModel._world_chain)"
+  ],
+  "callers": [
+   "model.WorldModel._load"
+  ],
+  "caller_count": 1,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_supersessions",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1193 (model.WorldModel._supersessions)"
+  ],
+  "callers": [
+   "model.WorldModel._level"
+  ],
+  "caller_count": 1,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_anchored",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1231 (model.WorldModel._anchored)"
+  ],
+  "callers": [
+   "model.WorldModel._level"
+  ],
+  "caller_count": 1,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_absent",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1295 (model.WorldModel._absent)"
+  ],
+  "callers": [
+   "model.WorldModel._load"
+  ],
+  "caller_count": 1,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_view",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1377 (model.WorldModel._view)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.changes",
+   "laboratory._calibration_over",
+   "laboratory._recorded_certificates",
+   "model.WorldModel._contents",
+   "model.WorldModel._question",
+   "model.WorldModel._value",
+   "model.WorldModel.destroy",
+   "model.WorldModel.events",
+   "model.WorldModel.exists",
+   "model.WorldModel.facts_about",
+   "model.WorldModel.history",
+   "model.WorldModel.move",
+   "physical.PhysicalMixin.where",
+   "qualities.QualitiesMixin._measurement_entries"
+  ],
+  "caller_count": 14,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "visible",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1308 (model.WorldModel.visible)"
+  ],
+  "callers": [
+   "agency.AgencyMixin.agency_report",
+   "judgement.JudgementMixin._judge_constraints",
+   "model.WorldModel._view",
+   "model.WorldModel.find",
+   "physical.PhysicalMixin._frame_edges",
+   "physical.PhysicalMixin._with_visible_records"
+  ],
+  "caller_count": 6,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "identity",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1312 (model.WorldModel.identity)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin._event_roles",
+   "dynamics.DynamicsMixin.describes_link",
+   "model.WorldModel._closure",
+   "model.WorldModel.descriptions",
+   "model.WorldModel.occurrence",
+   "physical.PhysicalMixin.poses"
+  ],
+  "caller_count": 6,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_identity_links",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1320 (model.WorldModel._identity_links)"
+  ],
+  "callers": [
+   "model.WorldModel._question",
+   "model.WorldModel._selective_identity",
+   "model.WorldModel._view",
+   "model.WorldModel.identity"
+  ],
+  "caller_count": 4,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_linked_ids",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1337 (model.WorldModel._linked_ids)"
+  ],
+  "callers": [
+   "model.WorldModel._selective_identity"
+  ],
+  "caller_count": 1,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_selective_identity",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1350 (model.WorldModel._selective_identity)"
+  ],
+  "callers": [
+   "model.WorldModel._question",
+   "model.WorldModel._view"
+  ],
+  "caller_count": 2,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "_role_maps",
+  "group": "the loader",
+  "defined": [
+   "src/worldmodel/model.py:1367 (model.WorldModel._role_maps)"
+  ],
+  "callers": [
+   "model.WorldModel._level",
+   "model.WorldModel.content"
+  ],
+  "caller_count": 2,
+  "removable_after": "the last caller moved: B3-B5 readers, move, destroy, exists"
+ },
+ {
+  "function": "acceptance_state",
+  "group": "semantics.py rules",
+  "defined": [
+   "src/worldmodel/semantics.py:86 (semantics.acceptance_state)"
+  ],
+  "callers": [
+   "dynamics.account_state",
+   "judgement.pending_of",
+   "judgement.state_of",
+   "model.WorldModel._alternatives",
+   "model.WorldModel.exists",
+   "model.WorldModel.history",
+   "qualities.QualitiesMixin._measurement_entries",
+   "semantics.Identity.__init__",
+   "semantics.superseded",
+   "semantics.usable"
+  ],
+  "caller_count": 10,
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+ },
+ {
+  "function": "superseded",
+  "group": "semantics.py rules",
+  "defined": [
+   "src/worldmodel/semantics.py:106 (semantics.superseded)"
+  ],
+  "callers": [
+   "judgement.pending_of",
+   "judgement.state_of",
+   "model.WorldModel._alternatives",
+   "model.WorldModel.exists",
+   "model.WorldModel.history",
+   "qualities.QualitiesMixin._measurement_entries",
+   "semantics.Identity.__init__",
+   "semantics.usable"
+  ],
+  "caller_count": 8,
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+ },
+ {
+  "function": "usable",
+  "group": "semantics.py rules",
+  "defined": [
+   "src/worldmodel/semantics.py:115 (semantics.usable)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin._admissible_accounts",
+   "dynamics.DynamicsMixin._event_roles",
+   "dynamics.DynamicsMixin.occurrences_of",
+   "dynamics._Memo.occurrences",
+   "dynamics.account_state",
+   "judgement.undecided",
+   "model.WorldModel._judge",
+   "model.WorldModel.descriptions",
+   "model.WorldModel.events",
+   "model.WorldModel.move",
+   "model.WorldModel.occurrence",
+   "qualities.QualitiesMixin._measurement_entries",
+   "qualities.QualitiesMixin.compare_measurements",
+   "semantics.Identity.__init__"
+  ],
+  "caller_count": 14,
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+ },
+ {
+  "function": "in_interval",
+  "group": "semantics.py rules",
+  "defined": [
+   "src/worldmodel/semantics.py:121 (semantics.in_interval)"
+  ],
+  "callers": [
+   "qualities.QualitiesMixin._measurement_entries",
+   "semantics.applicability",
+   "semantics.verdict"
+  ],
+  "caller_count": 3,
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+ },
+ {
+  "function": "verdict",
+  "group": "semantics.py rules",
+  "defined": [
+   "src/worldmodel/semantics.py:216 (semantics.verdict)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.changes",
+   "judgement.pending_of",
+   "model.WorldModel._alternatives",
+   "model.WorldModel._judge",
+   "model.WorldModel._value",
+   "model.WorldModel.move"
+  ],
+  "caller_count": 6,
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+ },
+ {
+  "function": "applicability",
+  "group": "semantics.py rules",
+  "defined": [
+   "src/worldmodel/semantics.py:175 (semantics.applicability)"
+  ],
+  "callers": [],
+  "caller_count": 0,
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+ },
+ {
+  "function": "decide",
+  "group": "semantics.py rules",
+  "defined": [
+   "src/worldmodel/semantics.py:328 (semantics.decide)"
+  ],
+  "callers": [
+   "model.WorldModel._judge",
+   "semantics.Identity.__init__"
+  ],
+  "caller_count": 2,
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+ },
+ {
+  "function": "answer_status",
+  "group": "semantics.py rules",
+  "defined": [
+   "src/worldmodel/semantics.py:317 (semantics.answer_status)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin._event_roles",
+   "dynamics.DynamicsMixin._resolved_role",
+   "dynamics.DynamicsMixin.changes",
+   "judgement.combine",
+   "judgement.decided",
+   "model.WorldModel._answer",
+   "model.WorldModel._value",
+   "model.WorldModel.exists",
+   "model._combined",
+   "qualities.QualitiesMixin.compare_measurements"
+  ],
+  "caller_count": 10,
+  "removable_after": "the last caller moved (B3-B5); temporal ordering stays until B4 is native"
+ }
+]
