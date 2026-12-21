@@ -1,0 +1,90 @@
+{
+ "mode": "first",
+ "fixtures": [
+  "nx-constraints",
+  "e2-f-disputes",
+  "nx-random-8",
+  "e2-x-lab-1",
+  "nx-identity-10"
+ ],
+ "container": "wm-b2-mem",
+ "build": "canonical",
+ "state_before": "running oom=false exit=0",
+ "started": "2026-12-21T13:59:27Z",
+ "calls_planned": 300,
+ "runs": [
+  {
+   "run": 0,
+   "reader": "judgement",
+   "fixture": "e2-f-disputes",
+   "first_ms": 392.5,
+   "warm_ms": [
+    121.9,
+    152.7,
+    125.3,
+    121.1,
+    134.3
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 1,
+   "reader": "judgement",
+   "fixture": "e2-f-disputes",
+   "first_ms": 367.6,
+   "warm_ms": [
+    129.4,
+    120.2,
+    118.9,
+    117.5,
+    122.5
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 2,
+   "reader": "judgement",
+   "fixture": "e2-f-disputes",
+   "first_ms": 399.2,
+   "warm_ms": [
+    135.3,
+    121.2,
+    127.9,
+    150.0,
+    138.7
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 3,
+   "reader": "judgement",
+   "fixture": "e2-f-disputes",
+   "first_ms": 358.7,
+   "warm_ms": [
+    138.0,
+    131.4,
+    124.4,
+    126.9,
+    122.6
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 4,
+   "reader": "judgement",
+   "fixture": "e2-f-disputes",
+   "first_ms": 359.5,
+   "warm_ms": [
+    127.4,
+    126.1,
+    133.1,
+    139.5,
+    129.6
+   ],
+   "wrong": 0
+  }
+ ],
+ "state": "running oom=false exit=0",
+ "finished": "2026-12-21T14:00:17Z",
+ "state_after": "running oom=false exit=0"
+}

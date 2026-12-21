@@ -73,8 +73,15 @@ READERS = {
                  lambda m, c: m.identity(c["world"], c["as_of"], c["perspective"]),
                  lambda i, c: D.norm_identity(i, c["names"])),
     "holds": (lambda m, c: m.holds(*params(c["q"], production=True)), lambda m, c: m.holds(*params(c["q"])), _holds_norm),
+    "judgement": (lambda m, c: m.judgement(*params(c["q"], production=True)),
+                  lambda m, c: m.judgement(*params(c["q"], production=True)), lambda x, c: _judgement_norm(x)),
 }
-PER_FIXTURE = {"holds": 60}       # recorded questions per fixture for question-based readers
+PER_FIXTURE = {"holds": 60, "judgement": 60}
+
+
+def _judgement_norm(x):
+    from b22_differential import norm_judgement
+    return norm_judgement(x)       # recorded questions per fixture for question-based readers
 
 
 def plan(fixtures, address, max_asof=3):
@@ -94,7 +101,7 @@ def plan(fixtures, address, max_asof=3):
                   for w in worlds for p in persp for k in times]
         qs = questions(fx)
         step = max(1, len(qs) // PER_FIXTURE["holds"])
-        calls += [("holds", {"q": q}) for q in qs[::step][:PER_FIXTURE["holds"]]]
+        calls += [(r, {"q": q}) for r in ("holds", "judgement") for q in qs[::step][:PER_FIXTURE[r]]]
         for r, c in calls:
             c = {**c, "fixture": fx, "db": db}
             if r not in READERS:
