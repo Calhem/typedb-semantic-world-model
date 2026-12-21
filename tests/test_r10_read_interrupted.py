@@ -52,14 +52,17 @@ def test_a_read_whose_driver_closed_is_refused_and_caches_are_emptied():
     assert m._slots is None and m._compatible is False
 
 
-def test_a_driver_wrapper_without_is_open_is_not_checked():
+def test_a_driver_wrapper_without_is_open_is_refused_not_trusted():
     class Wrapper:
         def transaction(self, database, kind):
             return _Tx()
     m = WorldModel(Wrapper(), "unused")
     m._compatible = True
-    with m._reading():
-        pass
+    m._slots = {"cached": True}
+    with pytest.raises(TypeError, match="is_open"):
+        with m._reading():
+            pass
+    assert m._slots is None
 
 
 @pytest.fixture
@@ -116,3 +119,33 @@ def test_an_interrupted_read_is_complete_or_raises(items):
         assert err is not None or rows == N * N, f"{rows} of {N * N} rows returned without an error (R-10)"
         kinds["refused" if isinstance(err, ReadInterrupted) else "raised" if err else "complete"] += 1
     print(f"\nR-10 interrupted reads: {kinds}")
+
+
+def test_every_read_transaction_in_the_package_is_guarded():
+    """Static: every function in src/worldmodel that opens a READ transaction also calls the guard (read_complete or
+    WorldModel._read_complete), so no read path can bypass it."""
+    import ast
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1] / "src/worldmodel"
+    unguarded = []
+    for f in sorted(src.rglob("*.py")):
+        text = f.read_text()
+        for node in ast.walk(ast.parse(text)):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                body = ast.get_source_segment(text, node) or ""
+                opens = [n for n in ast.walk(node) if isinstance(n, ast.Call) and getattr(n.func, "attr", "") == "transaction"
+                         and any("READ" in ast.unparse(a) for a in n.args)]
+                if opens and "read_complete" not in body:
+                    unguarded.append(f"{f.relative_to(src)}:{node.lineno} {node.name}")
+    assert not unguarded, unguarded
+
+
+def test_read_complete_refuses_a_closed_or_unknowable_driver():
+    from worldmodel.typeql import read_complete
+    d = _Driver()
+    read_complete(d)
+    d.open = False
+    with pytest.raises(ReadInterrupted):
+        read_complete(d)
+    with pytest.raises(TypeError):
+        read_complete(object())

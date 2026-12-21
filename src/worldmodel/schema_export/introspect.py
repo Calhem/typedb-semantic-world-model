@@ -113,6 +113,7 @@ def snapshot(driver, database):
         modules = read_modules(tx, answers["kinds"])
         data = read_module_data(tx, answers["kinds"])
         migrations = read_migrations(tx, answers["kinds"])
+    q.read_complete(driver)                         # R-10: a cut-short read is refused
     if db.schema() != before:
         raise SchemaExportError("the schema changed while it was being read; export again")
     return Snapshot(database, str(driver.server_version()), before, modules, answers, data, assessment, migrations)

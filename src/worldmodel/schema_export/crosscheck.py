@@ -12,6 +12,7 @@ import uuid
 
 from typedb.driver import TransactionType
 
+from ..typeql import read_complete
 from .introspect import READ, read_answers
 from .parse import SchemaExportError, render_schema
 
@@ -146,6 +147,7 @@ def round_trip(driver, parsed, expected_text, prefix="wm-export-tmp-"):
                                      f"database {expected_text[max(0, at - 30):at + 30]!r}"])
         with driver.transaction(name, READ) as tx:
             copy_answers = read_answers(tx)
+        read_complete(driver)                       # R-10: a cut-short read is refused
         problems = compare_answers(Lattice(parsed).as_answers(), copy_answers)
         if problems:
             raise SchemaExportError("round trip: the copy's query answers differ", problems)

@@ -34,6 +34,7 @@ from pathlib import Path
 
 from ..model import MODULES, SCHEMA_DIR, SYSTEM, WorldModel
 from ..profiles import PROFILE_PREFIX, PROFILES
+from ..typeql import read_complete
 from .crosscheck import temporary_name
 from .introspect import READ, read_module_data, read_modules
 from .parse import facts, parse_schema
@@ -93,7 +94,9 @@ class _Replayer:
         f = facts(parse_schema(self.driver.databases.get(wm.database).schema()))
         with self.driver.transaction(wm.database, READ) as tx:
             kinds = {v["subject"]: v["type_kind"] for v in f.values() if v["kind"] == "type"}
-            return f, read_module_data(tx, kinds), read_modules(tx, kinds)
+            out = f, read_module_data(tx, kinds), read_modules(tx, kinds)
+        read_complete(self.driver)                  # R-10: a cut-short read is refused
+        return out
 
     @staticmethod
     def diff(module, before, after):

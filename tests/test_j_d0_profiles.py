@@ -362,6 +362,9 @@ def test_a_failure_at_commit_installs_nothing(make, monkeypatch):
     class Driver:
         databases = driver.databases
 
+        def is_open(self):              # the read guard (R-10) asks every driver
+            return driver.is_open()
+
         def transaction(self, database, kind):
             tx = driver.transaction(database, kind)
             return FailingCommit(tx) if kind == SCHEMA else tx

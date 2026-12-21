@@ -4,6 +4,7 @@ Values never go into query text: they are passed as parameters with a `given` he
 labels are written into query text, and they must match LABEL.
 """
 
+from contextlib import contextmanager
 import re
 from datetime import datetime, timezone
 
@@ -48,6 +49,38 @@ def from_driver(value):
     if isinstance(value, Datetime):
         return value.datetime_without_nanos.astimezone(timezone.utc)
     return value
+
+
+class ReadInterrupted(RuntimeError):
+    """The connection closed while an answer was being read (register R-10). typedb-driver 3.14.0 can end a result early
+    WITHOUT an error when the driver is closed during the read, so a read whose driver has closed by its end may be
+    incomplete: it is refused, never answered. A read that completed just before the close is refused too (a lost
+    answer, never a wrong one). The transaction cannot show this: it still reports itself open."""
+
+    def __init__(self):
+        super().__init__("the connection to TypeDB closed while an answer was read; it may be incomplete, so it is "
+                         "refused (R-10)")
+
+
+def read_complete(driver):
+    """Call after every read transaction ends: refuse what it read (ReadInterrupted) if the driver closed meanwhile
+    (R-10). Mandatory: a driver object that cannot say whether it is open (no is_open) is refused with TypeError."""
+    is_open = getattr(driver, "is_open", None)
+    if not callable(is_open):
+        raise TypeError(f"{type(driver).__name__} has no is_open(): a driver must say whether it is still open, so "
+                        f"that reads cut short by a close are refused (R-10)")
+    if not is_open():
+        raise ReadInterrupted()
+
+
+@contextmanager
+def reading(driver, database):
+    """A read transaction whose end is guarded (read_complete): a read the driver's close cut short is refused, also
+    when the block returns early."""
+    from typedb.driver import TransactionType
+    with driver.transaction(database, TransactionType.READ) as tx:
+        yield tx
+    read_complete(driver)
 
 
 def run(tx, body, params=None):

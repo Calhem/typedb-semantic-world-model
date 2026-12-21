@@ -295,6 +295,9 @@ def test_the_refusal_comes_before_any_domain_read(made, driver, without_di33):
         def __init__(self, d):
             self.d, self.databases = d, d.databases
 
+        def is_open(self):              # the read guard (R-10) asks every driver
+            return self.d.is_open()
+
         def transaction(self, db, kind, *a, **k):
             tx = self.d.transaction(db, kind, *a, **k)
             original = tx.query

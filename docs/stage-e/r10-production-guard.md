@@ -18,21 +18,35 @@ caches are emptied, so nothing filled by a cut-short read can answer a later que
 
 - **Cost:** one local call per read transaction (`Driver.is_open()`); no extra request to the server.
 - **A lost answer, never a wrong one:** a read that finished just before the close is refused too.
-- **Not covered:**
-  - a driver wrapper without `is_open` (two tests use such wrappers) is not checked;
-  - reads inside an operation use the operation's own write transaction. If the driver closes there, the commit fails and
-    nothing is written.
+- **Cannot be skipped:** a driver object that cannot say whether it is open (a wrapper without `is_open`) is refused
+  with `TypeError` on its first read, never trusted.
+- **Every read path is covered.** Every read transaction in `src/worldmodel` ends with the check:
+  - `WorldModel._reading` (all readers) and `WorldModel.compatibility`;
+  - the migration readers (`status`, `migrate`, `verify`, `representation_history`), through the new
+    `typeql.reading(driver, database)`, which checks as the block ends, also on an early return;
+  - the schema export (`snapshot`, the round-trip check, the module attribution), through `typeql.read_complete`.
+  A static test fails if any function in the package opens a read transaction without the check. Write transactions
+  (operations, profile installs, migration steps) need none: if the driver closes, their commit fails and nothing is
+  written.
 
 ## Checks
 | Check | Result |
 |---|---|
-| `tests/test_r10_read_interrupted.py`: refusal and cache reset, wrapper without `is_open`, uninterrupted reads, 20 interrupted reads | passes; in 15 repeated runs (300 interrupted reads) no partial answer was accepted |
+| `tests/test_r10_read_interrupted.py`: refusal and cache reset, a wrapper without `is_open` refused, every read path guarded (static), uninterrupted reads, 20 interrupted reads | passes; in 15 repeated runs (300 interrupted reads) no partial answer was accepted |
 | The same interrupted-read test without the correction | fails: 30,785 of 40,000 rows returned without an error |
 | `scripts/r10_compare.py`: unchanged against corrected production, uninterrupted, on 5 stress worlds (holds and judgement for every recorded question) | 1,630 answers, **0 different** (2 refusals, the same on both sides); `r10/compare-uninterrupted.json` |
-| Full test suite on a disposable 3.14.1 server | **1,987 passed**, 0 failed (after the wrapper fix; see below) |
+| Full test suite on a disposable 3.14.1 server | **1,989 passed**, 0 failed (two new guard tests included) |
 
-The first full run had 2 failures: two tests wrap the driver in objects without `is_open`. The guard now skips such
-wrappers rather than failing them.
+## Why the first full run had 2 failures
+`test_compatibility_gate.py::test_the_refusal_comes_before_any_domain_read` and
+`test_j_d0_profiles.py::test_a_failure_at_commit_installs_nothing` replace the driver with small stand-ins (to record
+queries, or to make a commit fail). The stand-ins offered only `transaction` and `databases`, so the guard's call to
+`is_open()` raised `AttributeError` instead of the error each test expects. The guard itself was right.
+
+A first remedy skipped the check for such wrappers. That would let a wrapper bypass the guard silently in production,
+so it was withdrawn. The guard is now mandatory, and the test stand-ins pass `is_open()` through to the real driver.
+A third stand-in (`test_i_c1b_provenance.py`) gets the same line; it passed only because its reads happen inside a
+write operation. No production code, evaluation or benchmark was changed for this; only those three test stand-ins.
 
 ## To merge later
 This needs the owner's approval. After a merge, the native transport's own guard

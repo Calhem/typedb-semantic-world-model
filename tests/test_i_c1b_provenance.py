@@ -245,6 +245,9 @@ def test_measure_is_atomic_at_every_stage(space, monkeypatch, stage):
             def transaction(self, database, kind):
                 tx = driver.transaction(database, kind)
                 return FailingCommit(tx) if kind == WRITE else tx
+
+            def is_open(self):          # the read guard (R-10) asks every driver
+                return driver.is_open()
         monkeypatch.setattr(wm, "driver", Driver())
     with pytest.raises(RuntimeError, match="injected"):
         wm.measure(w, "sample", "q-mass", 9.99, "u-kg", 0.02, start=T(11), end=T(11, 5), instrument="b7",

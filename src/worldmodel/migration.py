@@ -179,7 +179,7 @@ def _modules(tx):
 def status(driver, database, version=VERSION):
     """The run of `version` in the database ({id, status, plan_digest, planned, started_at, run_digest, migrated}), or
     None. Read-only; works whatever the gate says."""
-    with driver.transaction(database, READ) as tx:
+    with q.reading(driver, database) as tx:
         if MODULE not in _modules(tx):
             return None
         run = _run(tx, version)
@@ -199,7 +199,7 @@ def migrate(wm, plan, clock=None, stop_after=None):
     from .model import INSTANT_MODULE, utcnow
     driver, db = wm.driver, wm.database
     now = (clock or utcnow)()
-    with driver.transaction(db, READ) as tx:
+    with q.reading(driver, db) as tx:
         installed = INSTANT_MODULE in _modules(tx)
         run = _run(tx, plan.version) if installed else None
     if run is not None:
@@ -211,7 +211,7 @@ def migrate(wm, plan, clock=None, stop_after=None):
                     "targets": len(plan.targets), "run_digest": run["run_digest"], "already_complete": True}
     # (1) start: the module and the in-progress marker together
     if run is None:
-        with driver.transaction(db, READ) as tx:      # plan check before anything is written
+        with q.reading(driver, db) as tx:      # plan check before anything is written
             for t in plan.targets:
                 _check_target(tx, t.attestation)
         values = {"id": run_id(plan.version), "v": plan.version, "pd": plan.digest, "n": len(plan.targets),
@@ -310,7 +310,7 @@ def verify(driver, database, version=VERSION, expected_run_digest=None):
     each migrated attestation's stored representation; and, when given, the run digest committed outside the database.
     Returns a list of problems ([] when everything verifies). Read-only."""
     problems = []
-    with driver.transaction(database, READ) as tx:
+    with q.reading(driver, database) as tx:
         if MODULE not in _modules(tx):
             return [f"the database does not record {MODULE}"]
         run = _run(tx, version)
@@ -339,7 +339,7 @@ def representation_history(driver, database, attestation):
     pre-migration one first when the attestation was migrated (reconstructed from its record: the current
     representation with the prior end basis and end), then the current one. `from` is the migration time for the
     current representation of a migrated attestation (None otherwise); it is never a domain knowledge time."""
-    with driver.transaction(database, READ) as tx:
+    with q.reading(driver, database) as tx:
         s = _stored(tx, attestation)
         if s is None:
             raise MigrationError(f"no attestation {attestation!r}")
