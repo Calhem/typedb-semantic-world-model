@@ -44,3 +44,34 @@ decision.** The draft native value readers are not committed.
 **State afterwards.**
 - The retained server `wm-typedb` is unaffected: running, not OOM-killed.
 - The experimental server is left stopped. Its databases are disposable copies of fixture worlds.
+
+## Resolution: isolated as a separate defect, TL-P-11 (2026-12-21, authorised investigation)
+
+The owner authorised controlled crash reproduction on a dedicated, disposable server. The server was `wm-b2-crash`:
+1.5 GiB, its own volume, started only through the launcher, with every run under the memory watchdog. The retained
+server was not touched.
+
+**Correction.** Both panics above came from one function in the draft library, not from the query shapes named
+above.
+- **The function:** `wm_value_outcome`, which gives a value question its status. It is called by both the forward
+  and the reverse value question.
+- **The first panic** was not a break of TL-P-1's workaround.
+- **The second** was not caused by the reverse question's own query, which never panicked when run alone.
+
+**Finding.**
+- The trigger is a separate engine defect, registered as **TL-P-11**: inside a disjunction branch, a function call
+  that leaves one of the callee's returned columns unused, with an argument bound only in that branch.
+- It needs no negation, so it is not TL-P-1's shape, and TL-P-1's workaround does not prevent it.
+- It panics at the same line as one of TL-P-1's two sites. Whether they share a cause is for TypeDB to say.
+- Measured on a standalone minimal form, outside USWM: 26 of 40 first executions on fresh databases panicked.
+- The reproduction, reduction, controls, server logs and environment are in a confidential engineering package,
+  not in this repository.
+
+**Fix.**
+- The draft `wm_value_outcome` calls a one-column helper, `wm_basis_status`, instead of `wm_status`.
+- Same world and query, fresh database each run: 0 of 60 panicked, against 14 of 20 before.
+- `NativeReaders.install` now refuses a library containing the form (`native/b2/lint.py`).
+- The committed B2.2 library has one similar call, in `wm_declared_rivals`. It binds its arguments outside the branch
+  and was stressed directly: 0 of 40.
+
+**B2.3** resumes with the fixed library. The value readers stay uncommitted until their differentials pass.
