@@ -26,7 +26,7 @@
   ],
   "caller_count": 1,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2b (native judgement)"
  },
  {
   "function": "value_at",
@@ -124,7 +124,7 @@
   ],
   "caller_count": 5,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2b for judgement (wm_judged, wm_undecided_reason, wm_not_holding_reason, wm_claim_state)"
  },
  {
   "function": "_class",
@@ -142,7 +142,7 @@
   ],
   "caller_count": 6,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2b (wm_canonical_name)"
  },
  {
   "function": "_conflicts",
@@ -247,7 +247,7 @@
   ],
   "caller_count": 3,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2b for judgement (wm_declared_rivals)"
  },
  {
   "function": "history",
@@ -276,7 +276,7 @@
   ],
   "caller_count": 2,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2b (nested reports without attested scopes)"
  },
  {
   "function": "attested_conflict",
@@ -289,7 +289,7 @@
   ],
   "caller_count": 1,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.2b (wm_scope_*_holders)"
  },
  {
   "function": "collection_status",
@@ -303,6 +303,58 @@
   "caller_count": 1,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
   "native_replacement": null
+ },
+ {
+  "function": "_records",
+  "group": "judgement.py rules",
+  "defined": [
+   "src/worldmodel/judgement.py:355 (judgement.JudgementMixin._records)",
+   "src/worldmodel/migration.py:144 (migration._records)"
+  ],
+  "callers": [
+   "introspect.read_migrations",
+   "judgement.JudgementMixin._judge_constraints",
+   "migration.migrate",
+   "migration.representation_history",
+   "migration.status",
+   "migration.verify",
+   "model.WorldModel._closure",
+   "model.WorldModel._contents",
+   "model.WorldModel._question",
+   "model.WorldModel.facts_about",
+   "physical.PhysicalMixin._frame_edges"
+  ],
+  "caller_count": 11,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": "B2.2b (wm_statement, wm_claims, wm_pending)"
+ },
+ {
+  "function": "_attested_conflicts",
+  "group": "judgement.py rules",
+  "defined": [
+   "src/worldmodel/judgement.py:303 (judgement.JudgementMixin._attested_conflicts)"
+  ],
+  "callers": [
+   "dynamics.DynamicsMixin.changes",
+   "judgement.JudgementMixin._records"
+  ],
+  "caller_count": 2,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": "B2.2b (wm_scope_*_contested, wm_scope_*_holders)"
+ },
+ {
+  "function": "_judge_constraints",
+  "group": "judgement.py rules",
+  "defined": [
+   "src/worldmodel/judgement.py:334 (judgement.JudgementMixin._judge_constraints)"
+  ],
+  "callers": [
+   "judgement.JudgementMixin._attested_conflicts",
+   "judgement.JudgementMixin._scope_rivals"
+  ],
+  "caller_count": 2,
+  "removable_after": "B2 integration approved, switch on for one evaluation cycle",
+  "native_replacement": "B2.2b (wm_scope_*_statement, nested reports)"
  },
  {
   "function": "_load",

@@ -15,10 +15,12 @@ sys.path[:0] = [str(HERE.parent / "b1")]
 import library  # noqa: E402
 import native_holds  # noqa: E402
 
+from native.b2 import generated  # noqa: E402
+
 from native.b2.transport import DriverTransport, parse_datetime  # noqa: E402
 
 from worldmodel.model import CORE_LABELS, PARAMS, SYSTEM  # noqa: E402  (vocabulary constants)
-from worldmodel.semantics import Answer, AttestationRecord, Replacement, Status, Window  # noqa: E402  (answer types)
+from worldmodel.semantics import TIMELESS, Answer, AttestationRecord, Replacement, Status, Window  # noqa: E402
 
 RETAINED = "127.0.0.1:1735"           # the retained server: the library is never installed there
 
@@ -52,6 +54,7 @@ class NativeReaders:
         if "core-0.4-a0" not in modules:
             raise native_holds.Unsupported("the database predates propositions with ids (core-0.4-a0)")
         parts = library.build(slots, modules) + [(f.name, f.read_text()) for f in sorted((HERE / "library").glob("*.tql"))]
+        parts.append(("9g-generated.tql", generated.text(slots, modules)))
         return library.one_text(parts, self.build == "shared"), modules, slots
 
     def installed(self):
@@ -116,10 +119,23 @@ class NativeReaders:
     # level's knowledge limit); then mechanical only: parse times, map role labels to core names, pick the parameter
     # attributes production reports, build AttestationRecord / Replacement.
     def visible(self, world, as_of=None, perspective=SYSTEM):
+        return self._attestations(world, as_of, perspective)
+
+    def _attestations(self, world, as_of=None, perspective=SYSTEM, ids=None, canonical=False):
+        """{id: AttestationRecord} of the visible attestations, or of the visible ones among `ids`. canonical: also
+        {id: {stated name: canonical name}} for its particular players (wm_canonical_name), for judgement records."""
         k, p = native_holds.stamp(as_of), native_holds.quoted(perspective)
+        if ids is not None and not ids:
+            return ({}, {}) if canonical else {}
+        bind = (f"let $a, $d, $kl in wm_visible($w, {k});" if ids is None else
+                " or ".join(f"{{ $a has wm-id {native_holds.quoted(i)}; }}" for i in sorted(ids))
+                + f";\n  let $d, $kl in wm_seen($a, $w, {k});")
+        canon = "" if not canonical else f""",
+  "canon": [ match $c links ($crole: $cy); $cy isa particular, has wm-id $cyid;
+             let $cn = wm_canonical_name($cy, $w, {p}, {k}); fetch {{ "r": $crole, "id": $cyid, "c": $cn }}; ]"""
         docs = self.transport.documents(f"""match
   $w isa world, has wm-id {native_holds.quoted(world)};
-  let $a, $d, $kl in wm_visible($w, {k});
+  {bind}
 match
   $a isa attestation (content: $c, context: $x, attester: $who), has wm-id $aid, has recorded-at $r;
   $who has wm-id $wid; $x has wm-id $xw; $c isa! $t;
@@ -136,9 +152,9 @@ fetch {{
            $n isa attestation (attester: $nwho), has wm-id $nid, has stance $nst; $nwho has wm-id $nwid;
            fetch {{ "id": $nid, "rec": $sr, "att": $nwid, "st": $nst,
                     "acc": [ match $na isa acceptance (holder: $nh, accepted: $n), has verdict $nv, has recorded-at $nr;
-                             $nh has wm-id {p}; $nr <= $nkl; fetch {{ "v": $nv, "r": $nr }}; ] }}; ]
+                             $nh has wm-id {p}; $nr <= $nkl; fetch {{ "v": $nv, "r": $nr }}; ] }}; ]{canon}
 }};""")
-        out = {}
+        out, canon_names = {}, {}
         for d in docs:
             ctype = d["t"]["label"]
             scoped = {}
@@ -167,7 +183,9 @@ fetch {{
                 start=Window(sfe, sfl) if sfe is not None else None, end=Window(tte, ttl) if tte is not None else None,
                 end_basis=d["eb"], recorded_at=parse_datetime(d["rec"]), credence=d["cr"], depth=d["d"],
                 acceptances=[(perspective, y["v"], parse_datetime(y["r"])) for y in d["acc"]], superseded_by=reps)
-        return out
+            if canonical:
+                canon_names[d["aid"]] = {x["id"]: x["c"] for x in d["canon"]}
+        return (out, canon_names) if canonical else out
 
     # ---- identity (B2.1) -----------------------------------------------------------------------------------------
     # Steps: three queries. TypeDB judges every link (wm_link_state), names its deciding attestations and depth
@@ -226,6 +244,241 @@ select $xi, $n;""")
         return Answer(Status(got["status"]), got["holds"], support=tuple(got["support"]),
                       alternatives=tuple(got["alternatives"]), evidence=evidence, conflicts=tuple(got["conflicts"]),
                       constraint_support=cs)
+
+    # ---- judgement (B2.2b) ---------------------------------------------------------------------------------------
+    # Steps: input check as holds. One query reports, for every statement that matches the question exactly
+    # (wm_statement over B1's question head): its claims and their states (wm_claims, wm_claim_state), its judgement
+    # (wm_judged, wm_status), what it cites (wm_cited), why it does not hold or is undecided (wm_not_holding_reason,
+    # wm_undecided_reason), its pending claims (wm_pending), the claims of the statements it conflicts with under
+    # declared slots (wm_declared_rivals), and, for each attested constraint contested at its key, the constraint's
+    # statements and the other holders (generated layer 9g). Further queries only when needed: the excluding holders
+    # of a single-value slot (B1's wm_slot_*_excluding), a constraint statement's own report, the outcome when several
+    # statements decide (B1's wm_combined), and the cited records (one fetch, with canonical names from TypeDB).
+    # Python arranges production's ContentJudgement: ids to records, records to class keys (type, roles under their
+    # canonical names, parameters), statements in key order; it decides nothing.
+    LABELS_J = {"holds": ("ESTABLISHED", ()), "conflict": ("DISPUTED", ("constraint",)),
+                "disputed": ("DISPUTED", ("polarity",)), "does-not-hold": ("NOT_HOLDING", None)}
+
+    def judgement(self, world, type, roles, t, as_of=None, perspective=SYSTEM, attested=True):
+        from worldmodel.judgement import NO_EVIDENCE, ContentJudgement, Judgement
+        from worldmodel.keys import as_ids
+        self.wm.check_roles(type, roles)
+        self.wm.check_complete(type, roles)
+        n = self.client()
+        n.world = world
+        rl = {r: sorted({v} if isinstance(v, str) else set(v)) for r, v in roles.items() if v}
+        p, k = native_holds.quoted(perspective), native_holds.stamp(as_of)
+        tt = native_holds.stamp(None if t is TIMELESS else t, native_holds.TIMELESS)
+        ctx = (world, t, as_of, perspective)
+        head = n.head(type, rl, p, k)
+        bind = f"""match
+  {head}
+select $c, $w; distinct;
+match let $st in wm_statement($c, $w, {p}, {k});
+select $st, $w; distinct;"""
+        reports = [r for r in self._reports(bind, p, k, tt, attested) if r["claims"]]     # statements seen in this view
+        decided = [r for r in reports if r["judged"] and r["judged"][0]["j"] != "overridden"]
+        if not reports:
+            # the question's own label, as production writes it: the roles as asked, repeated ids kept
+            key = (type, tuple(sorted((r, tuple(sorted(as_ids(v)))) for r, v in roles.items())), ())
+            return ContentJudgement(key, ctx, Judgement.UNKNOWN, (NO_EVIDENCE,))
+        excluding = []
+        if not decided:        # nothing decides: does a single-value slot exclude the content (wm_outcome)?
+            excluding = n.undecided(type, rl, head, f"{p}, {k}, {tt}", p, k)["support"]
+        nested = {}
+        if attested:
+            for r in decided:
+                for name, sc in r.get("scopes", {}).items():
+                    for c in sc:
+                        nested.setdefault(name, None)
+            for name in nested:
+                nested[name] = [x for x in self._reports(bind + f"""
+match let $s0 in wm_scope_{name}_statement($st, $w, {p}, {k});
+select $s0, $w; distinct;
+match let $stX in wm_statement($s0, $w, {p}, {k});
+select $stX, $w; distinct;""", p, k, tt, False, var="$stX") if x["claims"]]
+        o = None
+        if len(decided) > 1:
+            o = self._combined_members(n, head, type, rl, p, k, tt)
+        ids = {c["id"] for r in reports for c in r["claims"]} | set(excluding)
+        ids |= {c["id"] for r in reports for c in r["cited"]}
+        ids |= {i for r in reports for i in r.get("rivals", [])}
+        for r in reports:
+            for sc in r.get("scopes", {}).values():
+                for c in sc:
+                    ids |= set(c["holders"])
+        for rs in nested.values():
+            ids |= {c["id"] for r in rs for c in r["claims"]} | {c["id"] for r in rs for c in r["cited"]}
+        recs, names = self._attestations(world, as_of, perspective, ids=ids, canonical=True)
+        stated = self.core_type(type) == "same-as"
+        key = lambda i: self._class_key(recs[i], names.get(i, {}), stated)       # noqa: E731
+        out = [self._record(r, recs, key, ctx, excluding, nested) for r in reports]
+        by_key = sorted(out, key=lambda x: repr(x.key))
+        decided_ = [x for x in by_key if x.value is not None]
+        if len(decided_) == 1:
+            return decided_[0]
+        if decided_:
+            return self._merged(decided_, o)
+        return by_key[0]
+
+    def meta(self):
+        """(modules, slots) of the database, read once per object (schema data)."""
+        if getattr(self, "_meta", None) is None:
+            self._meta = metadata(self.transport.ask)
+        return self._meta
+
+    def _reports(self, bind, p, k, tt, attested, var="$st"):
+        """One fetch: per statement bound to `var`, what its record needs (see judgement)."""
+        ctx = f"{p}, {k}, {tt}"
+        scopes = ""
+        if attested:
+            for name, s in library.scopes_for(self.meta()[0]):
+                scopes += f""",
+  "scope_{name}": [ match {var} isa {s[1]}; {{ $j == "holds"; }} or {{ $j == "conflict"; }};
+    match let $sn = wm_scope_{name}_contested({var}, $w, {ctx}); $sn > 0;
+    fetch {{ "holders": [ match let $h in wm_scope_{name}_holders({var}, $w, {ctx});
+                         let $ha in wm_claims($h, $w, {p}, {k}); $ha has wm-id $hid; fetch {{ "id": $hid }}; ] }}; ]"""
+        # each statement's judgement (wm_judged) is computed once, optionally (an undecided statement has none), and
+        # passed to the sub-queries that need it, rather than recomputed in each
+        docs = self.transport.documents(f"""{bind}
+match try {{ let $j, $d, $r in wm_judged({var}, $w, {ctx}); }};
+fetch {{
+  "j": $j, "d": $d, "r": $r,
+  "claims": [ match let $a in wm_claims({var}, $w, {p}, {k}); let $s in wm_claim_state($a, $w, {p}, {k});
+              $a has wm-id $id; fetch {{ "id": $id, "s": $s }}; ],
+  "status": [ match let $s, $h in wm_status($j, $r); fetch {{ "s": $s }}; ],
+  "own": [ match $j == "conflict"; let $s, $h in wm_status("holds", $r); fetch {{ "s": $s }}; ],
+  "cited": [ match let $a, $role in wm_cited({var}, $j, $d, $w, {ctx}); $a has wm-id $id;
+             fetch {{ "id": $id, "role": $role }}; ],
+  "rivals": [ match {{ $j == "holds"; }} or {{ $j == "conflict"; }};
+              let $rv in wm_declared_rivals({var}, $d, $w, {ctx});
+              let $ra in wm_claims($rv, $w, {p}, {k}); $ra has wm-id $rid; fetch {{ "id": $rid }}; ],
+  "undecided": [ match let $u in wm_undecided_reason({var}, $w, {ctx}); fetch {{ "r": $u }}; ],
+  "not_holding": [ match let $u in wm_not_holding_reason({var}, $w, {p}, {k}); fetch {{ "r": $u }}; ],
+  "pending": [ match let $a in wm_pending({var}, $w, {ctx}); $a has wm-id $id; fetch {{ "id": $id }}; ]{scopes}
+}};""")
+        for d in docs:
+            j = d.pop("j"), d.pop("d"), d.pop("r")
+            d["judged"] = [{"j": j[0], "d": j[1], "r": j[2]}] if j[0] is not None else []
+        for d in docs:
+            d["rivals"] = sorted({x["id"] for x in d["rivals"]})
+            d["scopes"] = {name: d.pop(f"scope_{name}") for name in [x[len("scope_"):] for x in list(d) if x.startswith("scope_")]}
+            for sc in d["scopes"].values():
+                for c in sc:
+                    c["holders"] = sorted({x["id"] for x in c["holders"]})
+        return docs
+
+    @staticmethod
+    def _class_key(a, names, stated):
+        """Production's content class key of a claim: (type, roles under canonical names, parameters). Naming only:
+        the canonical names come from TypeDB (wm_canonical_name); an identity link keeps its stated names (ID-1)."""
+        name = (lambda x: x) if stated else (lambda x: names.get(x, x))        # noqa: E731
+        return (a.ctype, tuple(sorted((r, tuple(sorted({name(x) for x in ids}))) for r, ids in a.roles.items())),
+                tuple(sorted(a.params.items())))
+
+    def _record(self, r, recs, key, ctx, excluding, nested):
+        from worldmodel.judgement import Constraint, ContentJudgement, Judgement
+        claims = [recs[c["id"]] for c in sorted(r["claims"], key=lambda c: c["id"]) if c["id"] in recs]
+        cls = key(claims[0].id)
+        state = {c["id"]: c["s"] for c in r["claims"]}
+        cited = sorted(r["cited"], key=lambda c: c["id"])
+        sup = tuple(recs[c["id"]] for c in cited if c["role"] == "support")
+        rivals = tuple(recs[c["id"]] for c in cited if c["role"] == "conflict")
+        players = dict(cls[1])
+        modules, slots = self.meta()
+        declared = {}
+        for pred, ks, v in slots:
+            declared.setdefault(pred, []).append((ks, v))
+        rival_keys = tuple(sorted({key(i) for i in r["rivals"]}, key=repr))
+        constraints = [Constraint("declared", t, ks, v, tuple(players.get(x) for x in ks), rivals=rival_keys)
+                       for t in reversed(self.ancestors(cls[0])) for ks, v in sorted(declared.get(t, ()))]
+        for name, sc in r.get("scopes", {}).items():
+            if not sc:
+                continue
+            s = dict(library.scopes_for(modules))[name]
+            ckey = tuple(players.get(cr) for _, cr in s[2])
+            own = [self._record(x, recs, key, ctx, [], {}) for x in nested.get(name, [])]
+            own = [x for x in own if tuple(dict(x.key[1]).get(kr) for kr, _ in s[2]) == ckey]
+            rec = sorted(own, key=lambda x: (x.value is None, repr(x.key)))[0] if own else None
+            applies = rec is not None and rec.judgement is Judgement.ESTABLISHED
+            if applies:
+                holders = tuple(sorted({key(i) for i in sc[0]["holders"]}, key=repr))
+                constraints.append(Constraint("attested", s[0], tuple(kr for kr, _ in s[2]), s[3], ckey, True, rec,
+                                              holders))
+        j = r["judged"][0]["j"] if r["judged"] else None
+        base = dict(attestations=tuple(claims), constraints=tuple(constraints))
+        if j in self.LABELS_J:
+            label, reasons = self.LABELS_J[j]
+            status = Status(r["status"][0]["s"])
+            value = {"holds": True, "conflict": True, "disputed": "disputed", "does-not-hold": False}[j]
+            own_status = Status(r["own"][0]["s"]) if r["own"] else status
+            if reasons is None:
+                reasons = (r["not_holding"][0]["r"],)
+            out = ContentJudgement(cls, ctx, Judgement[label], reasons, value, sup, status, own_status,
+                                   conflicts=rivals, **base)
+        elif excluding:
+            out = ContentJudgement(cls, ctx, Judgement.NOT_HOLDING, ("overridden" if j == "overridden" else "excluded",),
+                                   support=tuple(recs[i] for i in sorted(excluding)), status=Status.INFERRED,
+                                   support_status=Status.INFERRED, **base)
+        else:
+            reason = r["undecided"][0]["r"] if r["undecided"] else "no_evidence"
+            out = ContentJudgement(cls, ctx, Judgement.PENDING if reason == "pending" else Judgement.UNKNOWN,
+                                   () if reason == "pending" else (reason,), attestations=tuple(claims))
+            if constraints:
+                out.constraints = tuple(constraints)
+        out._claims = sorted(({"attestation": a.id, "attester": a.attester, "polarity": a.polarity, "basis": a.basis,
+                               "stance": a.stance, "acceptance": state[a.id]} for a in claims),
+                             key=lambda x: x["attestation"])
+        out._pending = tuple(sorted(x["id"] for x in r["pending"]))
+        return out
+
+    def _combined_members(self, n, head, type, rl, p, k, tt):
+        """When several statements decide: B1's wm_combined chooses what the answer rests on ("disputed", "split",
+        "holding" or "not-holding"); returns it."""
+        ctx = f"{p}, {k}, {tt}"
+        rows = self.transport.ask(f"""match
+  {head}
+select $c, $w; distinct;
+match let $st in wm_statement($c, $w, {p}, {k});
+select $st, $w; distinct;
+match let $nd, $nh, $nn, $nx, $rh, $rn in wm_contribution($st, $w, {ctx});
+reduce $d = sum($nd), $h1 = sum($nh), $n1 = sum($nn), $x1 = sum($nx), $r1 = max($rh), $r2 = max($rn);
+match $d + $h1 + $n1 > 0; let $s, $h, $o in wm_combined($d, $h1, $n1, $x1, $r1, $r2);
+select $s, $o;""")
+        return rows[0] if rows else None
+
+    @staticmethod
+    def _merged(recs, o):
+        """Several decided records as one, on what TypeDB's wm_combined chose (mirrors the shape of model.py
+        _combined): the records it rests on, their union, the first in key order as the base."""
+        import dataclasses
+        from worldmodel.judgement import Judgement
+
+        def union(rs, attr):
+            return tuple(sorted({a.id: a for r in rs for a in getattr(r, attr)}.values(), key=lambda a: a.id))
+
+        def merged(rs, base, **kw):
+            # each claim's state and each pending claim come from TypeDB per record; the merged record lists those of
+            # the records it merges (production computes the same lists over the merged attestations)
+            claims = sorted({c["attestation"]: c for r in rs for c in r._claims}.values(), key=lambda c: c["attestation"])
+            pending = tuple(sorted({i for r in rs for i in r._pending}))
+            return dataclasses.replace(base, support=union(rs, "support"), conflicts=union(rs, "conflicts"),
+                                       attestations=union(rs, "attestations"),
+                                       constraints=tuple(c for r in rs for c in r.constraints),
+                                       reasons=tuple(sorted({x for r in rs for x in r.reasons})), _claims=claims,
+                                       _pending=pending, **kw)
+        disputed = [r for r in recs if r.judgement is Judgement.DISPUTED]
+        holding = [r for r in recs if r.value is True]
+        if o["o"] == "disputed":
+            return merged(disputed + holding, disputed[0])
+        if o["o"] == "split":
+            against = [r for r in recs if r.value is False]
+            both = holding + against
+            return dataclasses.replace(merged(both, holding[0]), judgement=Judgement.DISPUTED, value="disputed",
+                                       reasons=("polarity",), status=Status.DISPUTED, support_status=Status.DISPUTED)
+        if o["o"] == "holding":
+            return merged(holding, holding[0], status=Status(o["s"]), support_status=Status(o["s"]))
+        return merged(recs, recs[0])
 
     @staticmethod
     def _evidence(e):

@@ -1,4 +1,4 @@
-"""B2.2: native `holds` (and, when present, `judgement`) against production run live on the same database (G1): the
+"""B2.2: native `holds` (or, with --reader judgement, `judgement`) against production run live on the same database (G1): the
 whole Answer, evidence and constraint support included, field by field. Requests, bytes and time per call on each side.
 
     WM_TYPEDB_ADDRESS=127.0.0.1:1738 PYTHONPATH=. uv run --offline python native/b2/harness/b22_differential.py \\
@@ -28,6 +28,21 @@ def norm(x):
     return json.loads(json.dumps(dataclasses.asdict(x) if dataclasses.is_dataclass(x) else x, default=repr))
 
 
+def norm_judgement(r):
+    """A ContentJudgement as comparable data: every field production defines, its claims() and pending, the nested
+    constraint judgements likewise; sets that production keeps in hash order (declared rivals) sorted."""
+    if r is None:
+        return None
+    ids = lambda xs: sorted(a.id for a in xs)      # noqa: E731
+    return {"key": repr(r.key), "context": repr(r.context), "judgement": r.judgement.name, "reasons": list(r.reasons),
+            "value": repr(r.value), "support": ids(r.support), "status": repr(r.status),
+            "support_status": repr(r.support_status), "conflicts": ids(r.conflicts), "attestations": ids(r.attestations),
+            "claims": r.claims(), "pending": list(r.pending),
+            "constraints": [{"kind": c.kind, "type": c.type, "key_roles": list(c.key_roles), "value_role": c.value_role,
+                             "key": repr(c.key), "applies": c.applies, "judgement": norm_judgement(c.judgement),
+                             "rivals": sorted(repr(x) for x in c.rivals)} for c in r.constraints]}
+
+
 def run(fn):
     try:
         return ("answer", norm(fn()))
@@ -42,6 +57,7 @@ def main():
     ap.add_argument("--install", action="store_true")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--edges", action="store_true", help="add B1's edge cases for the fixtures it uses (edges.WORLDS)")
+    ap.add_argument("--reader", default="holds", choices=("holds", "judgement"))
     a = ap.parse_args()
     host, port = guard().split(":")
     dbs = databases()
@@ -65,13 +81,18 @@ def main():
                 rec = {"fixture": fx, "source": q.get("source"), "type": q["type"], "roles": q["roles"]}
                 q0, r0 = prod.stats["queries"], nat.transport.requests
                 pp.reset(); pn.reset()
-                t0 = time.perf_counter(); want = run(lambda: prod.holds(*params(q, production=True))); t1 = time.perf_counter()
+                if a.reader == "holds":
+                    ask_p, ask_n = (lambda: prod.holds(*params(q, production=True))), (lambda: nat.holds(*params(q)))
+                else:
+                    ask_p = lambda: norm_judgement(prod.judgement(*params(q, production=True)))      # noqa: E731
+                    ask_n = lambda: norm_judgement(nat.judgement(*params(q, production=True)))       # noqa: E731
+                t0 = time.perf_counter(); want = run(ask_p); t1 = time.perf_counter()
                 rec["production"] = {"ms": round((t1 - t0) * 1000, 2), "requests": prod.stats["queries"] - q0,
                                      "sent": pp.sent, "received": pp.received}
-                t0 = time.perf_counter(); got = run(lambda: nat.holds(*params(q))); t1 = time.perf_counter()
+                t0 = time.perf_counter(); got = run(ask_n); t1 = time.perf_counter()
                 rec["native"] = {"ms": round((t1 - t0) * 1000, 2), "requests": nat.transport.requests - r0,
                                  "sent": pn.sent, "received": pn.received}
-                rec["outcome"] = want[0] if want[0] == "refused" else want[1]["status"]
+                rec["outcome"] = want[0] if want[0] == "refused" else want[1]["status" if a.reader == "holds" else "judgement"]
                 if got != want:
                     diffs.append({**rec, "native": got, "production": want})
                 calls.append(rec)

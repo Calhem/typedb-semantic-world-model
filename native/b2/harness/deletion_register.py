@@ -22,12 +22,20 @@ NATIVE = {"visible": "B2.1 (native visible)", "identity": "B2.1 (native identity
           "_supersessions": "B2.1 (wm_listed_replacements)", "decide": "B2.1 for identity links (wm_link_state)",
           "holds": "B2.2a (native holds)", "_answer": "B2.2a (wm_answer, wm_status)",
           "_alternatives": "B2.2a (wm_alternatives)", "_constraint_support": "B2.2a (wm_scope_*_cited, _key)",
-          "_combined": "B2.2a for holds (wm_contribution, wm_combined, wm_combined_cites)"}
+          "_combined": "B2.2a for holds (wm_contribution, wm_combined, wm_combined_cites)",
+          "judgement": "B2.2b (native judgement)", "_class": "B2.2b (wm_canonical_name)",
+          "_judge": "B2.2b for judgement (wm_judged, wm_undecided_reason, wm_not_holding_reason, wm_claim_state)",
+          "_records": "B2.2b (wm_statement, wm_claims, wm_pending)",
+          "_judge_constraints": "B2.2b (wm_scope_*_statement, nested reports)",
+          "_attested_conflicts": "B2.2b (wm_scope_*_contested, wm_scope_*_holders)",
+          "without_attested": "B2.2b (nested reports without attested scopes)",
+          "attested_conflict": "B2.2b (wm_scope_*_holders)", "_slot_rivals": "B2.2b for judgement (wm_declared_rivals)"}
 for names, group, stage in [
     (["holds", "judgement", "value_at", "value_of", "_value", "_question", "_answer", "_combined", "_judge", "_class",
       "_conflicts", "_alternatives", "_constraint_support", "facts_about", "_contents", "_slot_rivals", "history"],
      "core reader paths (model.py, judgement.py mixin)", "B2 integration approved, switch on for one evaluation cycle"),
-    (["without_attested", "attested_conflict", "collection_status"], "judgement.py rules",
+    (["without_attested", "attested_conflict", "collection_status", "_records", "_attested_conflicts",
+      "_judge_constraints"], "judgement.py rules",
      "B2 integration approved, switch on for one evaluation cycle"),
     (["_load", "_level", "_filters", "_world_chain", "_supersessions", "_anchored", "_absent", "_view", "visible",
       "identity", "_identity_links", "_linked_ids", "_selective_identity", "_role_maps", "Identity"], "the loader",

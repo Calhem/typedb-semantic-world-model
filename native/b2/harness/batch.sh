@@ -12,6 +12,9 @@
 # Writes native/b2/results/b22-OUTPREFIX-N.json per batch and native/b2/results/OUTPREFIX-batches.jsonl.
 set -u
 out=$1; size=$2; shift 2
+for f in "$@"; do              # one world per argument: a whole list in one argument would load it all at once
+  case "$f" in *[[:space:]]*) echo "refused: '$f' is not one world (split the list into arguments)"; exit 1;; esac
+done
 D=~/.docker/bin/docker
 cd "$NATIVE"
 export PYTHONPATH=.:native/b2/harness

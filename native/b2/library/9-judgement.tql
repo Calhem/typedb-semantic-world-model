@@ -1,0 +1,103 @@
+# LAYER 9, JUDGEMENT RECORDS (E3-B2.2b). What production's ContentJudgement carries beyond the answer: every claim of a
+# statement with its state, why a statement is undecided or does not hold, and its pending claims. Built on layers 1-7.
+# Same conventions as layer 1. "Mirrors" names the Python reference (src/worldmodel/judgement.py).
+define
+
+# A statement's claims: every visible attestation of its contents (the record's `attestations`).
+fun wm_claims($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { attestation }:
+  match let $c2 in wm_class_of($c, $w, $p, $k);
+  match $a isa attestation (content: $c2);
+  select $a, $w, $k; distinct;
+  match let $d, $kl in wm_seen($a, $w, $k);
+  select $a; distinct;
+  return { $a };
+
+# A claim's state for $p: "superseded" when a replacement $p accepts is visible, else its acceptance ("accepted",
+# "unreviewed", "rejected", "retracted"). Mirrors judgement.py state_of.
+fun wm_claim_state($a: attestation, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match let $d, $kl in wm_seen($a, $w, $k);
+  match let $sup = wm_superseded($a, $w, $p, $k);
+  match
+    { $sup == true; let $s = "superseded"; } or
+    { $sup == false; let $s0 in wm_acceptance($a, $p, $kl); let $s = $s0; };
+  return { $s };
+
+# True when the claim is usable for $p (accepted, a supporting stance, not superseded). Mirrors semantics.py usable.
+fun wm_usable_check($a: attestation, $w: world, $p: string, $k: datetime-tz) -> boolean:
+  match let $d in wm_usable($a, $w, $p, $k);
+  return check;
+
+# True when the claim has begun by $t: no start, or its start's latest bound is by $t; any claim for a timeless question.
+# Mirrors judgement.py undecided (`begun`).
+fun wm_begun($a: attestation, $t: datetime-tz) -> boolean:
+  match
+    { $t == 0001-01-01T00:00:00Z; } or { not { $a has valid-from-earliest $e; }; } or
+    { $a has valid-from-latest $l; $l <= $t; };
+  return check;
+
+# Counts over a statement's claims, in the order production tests them: usable and begun, usable and positive,
+# unreviewed, rejected / retracted / superseded, usable, all. Mirrors judgement.py undecided.
+fun wm_undecided_counts($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { integer, integer, integer, integer, integer, integer }:
+  match let $a in wm_claims($c, $w, $p, $k);
+  match let $s in wm_claim_state($a, $w, $p, $k);
+  match let $u = wm_usable_check($a, $w, $p, $k);
+  match let $b = wm_begun($a, $t);
+  match
+    $a has polarity $pol;
+    { $u == true; let $us = 1; } or { $u == false; let $us = 0; };
+    { $u == true; $b == true; let $nb = 1; } or { $u == true; $b == false; let $nb = 0; } or { $u == false; let $nb = 0; };
+    { $u == true; $pol == true; let $np = 1; } or { $u == true; $pol == false; let $np = 0; } or
+    { $u == false; let $np = 0; };
+    { $s == "unreviewed"; let $nu = 1; } or { $s != "unreviewed"; let $nu = 0; };
+    { $s == "rejected"; let $nx = 1; } or { $s == "retracted"; let $nx = 1; } or { $s == "superseded"; let $nx = 1; } or
+    { $s == "accepted"; let $nx = 0; } or { $s == "unreviewed"; let $nx = 0; };
+    let $one = 1;
+  reduce $nbs = sum($nb), $nps = sum($np), $nus = sum($nu), $nxs = sum($nx), $uss = sum($us), $all = sum($one);
+  return { $nbs, $nps, $nus, $nxs, $uss, $all };
+
+# Why nothing decides the statement at $t (DI-5): "end_unknown", "not_yet_effective", "pending" (the judgement is
+# PENDING, with no reason), "unaccepted", "silent" or "not_supporting". An accepted claim's reason comes first. Mirrors
+# judgement.py undecided.
+fun wm_undecided_reason($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { string }:
+  match let $b, $pp, $uu, $xx, $aa, $all in wm_undecided_counts($c, $w, $p, $k, $t);
+  match
+    { $b > 0; let $r = "end_unknown"; } or
+    { $b == 0; $pp > 0; let $r = "not_yet_effective"; } or
+    { $b == 0; $pp == 0; $uu > 0; let $r = "pending"; } or
+    { $b == 0; $pp == 0; $uu == 0; $xx > 0; let $r = "unaccepted"; } or
+    { $b == 0; $pp == 0; $uu == 0; $xx == 0; $aa > 0; let $r = "silent"; } or
+    { $b == 0; $pp == 0; $uu == 0; $xx == 0; $aa == 0; $all > 0; let $r = "not_supporting"; };
+  return { $r };
+
+# Why a statement that is decided does not hold: "denied" when a claim $p accepts (and has not replaced) denies it,
+# else "ended". Mirrors judgement.py decided.
+fun wm_not_holding_reason($c: proposition, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match let $a in wm_claims($c, $w, $p, $k);
+  match let $s in wm_claim_state($a, $w, $p, $k);
+  match
+    $a has polarity $pol;
+    { $s == "accepted"; $pol == false; let $n = 1; } or { $s == "accepted"; $pol == true; let $n = 0; } or
+    { $s != "accepted"; let $n = 0; };
+  reduce $neg = sum($n);
+  match { $neg > 0; let $r = "denied"; } or { $neg == 0; let $r = "ended"; };
+  return { $r };
+
+# A statement's pending claims: unreviewed by $p, not superseded for $p, with something to say at $t. Mirrors
+# judgement.py pending_of.
+fun wm_pending($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
+  match let $a in wm_claims($c, $w, $p, $k);
+  match
+    let $d, $kl in wm_seen($a, $w, $k);
+    let $u = wm_unreviewed($a, $p, $kl); $u == true;
+    let $s = wm_superseded($a, $w, $p, $k); $s == false;
+    let $v in wm_verdict($a, $t);
+  select $a; distinct;
+  return { $a };
+
+# The name a player is known by in content keys: the smallest name of its identity class. Mirrors identity.py
+# Identity.canonical (the union keeps the smaller root).
+fun wm_canonical_name($x: particular, $w: world, $p: string, $k: datetime-tz) -> string:
+  match let $m in wm_members($x, $w, $p, $k); $m has wm-id $i;
+  reduce $c = min($i);
+  return first $c;
