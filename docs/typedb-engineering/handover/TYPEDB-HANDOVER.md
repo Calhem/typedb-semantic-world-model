@@ -1,5 +1,10 @@
 # TypeDB 3.14.1: engineering handover from the USWM native-semantics work
 
+Revision 7, 2026-12-21 (LABS-1.085). New in this revision: R-10 is raised to a **high-priority driver correctness
+defect**, with a standalone regression test that fails on 3.14.0 (12 of 20 interrupted reads returned partial answers
+without an error), and controls showing that closing a transaction, a transaction timeout, and stopping or killing the
+server raise instead (§3.13).
+
 Revision 6, 2026-12-21 (LABS-1.085). New in this revision: concurrent memory of a complete native reader compared with
 the Python reader under the same workload, with live and allocator-kept memory separated (§3.12), and a driver item:
 closing the Python driver during a read ends the result early without an error (§3.13).
@@ -64,9 +69,11 @@ and some suspected causes from v2 are withdrawn (§3.7).
    and over 2.15 GB at 8. Most of that is freed memory that glibc keeps: 3-8 times the live heap, returned by
    `malloc_trim`. Why the native reader's live memory (200-600 MB) is larger is **not** established. We do not
    attribute it to TL-P-9 without a demonstration.
-7. **Driver item R-10 (§3.13, new, confirmed).** typedb-driver 3.14.0 for Python: closing the driver while a result is
-   read ends the read early **without an error** (31 or 4,770 rows of 9,216). A wrong answer can follow. When the
-   server is killed instead, the driver raises an error.
+7. **Driver item R-10 (§3.13): high-priority correctness defect, confirmed.** typedb-driver 3.14.0 for Python:
+   closing the driver while a result is read can end the read early **without an error**, with the ordinary
+   `with driver.transaction(...)` pattern. Regression test: 12 of 20 interrupted reads returned between 6,945 and
+   39,901 of 40,000 rows as if complete. Closing the transaction, a transaction timeout, and stopping or killing the
+   server raised an error instead, every time the read was cut short. A wrong answer can follow.
 8. **Positive.** The whole USWM judgement semantics is expressible in TypeQL 3.14.1 functions and gives the same
    answers as the reference implementation. Several operations are 2-4× faster natively, with 1-3 round trips
    instead of 8-128.
@@ -777,21 +784,37 @@ Both forms return the same answers, and both agree with the direct evaluation in
   concurrent function-heavy reads fail one query and not the server (as §3.5)?
 
 ### 3.13 R-10: closing the Python driver during a read ends the result early, without an error (driver 3.14.0)
-- **Reproduction:** `repro/R-10/stream_close.py`, generic: one entity type and 96 instances, a 9,216-row cross
-  product read with `as_concept_rows()`. It needs `typedb-driver` 3.14.0.
-  - **Close:** a timer thread calls `driver.close()` 20-130 ms into the read. Two of 11 interrupted reads ended early,
-    at 4,770 and 31 rows, **without an exception**. The others had finished before the close.
-  - **Kill:** with `--kill-cmd`, the server is killed mid-read instead (160,000 rows). All 4 interrupted reads raised
-    `The connection has been closed unexpectedly`.
-  - Verbatim output: `result-close-3.14.0.txt`, `result-kill-3.14.0.txt`.
-- **Why it matters.** Code that reads a result to the end cannot tell a short result from a complete one. In USWM's
-  native reader this produced wrong answers: "not yet known" where the full result decided the question, in 3 of
-  200 calls interrupted this way.
-- **Our workaround.** After a read, the client checks `driver.is_open()` and refuses the answer if the driver
-  closed. Afterwards, 0 wrong answers in 200 interrupted calls.
-- **Classification:** confirmed driver defect, moderate. It needs a concurrent close, which in an application usually
-  means shutdown or a supervisor closing connections. **Question:** should the iterator raise when the driver closes
-  under it?
+**Classification: confirmed driver correctness defect, high priority.** A caller cannot tell a short result from a
+complete one, so a partial answer is taken as the answer.
+
+- **Regression test:** `repro/R-10/regression_test.py`. It is generic and needs only `typedb-driver` 3.14.0 and a
+  disposable server. One entity type, 200 instances, a 40,000-row cross product, each read with the ordinary pattern
+  `with driver.transaction(db, READ) as tx: ... as_concept_rows()`. Another thread interrupts at a random point
+  within the uninterrupted read time (226 ms). It **exits 1 while the defect is present** and 0 once every
+  interrupted read either completes or raises. Verbatim result: `result-regression-3.14.0.txt`.
+
+  | Interruption | Completed | Raised | **Partial, no error** |
+  |---|---|---|---|
+  | `Driver.close()` | 8 | 0 | **12** (6,945 to 39,901 of 40,000 rows) |
+  | `Transaction.close()` (control) | 6 | 14 | 0 |
+  | transaction timeout (control) | 3 | 17 | 0 |
+
+- **Server stop and kill (controls).** Also tested in a wider probe of 20 interruptions per case: stopping or killing
+  the server mid-read always raised an error, or the read had already finished. The earlier minimal reproduction,
+  `repro/R-10/stream_close.py` (close: `result-close-3.14.0.txt`; kill: `result-kill-3.14.0.txt`), shows the same.
+- **Why it matters.** A reader that reads to the end and then decides cannot know the answer was cut. In USWM's native
+  reader this produced wrong answers ("not yet known" where the full result decided the question) in 3 of 200 calls
+  interrupted this way. USWM's production read path uses the same pattern and, in the same probe, returned a partial
+  answer as complete in 9 of 20 reads interrupted by `Driver.close()`.
+- **When it happens.** It needs a driver closed while another thread reads: an application shutting down, a
+  supervisor or connection pool closing connections, or a test harness. A single-threaded program that closes the
+  driver only after its reads is not exposed.
+- **Our workaround.** After each read, the client checks `driver.is_open()` and refuses the answer if the driver has
+  closed. Closing is final, so a read cut short by a close is always refused (a complete read whose driver closed
+  just afterwards is refused too: a lost answer, never a wrong one). In 100 interrupted reads with the workaround,
+  0 partial answers were accepted.
+- **Request.** The iterator should raise when the driver is closed under it, as it already does when the transaction
+  is closed or the server goes away. Until then, `is_open()` after each read is a usable check.
 
 ## 4. Language and engine items TL-1 to TL-9 and TL-P-2, TL-P-3 (re-verified on 3.14.1)
 

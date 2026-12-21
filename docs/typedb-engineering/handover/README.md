@@ -4,7 +4,7 @@ Start with **`TYPEDB-HANDOVER.md`**. It is self-contained: findings, verbatim er
 classification, and observed facts kept apart from suspected causes.
 
 Everything here runs with **Python 3.9+ (standard library only)** against a **disposable** TypeDB 3.14.1 server
-over its HTTP API. The exceptions are `tools/import_driver.py` and `repro/R-10/stream_close.py`, which need
+over its HTTP API. The exceptions are `tools/import_driver.py` and the scripts in `repro/R-10/`, which need
 `typedb-driver` 3.14. Some
 reproductions terminate or OOM-kill the server.
 
@@ -34,7 +34,7 @@ Expect about 40% of runs to end with `died`. The server log will show
 | `repro/TL-P-6/heap/` | **start here for memory and function cost**: generic reproduction of TL-P-9, heap probe, soaks, results, its own README |
 | `repro/TL-P-8/` | second server panic (`immediate_executor.rs:318:51`): `NOTE.md`, `full/` (standalone schema, data, query, reductions), stored-judgement reductions, results. `extract.py` and `make_data.py` used USWM code only to generate the data |
 | `repro/pipelines/` | a rule written as small functions and as one multi-stage function body: `pipelines.py`, checked answers and timings (§3.11) |
-| `repro/R-10/` | closing the Python driver during a read ends it early without an error: `stream_close.py` (needs `typedb-driver` 3.14.0), verbatim results (§3.13) |
+| `repro/R-10/` | **high priority**: closing the Python driver during a read ends it early without an error. `regression_test.py` (exits 1 while the defect is present), `stream_close.py` (minimal reproduction), verbatim results; all need `typedb-driver` 3.14.0 (§3.13) |
 | `repro/TL-P-10/` | a function body narrows its argument type: script and verbatim result (uses `TL-P-6/heap/start.sh`) |
 | `repro/TL-1` … `TL-9`, `TL-P-2`, `TL-P-3` | `probe.tqlx` (run with `tools/probe.py`) and `result-3.14.1.txt` (verbatim) |
 | `perf/` | `data/<set>/` datasets (schema with functions, data as one insert, counts); `plans/` timing plans (made by `make_plans.py`); `queries/`; `results/` (`timings*.jsonl`, batch outputs); `positive/` queries of the positive findings |

@@ -1,0 +1,17 @@
+typedb-driver regression R-10: 40000 rows, uninterrupted read 226 ms
+  driver-close: 35537 of 40000 rows returned without an error
+  driver-close: 39901 of 40000 rows returned without an error
+  driver-close: 39521 of 40000 rows returned without an error
+  driver-close: 35617 of 40000 rows returned without an error
+  driver-close: 16896 of 40000 rows returned without an error
+  driver-close: 27674 of 40000 rows returned without an error
+  driver-close: 11521 of 40000 rows returned without an error
+  driver-close: 6945 of 40000 rows returned without an error
+  driver-close: 24865 of 40000 rows returned without an error
+  driver-close: 24654 of 40000 rows returned without an error
+  driver-close: 28643 of 40000 rows returned without an error
+  driver-close: 35169 of 40000 rows returned without an error
+driver-close  {'complete': 8, 'raised': 0, 'SILENT': 12}
+tx-close      {'complete': 6, 'raised': 14, 'SILENT': 0}
+tx-timeout    {'complete': 3, 'raised': 17, 'SILENT': 0}
+FAIL: interrupted reads returned partial answers without an error
