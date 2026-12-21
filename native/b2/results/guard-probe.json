@@ -1,0 +1,2804 @@
+{
+ "server": "wm-b2-mem",
+ "rows_full": 40000,
+ "uninterrupted_ms": {
+  "native": 523,
+  "native-unguarded": 577,
+  "production": 243
+ },
+ "trials": [
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 321,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 326,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 440,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 290,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "Interrupted: the connection closed while the answer was read; it may be incomplete",
+   "kind": "refused-by-guard"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 117,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 53,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 239,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "Interrupted: the connection closed while the answer was read; it may be incomplete",
+   "kind": "refused-by-guard"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 102,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 156,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "Interrupted: the connection closed while the answer was read; it may be incomplete",
+   "kind": "refused-by-guard"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 362,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 373,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 119,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 422,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 241,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 383,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 328,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 139,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 226,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 402,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native",
+   "delay_ms": 315,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "Interrupted: the connection closed while the answer was read; it may be incomplete",
+   "kind": "refused-by-guard"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 504,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 124,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 427,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 441,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 255,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 373,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 364,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 477,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 226,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 510,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 387,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 241,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 492,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 417,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 295,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 154,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 503,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 196,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 355,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "native-unguarded",
+   "delay_ms": 314,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 109,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 182,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 184,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 53,
+   "timeout_ms": null,
+   "rows": 15713,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 198,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 43,
+   "timeout_ms": null,
+   "rows": 14369,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 172,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 114,
+   "timeout_ms": null,
+   "rows": 28409,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 44,
+   "timeout_ms": null,
+   "rows": 13036,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 178,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 64,
+   "timeout_ms": null,
+   "rows": 18178,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 113,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 35,
+   "timeout_ms": null,
+   "rows": 9201,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 131,
+   "timeout_ms": null,
+   "rows": 37409,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 40,
+   "timeout_ms": null,
+   "rows": 10625,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 197,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 103,
+   "timeout_ms": null,
+   "rows": 28577,
+   "error": null,
+   "kind": "silent"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 137,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 67,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "driver-close",
+   "path": "production",
+   "delay_ms": 202,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 175,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 139,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 426,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 110,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 456,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 328,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 145,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 412,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 159,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 245,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 400,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 133,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 361,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 69,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 158,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 187,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 418,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 162,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 332,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native",
+   "delay_ms": 178,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 485,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 277,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 435,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 273,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 324,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 129,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 498,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 507,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 90,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 276,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 450,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 470,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 214,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 229,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 223,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 264,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 483,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 310,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 406,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "native-unguarded",
+   "delay_ms": 407,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 97,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 208,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 161,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 69,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 96,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 199,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 189,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 179,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 61,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 93,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 214,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 216,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 144,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 116,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 141,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 161,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 123,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 154,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 90,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The transaction is closed and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-close",
+   "path": "production",
+   "delay_ms": 101,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 117,
+   "timeout_ms": 310,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 455,
+   "timeout_ms": 360,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 134,
+   "timeout_ms": 314,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 54,
+   "timeout_ms": 402,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 398,
+   "timeout_ms": 386,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 301,
+   "timeout_ms": 161,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 170,
+   "timeout_ms": 267,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 295,
+   "timeout_ms": 223,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 247,
+   "timeout_ms": 222,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 262,
+   "timeout_ms": 402,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 343,
+   "timeout_ms": 364,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 381,
+   "timeout_ms": 363,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 459,
+   "timeout_ms": 185,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 117,
+   "timeout_ms": 197,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 208,
+   "timeout_ms": 357,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 203,
+   "timeout_ms": 171,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 386,
+   "timeout_ms": 339,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 52,
+   "timeout_ms": 141,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 184,
+   "timeout_ms": 119,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native",
+   "delay_ms": 243,
+   "timeout_ms": 230,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 416,
+   "timeout_ms": 199,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 308,
+   "timeout_ms": 320,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 306,
+   "timeout_ms": 298,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 237,
+   "timeout_ms": 441,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 271,
+   "timeout_ms": 367,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 432,
+   "timeout_ms": 428,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 361,
+   "timeout_ms": 367,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 419,
+   "timeout_ms": 201,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 468,
+   "timeout_ms": 134,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 355,
+   "timeout_ms": 245,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 314,
+   "timeout_ms": 315,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 135,
+   "timeout_ms": 249,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 240,
+   "timeout_ms": 333,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 88,
+   "timeout_ms": 196,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 111,
+   "timeout_ms": 193,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 224,
+   "timeout_ms": 323,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 99,
+   "timeout_ms": 343,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 236,
+   "timeout_ms": 365,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 158,
+   "timeout_ms": 134,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "native-unguarded",
+   "delay_ms": 317,
+   "timeout_ms": 436,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 155,
+   "timeout_ms": 143,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 166,
+   "timeout_ms": 159,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 81,
+   "timeout_ms": 156,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 60,
+   "timeout_ms": 70,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 89,
+   "timeout_ms": 64,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 164,
+   "timeout_ms": 153,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 94,
+   "timeout_ms": 72,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 92,
+   "timeout_ms": 133,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 85,
+   "timeout_ms": 171,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 27,
+   "timeout_ms": 189,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 26,
+   "timeout_ms": 117,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 48,
+   "timeout_ms": 160,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 206,
+   "timeout_ms": 62,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 210,
+   "timeout_ms": 102,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 164,
+   "timeout_ms": 116,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 87,
+   "timeout_ms": 49,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 68,
+   "timeout_ms": 184,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 58,
+   "timeout_ms": 66,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 143,
+   "timeout_ms": 153,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "tx-timeout",
+   "path": "production",
+   "delay_ms": 129,
+   "timeout_ms": 161,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV17] Operation failed: transaction timeout.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 103,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 179,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 214,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 221,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 393,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 407,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 278,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 199,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 466,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 158,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 392,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 152,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 387,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 470,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 214,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 344,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 208,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 242,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 223,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native",
+   "delay_ms": 279,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 69,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 241,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 377,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 281,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 100,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 79,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 329,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 203,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 429,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 250,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 226,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 445,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 484,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 232,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 354,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 260,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 481,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 424,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 249,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "native-unguarded",
+   "delay_ms": 231,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 167,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 190,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 82,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 214,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 104,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 82,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 212,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 108,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 129,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 149,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 92,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 53,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 112,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 116,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 137,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 40,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 84,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 65,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 125,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-stop",
+   "path": "production",
+   "delay_ms": 45,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: [TSV13] Execution interrupted by a concurrent transaction close.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 371,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 195,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 149,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 99,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 198,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 173,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 459,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 356,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 362,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 228,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 151,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 388,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 264,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 361,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 127,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 250,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 406,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 431,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 279,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native",
+   "delay_ms": 93,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 456,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 503,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 339,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 156,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 217,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 113,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 284,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 429,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 502,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 447,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 426,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 484,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 254,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 197,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 185,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 153,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 335,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 279,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 111,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "native-unguarded",
+   "delay_ms": 330,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 143,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 149,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 161,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 157,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 184,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 158,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 74,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 192,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 49,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 44,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 80,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 159,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 40,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 218,
+   "timeout_ms": null,
+   "rows": 40000,
+   "error": null,
+   "kind": "complete"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 28,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 26,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 44,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 139,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 113,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  },
+  {
+   "mode": "server-kill",
+   "path": "production",
+   "delay_ms": 202,
+   "timeout_ms": null,
+   "rows": null,
+   "error": "TypeDBDriverException: The connection has been closed unexpectedly and no further operation is allowed.",
+   "kind": "raised"
+  }
+ ],
+ "summary": {
+  "driver-close/native": {
+   "complete": 1,
+   "raised": 15,
+   "refused-by-guard": 4,
+   "silent": 0
+  },
+  "driver-close/native-unguarded": {
+   "complete": 5,
+   "raised": 15,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "driver-close/production": {
+   "complete": 7,
+   "raised": 4,
+   "refused-by-guard": 0,
+   "silent": 9
+  },
+  "tx-close/native": {
+   "complete": 0,
+   "raised": 20,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "tx-close/native-unguarded": {
+   "complete": 7,
+   "raised": 13,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "tx-close/production": {
+   "complete": 10,
+   "raised": 10,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "tx-timeout/native": {
+   "complete": 0,
+   "raised": 20,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "tx-timeout/native-unguarded": {
+   "complete": 2,
+   "raised": 18,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "tx-timeout/production": {
+   "complete": 8,
+   "raised": 12,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "server-stop/native": {
+   "complete": 2,
+   "raised": 18,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "server-stop/native-unguarded": {
+   "complete": 4,
+   "raised": 16,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "server-stop/production": {
+   "complete": 3,
+   "raised": 17,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "server-kill/native": {
+   "complete": 1,
+   "raised": 19,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "server-kill/native-unguarded": {
+   "complete": 6,
+   "raised": 14,
+   "refused-by-guard": 0,
+   "silent": 0
+  },
+  "server-kill/production": {
+   "complete": 6,
+   "raised": 14,
+   "refused-by-guard": 0,
+   "silent": 0
+  }
+ },
+ "guard_passes": true
+}
