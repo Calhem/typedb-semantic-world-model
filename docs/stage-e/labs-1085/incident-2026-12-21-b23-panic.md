@@ -1,4 +1,4 @@
-# Incident: experimental server panic during B2.3 development (2026-12-21)
+# Incident: experimental server panics during B2.3 development (2026-12-21)
 
 **What happened.** At 14:56:23 UTC the experimental server `wm-b2-mem` (TypeDB CE 3.14.1, 2.5 GiB limit) stopped with
 exit code 1. It was not killed for memory (`OOMKilled` false; the watchdog's last reading was 476 MB). The server log
@@ -26,3 +26,21 @@ reproductions. It was not run again.
 - The experimental server was restarted through the launcher. Its five stress-world databases were intact.
 - The interrupted test run left one test database of its own, which was deleted. The guard suite was then run again.
 - Nothing was committed from the draft.
+
+## Second panic, with the workaround in place: B2.3 stopped
+
+**What happened.** At 15:16:03 UTC the experimental server panicked again at the same site
+(`executor/instruction/checker.rs:493:83`). Exit code 1; not OOM-killed (watchdog peak 308 MB).
+
+**What was running.** The value readers had been rewritten to follow TL-P-1's workaround. In a six-question smoke test
+on one stress world, the first question matched production. The server panicked on the second: a value question asked
+from the value's side, such as what is at a place. That form keeps a slot's holders to the question's own players
+inside a generated helper function.
+
+**What this means.** TL-P-1's documented workaround does not cover every query shape. The trigger is not isolated, and
+was not run again. Isolating it would mean crashing a disposable server on purpose. **B2.3 is stopped for the owner's
+decision.** The draft native value readers are not committed.
+
+**State afterwards.**
+- The retained server `wm-typedb` is unaffected: running, not OOM-killed.
+- The experimental server is left stopped. Its databases are disposable copies of fixture worlds.
