@@ -69,3 +69,43 @@ def test_native_identity_only_arranges_typedb_answers():
     assert i.members("a") == ["a", "b"] and i.canonical("b") == "a" and i.members("z") == ["z"]
     assert i.proposed == [("p1", "b", "c")] and i.conflicts == []
     assert i.links == [{"same": ["a", "b"], "judgement": "established", "support": ["s1"], "depth": 0, "merges": True}]
+
+
+def test_transport_refuses_an_answer_read_on_a_closed_connection():
+    """R-10: the driver ends a stream early, without an error, when it is closed during the read. The transport refuses
+    any answer whose connection closed by the end of the read."""
+    import pytest
+    from native.b2.transport import DriverTransport, Interrupted
+
+    class Rows:
+        def is_concept_rows(self):
+            return True
+
+        def as_concept_rows(self):
+            return iter(())                     # a stream the close ended early: no rows, no error
+
+    class Tx:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def query(self, text):
+            return type("Q", (), {"resolve": lambda s: Rows()})()
+
+    class Driver:
+        open = True
+
+        def transaction(self, db, kind):
+            return Tx()
+
+        def is_open(self):
+            return self.open
+
+    d = Driver()
+    t = DriverTransport(d, "db")
+    assert t.ask("match ...;") == []
+    d.open = False
+    with pytest.raises(Interrupted):
+        t.ask("match ...;")

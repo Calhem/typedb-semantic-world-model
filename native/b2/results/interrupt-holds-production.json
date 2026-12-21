@@ -1,0 +1,22 @@
+{
+ "path": "production",
+ "fixtures": [
+  "nx-constraints",
+  "e2-f-disputes",
+  "nx-random-8",
+  "e2-x-lab-1",
+  "nx-identity-10"
+ ],
+ "interrupted": 200,
+ "raised": 43,
+ "returned": 2,
+ "returned_wrong": [],
+ "finished_before_close": 155,
+ "errors": {
+  "TypeDBDriverException: Didn't receive any server responses for the query.": 16,
+  "TypeDBDriverException: The transaction is closed and no further operation is allowed.": 16,
+  "TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.": 7,
+  "TypeDBDriverException: Channel is closed.": 4
+ },
+ "state": "running oom=false exit=0"
+}

@@ -1,0 +1,23 @@
+{
+ "mode": "kill",
+ "fixtures": [
+  "nx-constraints",
+  "e2-f-disputes",
+  "nx-random-8",
+  "e2-x-lab-1",
+  "nx-identity-10"
+ ],
+ "container": "wm-b2-mem",
+ "build": "canonical",
+ "state_before": "running oom=false exit=0",
+ "started": "2026-12-21T10:06:43Z",
+ "calls_planned": 300,
+ "kills": 10,
+ "interrupted": 10,
+ "wrong_before": 0,
+ "wrong_after": 0,
+ "checked_after": 430,
+ "state": "running oom=false exit=0",
+ "finished": "2026-12-21T10:09:18Z",
+ "state_after": "running oom=false exit=0"
+}

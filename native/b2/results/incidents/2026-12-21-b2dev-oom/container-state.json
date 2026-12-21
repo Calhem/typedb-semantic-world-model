@@ -1,0 +1,18 @@
+{
+ "name": "/wm-b2-dev",
+ "state": {
+  "Status": "exited",
+  "Running": false,
+  "Paused": false,
+  "Restarting": false,
+  "OOMKilled": true,
+  "Dead": false,
+  "Pid": 0,
+  "ExitCode": 137,
+  "Error": "",
+  "StartedAt": "2026-12-21T10:17:10.709928921Z",
+  "FinishedAt": "2026-12-21T10:22:27.911219471Z"
+ },
+ "memory_limit": 1073741824,
+ "image": "typedb/typedb:3.14.1@sha256:d39d4f29eb571ee856cb221e8175b76dcb96dfa39939ebde5360cffa0e5bb680"
+}

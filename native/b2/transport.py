@@ -25,6 +25,10 @@ def value(concept):
     return concept.try_get_iid()
 
 
+class Interrupted(RuntimeError):
+    """The connection was closed while an answer was being read: the answer may be incomplete, so it is refused."""
+
+
 class DriverTransport:
     """ask(text) -> list of {variable: value}. `requests` counts queries sent; `ms` keeps each one's time."""
 
@@ -39,8 +43,17 @@ class DriverTransport:
             answer = tx.query(text).resolve()
             out = [{k: value(r.get(k)) for k in r.column_names()} for r in answer.as_concept_rows()] \
                 if answer.is_concept_rows() else []
+        self._complete()
         self.ms.append((time.perf_counter() - t0) * 1000)
         return out
+
+    def _complete(self):
+        """typedb-driver 3.14.0 (Python): closing the driver while a result stream is read ends the stream early
+        WITHOUT an error (register R-10). A stream that ended because the connection closed is therefore refused.
+        Closing after a complete read is refused too: a lost answer, never a wrong one. A server that stops mid-stream
+        raises in the driver itself."""
+        if not self.driver.is_open():
+            raise Interrupted("the connection closed while the answer was read; it may be incomplete")
 
     def documents(self, text):
         """The answers of a `fetch` query, as Python dicts and lists (times as ISO text: see parse_datetime)."""
@@ -48,6 +61,7 @@ class DriverTransport:
         self.requests += 1
         with self.driver.transaction(self.database, TransactionType.READ) as tx:
             out = list(tx.query(text).resolve().as_concept_documents())
+        self._complete()
         self.ms.append((time.perf_counter() - t0) * 1000)
         return out
 

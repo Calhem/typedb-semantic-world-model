@@ -12,6 +12,8 @@ The experimental readers are disabled by default. Production code, schema and fr
 | [b2.0.md](b2.0.md) | B2.0: the native reader module, the driver transport checked against production, and the deletion register |
 | [b2.1.md](b2.1.md) | B2.1: native `visible` and `identity`; correctness, cost, stress gates, deletion register |
 | [b2.2.md](b2.2.md) | B2.2a: native `holds` (8,974 questions, 0 different); **B2 stopped for review**: the experimental server was killed for memory at 8 clients |
+| [decision-2026-12-21-b2.2a.md](decision-2026-12-21-b2.2a.md) | Owner decision: `holds` accepted; controlled 8-client retest at 2.5 GB; 4 clients as the experimental ceiling |
+| [incident-2026-12-21-b2dev-oom.md](incident-2026-12-21-b2dev-oom.md) | A 1 GiB test server killed for memory while loading fixtures; **B2 stopped for review**; nothing retained affected |
 | `docs/stage-e/labs-1084/typedb-findings-register.md` | the findings register: R-1 updated, I-1 added |
 
 **Schema compatibility (SYR16): closed.** The owner chose option C: production keeps the role name `value`, and TypeDB

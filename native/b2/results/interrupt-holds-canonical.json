@@ -1,0 +1,152 @@
+{
+ "path": "native",
+ "fixtures": [
+  "nx-constraints",
+  "e2-f-disputes",
+  "nx-random-8",
+  "e2-x-lab-1",
+  "nx-identity-10"
+ ],
+ "interrupted": 200,
+ "raised": 66,
+ "returned": 8,
+ "returned_wrong": [
+  {
+   "call": {
+    "q": {
+     "answer": {
+      "alternatives": [],
+      "conflicts": [],
+      "constraint_support": [],
+      "evidence": [
+       {
+        "attestation": "l-yard",
+        "attester": "ana",
+        "basis": "testimony",
+        "end": null,
+        "polarity": true,
+        "recorded_at": "2030-01-01T00:00:40+00:00",
+        "stance": "asserts",
+        "start": [
+         "2026-11-01T09:00:00+00:00",
+         "2026-11-01T09:00:00+00:00"
+        ],
+        "superseded_by_source": [],
+        "world": "w"
+       }
+      ],
+      "holds": false,
+      "status": "INFERRED",
+      "support": [
+       "l-yard"
+      ]
+     },
+     "as_of": null,
+     "perspective": "system",
+     "roles": {
+      "located": [
+       "crate-x"
+      ],
+      "place": [
+       "dock"
+      ]
+     },
+     "source": "generated",
+     "t": "2026-11-06T09:00:01+00:00",
+     "timeless": false,
+     "type": "located-at",
+     "world": "w"
+    },
+    "fixture": "nx-constraints",
+    "db": "b1-nx-constraints-d72ce1c5"
+   },
+   "ms": 199.2,
+   "close_at_ms": 194.6,
+   "got": "{\"alternatives\": [], \"conflicts\": [], \"constraint_support\": [], \"evidence\": [], \"holds\": null, \"status\": \"NOT_YET_KNOWN\", \"support\": [], \"value_sides\": [], \"values\": []}",
+   "want": "{\"alternatives\": [], \"conflicts\": [], \"constraint_support\": [], \"evidence\": [{\"attestation\": \"l-yard\", \"attester\": \"ana\", \"basis\": \"testimony\", \"end\": null, \"polarity\": true, \"recorded_at\": \"datetime.datetime(2030, 1, 1, 0, 0, 40, tzinfo=datetime.timezone.utc)\", \"stance\": \"asserts\", \"start\": {\"earliest\": \"datetime.datetime(2026, 11, 1, 9, 0, tzinfo=datetime.timezone.utc)\", \"latest\": \"datetime.datetime(2026, 11, 1, 9, 0, tzinfo=datetime.timezone.utc)\"}, \"superseded_by_source\": [], \"world\": \"w\"}], \"holds\": false, \"status\": \"INFERRED\", \"support\": [\"l-yard\"], \"value_sides\": [], \"values\": []}"
+  },
+  {
+   "call": {
+    "q": {
+     "answer": {
+      "alternatives": [],
+      "conflicts": [],
+      "constraint_support": [],
+      "evidence": [],
+      "holds": null,
+      "status": "UNKNOWN",
+      "support": []
+     },
+     "as_of": "2030-01-01T00:01:11+00:00",
+     "perspective": "system",
+     "roles": {
+      "part": [
+       "u2"
+      ],
+      "whole": [
+       "u3"
+      ]
+     },
+     "source": "generated",
+     "t": "2026-11-12T09:00:00+00:00",
+     "timeless": false,
+     "type": "part-of",
+     "world": "w"
+    },
+    "fixture": "nx-random-8",
+    "db": "b1-nx-random-8-405dbd2e"
+   },
+   "ms": 80.5,
+   "close_at_ms": 75.8,
+   "got": "{\"alternatives\": [], \"conflicts\": [], \"constraint_support\": [], \"evidence\": [], \"holds\": null, \"status\": \"NOT_YET_KNOWN\", \"support\": [], \"value_sides\": [], \"values\": []}",
+   "want": "{\"alternatives\": [], \"conflicts\": [], \"constraint_support\": [], \"evidence\": [], \"holds\": null, \"status\": \"UNKNOWN\", \"support\": [], \"value_sides\": [], \"values\": []}"
+  },
+  {
+   "call": {
+    "q": {
+     "answer": {
+      "alternatives": [
+       "s42"
+      ],
+      "conflicts": [],
+      "constraint_support": [],
+      "evidence": [],
+      "holds": null,
+      "status": "UNKNOWN",
+      "support": []
+     },
+     "as_of": null,
+     "perspective": "system",
+     "roles": {
+      "class": [
+       "cat-cold"
+      ],
+      "classified": [
+       "b9"
+      ]
+     },
+     "source": "generated",
+     "t": "2026-11-02T09:00:01+00:00",
+     "timeless": false,
+     "type": "classified-as",
+     "world": "w"
+    },
+    "fixture": "nx-identity-10",
+    "db": "b1-nx-identity-10-bf91e9ab"
+   },
+   "ms": 118.6,
+   "close_at_ms": 117.3,
+   "got": "{\"alternatives\": [\"s42\"], \"conflicts\": [], \"constraint_support\": [], \"evidence\": [], \"holds\": null, \"status\": \"NOT_YET_KNOWN\", \"support\": [], \"value_sides\": [], \"values\": []}",
+   "want": "{\"alternatives\": [\"s42\"], \"conflicts\": [], \"constraint_support\": [], \"evidence\": [], \"holds\": null, \"status\": \"UNKNOWN\", \"support\": [], \"value_sides\": [], \"values\": []}"
+  }
+ ],
+ "finished_before_close": 126,
+ "errors": {
+  "TypeDBDriverException: Unable to connect to TypeDB server(s).\nInitially configured addresses: [127.0.0.": 28,
+  "TypeDBDriverException: Didn't receive any server responses for the query.": 27,
+  "TypeDBDriverException: Channel is closed.": 7,
+  "TypeDBDriverException: The transaction is closed and no further operation is allowed.": 3,
+  "MalformedModuleRecordError: database 'b1-e2-f-disputes-d66af977' cannot be read by worldmodel 0.1.0 (compati": 1
+ },
+ "state": "running oom=false exit=0"
+}

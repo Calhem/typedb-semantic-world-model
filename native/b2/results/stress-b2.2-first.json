@@ -1,0 +1,90 @@
+{
+ "mode": "first",
+ "fixtures": [
+  "nx-constraints",
+  "e2-f-disputes",
+  "nx-random-8",
+  "e2-x-lab-1",
+  "nx-identity-10"
+ ],
+ "container": "wm-b2-mem",
+ "build": "canonical",
+ "state_before": "running oom=false exit=0",
+ "started": "2026-12-21T10:09:18Z",
+ "calls_planned": 300,
+ "runs": [
+  {
+   "run": 0,
+   "reader": "holds",
+   "fixture": "e2-x-lab-1",
+   "first_ms": 628.0,
+   "warm_ms": [
+    222.1,
+    203.5,
+    204.5,
+    204.8,
+    208.2
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 1,
+   "reader": "holds",
+   "fixture": "e2-x-lab-1",
+   "first_ms": 601.8,
+   "warm_ms": [
+    216.8,
+    210.0,
+    211.1,
+    225.1,
+    218.0
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 2,
+   "reader": "holds",
+   "fixture": "e2-x-lab-1",
+   "first_ms": 556.0,
+   "warm_ms": [
+    205.8,
+    207.6,
+    241.6,
+    224.1,
+    221.9
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 3,
+   "reader": "holds",
+   "fixture": "e2-x-lab-1",
+   "first_ms": 567.3,
+   "warm_ms": [
+    219.6,
+    207.9,
+    209.7,
+    226.9,
+    204.4
+   ],
+   "wrong": 0
+  },
+  {
+   "run": 4,
+   "reader": "holds",
+   "fixture": "e2-x-lab-1",
+   "first_ms": 549.0,
+   "warm_ms": [
+    217.3,
+    223.4,
+    249.9,
+    206.0,
+    216.9
+   ],
+   "wrong": 0
+  }
+ ],
+ "state": "running oom=false exit=0",
+ "finished": "2026-12-21T10:09:52Z",
+ "state_after": "running oom=false exit=0"
+}
