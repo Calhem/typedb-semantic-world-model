@@ -5,6 +5,7 @@ The experimental readers are disabled by default. Production code, schema and fr
 
 | Record | What it is |
 |---|---|
+| [../e3-architectural-objective.md](../e3-architectural-objective.md) | **the E3 architectural objective** (owner, 2026-12-21): a TypeDB world model with no mandatory Python dependency for semantic reasoning |
 | [incident-2026-12-17-oom.md](incident-2026-12-17-oom.md) | the retained server's out-of-memory kill, its restart, the read-only verification of its 15 databases, how it relates to R-1, and the **memory budget** for all later experiments |
 | [retained-verification/](retained-verification/) | the verification scripts' outputs, and `retained_verify.py` |
 | `native/b2/membudget.py` | checks the memory budget before an experiment container starts |
@@ -14,6 +15,8 @@ The experimental readers are disabled by default. Production code, schema and fr
 | [b2.2.md](b2.2.md) | B2.2a: native `holds` (8,974 questions, 0 different); **B2 stopped for review**: the experimental server was killed for memory at 8 clients |
 | [decision-2026-12-21-b2.2a.md](decision-2026-12-21-b2.2a.md) | Owner decision: `holds` accepted; controlled 8-client retest at 2.5 GB; 4 clients as the experimental ceiling |
 | [incident-2026-12-21-b2dev-oom.md](incident-2026-12-21-b2dev-oom.md) | A 1 GiB test server killed for memory while loading fixtures; **B2 stopped for review**; nothing retained affected |
+| [decision-2026-12-21-b2.2b.md](decision-2026-12-21-b2.2b.md) | the owner's decision after B2.2: accepted as experimental; B2.3 proceeds; the production guard correction goes on a separate branch |
+| [incident-2026-12-21-b23-panic.md](incident-2026-12-21-b23-panic.md) | An experimental server panic during B2.3 development: a recurrence of the known engine defect TL-P-1 (a draft query broke its workaround); nothing retained affected |
 | `docs/stage-e/labs-1084/typedb-findings-register.md` | the findings register: R-1 updated, I-1 added |
 
 **Schema compatibility (SYR16): closed.** The owner chose option C: production keeps the role name `value`, and TypeDB
