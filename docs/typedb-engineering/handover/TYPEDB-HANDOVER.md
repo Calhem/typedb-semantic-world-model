@@ -1,5 +1,9 @@
 # TypeDB 3.14.1: engineering handover from the USWM native-semantics work
 
+Revision 6, 2026-12-21 (LABS-1.085). New in this revision: concurrent memory of a complete native reader compared with
+the Python reader under the same workload, with live and allocator-kept memory separated (§3.12), and a driver item:
+closing the Python driver during a read ends the result early without an error (§3.13).
+
 Revision 5, 2026-12-17 (LABS-1.083). New in this revision: multi-stage function bodies are documented with a generic,
 runnable example (§3.11), and the cost of relying on plain function calls alone is measured on real questions, where first-run times of the same question varied by up to 180 times (§3.11).
 
@@ -55,7 +59,15 @@ and some suspected causes from v2 are withdrawn (§3.7).
 5. **TL-P-8, a second server panic (CONFIRMED engine defect, high).** `immediate_executor.rs:318:51`, index out
    of bounds, when a recursive function is evaluated twice in one conjunction and joined with `is` (§2b, added
    2026-12-16).
-6. **Positive.** The whole USWM judgement semantics is expressible in TypeQL 3.14.1 functions and gives the same
+6b. **Concurrent memory of a complete native reader (§3.12, new).** The same 400 questions at 1-8 clients: the
+   Python reader's server stays near 100 MB. The native reader's grows with the number of clients, to 1.35 GB at 4
+   and over 2.15 GB at 8. Most of that is freed memory that glibc keeps: 3-8 times the live heap, returned by
+   `malloc_trim`. Why the native reader's live memory (200-600 MB) is larger is **not** established. We do not
+   attribute it to TL-P-9 without a demonstration.
+7. **Driver item R-10 (§3.13, new, confirmed).** typedb-driver 3.14.0 for Python: closing the driver while a result is
+   read ends the read early **without an error** (31 or 4,770 rows of 9,216). A wrong answer can follow. When the
+   server is killed instead, the driver raises an error.
+8. **Positive.** The whole USWM judgement semantics is expressible in TypeQL 3.14.1 functions and gives the same
    answers as the reference implementation. Several operations are 2-4× faster natively, with 1-3 round trips
    instead of 8-128.
 
@@ -728,6 +740,58 @@ Both forms return the same answers, and both agree with the direct evaluation in
 1. Are multi-stage function bodies supported and stable? We found them by trying what the grammar allows.
 2. If so, could the documentation show one? They change how functions should be written.
 3. Will the planner keep stage boundaries, or may it merge them? Our timings rely on one costly call per stage.
+
+### 3.12 Concurrent memory of a complete native reader, compared with the Python reader (LABS-1.085)
+- **What was compared.** Three ways of answering the same 400 USWM questions ("does this hold?"):
+  - the Python reader, which sends small queries and decides in Python;
+  - the native reader, canonical build: one function library, all judgement in TypeQL functions;
+  - the native reader, shared build: the same library with the TL-P-9 workaround of §3.8, one redundant
+    self-recursive branch per function.
+- **How.** One disposable 3.14.1 server: 2.5 GiB memory limit, no swap, the heap probe of §3.5 loaded. It was
+  restarted before each level, so each level started fresh. 1, 2, 4 and 8 client threads, one driver each, shared
+  the same 400 calls in the same order. Every answer was checked against the Python reader's.
+- **A harness safeguard.** Above 80% of the limit the clients stopped and closed their connections. That is why the
+  canonical build has no 8-client result: it reached 2.15 GB within 4-10 s, twice.
+- **Data:** world-model repository, branch `feature/e3-b2-native`, `native/b2/results/memcompare-b2.2-holds*.json`
+  (harness `native/b2/harness/memcompare.py`).
+
+| Peak resident MB at 1 / 2 / 4 / 8 clients | Python reader | Native, canonical | Native, shared |
+|---|---|---|---|
+| peak | 99 / 99 / 96 / 110 | 630 / 786 / 1,347 / >2,147 (stopped) | 425 / 425 / 551 / 978 |
+| live heap at the end of the level | 71-77 | 326 / 283 / 256 / 221-241 | 330 / 288 / 260 / 328 |
+| freed but kept by glibc | 15-25 | 297 / 492 / 1,083 / 1,705-1,983 | 90 / 129 / 282 / 621 |
+| resident after `malloc_trim(0)` | 83-88 | 346 / 302 / 283 / 249-271 | 343 / 302 / 273 / 366 |
+| calls per second | 30 / 56 / 69 / 56 | 7.1 / 12.5 / 18.0 / - | 22.6 / 37.6 / 61.3 / 91.2 |
+
+- **Observed.**
+  - The growth with the number of clients is almost entirely freed memory that the allocator keeps.
+  - Resident memory does not fall after 60 s idle; it falls only on `malloc_trim`.
+  - The largest live-heap reading during a canonical run was 619 MB, sampled every 5 s.
+- **Control with fewer arenas** (`MALLOC_ARENA_MAX=2`, canonical build):
+  - 8 clients finished at 1,693 MB, but at 2.9 calls per second against 18 at 4 clients with the default.
+  - 1.35 GB was still kept free.
+  - So the arena count explains part of the growth only, and costs a great deal of speed.
+- **Not established.** Why the native reader's live working memory is 3-8 times the Python reader's. TL-P-9 (§3.8)
+  is a candidate. This comparison does not show it, and we do not attribute it.
+- **Question for TypeDB.** Can a server return freed memory after large queries, or bound per-query memory, so that
+  concurrent function-heavy reads fail one query and not the server (as §3.5)?
+
+### 3.13 R-10: closing the Python driver during a read ends the result early, without an error (driver 3.14.0)
+- **Reproduction:** `repro/R-10/stream_close.py`, generic: one entity type and 96 instances, a 9,216-row cross
+  product read with `as_concept_rows()`. It needs `typedb-driver` 3.14.0.
+  - **Close:** a timer thread calls `driver.close()` 20-130 ms into the read. Two of 11 interrupted reads ended early,
+    at 4,770 and 31 rows, **without an exception**. The others had finished before the close.
+  - **Kill:** with `--kill-cmd`, the server is killed mid-read instead (160,000 rows). All 4 interrupted reads raised
+    `The connection has been closed unexpectedly`.
+  - Verbatim output: `result-close-3.14.0.txt`, `result-kill-3.14.0.txt`.
+- **Why it matters.** Code that reads a result to the end cannot tell a short result from a complete one. In USWM's
+  native reader this produced wrong answers: "not yet known" where the full result decided the question, in 3 of
+  200 calls interrupted this way.
+- **Our workaround.** After a read, the client checks `driver.is_open()` and refuses the answer if the driver
+  closed. Afterwards, 0 wrong answers in 200 interrupted calls.
+- **Classification:** confirmed driver defect, moderate. It needs a concurrent close, which in an application usually
+  means shutdown or a supervisor closing connections. **Question:** should the iterator raise when the driver closes
+  under it?
 
 ## 4. Language and engine items TL-1 to TL-9 and TL-P-2, TL-P-3 (re-verified on 3.14.1)
 
