@@ -211,6 +211,17 @@ class IncompleteContentError(ValueError):
                          f"(mandatory: {self.mandatory}): the question is malformed (SD-CORE-1; nothing answered)")
 
 
+class ReadInterrupted(RuntimeError):
+    """The connection closed while an answer was being read (register R-10). typedb-driver 3.14.0 can end a result early
+    WITHOUT an error when the driver is closed during the read, so a read whose driver has closed by its end may be
+    incomplete: it is refused, never answered. A read that completed just before the close is refused too (a lost
+    answer, never a wrong one). The transaction cannot show this: it still reports itself open."""
+
+    def __init__(self):
+        super().__init__("the connection to TypeDB closed while an answer was read; it may be incomplete, so it is "
+                         "refused (R-10)")
+
+
 class SlotQuestionError(ValueError):
     """DI-27 (SD-CORE-2; DI-19 report §1): a value question that names no declared functional slot is malformed: an
     established refusal, never an answer. `reason` is "half-specified" (only one of key_role and value_role given,
@@ -268,8 +279,19 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
     def compatibility(self):
         """The recorded-module assessment of this database (compatibility.Assessment), without raising."""
         with self.driver.transaction(self.database, READ) as tx:
-            return compatibility.assess(tx, self.database, schema=lambda: self.driver.databases.get(self.database)
-                                        .schema())
+            assessment = compatibility.assess(tx, self.database, schema=lambda: self.driver.databases.get(self.database)
+                                              .schema())
+        self._read_complete()
+        return assessment
+
+    def _read_complete(self):
+        """After a read transaction: refuse what it read if the driver closed meanwhile (ReadInterrupted, R-10). The
+        caches are emptied first, so nothing a cut-short read filled them with can answer a later question. A driver
+        object that cannot report whether it is open (a wrapper without is_open) is not checked."""
+        is_open = getattr(self.driver, "is_open", None)
+        if is_open is not None and not is_open():
+            self._reset_caches()
+            raise ReadInterrupted()
 
     def _check_compatibility(self):
         """The recorded-module gate (LABS-1.072, DI-33 step 0): before this instance's first transaction, and again
@@ -341,6 +363,7 @@ class WorldModel(JudgementMixin, PhysicalMixin, DynamicsMixin, QualitiesMixin, A
         self._check_compatibility()
         with self.driver.transaction(self.database, READ) as tx:
             yield tx
+        self._read_complete()        # R-10: a read the driver's close may have cut short is refused
 
     # ---- setup -----------------------------------------------------------------------------------------------------
     @classmethod
