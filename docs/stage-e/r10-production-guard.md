@@ -48,6 +48,35 @@ so it was withdrawn. The guard is now mandatory, and the test stand-ins pass `is
 A third stand-in (`test_i_c1b_provenance.py`) gets the same line; it passed only because its reads happen inside a
 write operation. No production code, evaluation or benchmark was changed for this; only those three test stand-ins.
 
-## To merge later
-This needs the owner's approval. After a merge, the native transport's own guard
-(`native/b2/transport.py`) and production's would check the same thing.
+## Integration plan (prepared 2026-12-22; merging needs the owner's approval)
+The correction is a production fix, independent of E3. It is integrated on its own, into `main` only.
+
+**State.**
+- The branch is `main` (de8ea98) plus its own commits, and `main` has not moved since. It contains nothing from E3.
+- A trial merge into `main` has no conflicts.
+- Nothing under `benchmark/`, `evaluation/`, `schema/` or `native/` is changed.
+
+**The E3 comparison baseline stays as it is.** Native readers are compared with production as of `5938b81`, and every E3
+gate checks that `src`, `schema`, `benchmark`, `tests` and `evaluation` on `feature/e3-b2-native` are identical to it.
+Merging this correction into `main` does not touch that branch. Therefore:
+- do **not** merge `main` or this branch into `feature/e3-b2-native` while B2 is measured against `5938b81`. The merge
+  would be free of conflicts, so git would not warn; the frozen check is what would fail;
+- when E3 is integrated, take the corrected production in as a separate step, with its own comparison: native readers
+  against corrected production, expecting 0 different, since an uninterrupted read gives the same answer.
+
+**Steps, once approved.**
+1. Confirm `main` is still de8ea98. If it has moved, merge it into this branch and repeat the checks above.
+2. Merge with a merge commit (`--no-ff`), so that one revert undoes the whole correction.
+3. On the merged commit: the full test suite on a disposable 3.14.1 server, and `sh scripts/e2_freeze_verify_all.sh`
+   (10 checks).
+4. Push, and confirm the remote commit.
+
+**What callers will notice.**
+- `ReadInterrupted` (exported by `worldmodel`) where a cut-short read used to return part of an answer. Asking again on
+  an open connection is safe: reads change nothing.
+- A `TypeError` for a driver wrapper without `is_open()`. In this repository only three test stand-ins were affected.
+
+**To undo:** revert the merge commit. No data or schema changes are involved.
+
+**Not covered.** Only the Python driver 3.14.0 was tested. If TypeDB changes the driver to raise by itself, the check is
+harmless and can stay.
