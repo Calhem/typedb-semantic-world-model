@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 from typedb.common.datetime import Datetime
 from typedb.driver import TransactionType
 
+from native.b2 import lint
+
 
 def value(concept):
     if concept is None:
@@ -30,13 +32,15 @@ class Interrupted(RuntimeError):
 
 
 class DriverTransport:
-    """ask(text) -> list of {variable: value}. `requests` counts queries sent; `ms` keeps each one's time."""
+    """Every query of every native reader goes through here, B1's included, so each is checked first against the engine
+    defects that text can show (lint.check_query): a refused query never reaches the server. ask(text) -> list of {variable: value}. `requests` counts queries sent; `ms` keeps each one's time."""
 
     def __init__(self, driver, database):
         self.driver, self.database = driver, database
         self.requests, self.ms = 0, []
 
     def ask(self, text):
+        lint.check_query(text)
         t0 = time.perf_counter()
         self.requests += 1
         with self.driver.transaction(self.database, TransactionType.READ) as tx:
@@ -57,6 +61,7 @@ class DriverTransport:
 
     def documents(self, text):
         """The answers of a `fetch` query, as Python dicts and lists (times as ISO text: see parse_datetime)."""
+        lint.check_query(text)
         t0 = time.perf_counter()
         self.requests += 1
         with self.driver.transaction(self.database, TransactionType.READ) as tx:
