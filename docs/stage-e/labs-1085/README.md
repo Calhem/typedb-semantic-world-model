@@ -18,6 +18,7 @@ The experimental readers are disabled by default. Production code, schema and fr
 | [decision-2026-12-21-b2.2b.md](decision-2026-12-21-b2.2b.md) | the owner's decision after B2.2: accepted as experimental; B2.3 proceeds; the production guard correction goes on a separate branch |
 | [incident-2026-12-21-b23-panic.md](incident-2026-12-21-b23-panic.md) | Two experimental server panics during B2.3 development at the site of the known engine defect TL-P-1, the second with its workaround in place: **B2.3 stopped for review**; nothing retained affected |
 | [incident-2026-12-22-judgement-memory.md](incident-2026-12-22-judgement-memory.md) | the `judgement` recheck stopped by the memory watchdog, and why it was first reported as finished |
+| [production-discrepancies.md](production-discrepancies.md) | production behaviour that the native readers brought to light, registered without changing production or any comparison rule (PD-1: a constraint entry listed twice) |
 | `docs/stage-e/labs-1084/typedb-findings-register.md` | the findings register: R-1 updated, I-1 added |
 
 **Schema compatibility (SYR16): closed.** The owner chose option C: production keeps the role name `value`, and TypeDB
