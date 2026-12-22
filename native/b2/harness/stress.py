@@ -258,6 +258,10 @@ def main():
     rec["state_after"] = state()
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"stress-{a.out}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    # the exit status says whether anything was wrong or missing; the record alone used to (incident of 2026-12-22)
+    levels = [x for x in rec.values() if isinstance(x, dict) and "failed" in x]
+    return int(bool(rec.get("wrong") or rec.get("wrong_before") or rec.get("wrong_after") or not todo
+                    or any(x["wrong"] for x in rec.get("runs", [])) or any(x["wrong"] or x["failed"] for x in levels)))
 
 
 if __name__ == "__main__":

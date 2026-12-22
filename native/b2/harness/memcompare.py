@@ -201,6 +201,7 @@ def main():
             f.write_text(json.dumps(rec, indent=1, default=str) + "\n")      # kept after every level
     rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     f.write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    return int(not todo or any(x["wrong"] or x["failed"] or x["stopped"] for x in rec["levels"]))
 
 
 if __name__ == "__main__":

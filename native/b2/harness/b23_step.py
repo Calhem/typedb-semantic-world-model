@@ -1,8 +1,8 @@
-"""One batch of the B2.3 run, for batch.sh's STEP: collect the batch's questions (b23_questions.py), then compare each
+"""One batch of the B2.3 run, for campaign.py: collect the batch's questions (b23_questions.py), then compare each
 B2.3 reader with production (b23_differential.py: value, facts, history). The library is installed once, by the first
 comparison. Stops at the first failing step (exit 1).
 
-    STEP="native/b2/harness/b23_step.py --out NAME-{n}" sh native/b2/harness/batch.sh NAME SIZE FIXTURE ...
+    python native/b2/harness/b23_step.py --out NAME FIXTURE ...
 
 Writes native/b2/results/questions-b23/<fixture>.json and native/b2/results/b23-NAME-N-<reader>.json."""
 import subprocess
