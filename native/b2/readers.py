@@ -15,11 +15,11 @@ sys.path[:0] = [str(HERE.parent / "b1")]
 import library  # noqa: E402
 import native_holds  # noqa: E402
 
-from native.b2 import generated  # noqa: E402
+from native.b2 import generated, lint  # noqa: E402
 
 from native.b2.transport import DriverTransport, parse_datetime  # noqa: E402
 
-from worldmodel.model import CORE_LABELS, PARAMS, SYSTEM  # noqa: E402  (vocabulary constants)
+from worldmodel.model import CORE_LABELS, PARAMS, SYSTEM, SlotQuestionError  # noqa: E402  (vocabulary constants)
 from worldmodel.semantics import TIMELESS, Answer, AttestationRecord, Replacement, Status, Window  # noqa: E402
 
 RETAINED = "127.0.0.1:1735"           # the retained server: the library is never installed there
@@ -54,7 +54,8 @@ class NativeReaders:
         if "core-0.4-a0" not in modules:
             raise native_holds.Unsupported("the database predates propositions with ids (core-0.4-a0)")
         parts = library.build(slots, modules) + [(f.name, f.read_text()) for f in sorted((HERE / "library").glob("*.tql"))]
-        parts.append(("9g-generated.tql", generated.text(slots, modules)))
+        roles = {t: set(rs) for t, rs in self.client().roles.items()}
+        parts.append(("9g-generated.tql", generated.text(slots, modules, roles)))
         return library.one_text(parts, self.build == "shared"), modules, slots
 
     def installed(self):
@@ -67,6 +68,7 @@ class NativeReaders:
             raise SystemExit("refusing to install the native library on the retained server (set WM_TYPEDB_ADDRESS)")
         from typedb.driver import TransactionType
         text, _, _ = self.library_text()
+        lint.check(text)                            # refuse a library with a known engine-defect form (TL-P-11)
         old = sorted(self.installed())
         with self.wm.driver.transaction(self.wm.database, TransactionType.SCHEMA) as tx:
             if old:
@@ -479,6 +481,268 @@ select $s, $o;""")
         if o["o"] == "holding":
             return merged(holding, holding[0], status=Status(o["s"]), support_status=Status(o["s"]))
         return merged(recs, recs[0])
+
+    # ---- value_at, value_of (B2.3) ---------------------------------------------------------------------------------
+    # Steps: input checks as production (refusals, by the database's slot records and the installed profiles' attested
+    # constraints). One fetch: the contents the question is about (its key players, by any of their names); each
+    # statement's polarity decision (wm_decision); among the question's own contents that hold in a declared slot of the
+    # statement's type (wm_value_holders), how many are nearer and how many give another value at the same depth; the
+    # statement's final state (wm_value_state); for each statement that counts, its values under their canonical
+    # names (wm_canonical_name) and its deciding attestations with their verdicts (wm_deciding). A second query: the
+    # status (wm_value_outcome, from the first query's counts and the visible records) and the alternatives
+    # (wm_alternatives). Then the cited records (B1's evidence query). Python arranges: values in order, each value's
+    # sides, ids in order; it decides nothing.
+    def _slots_of(self, type):
+        """Production's _constraints, from the database's slot records: (declaring type, key roles, value role) for
+        the type and its ancestors, root first."""
+        slots = self.meta()[1]
+        return [(t, ks, v) for t in reversed(self.ancestors(type)) for (st, ks, v) in slots if st == t]
+
+    def _scopes_of(self, type):
+        anc = set(self.ancestors(type))
+        return [s for _, s in library.scopes_for(self.meta()[0]) if s[1] in anc]
+
+    def value_at(self, world, type, subject, t, as_of=None, perspective=SYSTEM, key_role=None, value_role=None):
+        self.wm.check_roles(type, [r for r in (key_role, value_role) if r])
+        if bool(key_role) != bool(value_role):
+            raise SlotQuestionError(type, "half-specified", key_role, value_role)
+        if key_role and not self._slots_of(type) and self._scopes_of(type):
+            raise SlotQuestionError(type, "no-declared-slot", key_role, value_role)
+        if not key_role:
+            simple = sorted({(ks, v) for _, ks, v in self._slots_of(type) if len(ks) == 1})
+            if len(simple) != 1:
+                raise ValueError(f"{type!r} has {len(simple)} one-role functional constraints {simple}: name key_role "
+                                 f"and value_role (composite constraints: use value_of)")
+            (key_role,), value_role = simple[0]
+        return self._value(world, type, {key_role: subject}, value_role, t, as_of, perspective)
+
+    def value_of(self, world, type, key, t, as_of=None, perspective=SYSTEM):
+        self.wm.check_roles(type, key)
+        found = sorted({v for _, ks, v in self._slots_of(type) if set(ks) == set(key)})
+        if found == ["@params"]:
+            raise ValueError(f"{type!r}: the constraint's value is the content's parameters; ask with where/poses")
+        if len(found) != 1:
+            raise ValueError(f"{type!r}: key must name exactly the key roles of one functional constraint "
+                             f"{sorted({ks for _, ks, _ in self._slots_of(type)})}")
+        return self._value(world, type, key, found[0], t, as_of, perspective)
+
+    def _about(self, type, key, p, k):
+        """TypeQL binding $c to every content of `type` (subtypes included) whose key roles each have a player named,
+        or co-referring with, the key's players (wm_subject_ids)."""
+        out, link = [], []
+        for i, (role, x) in enumerate(sorted(key.items())):
+            out.append(f"let $mi{i} in wm_subject_ids({native_holds.quoted(x)}, $w, {p}, {k});")
+            link.append(f"{role}: $m{i}")
+        # The names in a stage of their own: in one stage with the content match, TypeDB 3.14.1 re-evaluated them per
+        # candidate content (over 300 s instead of 0.13 s in a 40-name identity group; B2.3 review).
+        ids = ", ".join(f"$mi{i}" for i in range(len(key)))
+        out.append(f"\nselect $w, {ids}; distinct;\nmatch")
+        out += [f"$m{i} has wm-id == $mi{i};" for i in range(len(key))]
+        out.append(f"$c isa {type}, links ({', '.join(link)});")
+        return " ".join(out)
+
+    def _value_state(self, type, key):
+        """The function that gives a statement's state for this question (see generated.value_states), with its
+        extra arguments; wm_decision for a type no declared slot applies to. Unsupported: a type with several
+        applicable slots, or whose subtypes declare slots of their own (no such schema yet)."""
+        slots = library.numbered(self.meta()[1], lambda s: s[0])
+        anc = set(self.ancestors(type))
+        mine = [(n, s) for n, s in slots if s[0] in anc]
+        below = [s for _, s in slots if s[0] not in anc and type in self.ancestors(s[0])]
+        if len(mine) > 1 or below:
+            raise native_holds.Unsupported(f"value question on {type!r}: slots {[s for _, s in mine]}, below {below}")
+        if not mine:
+            return "wm_decision", ""
+        n, (t, keys, _) = mine[0]
+        tag = generated.value_tag(key, keys)
+        if tag == "key":
+            return f"wm_slot_{n}_value_key", ""
+        if not set(key) <= set(self.client().roles.get(t, ())):
+            raise native_holds.Unsupported(f"value question on {type!r} by roles {sorted(key)}")
+        return f"wm_slot_{n}_value_{tag}", "".join(f"{native_holds.quoted(key[r])}, " for r in sorted(key))
+
+    def _typed_by_any(self, world, type, subjects, p, k):
+        """Whether any name standing for one of the subjects (wm_subject_ids) plays a role in some stored content of
+        `type`, in any world, at any time: the condition under which production's selective load sends a query."""
+        for x in subjects:
+            if self.transport.ask(f"""match
+  $w isa world, has wm-id {native_holds.quoted(world)};
+  let $mi in wm_subject_ids({native_holds.quoted(x)}, $w, {p}, {k});
+select $w, $mi; distinct;
+match $m has wm-id == $mi; $c isa {type}, links ($m);
+limit 1;"""):
+                return True
+        return False
+
+    def _value(self, world, type, key, value_role, t, as_of, perspective):
+        p, k = native_holds.quoted(perspective), native_holds.stamp(as_of)
+        tt = native_holds.stamp(None if t is TIMELESS else t, native_holds.TIMELESS)
+        if t is TIMELESS and self._typed_by_any(world, type, [key[r] for r in sorted(key)], p, k):
+            # Production's refusal, under production's condition: its selective load passes the timeless marker to
+            # the driver as a query parameter, which the driver refuses (a quirk, not a designed refusal; see the
+            # B2.3 review). The load skips the query, and so answers, when no name of a key player plays a role in
+            # any stored content of the type (model.py _absent); TypeDB decides that here.
+            raise TypeError(f"unsupported parameter type: {t.__class__.__name__}")
+        n = self.client()
+        n.world = world
+        ctx = f"$w, {p}, {k}, {tt}"
+        fn, extra = self._value_state(type, key)
+        about = self._about(type, key, p, k)
+        # A value's name: its canonical name (wm_player_name); an identity link keeps its stated names (ID-1).
+        name = ("$y has wm-id $v;" if "same-as" in self.ancestors(type) else
+                f"$y has wm-id $ya; let $yi = $ya; let $v = wm_player_name($yi, $w, {p}, {k});")
+        world_q = f"$w isa world, has wm-id {native_holds.quoted(world)};"
+        docs = self.transport.documents(f"""match
+  {world_q}
+  {about}
+select $c, $w; distinct;
+match let $s in wm_statement($c, $w, {p}, {k});
+select $s, $w; distinct;
+match let $st, $d, $r in {fn}($s, {extra}{ctx});
+  $st != "overridden"; $st != "does-not-hold"; $s has wm-id $sid;
+fetch {{
+  "s": $sid, "st": $st, "r": $r,
+  "values": [ match $s links ({value_role}: $y); {name}
+              fetch {{ "v": $v }}; ],
+  "support": [ match let $a, $verdict in wm_deciding($s, $d, {ctx}); $a has wm-id $id;
+               fetch {{ "id": $id, "v": $verdict }}; ]
+}};""")
+        values = sorted({v["v"] for d in docs for v in d["values"]})
+        held = [d for d in docs if d["st"] in ("holds", "conflict")]
+        nd = sum(d["st"] in ("disputed", "conflict") for d in docs)
+        rank = max([d["r"] for d in held], default=0)
+        out = self.transport.documents(f"""match
+  {world_q}
+  {about}
+  $a isa attestation (content: $c);
+select $a, $w; distinct;
+match let $da, $kl in wm_seen($a, $w, {k});
+select $a; distinct;
+reduce $nrec = count($a);
+match let $o in wm_value_outcome({nd}, {rank}, {len(values)}, $nrec);
+fetch {{ "status": $o }};""")[0]
+        status = Status(out["status"])
+        alternatives = tuple(sorted({r["id"] for r in self.transport.ask(f"""match
+  {world_q}
+  {about}
+select $c, $w; distinct;
+match let $alt in wm_alternatives($c, {ctx}); $alt has wm-id $id;
+select $id; distinct;""")}))
+        if not values:
+            return Answer(status, alternatives=alternatives)
+        support = sorted({a["id"] for d in docs for a in d["support"]})
+        ev = {e["attestation"]: e for e in n.evidence(world, support, as_of)}
+        sides = []
+        for v in values:
+            its = [d for d in docs if any(x["v"] == v for x in d["values"])]
+            sides.append({"value": v, "judgement": "disputed" if any(d["st"] == "disputed" for d in its) else "holds",
+                          "for": tuple(sorted({a["id"] for d in its for a in d["support"] if a["v"] is True})),
+                          "against": tuple(sorted({a["id"] for d in its for a in d["support"] if a["v"] is False}))})
+        return Answer(status, values=tuple(values), support=tuple(support), alternatives=alternatives,
+                      evidence=tuple(self._evidence(ev[i]) for i in support), value_sides=tuple(sides))
+
+    # ---- facts_about, history (B2.3) ------------------------------------------------------------------------------
+    def _subject(self, subject, p, k, var="$m"):
+        """TypeQL binding `var` to the subject and every name co-referring with it for the perspective (a name that
+        is not a particular stands only for itself), by wm_subject_ids (no call inside an inline disjunction: TL-P-1)."""
+        return (f"let {var}i in wm_subject_ids({native_holds.quoted(subject)}, $w, {p}, {k});\n"
+                f"select $w, {var}i; distinct;\nmatch {var} has wm-id == {var}i;")    # own stage: see _about
+
+    # Steps: one fetch reports every statement whose contents name the subject (wm_statement over them; events and
+    # identity links left out), with the same sub-queries as judgement (_reports: wm_judged, wm_status, wm_cited,
+    # declared rivals, attested constraints); a second report for the attested constraints' own statements when one is
+    # contested; the cited records. Python builds the judgement records as judgement does and keeps those that are
+    # established or disputed, sorted by type and roles.
+    def facts_about(self, world, subject, t, as_of=None, perspective=SYSTEM):
+        if t is TIMELESS:
+            # Production's refusal, at the same point (its first step, the selective load); as in _value.
+            raise TypeError(f"unsupported parameter type: {t.__class__.__name__}")
+        from worldmodel.judgement import Judgement
+        n = self.client()
+        n.world = world
+        p, k = native_holds.quoted(perspective), native_holds.stamp(as_of)
+        tt = native_holds.stamp(None if t is TIMELESS else t, native_holds.TIMELESS)
+        ctx = (world, t, as_of, perspective)
+        bind = f"""match
+  $w isa world, has wm-id {native_holds.quoted(world)};
+  {self._subject(subject, p, k)}
+  $c isa proposition, links ($m); not {{ $c isa same-as; }};
+select $c, $w; distinct;
+match let $st in wm_statement($c, $w, {p}, {k});
+select $st, $w; distinct;"""
+        reports = [r for r in self._reports(bind, p, k, tt, True) if r["claims"]]
+        decided = [r for r in reports if r["judged"] and r["judged"][0]["j"] in ("holds", "conflict", "disputed")]
+        if not decided:
+            return []
+        nested = {}
+        for r in decided:
+            for name in r.get("scopes", {}):
+                if r["scopes"][name]:
+                    nested.setdefault(name, None)
+        for name in nested:
+            nested[name] = [x for x in self._reports(bind + f"""
+match let $s0 in wm_scope_{name}_statement($st, $w, {p}, {k});
+select $s0, $w; distinct;
+match let $stX in wm_statement($s0, $w, {p}, {k});
+select $stX, $w; distinct;""", p, k, tt, False, var="$stX") if x["claims"]]
+        ids = {c["id"] for r in decided for c in r["claims"]} | {c["id"] for r in decided for c in r["cited"]}
+        ids |= {i for r in decided for i in r.get("rivals", [])}
+        for r in decided:
+            for sc in r.get("scopes", {}).values():
+                for c in sc:
+                    ids |= set(c["holders"])
+        for rs in nested.values():
+            ids |= {c["id"] for r in rs for c in r["claims"]} | {c["id"] for r in rs for c in r["cited"]}
+        recs, names = self._attestations(world, as_of, perspective, ids=ids, canonical=True)
+        key = lambda i: self._class_key(recs[i], names.get(i, {}), False)       # noqa: E731
+        out = []
+        for rec in (self._record(r, recs, key, ctx, [], nested) for r in decided):
+            if rec.judgement in (Judgement.ESTABLISHED, Judgement.DISPUTED):
+                out.append({"type": rec.key[0], "roles": rec.roles, "params": rec.params, "support": rec.support_ids,
+                            "status": rec.status, "conflicts": rec.conflict_ids, "support_status": rec.support_status,
+                            "judgement": rec.judgement.value, "assertions": rec.assertion_ids,
+                            "denials": rec.denial_ids, "constraint_support": list(self._constraint_entries(rec))})
+        return sorted(out, key=lambda f: (f["type"], str(f["roles"])))
+
+    @staticmethod
+    def _constraint_entries(rec):
+        """Formatting only, as production's Answer.constraint_support (DI-19): one entry per attested constraint that
+        the native record marks as applying with a judgement (both decided in TypeDB, see _record), citing the
+        attestations that decide it, sorted. Kept here so that the native reader does not call production's code."""
+        out = []
+        for c in rec.constraints:
+            if c.kind != "attested" or not c.applies or c.judgement is None:
+                continue
+            sup = sorted(c.judgement.support, key=lambda a: a.id)
+            out.append({"constraint": c.type, "key": dict(zip(c.key_roles, c.key)), "value_role": c.value_role,
+                        "support": tuple(a.id for a in sup), "evidence": tuple(a.evidence() for a in sup)})
+        return tuple(sorted(out, key=lambda e: (e["constraint"], repr(sorted(e["key"].items())))))
+
+    # Steps: one query: every visible attestation (wm_seen) of a content of the type that names the subject or a name
+    # co-referring with it, with its acceptance state (wm_acceptance) and whether it is superseded for the perspective
+    # (wm_superseded); the records (B2.1's fetch). Python orders them by start, recording time and id.
+    def history(self, world, subject, type=None, as_of=None, perspective=SYSTEM):
+        if type is not None and type not in self.lattice()[0] and type not in ("proposition", "event"):
+            return []                                   # production: no content is of a type the schema lacks
+        p, k = native_holds.quoted(perspective), native_holds.stamp(as_of)
+        rows = self.transport.ask(f"""match
+  $w isa world, has wm-id {native_holds.quoted(world)};
+  {self._subject(subject, p, k)}
+  $c links ($m);{f" $c isa {type};" if type else ""}
+  $a isa attestation (content: $c);
+select $a, $w; distinct;
+match let $d, $kl in wm_seen($a, $w, {k});
+match let $s in wm_acceptance($a, {p}, $kl); let $sup = wm_superseded($a, $w, {p}, {k}); $a has wm-id $id;
+select $id, $s, $sup;""")
+        if not rows:
+            return []
+        state = {r["id"]: (r["s"], r["sup"]) for r in rows}
+        recs = self._attestations(world, as_of, perspective, ids=set(state))
+        from datetime import datetime, timezone
+        far = datetime.min.replace(tzinfo=timezone.utc)
+        out = [{**a.evidence(), "content": a.content, "type": a.ctype, "roles": a.roles, "state": state[i][0],
+                "superseded": state[i][1], "world_depth": a.depth} for i, a in recs.items()]
+        return sorted(out, key=lambda r: (r["start"].earliest if r["start"] else far, r["recorded_at"], r["attestation"]))
 
     @staticmethod
     def _evidence(e):

@@ -185,10 +185,11 @@ def main():
     ap.add_argument("--settle", type=int, default=60)
     ap.add_argument("--paths", default="production,canonical,shared")
     ap.add_argument("--clients", default="1,2,4,8")
-    ap.add_argument("--reader", default="holds", choices=("holds", "judgement"))
+    ap.add_argument("--reader", default="holds", choices=("holds", "judgement", "value_at", "value_of", "facts_about",
+                                                          "history"))
     a = ap.parse_args()
     address = guard()
-    todo = [x for x in S.plan(a.fixtures, address) if x[0] == a.reader]
+    todo = [x for x in S.plan(a.fixtures, address, only={a.reader}) if x[0] == a.reader]
     rec = {"fixtures": a.fixtures, "container": S.BOX, "calls_planned": len(todo), "n": a.n, "soft": SOFT, "hard": HARD,
            "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "levels": []}
     f = RESULTS / f"memcompare-{a.out}.json"

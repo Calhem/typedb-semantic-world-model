@@ -1,0 +1,63 @@
+# LAYER 10, VALUES (B2.3): what native value_at and value_of decide beyond layers 1-9. The question itself (which
+# contents it is about) is bound by the reader's query; these functions decide.
+define
+
+# The attestations that decide a statement at the depth wm_decision gave, each with its verdict at $t: the support of a
+# value and the side each attestation is on. Mirrors model.py _value (`support`, and `for`/`against` by verdict).
+fun wm_deciding($c: proposition, $n: integer, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, boolean }:
+  match let $a, $v, $d in wm_considered($c, $w, $p, $k, $t); $d == $n;
+  return { $a, $v };
+
+# A statement's final state for a value question, from its polarity decision $j0 and, among the question's own contents
+# that hold in the same declared slot, how many are nearer ($near) and how many at the same depth give another value
+# ($rival): "overridden" (a nearer world gives the slot its value), "conflict", or the decision itself. Mirrors model.py
+# _judge (exclusivity) and _conflicts as _value applies them: declared slots only, among the contents it is about.
+fun wm_value_state($j0: string, $near: integer, $rival: integer) -> { string }:
+  match
+    { $j0 != "holds"; let $s = $j0; } or { $j0 == "holds"; $near > 0; let $s = "overridden"; } or
+    { $j0 == "holds"; $near == 0; $rival > 0; let $s = "conflict"; } or
+    { $j0 == "holds"; $near == 0; $rival == 0; let $s = "holds"; };
+  return { $s };
+
+# The answer status of a holding answer by the strongest basis among its support (2 stipulated, 1 asserted,
+# 0 inferred): wm_status's "holds" row, one column only. wm_value_outcome calls this rather than wm_status: a call
+# inside a disjunction branch that leaves one of the callee's returned columns unused can panic TypeDB 3.14.1
+# (TL-P-11, checker.rs:493:83; see the B2.3 review).
+fun wm_basis_status($r: integer) -> { string }:
+  match
+    { $r == 2; let $s = "STIPULATED"; } or { $r == 1; let $s = "ASSERTED"; } or { $r == 0; let $s = "INFERRED"; };
+  return { $s };
+
+# A value player's name in answers: the smallest id among the names it stands for (wm_subject_ids). For a particular
+# that is its canonical name (wm_canonical_name is the smallest member id; its own id is a member); anything else (a
+# concept, a reference system) has only its own id. Mirrors model.py _value, whose values come from the identity view.
+fun wm_player_name($i: string, $w: world, $p: string, $k: datetime-tz) -> string:
+  match let $n in wm_subject_ids($i, $w, $p, $k);
+  reduce $v = min($n);
+  return first $v;
+
+# A value question's status: $nd statements disputed or in conflict, $r the most direct basis among the statements that
+# hold (see wm_decision), $nv values given, $nrec visible records of the question's contents at any time. Mirrors
+# model.py _value: DISPUTED when any value is disputed; else the basis order (semantics.py answer_status); with no
+# value, UNKNOWN when something is recorded and NOT_YET_KNOWN when nothing is.
+fun wm_value_outcome($nd: integer, $r: integer, $nv: integer, $nrec: integer) -> { string }:
+  match
+    { $nv > 0; $nd > 0; let $s = "DISPUTED"; } or
+    { $nv > 0; $nd == 0; let $s0 in wm_basis_status($r); let $s = $s0; } or
+    { $nv == 0; $nrec > 0; let $s = "UNKNOWN"; } or
+    { $nv == 0; $nrec == 0; let $s = "NOT_YET_KNOWN"; };
+  return { $s };
+
+# The ids a question's named player stands for: a particular's co-referring names (wm_members) under the perspective,
+# any other thing (a concept, an event, a frame) only itself. A helper, so that readers never call a function inside an
+# inline disjunction (TL-P-1). Mirrors Identity.members as model.py _view applies it to a question's subjects.
+# The named thing is bound before the disjunction: with the binding inside each branch, TypeDB 3.14.1 planned the
+# members call before the name filter (3 s instead of 0.13 s for one name in a 40-name identity group; B2.3 review).
+fun wm_subject_ids($i: string, $w: world, $p: string, $k: datetime-tz) -> { string }:
+  match
+    $x has wm-id == $i;
+    { $x isa particular; let $m in wm_members($x, $w, $p, $k); $m has wm-id $ma; let $mi = $ma; } or
+    { let $mi = $i; };
+  select $mi; distinct;
+  return { $mi };

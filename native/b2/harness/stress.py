@@ -79,13 +79,28 @@ READERS = {
 PER_FIXTURE = {"holds": 60, "judgement": 60}
 
 
+def _b23(name):
+    """A B2.3 reader, called as b23_differential calls it: the whole answer, or the refusal (part of the answer)."""
+    def call(m, c):
+        from b23_differential import args, run
+        a, kw = args(c["q"])
+        return run(lambda: getattr(m, name)(*a, **kw))
+    return call, call, lambda x, c: x
+
+
+B23 = ("value_at", "value_of", "facts_about", "history")
+for _n in B23:
+    READERS[_n] = _b23(_n)
+    PER_FIXTURE[_n] = 30
+
+
 def _judgement_norm(x):
     from b22_differential import norm_judgement
     return norm_judgement(x)       # recorded questions per fixture for question-based readers
 
 
-def plan(fixtures, address, max_asof=3):
-    """Every (reader, call, production's normalised answer) to replay."""
+def plan(fixtures, address, max_asof=3, only=None):
+    """Every (reader, call, production's normalised answer) to replay; `only`: just these readers."""
     dbs, out = databases(), []
     drv = connect(address)
     from typedb.driver import TransactionType
@@ -102,9 +117,14 @@ def plan(fixtures, address, max_asof=3):
         qs = questions(fx)
         step = max(1, len(qs) // PER_FIXTURE["holds"])
         calls += [(r, {"q": q}) for r in ("holds", "judgement") for q in qs[::step][:PER_FIXTURE[r]]]
+        f23 = RESULTS / "questions-b23" / f"{fx}.json"          # B2.3's question set (b23_questions.py)
+        q23 = json.loads(f23.read_text()) if f23.exists() else []
+        for r in B23:
+            mine = [q for q in q23 if q["reader"] == r]
+            calls += [(r, {"q": q}) for q in mine[::max(1, len(mine) // PER_FIXTURE[r])][:PER_FIXTURE[r]]]
         for r, c in calls:
             c = {**c, "fixture": fx, "db": db}
-            if r not in READERS:
+            if r not in READERS or (only is not None and r not in only):
                 continue
             prod_call, _, norm = READERS[r]
             out.append((r, c, json.dumps(norm(prod_call(prod, c), c), sort_keys=True, default=str)))
@@ -231,7 +251,7 @@ def main():
     rec = {"mode": a.mode, "fixtures": a.fixtures, "container": BOX, "build": os.environ.get("WM_NATIVE_BUILD", "canonical"),
            "state_before": state(), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     keep = set(a.readers.split(","))
-    todo = [x for x in plan(a.fixtures, address) if x[0] in keep]
+    todo = [x for x in plan(a.fixtures, address, only=keep) if x[0] in keep]
     rec["calls_planned"] = len(todo)
     {"concurrency": concurrency, "soak": soak, "kill": kill, "first": first}[a.mode](a, todo, address, rec)
     rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())

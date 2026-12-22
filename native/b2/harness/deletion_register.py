@@ -29,7 +29,12 @@ NATIVE = {"visible": "B2.1 (native visible)", "identity": "B2.1 (native identity
           "_judge_constraints": "B2.2b (wm_scope_*_statement, nested reports)",
           "_attested_conflicts": "B2.2b (wm_scope_*_contested, wm_scope_*_holders)",
           "without_attested": "B2.2b (nested reports without attested scopes)",
-          "attested_conflict": "B2.2b (wm_scope_*_holders)", "_slot_rivals": "B2.2b for judgement (wm_declared_rivals)"}
+          "attested_conflict": "B2.2b (wm_scope_*_holders)", "_slot_rivals": "B2.2b for judgement (wm_declared_rivals)",
+          "value_at": "B2.3 (native value_at)", "value_of": "B2.3 (native value_of)",
+          "_value": "B2.3 (wm_slot_*_value_*, wm_slot_*_within_*, wm_value_outcome, wm_deciding, wm_player_name)",
+          "_conflicts": "B2.3 for value questions (wm_slot_*_within_*: conflicts among the holding classes)",
+          "facts_about": "B2.3 (native facts_about: the judgement functions, per subject)",
+          "history": "B2.3 (native history: wm_seen, wm_acceptance, wm_superseded)"}
 for names, group, stage in [
     (["holds", "judgement", "value_at", "value_of", "_value", "_question", "_answer", "_combined", "_judge", "_class",
       "_conflicts", "_alternatives", "_constraint_support", "facts_about", "_contents", "_slot_rivals", "history"],

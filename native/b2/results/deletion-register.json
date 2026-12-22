@@ -39,7 +39,7 @@
   ],
   "caller_count": 1,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.3 (native value_at)"
  },
  {
   "function": "value_of",
@@ -52,7 +52,7 @@
   ],
   "caller_count": 1,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.3 (native value_of)"
  },
  {
   "function": "_value",
@@ -67,7 +67,7 @@
   ],
   "caller_count": 3,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.3 (wm_slot_*_value_*, wm_slot_*_within_*, wm_value_outcome, wm_deciding, wm_player_name)"
  },
  {
   "function": "_question",
@@ -157,7 +157,7 @@
   ],
   "caller_count": 3,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.3 for value questions (wm_slot_*_within_*: conflicts among the holding classes)"
  },
  {
   "function": "_alternatives",
@@ -203,7 +203,7 @@
   ],
   "caller_count": 4,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.3 (native facts_about: the judgement functions, per subject)"
  },
  {
   "function": "_contents",
@@ -262,7 +262,7 @@
   ],
   "caller_count": 3,
   "removable_after": "B2 integration approved, switch on for one evaluation cycle",
-  "native_replacement": null
+  "native_replacement": "B2.3 (native history: wm_seen, wm_acceptance, wm_superseded)"
  },
  {
   "function": "without_attested",

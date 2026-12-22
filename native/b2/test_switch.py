@@ -41,7 +41,7 @@ def test_reader_without_native_version_is_refused():
 
 
 # The readers that have a native version so far (one increment at a time).
-DONE = {"visible", "identity", "holds", "judgement"}
+DONE = {"visible", "identity", "holds", "judgement", "value_at", "value_of", "facts_about", "history"}
 
 
 def test_native_readers_are_exactly_the_finished_increments():

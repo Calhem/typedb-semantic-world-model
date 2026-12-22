@@ -10,6 +10,9 @@
 # (stops at 80% of the limit, stops the server at 90%); record memory after each; delete the batch's databases.
 # Any watchdog stop or failed step ends the whole run (exit 1): it is reported, never retried automatically.
 # Writes native/b2/results/b22-OUTPREFIX-N.json per batch and native/b2/results/OUTPREFIX-batches.jsonl.
+# STEP, when set, is run instead of the B2.2 differential, with the batch's worlds as its arguments: for example
+# STEP="native/b2/harness/b23_questions.py" or STEP="native/b2/harness/b23_differential.py --reader value --out X-N".
+# In STEP, "{n}" is replaced by the batch number.
 set -u
 out=$1; size=$2; shift 2
 for f in "$@"; do              # one world per argument: a whole list in one argument would load it all at once
@@ -28,15 +31,27 @@ while [ $# -gt 0 ]; do
   i=0; while [ $i -lt "$size" ] && [ $# -gt 0 ]; do batch="$batch $1"; shift; i=$((i + 1)); done
   echo "== batch $n:$batch"
   $X stop "$CONTAINER" > /dev/null && $X start "$CONTAINER" --gib 2.5 --port "$port" > /dev/null || { echo "restart refused"; exit 1; }
-  sleep 8; rest=$(mem)
+  # wait until the server accepts connections (up to 120 s), not a fixed time: a restart can take longer than 8 s
+  i=0; until uv run --offline python -c "import os,sys; sys.path.insert(0,'src'); from worldmodel import connect; connect(os.environ['WM_TYPEDB_ADDRESS']).databases.all()" > /dev/null 2>&1; do
+    i=$((i + 1)); [ $i -lt 60 ] || { echo "server not ready after 120 s"; exit 1; }; sleep 2
+  done
+  sleep 3; rest=$(mem)
   # shellcheck disable=SC2086
   $X guard "$CONTAINER" -- uv run --offline python native/b1/harness/databases.py $batch > /dev/null 2> native/b2/results/.load-$$ \
     || { echo "load stopped or failed"; tail -3 native/b2/results/.load-$$; exit 1; }
   loaded=$(mem)
   # shellcheck disable=SC2086
+  if [ -n "${STEP:-}" ]; then
+    step=$(echo "$STEP" | sed "s/{n}/$n/g")
+    # shellcheck disable=SC2086
+    $X guard "$CONTAINER" --out native/b2/results/.guard-$$.json -- uv run --offline python $step $batch \
+      2>&1 | grep -v '^ \|^{\|^}'
+  else
+  # shellcheck disable=SC2086
   $X guard "$CONTAINER" --out native/b2/results/.guard-$$.json -- uv run --offline python \
     native/b2/harness/b22_differential.py --reader "$READER" --install --edges --out "$out-$n" $batch \
     2>&1 | grep -v '^ \|^{\|^}'
+  fi
   after=$(mem)
   g=$(python3 -c "import json;g=json.load(open('native/b2/results/.guard-$$.json'));print(g['peak_mb'], g['stopped'] or 'none', g['exit'])")
   peak=${g%% *}; rest_g=${g#* }; stopped=${rest_g%% *}; code=${rest_g#* }
