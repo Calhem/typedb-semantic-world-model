@@ -20,13 +20,28 @@ fun wm_value_state($j0: string, $near: integer, $rival: integer) -> { string }:
     { $j0 == "holds"; $near == 0; $rival == 0; let $s = "holds"; };
   return { $s };
 
-# The answer status of a holding answer by the strongest basis among its support (2 stipulated, 1 asserted,
-# 0 inferred): wm_status's "holds" row, one column only. wm_value_outcome calls this rather than wm_status: a call
-# inside a disjunction branch that leaves one of the callee's returned columns unused can panic TypeDB 3.14.1
-# (TL-P-11, checker.rs:493:83; see the B2.3 review).
-fun wm_basis_status($r: integer) -> { string }:
+# What one statement adds to a value question's status, from its state and basis rank: in dispute or conflict,
+# stipulated, asserted (as counts to add up), and 1 when it gives values at all. Mirrors model.py _value.
+fun wm_value_tally($s: string, $r: integer) -> { integer, integer, integer, integer }:
   match
-    { $r == 2; let $s = "STIPULATED"; } or { $r == 1; let $s = "ASSERTED"; } or { $r == 0; let $s = "INFERRED"; };
+    { { $s == "disputed"; } or { $s == "conflict"; }; let $nd = 1; let $n2 = 0; let $n1 = 0; let $nk = 1; } or
+    { $s == "holds"; $r == 2; let $nd = 0; let $n2 = 1; let $n1 = 0; let $nk = 1; } or
+    { $s == "holds"; $r == 1; let $nd = 0; let $n2 = 0; let $n1 = 1; let $nk = 1; } or
+    { $s == "holds"; $r == 0; let $nd = 0; let $n2 = 0; let $n1 = 0; let $nk = 1; };
+  return { $nd, $n2, $n1, $nk };
+
+# The same, added up over the state of a statement no declared slot applies to (0s when nothing decides it).
+# generated.value_states writes the counterpart for each declared slot.
+fun wm_decision_tally($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> integer, integer, integer, integer:
+  match let $s, $d, $r in wm_decision($c, $w, $p, $k, $t);
+  match let $nd, $n2, $n1, $nk in wm_value_tally($s, $r);
+  return sum($nd), sum($n2), sum($n1), sum($nk);
+
+# One value's own judgement in answers: "disputed" when any statement giving it is ($n of them), else "holds". Mirrors
+# model.py _value (`sides`, DI-27).
+fun wm_value_side($n: integer) -> { string }:
+  match { $n > 0; let $s = "disputed"; } or { $n == 0; let $s = "holds"; };
   return { $s };
 
 # A value player's name in answers: the smallest id among the names it stands for (wm_subject_ids). For a particular
@@ -37,14 +52,16 @@ fun wm_player_name($i: string, $w: world, $p: string, $k: datetime-tz) -> string
   reduce $v = min($n);
   return first $v;
 
-# A value question's status: $nd statements disputed or in conflict, $r the most direct basis among the statements that
-# hold (see wm_decision), $nv values given, $nrec visible records of the question's contents at any time. Mirrors
-# model.py _value: DISPUTED when any value is disputed; else the basis order (semantics.py answer_status); with no
-# value, UNKNOWN when something is recorded and NOT_YET_KNOWN when nothing is.
-fun wm_value_outcome($nd: integer, $r: integer, $nv: integer, $nrec: integer) -> { string }:
+# A value question's status, from the added-up tallies: $nd statements disputed or in conflict, $n2 stipulated and $n1
+# asserted among those that hold, $nv values given, $nrec visible records of the question's contents at any time. The
+# first that applies wins: DISPUTED when any value is disputed; else the most direct basis (semantics.py answer_status);
+# with no value, UNKNOWN when something is recorded and NOT_YET_KNOWN when nothing is. Mirrors model.py _value.
+fun wm_value_outcome($nd: integer, $n2: integer, $n1: integer, $nv: integer, $nrec: integer) -> { string }:
   match
     { $nv > 0; $nd > 0; let $s = "DISPUTED"; } or
-    { $nv > 0; $nd == 0; let $s0 in wm_basis_status($r); let $s = $s0; } or
+    { $nv > 0; $nd == 0; $n2 > 0; let $s = "STIPULATED"; } or
+    { $nv > 0; $nd == 0; $n2 == 0; $n1 > 0; let $s = "ASSERTED"; } or
+    { $nv > 0; $nd == 0; $n2 == 0; $n1 == 0; let $s = "INFERRED"; } or
     { $nv == 0; $nrec > 0; let $s = "UNKNOWN"; } or
     { $nv == 0; $nrec == 0; let $s = "NOT_YET_KNOWN"; };
   return { $s };

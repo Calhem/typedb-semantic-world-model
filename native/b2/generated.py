@@ -130,6 +130,12 @@ fun wm_slot_{n}_value_{tag}($s: {t}, {args}{CTX}, $t: datetime-tz) -> {{ string,
     {{ $j0 == "holds"; let $st0 in wm_slot_{n}_within_{tag}($s, $d, {pass_}$w, $p, $k, $t); let $st = $st0; }};
   return {{ $st, $d, $r }};
 
+# What the statement adds to the question's status (wm_value_tally); 0s when nothing decides it.
+fun wm_slot_{n}_tally_{tag}($s: {t}, {args}{CTX}, $t: datetime-tz) -> integer, integer, integer, integer:
+  match let $st, $d, $r in wm_slot_{n}_value_{tag}($s, {pass_}$w, $p, $k, $t);
+  match let $nd, $n2, $n1, $nk in wm_value_tally($st, $r);
+  return sum($nd), sum($n2), sum($n1), sum($nk);
+
 fun wm_slot_{n}_within_{tag}($s: {t}, $d: integer, {args}{CTX}, $t: datetime-tz) -> {{ string }}:
   match let $h, $hd, $hs in wm_slot_{n}_holders($s, $w, $p, $k, $t);{keep}
   match

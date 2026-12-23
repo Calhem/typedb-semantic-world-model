@@ -190,7 +190,7 @@ class Runner:
         return self.guarded(["native/b1/harness/databases.py", *worlds], tree)["peak_mb"]
 
     def step(self, s):
-        tree, kind = Path(s.get("tree", ROOT)), s["kind"]
+        tree, kind = ROOT / s.get("tree", "."), s["kind"]
         if kind == "load":
             return {"loaded_mb": self.load(s["worlds"], tree)}
         if kind != "compare":
@@ -242,10 +242,10 @@ class Runner:
         ids = [s["id"] for s in plan]
         if len(set(ids)) != len(ids) or not ids:
             raise SystemExit("the plan is empty or repeats an id")
-        code = {str(t): code_digest(t) for t in {s.get("tree", ".") for s in plan}}
+        code = {t: code_digest(ROOT / t) for t in sorted({s.get("tree", ".") for s in plan})}
         key = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()[:16]
         old = json.loads(self.record_file.read_text()) if self.record_file.exists() else None
-        if old and (old["plan"] != key or list(old["code"].values()) != [code[k] for k in old["code"] if k in code]):
+        if old and (old["plan"] != key or old["code"] != code):
             raise SystemExit(f"CAMPAIGN {self.name}: INCOMPLETE - refused: the plan or the code changed; use another name")
         self.rec = {"campaign": self.name, "status": "running", "plan": key, "code": code, "planned": ids,
                     "passed": (old or {}).get("passed", {}), "invalid": (old or {}).get("invalid", []),
@@ -286,7 +286,7 @@ class Runner:
                 continue
             if problem:
                 raise Failed(f"step {s['id']}: {problem}")
-            if code_digest(Path(s.get("tree", ROOT))) != code[str(s.get("tree", "."))]:
+            if code_digest(ROOT / s.get("tree", ".")) != code[s.get("tree", ".")]:
                 raise Failed(f"step {s['id']}: the code changed while it ran")
             self.rec["passed"][s["id"]] = {"began": began, "ended": now(), **out}
             self.save()

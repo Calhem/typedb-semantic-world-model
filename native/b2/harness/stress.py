@@ -253,6 +253,12 @@ def main():
     keep = set(a.readers.split(","))
     todo = [x for x in plan(a.fixtures, address, only=keep) if x[0] in keep]
     rec["calls_planned"] = len(todo)
+    # Install the build the record names. Until 2026-12-22 this ran whatever was installed last: the kill and first-run
+    # records of B2.2 judgement say "canonical" but ran on the shared build that memcompare had left behind.
+    drv = connect(address)
+    for db in sorted({c["db"] for _, c, _ in todo}):
+        NativeReaders(WorldModel(drv, db), build=rec["build"]).install()
+    drv.close()
     {"concurrency": concurrency, "soak": soak, "kill": kill, "first": first}[a.mode](a, todo, address, rec)
     rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     rec["state_after"] = state()

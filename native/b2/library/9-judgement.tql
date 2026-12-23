@@ -22,10 +22,19 @@ fun wm_claim_state($a: attestation, $w: world, $p: string, $k: datetime-tz) -> {
     { $sup == false; let $s0 in wm_acceptance($a, $p, $kl); let $s = $s0; };
   return { $s };
 
-# True when the claim is usable for $p (accepted, a supporting stance, not superseded). Mirrors semantics.py usable.
-fun wm_usable_check($a: attestation, $w: world, $p: string, $k: datetime-tz) -> boolean:
-  match let $d in wm_usable($a, $w, $p, $k);
-  return check;
+# A statement's claims as its record reports them: each with its state, and 1 when it is pending, else 0. Pending:
+# unreviewed by $p (so not superseded: wm_claim_state) with something to say at $t. One pass over the claims. Mirrors
+# judgement.py ContentJudgement.claims and pending_of.
+fun wm_claim_report($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
+    -> { attestation, string, integer }:
+  match let $a in wm_claims($c, $w, $p, $k);
+  match let $s in wm_claim_state($a, $w, $p, $k);
+  match let $n = wm_claim_pending($a, $s, $t);
+  return { $a, $s, $n };
+
+fun wm_claim_pending($a: attestation, $s: string, $t: datetime-tz) -> integer:
+  match $s == "unreviewed"; let $v in wm_verdict($a, $t);
+  return count($v);
 
 # True when the claim has begun by $t: no start, or its start's latest bound is by $t; any claim for a timeless question.
 # Mirrors judgement.py undecided (`begun`).
@@ -36,22 +45,25 @@ fun wm_begun($a: attestation, $t: datetime-tz) -> boolean:
   return check;
 
 # Counts over a statement's claims, in the order production tests them: usable and begun, usable and positive,
-# unreviewed, rejected / retracted / superseded, usable, all. Mirrors judgement.py undecided.
+# unreviewed, rejected / retracted / superseded, usable, all. A claim is usable (semantics.py usable) when its state is
+# "accepted" and its stance supports; the state is already known, so it is not worked out again. Mirrors judgement.py
+# undecided.
 fun wm_undecided_counts($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz)
     -> { integer, integer, integer, integer, integer, integer }:
   match let $a in wm_claims($c, $w, $p, $k);
   match let $s in wm_claim_state($a, $w, $p, $k);
-  match let $u = wm_usable_check($a, $w, $p, $k);
+  match
+    $a has stance $st;
+    { $s == "accepted"; { $st == "asserts"; } or { $st == "believes"; } or { $st == "stipulates"; }; let $us = 1; } or
+    { $s == "accepted"; $st != "asserts"; $st != "believes"; $st != "stipulates"; let $us = 0; } or
+    { $s != "accepted"; let $us = 0; };
+    { $s == "unreviewed"; let $nu = 1; let $nx = 0; } or { $s == "accepted"; let $nu = 0; let $nx = 0; } or
+    { $s != "unreviewed"; $s != "accepted"; let $nu = 0; let $nx = 1; };
   match let $b = wm_begun($a, $t);
   match
     $a has polarity $pol;
-    { $u == true; let $us = 1; } or { $u == false; let $us = 0; };
-    { $u == true; $b == true; let $nb = 1; } or { $u == true; $b == false; let $nb = 0; } or { $u == false; let $nb = 0; };
-    { $u == true; $pol == true; let $np = 1; } or { $u == true; $pol == false; let $np = 0; } or
-    { $u == false; let $np = 0; };
-    { $s == "unreviewed"; let $nu = 1; } or { $s != "unreviewed"; let $nu = 0; };
-    { $s == "rejected"; let $nx = 1; } or { $s == "retracted"; let $nx = 1; } or { $s == "superseded"; let $nx = 1; } or
-    { $s == "accepted"; let $nx = 0; } or { $s == "unreviewed"; let $nx = 0; };
+    { $b == true; let $nb = $us; } or { $b == false; let $nb = 0; };
+    { $pol == true; let $np = $us; } or { $pol == false; let $np = 0; };
     let $one = 1;
   reduce $nbs = sum($nb), $nps = sum($np), $nus = sum($nu), $nxs = sum($nx), $uss = sum($us), $all = sum($one);
   return { $nbs, $nps, $nus, $nxs, $uss, $all };
@@ -83,21 +95,25 @@ fun wm_not_holding_reason($c: proposition, $w: world, $p: string, $k: datetime-t
   match { $neg > 0; let $r = "denied"; } or { $neg == 0; let $r = "ended"; };
   return { $r };
 
-# A statement's pending claims: unreviewed by $p, not superseded for $p, with something to say at $t. Mirrors
-# judgement.py pending_of.
-fun wm_pending($c: proposition, $w: world, $p: string, $k: datetime-tz, $t: datetime-tz) -> { attestation }:
-  match let $a in wm_claims($c, $w, $p, $k);
-  match
-    let $d, $kl in wm_seen($a, $w, $k);
-    let $u = wm_unreviewed($a, $p, $kl); $u == true;
-    let $s = wm_superseded($a, $w, $p, $k); $s == false;
-    let $v in wm_verdict($a, $t);
-  select $a; distinct;
-  return { $a };
-
 # The name a player is known by in content keys: the smallest name of its identity class. Mirrors identity.py
 # Identity.canonical (the union keeps the smaller root).
 fun wm_canonical_name($x: particular, $w: world, $p: string, $k: datetime-tz) -> string:
   match let $m in wm_members($x, $w, $p, $k); $m has wm-id $i;
   reduce $c = min($i);
   return first $c;
+
+# How a record reports a state: its judgement, its reason ("-": none) and its truth value. $s is a judged state
+# (wm_judged), a reason why a statement does not hold (wm_not_holding_reason) or is undecided (wm_undecided_reason), or
+# "excluded" (wm_outcome). One table, so that no client names a judgement itself. Mirrors judgement.py decided,
+# undecided and _records.
+fun wm_label($s: string) -> { string, string, string }:
+  match
+    { $s == "holds"; let $j = "ESTABLISHED"; let $r = "-"; let $v = "true"; } or
+    { $s == "conflict"; let $j = "DISPUTED"; let $r = "constraint"; let $v = "true"; } or
+    { $s == "disputed"; let $j = "DISPUTED"; let $r = "polarity"; let $v = "disputed"; } or
+    { { $s == "denied"; } or { $s == "ended"; }; let $j = "NOT_HOLDING"; let $r = $s; let $v = "false"; } or
+    { { $s == "overridden"; } or { $s == "excluded"; }; let $j = "NOT_HOLDING"; let $r = $s; let $v = "null"; } or
+    { $s == "pending"; let $j = "PENDING"; let $r = "-"; let $v = "null"; } or
+    { { $s == "end_unknown"; } or { $s == "not_yet_effective"; } or { $s == "unaccepted"; } or { $s == "silent"; } or
+      { $s == "not_supporting"; } or { $s == "no_evidence"; }; let $j = "UNKNOWN"; let $r = $s; let $v = "null"; };
+  return { $j, $r, $v };

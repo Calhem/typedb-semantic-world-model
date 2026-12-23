@@ -1,0 +1,7974 @@
+{
+ "build": "canonical",
+ "asked": 558,
+ "different": 2,
+ "of_which_registered_PD-1": 2,
+ "differences": [
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": false,
+   "registered": "PD-1",
+   "production": [
+    "answer",
+    {
+     "status": "DISPUTED",
+     "holds": null,
+     "values": [],
+     "support": [
+      "o"
+     ],
+     "alternatives": [],
+     "evidence": [
+      {
+       "attestation": "o",
+       "attester": "system",
+       "stance": "asserts",
+       "basis": "testimony",
+       "polarity": true,
+       "world": "w",
+       "start": {
+        "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+        "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+       },
+       "end": null,
+       "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 3, tzinfo=datetime.timezone.utc)",
+       "superseded_by_source": []
+      },
+      {
+       "attestation": "o2",
+       "attester": "system",
+       "stance": "asserts",
+       "basis": "testimony",
+       "polarity": true,
+       "world": "w",
+       "start": {
+        "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+        "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+       },
+       "end": null,
+       "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 5, tzinfo=datetime.timezone.utc)",
+       "superseded_by_source": []
+      }
+     ],
+     "conflicts": [
+      "o2"
+     ],
+     "constraint_support": [
+      {
+       "constraint": "exclusive-office",
+       "key": {
+        "office": [
+         "foreman"
+        ],
+        "context": [
+         "mill"
+        ]
+       },
+       "value_role": "classified",
+       "support": [
+        "x"
+       ],
+       "evidence": [
+        {
+         "attestation": "x",
+         "attester": "system",
+         "stance": "asserts",
+         "basis": "testimony",
+         "polarity": true,
+         "world": "w",
+         "start": {
+          "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+          "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+         },
+         "end": null,
+         "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 7, tzinfo=datetime.timezone.utc)",
+         "superseded_by_source": []
+        }
+       ]
+      },
+      {
+       "constraint": "exclusive-office",
+       "key": {
+        "office": [
+         "foreman"
+        ],
+        "context": [
+         "mill"
+        ]
+       },
+       "value_role": "classified",
+       "support": [
+        "x"
+       ],
+       "evidence": [
+        {
+         "attestation": "x",
+         "attester": "system",
+         "stance": "asserts",
+         "basis": "testimony",
+         "polarity": true,
+         "world": "w",
+         "start": {
+          "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+          "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+         },
+         "end": null,
+         "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 7, tzinfo=datetime.timezone.utc)",
+         "superseded_by_source": []
+        }
+       ]
+      }
+     ],
+     "value_sides": []
+    }
+   ],
+   "native": [
+    "answer",
+    {
+     "status": "DISPUTED",
+     "holds": null,
+     "values": [],
+     "support": [
+      "o"
+     ],
+     "alternatives": [],
+     "evidence": [
+      {
+       "attestation": "o",
+       "attester": "system",
+       "stance": "asserts",
+       "basis": "testimony",
+       "polarity": true,
+       "world": "w",
+       "start": {
+        "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+        "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+       },
+       "end": null,
+       "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 3, tzinfo=datetime.timezone.utc)",
+       "superseded_by_source": []
+      },
+      {
+       "attestation": "o2",
+       "attester": "system",
+       "stance": "asserts",
+       "basis": "testimony",
+       "polarity": true,
+       "world": "w",
+       "start": {
+        "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+        "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+       },
+       "end": null,
+       "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 5, tzinfo=datetime.timezone.utc)",
+       "superseded_by_source": []
+      }
+     ],
+     "conflicts": [
+      "o2"
+     ],
+     "constraint_support": [
+      {
+       "constraint": "exclusive-office",
+       "key": {
+        "office": [
+         "foreman"
+        ],
+        "context": [
+         "mill"
+        ]
+       },
+       "value_role": "classified",
+       "support": [
+        "x"
+       ],
+       "evidence": [
+        {
+         "attestation": "x",
+         "attester": "system",
+         "stance": "asserts",
+         "basis": "testimony",
+         "polarity": true,
+         "world": "w",
+         "start": {
+          "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+          "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+         },
+         "end": null,
+         "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 7, tzinfo=datetime.timezone.utc)",
+         "superseded_by_source": []
+        }
+       ]
+      }
+     ],
+     "value_sides": []
+    }
+   ]
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": false,
+   "registered": "PD-1",
+   "production": [
+    "answer",
+    {
+     "status": "DISPUTED",
+     "holds": null,
+     "values": [],
+     "support": [
+      "o"
+     ],
+     "alternatives": [],
+     "evidence": [
+      {
+       "attestation": "o",
+       "attester": "system",
+       "stance": "asserts",
+       "basis": "testimony",
+       "polarity": true,
+       "world": "w",
+       "start": {
+        "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+        "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+       },
+       "end": null,
+       "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 3, tzinfo=datetime.timezone.utc)",
+       "superseded_by_source": []
+      },
+      {
+       "attestation": "o2",
+       "attester": "system",
+       "stance": "asserts",
+       "basis": "testimony",
+       "polarity": true,
+       "world": "w",
+       "start": {
+        "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+        "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+       },
+       "end": null,
+       "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 5, tzinfo=datetime.timezone.utc)",
+       "superseded_by_source": []
+      }
+     ],
+     "conflicts": [
+      "o2"
+     ],
+     "constraint_support": [
+      {
+       "constraint": "exclusive-office",
+       "key": {
+        "office": [
+         "foreman"
+        ],
+        "context": [
+         "mill"
+        ]
+       },
+       "value_role": "classified",
+       "support": [
+        "x"
+       ],
+       "evidence": [
+        {
+         "attestation": "x",
+         "attester": "system",
+         "stance": "asserts",
+         "basis": "testimony",
+         "polarity": true,
+         "world": "w",
+         "start": {
+          "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+          "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+         },
+         "end": null,
+         "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 7, tzinfo=datetime.timezone.utc)",
+         "superseded_by_source": []
+        }
+       ]
+      },
+      {
+       "constraint": "exclusive-office",
+       "key": {
+        "office": [
+         "foreman"
+        ],
+        "context": [
+         "mill"
+        ]
+       },
+       "value_role": "classified",
+       "support": [
+        "x"
+       ],
+       "evidence": [
+        {
+         "attestation": "x",
+         "attester": "system",
+         "stance": "asserts",
+         "basis": "testimony",
+         "polarity": true,
+         "world": "w",
+         "start": {
+          "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+          "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+         },
+         "end": null,
+         "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 7, tzinfo=datetime.timezone.utc)",
+         "superseded_by_source": []
+        }
+       ]
+      }
+     ],
+     "value_sides": []
+    }
+   ],
+   "native": [
+    "answer",
+    {
+     "status": "DISPUTED",
+     "holds": null,
+     "values": [],
+     "support": [
+      "o"
+     ],
+     "alternatives": [],
+     "evidence": [
+      {
+       "attestation": "o",
+       "attester": "system",
+       "stance": "asserts",
+       "basis": "testimony",
+       "polarity": true,
+       "world": "w",
+       "start": {
+        "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+        "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+       },
+       "end": null,
+       "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 3, tzinfo=datetime.timezone.utc)",
+       "superseded_by_source": []
+      },
+      {
+       "attestation": "o2",
+       "attester": "system",
+       "stance": "asserts",
+       "basis": "testimony",
+       "polarity": true,
+       "world": "w",
+       "start": {
+        "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+        "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+       },
+       "end": null,
+       "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 5, tzinfo=datetime.timezone.utc)",
+       "superseded_by_source": []
+      }
+     ],
+     "conflicts": [
+      "o2"
+     ],
+     "constraint_support": [
+      {
+       "constraint": "exclusive-office",
+       "key": {
+        "office": [
+         "foreman"
+        ],
+        "context": [
+         "mill"
+        ]
+       },
+       "value_role": "classified",
+       "support": [
+        "x"
+       ],
+       "evidence": [
+        {
+         "attestation": "x",
+         "attester": "system",
+         "stance": "asserts",
+         "basis": "testimony",
+         "polarity": true,
+         "world": "w",
+         "start": {
+          "earliest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)",
+          "latest": "datetime.datetime(2026, 11, 3, 9, 0, tzinfo=datetime.timezone.utc)"
+         },
+         "end": null,
+         "recorded_at": "datetime.datetime(2030, 1, 1, 0, 0, 7, tzinfo=datetime.timezone.utc)",
+         "superseded_by_source": []
+        }
+       ]
+      }
+     ],
+     "value_sides": []
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "world": "pair-11",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-11-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-10-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-01-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "pair-00-stipulated",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-open",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-ended",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "one-disputed",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": false,
+   "registered": "PD-1"
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": false,
+   "registered": "PD-1"
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "eve"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "office-holding",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "classified-as",
+    {
+     "class": [
+      "foreman"
+     ],
+     "classified": [
+      "flo"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "exclusive-office",
+    {
+     "office": [
+      "foreman"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "exclusive-office",
+    {
+     "office": [
+      "foreman"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "judgement",
+   "ask": [
+    "exclusive-office",
+    {
+     "office": [
+      "foreman"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "exclusive-office",
+    {
+     "office": [
+      "foreman"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "exclusive-office",
+    {
+     "office": [
+      "foreman"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "holds",
+   "ask": [
+    "exclusive-office",
+    {
+     "office": [
+      "foreman"
+     ],
+     "context": [
+      "mill"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "denied-and-conflict",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "judgement",
+   "ask": [
+    "has-quality",
+    {
+     "bearer": [
+      "crate"
+     ],
+     "quality": [
+      "mass"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "judgement",
+   "ask": [
+    "has-quality",
+    {
+     "bearer": [
+      "crate"
+     ],
+     "quality": [
+      "mass"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "judgement",
+   "ask": [
+    "has-quality",
+    {
+     "bearer": [
+      "crate"
+     ],
+     "quality": [
+      "mass"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "holds",
+   "ask": [
+    "has-quality",
+    {
+     "bearer": [
+      "crate"
+     ],
+     "quality": [
+      "mass"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "holds",
+   "ask": [
+    "has-quality",
+    {
+     "bearer": [
+      "crate"
+     ],
+     "quality": [
+      "mass"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "holds",
+   "ask": [
+    "has-quality",
+    {
+     "bearer": [
+      "crate"
+     ],
+     "quality": [
+      "mass"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "ranges",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "judgement",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "yard"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "judgement",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "yard"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "judgement",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "yard"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "holds",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "yard"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "holds",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "yard"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "holds",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "yard"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "judgement",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "dock"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "judgement",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "dock"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "judgement",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "dock"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "holds",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "dock"
+     ]
+    }
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "holds",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "dock"
+     ]
+    }
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "holds",
+   "ask": [
+    "located-at",
+    {
+     "located": [
+      "crate"
+     ],
+     "place": [
+      "dock"
+     ]
+    }
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "facts_about",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "eve"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "flo"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "foreman"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "history",
+   "ask": [
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T2",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T4",
+   "same": true,
+   "registered": null
+  },
+  {
+   "world": "place",
+   "reader": "value_at",
+   "ask": [
+    "located-at",
+    "crate"
+   ],
+   "t": "T9",
+   "same": true,
+   "registered": null
+  }
+ ]
+}

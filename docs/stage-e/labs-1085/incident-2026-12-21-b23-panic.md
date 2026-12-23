@@ -68,7 +68,8 @@ above.
   not in this repository.
 
 **Fix.**
-- The draft `wm_value_outcome` calls a one-column helper, `wm_basis_status`, instead of `wm_status`.
+- The draft `wm_value_outcome` called a one-column helper, `wm_basis_status`, instead of `wm_status`. (Since
+  2026-12-23 `wm_value_outcome` makes no such call and the helper is gone.)
 - Same world and query, fresh database each run: 0 of 60 panicked, against 14 of 20 before.
 - `NativeReaders.install` now refuses a library containing the form (`native/b2/lint.py`).
 - The committed B2.2 library has one similar call, in `wm_declared_rivals`. It binds its arguments outside the branch

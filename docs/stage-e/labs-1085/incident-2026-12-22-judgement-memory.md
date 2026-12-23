@@ -1,6 +1,7 @@
 # Incident 2026-12-22: `judgement` recheck stopped by the memory watchdog, and first reported as finished
 
-**Status: resolved in the form described in `b2.3.md`.** Nothing retained was affected.
+**Status: the comparison is complete, in batches of four worlds. The extra memory remains.** Nothing retained was
+affected.
 
 ## What happened (UTC)
 | Time | Event |
@@ -25,7 +26,9 @@ The shared-build comparison and the `holds` regression never ran.
 | 7 | 1,888 | 2,149 | +14%, stopped |
 
 - **Established:** the changed query uses more memory than the B2.2 query on the same work.
-- **Suspected:** the parts added to the query. The controlled comparison is in `b2.3.md`.
+- **Controlled comparison (2026-12-23, 16 worlds, `native/b2/results/b2.3-final/`):** mean peak 1,095 MB for B2.2, 1,345 MB
+  for the stopped query, 1,296 MB for the simplified one. The increase is confirmed and simplifying removed little of it.
+- **Suspected:** the parts added to the query. Which of them holds the memory is not established.
 
 ## Why it was reported as finished
 - `batch.sh` stopped correctly and returned a failure. The script around it also returned a failure.
