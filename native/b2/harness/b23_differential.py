@@ -13,7 +13,7 @@ import sys
 import time
 from datetime import datetime
 
-from common import RESULTS, databases, guard, pct
+from common import RESULTS, databases, engine_errors, guard, pct
 
 from native.b2.byteproxy import ByteProxy
 from native.b2.readers import NativeReaders
@@ -47,6 +47,8 @@ def norm(x):
 def run(fn):
     try:
         return ("answer", norm(fn()))
+    except engine_errors():
+        raise
     except Exception as e:      # noqa: BLE001 - a refusal is part of the answer
         return ("refused", type(e).__name__, str(e))
 

@@ -22,7 +22,7 @@ import time
 
 import dataclasses
 
-from common import RESULTS, databases, guard, params, pct, questions
+from common import RESULTS, databases, engine_errors, guard, params, pct, questions
 
 import b21_differential as D
 from native.b2.readers import NativeReaders
@@ -199,22 +199,35 @@ def soak(a, todo, address, rec):
 
 
 def kill(a, todo, address, rec):
-    rec.update(kills=0, interrupted=0, wrong_before=0, wrong_after=0, checked_after=0)
+    rec.update(kills=0, interrupted=0, answered_before=0, wrong_before=0, wrong_after=0, checked_after=0, not_killed=[],
+               wrong_calls=[])
+
+    def wrong(nats, r, c, want, when):
+        got = native_call(nats, r, c)
+        if got != want and len(rec["wrong_calls"]) < 20:
+            rec["wrong_calls"].append({"when": when, "kill": k, "reader": r, "fixture": c["fixture"], "question": c.get("q"),
+                                       "want": want[:600], "got": got[:600]})
+        return got != want
+
     for k in range(a.n):
         nats = natives(connect(address), todo)
         threading.Timer(1.5 + k % 3 * 0.4, lambda: docker("kill", BOX)).start()
         try:
             for j in range(10 ** 6):
                 r, c, want = todo[(k * 101 + j) % len(todo)]
-                rec["wrong_before"] += native_call(nats, r, c) != want
-        except Exception:      # noqa: BLE001 - the kill interrupts the call
+                rec["wrong_before"] += wrong(nats, r, c, want, "before")
+                rec["answered_before"] += 1
+        except engine_errors() as e:      # the kill interrupts the call; anything else ends the check
             rec["interrupted"] += 1
+            rec.setdefault("errors", []).append(f"{type(e).__name__}: {str(e)[:100]}")
         rec["kills"] += 1
         time.sleep(1)
+        if "exit=137" not in state() or "oom=true" in state():      # it stopped by itself, or never stopped
+            rec["not_killed"].append(state())
         docker("start", BOX)
         nats = natives(wait_ready(address), todo)
         for r, c, want in todo[k % 5::max(1, len(todo) // 40)]:
-            rec["wrong_after"] += native_call(nats, r, c) != want
+            rec["wrong_after"] += wrong(nats, r, c, want, "after")
             rec["checked_after"] += 1
         print(rec, state(), flush=True)
     rec["state"] = state()
@@ -266,7 +279,7 @@ def main():
     (RESULTS / f"stress-{a.out}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
     # the exit status says whether anything was wrong or missing; the record alone used to (incident of 2026-12-22)
     levels = [x for x in rec.values() if isinstance(x, dict) and "failed" in x]
-    return int(bool(rec.get("wrong") or rec.get("wrong_before") or rec.get("wrong_after") or not todo
+    return int(bool(rec.get("wrong") or rec.get("wrong_before") or rec.get("wrong_after") or rec.get("not_killed") or not todo
                     or any(x["wrong"] for x in rec.get("runs", [])) or any(x["wrong"] or x["failed"] for x in levels)))
 
 

@@ -11,6 +11,15 @@ B1 = ROOT / "native/b1"
 RESULTS = ROOT / "native/b2/results"
 
 
+def engine_errors():
+    """What a lost connection or a failing server raises. Never an answer: a harness that records refusals must let
+    these through, or a dead server reads as a wrong answer (stress kill, 2026-12-24) or, failing on both sides, as a match."""
+    from typedb.driver import TypeDBDriverException
+
+    from native.b2.transport import Interrupted
+    return (TypeDBDriverException, Interrupted, OSError)
+
+
 def guard():
     addr = os.environ.get("WM_TYPEDB_ADDRESS", "")
     if not addr or addr.endswith(":1735"):

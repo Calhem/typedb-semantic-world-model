@@ -1,0 +1,76 @@
+{
+ "campaign": "b2.3-gates",
+ "status": "incomplete",
+ "plan": "0d6e21daaaed2626",
+ "code": {
+  ".": "f6ef319f8c84d2e9"
+ },
+ "planned": [
+  "load",
+  "mem-value_at",
+  "mem-value_of",
+  "mem-facts_about",
+  "mem-history",
+  "mem-judgement",
+  "kill",
+  "first",
+  "soak"
+ ],
+ "passed": {
+  "load": {
+   "began": "2026-12-23T14:38:35Z",
+   "ended": "2026-12-23T14:38:51Z",
+   "loaded_mb": 157
+  },
+  "mem-value_at": {
+   "began": "2026-12-23T14:38:51Z",
+   "ended": "2026-12-23T14:47:52Z",
+   "levels": 9,
+   "peak_mb": 765,
+   "guard_peak_mb": 778,
+   "seconds": 541
+  },
+  "mem-value_of": {
+   "began": "2026-12-23T14:47:52Z",
+   "ended": "2026-12-23T15:01:28Z",
+   "levels": 9,
+   "peak_mb": 575,
+   "guard_peak_mb": 576,
+   "seconds": 816
+  },
+  "mem-facts_about": {
+   "began": "2026-12-23T15:01:28Z",
+   "ended": "2026-12-23T15:11:15Z",
+   "levels": 9,
+   "peak_mb": 1214,
+   "guard_peak_mb": 1214,
+   "seconds": 587
+  },
+  "mem-history": {
+   "began": "2026-12-23T15:11:15Z",
+   "ended": "2026-12-23T15:15:55Z",
+   "levels": 9,
+   "peak_mb": 343,
+   "guard_peak_mb": 449,
+   "seconds": 279
+  },
+  "mem-judgement": {
+   "began": "2026-12-23T15:15:55Z",
+   "ended": "2026-12-23T15:23:24Z",
+   "levels": 9,
+   "peak_mb": 1624,
+   "guard_peak_mb": 1623,
+   "seconds": 449
+  }
+ },
+ "invalid": [
+  {
+   "step": "kill",
+   "began": "2026-12-23T15:23:24Z",
+   "why": "battery power at 2026-12-23T15:30:27Z"
+  }
+ ],
+ "failure": "step kill: exit status 1, peak 837 MB: native/b2/harness/stress.py kill --n",
+ "started": "2026-12-23T14:38:35Z",
+ "ended": "2026-12-24T18:03:39Z"
+}

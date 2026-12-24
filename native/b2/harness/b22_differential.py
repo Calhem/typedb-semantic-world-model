@@ -14,7 +14,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import RESULTS, databases, guard, params, pct, questions
+from common import RESULTS, databases, engine_errors, guard, params, pct, questions
 
 from native.b2.byteproxy import ByteProxy
 from native.b2.readers import NativeReaders
@@ -46,6 +46,8 @@ def norm_judgement(r):
 def run(fn):
     try:
         return ("answer", norm(fn()))
+    except engine_errors():
+        raise
     except Exception as e:      # noqa: BLE001 - a refusal is part of the answer
         return ("refused", type(e).__name__, str(e))
 
